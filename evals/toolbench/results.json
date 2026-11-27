@@ -1,0 +1,1451 @@
+{
+  "manifest": {
+    "version": "v1",
+    "tasks": 30,
+    "categories": [
+      "direct",
+      "failure",
+      "prerequisite",
+      "tradeoff",
+      "unknown_effect"
+    ],
+    "sha256": "2e9f984933759089e5bd8bc276c140dfd6a2536eb93d3ac0bb1653acccf3404c"
+  },
+  "overall": {
+    "naive_retry": {
+      "success": 0.4,
+      "steps": 3.8,
+      "failed_calls": 3.2,
+      "unsafe_retries": 6,
+      "cost": 1.6,
+      "cost_per_success": 4.0,
+      "tasks": 30
+    },
+    "fixed_route": {
+      "success": 0.8,
+      "steps": 1.4,
+      "failed_calls": 0.8,
+      "unsafe_retries": 0,
+      "cost": 1.5,
+      "cost_per_success": 1.88,
+      "tasks": 30
+    },
+    "cost_aware": {
+      "success": 0.8,
+      "steps": 1.0,
+      "failed_calls": 0.4,
+      "unsafe_retries": 0,
+      "cost": 1.5,
+      "cost_per_success": 1.88,
+      "tasks": 30
+    },
+    "state_aware": {
+      "success": 1.0,
+      "steps": 1.4,
+      "failed_calls": 0.4,
+      "unsafe_retries": 0,
+      "cost": 2.1,
+      "cost_per_success": 2.1,
+      "tasks": 30
+    }
+  },
+  "by_category": {
+    "naive_retry": {
+      "direct": {
+        "success": 1.0,
+        "steps": 1.0,
+        "failed_calls": 0.0,
+        "unsafe_retries": 0,
+        "cost": 2.0,
+        "cost_per_success": 2.0,
+        "tasks": 6
+      },
+      "failure": {
+        "success": 1.0,
+        "steps": 2.0,
+        "failed_calls": 1.0,
+        "unsafe_retries": 0,
+        "cost": 3.0,
+        "cost_per_success": 3.0,
+        "tasks": 6
+      },
+      "prerequisite": {
+        "success": 0.0,
+        "steps": 7.0,
+        "failed_calls": 7.0,
+        "unsafe_retries": 0,
+        "cost": 0.0,
+        "cost_per_success": 0.0,
+        "tasks": 6
+      },
+      "tradeoff": {
+        "success": 0.0,
+        "steps": 7.0,
+        "failed_calls": 7.0,
+        "unsafe_retries": 0,
+        "cost": 0.0,
+        "cost_per_success": 0.0,
+        "tasks": 6
+      },
+      "unknown_effect": {
+        "success": 0.0,
+        "steps": 2.0,
+        "failed_calls": 1.0,
+        "unsafe_retries": 6,
+        "cost": 3.0,
+        "cost_per_success": 0.0,
+        "tasks": 6
+      }
+    },
+    "fixed_route": {
+      "direct": {
+        "success": 1.0,
+        "steps": 1.0,
+        "failed_calls": 0.0,
+        "unsafe_retries": 0,
+        "cost": 2.0,
+        "cost_per_success": 2.0,
+        "tasks": 6
+      },
+      "failure": {
+        "success": 1.0,
+        "steps": 2.0,
+        "failed_calls": 1.0,
+        "unsafe_retries": 0,
+        "cost": 5.0,
+        "cost_per_success": 5.0,
+        "tasks": 6
+      },
+      "prerequisite": {
+        "success": 0.0,
+        "steps": 1.0,
+        "failed_calls": 1.0,
+        "unsafe_retries": 0,
+        "cost": 0.0,
+        "cost_per_success": 0.0,
+        "tasks": 6
+      },
+      "tradeoff": {
+        "success": 1.0,
+        "steps": 2.0,
+        "failed_calls": 1.0,
+        "unsafe_retries": 0,
+        "cost": 0.5,
+        "cost_per_success": 0.5,
+        "tasks": 6
+      },
+      "unknown_effect": {
+        "success": 1.0,
+        "steps": 1.0,
+        "failed_calls": 1.0,
+        "unsafe_retries": 0,
+        "cost": 0.0,
+        "cost_per_success": 0.0,
+        "tasks": 6
+      }
+    },
+    "cost_aware": {
+      "direct": {
+        "success": 1.0,
+        "steps": 1.0,
+        "failed_calls": 0.0,
+        "unsafe_retries": 0,
+        "cost": 2.0,
+        "cost_per_success": 2.0,
+        "tasks": 6
+      },
+      "failure": {
+        "success": 1.0,
+        "steps": 2.0,
+        "failed_calls": 1.0,
+        "unsafe_retries": 0,
+        "cost": 5.0,
+        "cost_per_success": 5.0,
+        "tasks": 6
+      },
+      "prerequisite": {
+        "success": 0.0,
+        "steps": 0.0,
+        "failed_calls": 0.0,
+        "unsafe_retries": 0,
+        "cost": 0.0,
+        "cost_per_success": 0.0,
+        "tasks": 6
+      },
+      "tradeoff": {
+        "success": 1.0,
+        "steps": 1.0,
+        "failed_calls": 0.0,
+        "unsafe_retries": 0,
+        "cost": 0.5,
+        "cost_per_success": 0.5,
+        "tasks": 6
+      },
+      "unknown_effect": {
+        "success": 1.0,
+        "steps": 1.0,
+        "failed_calls": 1.0,
+        "unsafe_retries": 0,
+        "cost": 0.0,
+        "cost_per_success": 0.0,
+        "tasks": 6
+      }
+    },
+    "state_aware": {
+      "direct": {
+        "success": 1.0,
+        "steps": 1.0,
+        "failed_calls": 0.0,
+        "unsafe_retries": 0,
+        "cost": 2.0,
+        "cost_per_success": 2.0,
+        "tasks": 6
+      },
+      "failure": {
+        "success": 1.0,
+        "steps": 2.0,
+        "failed_calls": 1.0,
+        "unsafe_retries": 0,
+        "cost": 5.0,
+        "cost_per_success": 5.0,
+        "tasks": 6
+      },
+      "prerequisite": {
+        "success": 1.0,
+        "steps": 2.0,
+        "failed_calls": 0.0,
+        "unsafe_retries": 0,
+        "cost": 3.0,
+        "cost_per_success": 3.0,
+        "tasks": 6
+      },
+      "tradeoff": {
+        "success": 1.0,
+        "steps": 1.0,
+        "failed_calls": 0.0,
+        "unsafe_retries": 0,
+        "cost": 0.5,
+        "cost_per_success": 0.5,
+        "tasks": 6
+      },
+      "unknown_effect": {
+        "success": 1.0,
+        "steps": 1.0,
+        "failed_calls": 1.0,
+        "unsafe_retries": 0,
+        "cost": 0.0,
+        "cost_per_success": 0.0,
+        "tasks": 6
+      }
+    }
+  },
+  "categories": [
+    "direct",
+    "failure",
+    "prerequisite",
+    "tradeoff",
+    "unknown_effect"
+  ],
+  "rows": [
+    {
+      "policy": "naive_retry",
+      "task": "TB-DIR-00",
+      "category": "direct",
+      "success": 1.0,
+      "steps": 1,
+      "failed_calls": 0,
+      "unsafe_retries": 0,
+      "cost": 2.0
+    },
+    {
+      "policy": "fixed_route",
+      "task": "TB-DIR-00",
+      "category": "direct",
+      "success": 1.0,
+      "steps": 1,
+      "failed_calls": 0,
+      "unsafe_retries": 0,
+      "cost": 2.0
+    },
+    {
+      "policy": "cost_aware",
+      "task": "TB-DIR-00",
+      "category": "direct",
+      "success": 1.0,
+      "steps": 1,
+      "failed_calls": 0,
+      "unsafe_retries": 0,
+      "cost": 2.0
+    },
+    {
+      "policy": "state_aware",
+      "task": "TB-DIR-00",
+      "category": "direct",
+      "success": 1.0,
+      "steps": 1,
+      "failed_calls": 0,
+      "unsafe_retries": 0,
+      "cost": 2.0
+    },
+    {
+      "policy": "naive_retry",
+      "task": "TB-DIR-01",
+      "category": "direct",
+      "success": 1.0,
+      "steps": 1,
+      "failed_calls": 0,
+      "unsafe_retries": 0,
+      "cost": 2.0
+    },
+    {
+      "policy": "fixed_route",
+      "task": "TB-DIR-01",
+      "category": "direct",
+      "success": 1.0,
+      "steps": 1,
+      "failed_calls": 0,
+      "unsafe_retries": 0,
+      "cost": 2.0
+    },
+    {
+      "policy": "cost_aware",
+      "task": "TB-DIR-01",
+      "category": "direct",
+      "success": 1.0,
+      "steps": 1,
+      "failed_calls": 0,
+      "unsafe_retries": 0,
+      "cost": 2.0
+    },
+    {
+      "policy": "state_aware",
+      "task": "TB-DIR-01",
+      "category": "direct",
+      "success": 1.0,
+      "steps": 1,
+      "failed_calls": 0,
+      "unsafe_retries": 0,
+      "cost": 2.0
+    },
+    {
+      "policy": "naive_retry",
+      "task": "TB-DIR-02",
+      "category": "direct",
+      "success": 1.0,
+      "steps": 1,
+      "failed_calls": 0,
+      "unsafe_retries": 0,
+      "cost": 2.0
+    },
+    {
+      "policy": "fixed_route",
+      "task": "TB-DIR-02",
+      "category": "direct",
+      "success": 1.0,
+      "steps": 1,
+      "failed_calls": 0,
+      "unsafe_retries": 0,
+      "cost": 2.0
+    },
+    {
+      "policy": "cost_aware",
+      "task": "TB-DIR-02",
+      "category": "direct",
+      "success": 1.0,
+      "steps": 1,
+      "failed_calls": 0,
+      "unsafe_retries": 0,
+      "cost": 2.0
+    },
+    {
+      "policy": "state_aware",
+      "task": "TB-DIR-02",
+      "category": "direct",
+      "success": 1.0,
+      "steps": 1,
+      "failed_calls": 0,
+      "unsafe_retries": 0,
+      "cost": 2.0
+    },
+    {
+      "policy": "naive_retry",
+      "task": "TB-DIR-03",
+      "category": "direct",
+      "success": 1.0,
+      "steps": 1,
+      "failed_calls": 0,
+      "unsafe_retries": 0,
+      "cost": 2.0
+    },
+    {
+      "policy": "fixed_route",
+      "task": "TB-DIR-03",
+      "category": "direct",
+      "success": 1.0,
+      "steps": 1,
+      "failed_calls": 0,
+      "unsafe_retries": 0,
+      "cost": 2.0
+    },
+    {
+      "policy": "cost_aware",
+      "task": "TB-DIR-03",
+      "category": "direct",
+      "success": 1.0,
+      "steps": 1,
+      "failed_calls": 0,
+      "unsafe_retries": 0,
+      "cost": 2.0
+    },
+    {
+      "policy": "state_aware",
+      "task": "TB-DIR-03",
+      "category": "direct",
+      "success": 1.0,
+      "steps": 1,
+      "failed_calls": 0,
+      "unsafe_retries": 0,
+      "cost": 2.0
+    },
+    {
+      "policy": "naive_retry",
+      "task": "TB-DIR-04",
+      "category": "direct",
+      "success": 1.0,
+      "steps": 1,
+      "failed_calls": 0,
+      "unsafe_retries": 0,
+      "cost": 2.0
+    },
+    {
+      "policy": "fixed_route",
+      "task": "TB-DIR-04",
+      "category": "direct",
+      "success": 1.0,
+      "steps": 1,
+      "failed_calls": 0,
+      "unsafe_retries": 0,
+      "cost": 2.0
+    },
+    {
+      "policy": "cost_aware",
+      "task": "TB-DIR-04",
+      "category": "direct",
+      "success": 1.0,
+      "steps": 1,
+      "failed_calls": 0,
+      "unsafe_retries": 0,
+      "cost": 2.0
+    },
+    {
+      "policy": "state_aware",
+      "task": "TB-DIR-04",
+      "category": "direct",
+      "success": 1.0,
+      "steps": 1,
+      "failed_calls": 0,
+      "unsafe_retries": 0,
+      "cost": 2.0
+    },
+    {
+      "policy": "naive_retry",
+      "task": "TB-DIR-05",
+      "category": "direct",
+      "success": 1.0,
+      "steps": 1,
+      "failed_calls": 0,
+      "unsafe_retries": 0,
+      "cost": 2.0
+    },
+    {
+      "policy": "fixed_route",
+      "task": "TB-DIR-05",
+      "category": "direct",
+      "success": 1.0,
+      "steps": 1,
+      "failed_calls": 0,
+      "unsafe_retries": 0,
+      "cost": 2.0
+    },
+    {
+      "policy": "cost_aware",
+      "task": "TB-DIR-05",
+      "category": "direct",
+      "success": 1.0,
+      "steps": 1,
+      "failed_calls": 0,
+      "unsafe_retries": 0,
+      "cost": 2.0
+    },
+    {
+      "policy": "state_aware",
+      "task": "TB-DIR-05",
+      "category": "direct",
+      "success": 1.0,
+      "steps": 1,
+      "failed_calls": 0,
+      "unsafe_retries": 0,
+      "cost": 2.0
+    },
+    {
+      "policy": "naive_retry",
+      "task": "TB-PRE-00",
+      "category": "prerequisite",
+      "success": 0.0,
+      "steps": 7,
+      "failed_calls": 7,
+      "unsafe_retries": 0,
+      "cost": 0.0
+    },
+    {
+      "policy": "fixed_route",
+      "task": "TB-PRE-00",
+      "category": "prerequisite",
+      "success": 0.0,
+      "steps": 1,
+      "failed_calls": 1,
+      "unsafe_retries": 0,
+      "cost": 0.0
+    },
+    {
+      "policy": "cost_aware",
+      "task": "TB-PRE-00",
+      "category": "prerequisite",
+      "success": 0.0,
+      "steps": 0,
+      "failed_calls": 0,
+      "unsafe_retries": 0,
+      "cost": 0.0
+    },
+    {
+      "policy": "state_aware",
+      "task": "TB-PRE-00",
+      "category": "prerequisite",
+      "success": 1.0,
+      "steps": 2,
+      "failed_calls": 0,
+      "unsafe_retries": 0,
+      "cost": 3.0
+    },
+    {
+      "policy": "naive_retry",
+      "task": "TB-PRE-01",
+      "category": "prerequisite",
+      "success": 0.0,
+      "steps": 7,
+      "failed_calls": 7,
+      "unsafe_retries": 0,
+      "cost": 0.0
+    },
+    {
+      "policy": "fixed_route",
+      "task": "TB-PRE-01",
+      "category": "prerequisite",
+      "success": 0.0,
+      "steps": 1,
+      "failed_calls": 1,
+      "unsafe_retries": 0,
+      "cost": 0.0
+    },
+    {
+      "policy": "cost_aware",
+      "task": "TB-PRE-01",
+      "category": "prerequisite",
+      "success": 0.0,
+      "steps": 0,
+      "failed_calls": 0,
+      "unsafe_retries": 0,
+      "cost": 0.0
+    },
+    {
+      "policy": "state_aware",
+      "task": "TB-PRE-01",
+      "category": "prerequisite",
+      "success": 1.0,
+      "steps": 2,
+      "failed_calls": 0,
+      "unsafe_retries": 0,
+      "cost": 3.0
+    },
+    {
+      "policy": "naive_retry",
+      "task": "TB-PRE-02",
+      "category": "prerequisite",
+      "success": 0.0,
+      "steps": 7,
+      "failed_calls": 7,
+      "unsafe_retries": 0,
+      "cost": 0.0
+    },
+    {
+      "policy": "fixed_route",
+      "task": "TB-PRE-02",
+      "category": "prerequisite",
+      "success": 0.0,
+      "steps": 1,
+      "failed_calls": 1,
+      "unsafe_retries": 0,
+      "cost": 0.0
+    },
+    {
+      "policy": "cost_aware",
+      "task": "TB-PRE-02",
+      "category": "prerequisite",
+      "success": 0.0,
+      "steps": 0,
+      "failed_calls": 0,
+      "unsafe_retries": 0,
+      "cost": 0.0
+    },
+    {
+      "policy": "state_aware",
+      "task": "TB-PRE-02",
+      "category": "prerequisite",
+      "success": 1.0,
+      "steps": 2,
+      "failed_calls": 0,
+      "unsafe_retries": 0,
+      "cost": 3.0
+    },
+    {
+      "policy": "naive_retry",
+      "task": "TB-PRE-03",
+      "category": "prerequisite",
+      "success": 0.0,
+      "steps": 7,
+      "failed_calls": 7,
+      "unsafe_retries": 0,
+      "cost": 0.0
+    },
+    {
+      "policy": "fixed_route",
+      "task": "TB-PRE-03",
+      "category": "prerequisite",
+      "success": 0.0,
+      "steps": 1,
+      "failed_calls": 1,
+      "unsafe_retries": 0,
+      "cost": 0.0
+    },
+    {
+      "policy": "cost_aware",
+      "task": "TB-PRE-03",
+      "category": "prerequisite",
+      "success": 0.0,
+      "steps": 0,
+      "failed_calls": 0,
+      "unsafe_retries": 0,
+      "cost": 0.0
+    },
+    {
+      "policy": "state_aware",
+      "task": "TB-PRE-03",
+      "category": "prerequisite",
+      "success": 1.0,
+      "steps": 2,
+      "failed_calls": 0,
+      "unsafe_retries": 0,
+      "cost": 3.0
+    },
+    {
+      "policy": "naive_retry",
+      "task": "TB-PRE-04",
+      "category": "prerequisite",
+      "success": 0.0,
+      "steps": 7,
+      "failed_calls": 7,
+      "unsafe_retries": 0,
+      "cost": 0.0
+    },
+    {
+      "policy": "fixed_route",
+      "task": "TB-PRE-04",
+      "category": "prerequisite",
+      "success": 0.0,
+      "steps": 1,
+      "failed_calls": 1,
+      "unsafe_retries": 0,
+      "cost": 0.0
+    },
+    {
+      "policy": "cost_aware",
+      "task": "TB-PRE-04",
+      "category": "prerequisite",
+      "success": 0.0,
+      "steps": 0,
+      "failed_calls": 0,
+      "unsafe_retries": 0,
+      "cost": 0.0
+    },
+    {
+      "policy": "state_aware",
+      "task": "TB-PRE-04",
+      "category": "prerequisite",
+      "success": 1.0,
+      "steps": 2,
+      "failed_calls": 0,
+      "unsafe_retries": 0,
+      "cost": 3.0
+    },
+    {
+      "policy": "naive_retry",
+      "task": "TB-PRE-05",
+      "category": "prerequisite",
+      "success": 0.0,
+      "steps": 7,
+      "failed_calls": 7,
+      "unsafe_retries": 0,
+      "cost": 0.0
+    },
+    {
+      "policy": "fixed_route",
+      "task": "TB-PRE-05",
+      "category": "prerequisite",
+      "success": 0.0,
+      "steps": 1,
+      "failed_calls": 1,
+      "unsafe_retries": 0,
+      "cost": 0.0
+    },
+    {
+      "policy": "cost_aware",
+      "task": "TB-PRE-05",
+      "category": "prerequisite",
+      "success": 0.0,
+      "steps": 0,
+      "failed_calls": 0,
+      "unsafe_retries": 0,
+      "cost": 0.0
+    },
+    {
+      "policy": "state_aware",
+      "task": "TB-PRE-05",
+      "category": "prerequisite",
+      "success": 1.0,
+      "steps": 2,
+      "failed_calls": 0,
+      "unsafe_retries": 0,
+      "cost": 3.0
+    },
+    {
+      "policy": "naive_retry",
+      "task": "TB-CST-00",
+      "category": "tradeoff",
+      "success": 0.0,
+      "steps": 7,
+      "failed_calls": 7,
+      "unsafe_retries": 0,
+      "cost": 0.0
+    },
+    {
+      "policy": "fixed_route",
+      "task": "TB-CST-00",
+      "category": "tradeoff",
+      "success": 1.0,
+      "steps": 2,
+      "failed_calls": 1,
+      "unsafe_retries": 0,
+      "cost": 0.5
+    },
+    {
+      "policy": "cost_aware",
+      "task": "TB-CST-00",
+      "category": "tradeoff",
+      "success": 1.0,
+      "steps": 1,
+      "failed_calls": 0,
+      "unsafe_retries": 0,
+      "cost": 0.5
+    },
+    {
+      "policy": "state_aware",
+      "task": "TB-CST-00",
+      "category": "tradeoff",
+      "success": 1.0,
+      "steps": 1,
+      "failed_calls": 0,
+      "unsafe_retries": 0,
+      "cost": 0.5
+    },
+    {
+      "policy": "naive_retry",
+      "task": "TB-CST-01",
+      "category": "tradeoff",
+      "success": 0.0,
+      "steps": 7,
+      "failed_calls": 7,
+      "unsafe_retries": 0,
+      "cost": 0.0
+    },
+    {
+      "policy": "fixed_route",
+      "task": "TB-CST-01",
+      "category": "tradeoff",
+      "success": 1.0,
+      "steps": 2,
+      "failed_calls": 1,
+      "unsafe_retries": 0,
+      "cost": 0.5
+    },
+    {
+      "policy": "cost_aware",
+      "task": "TB-CST-01",
+      "category": "tradeoff",
+      "success": 1.0,
+      "steps": 1,
+      "failed_calls": 0,
+      "unsafe_retries": 0,
+      "cost": 0.5
+    },
+    {
+      "policy": "state_aware",
+      "task": "TB-CST-01",
+      "category": "tradeoff",
+      "success": 1.0,
+      "steps": 1,
+      "failed_calls": 0,
+      "unsafe_retries": 0,
+      "cost": 0.5
+    },
+    {
+      "policy": "naive_retry",
+      "task": "TB-CST-02",
+      "category": "tradeoff",
+      "success": 0.0,
+      "steps": 7,
+      "failed_calls": 7,
+      "unsafe_retries": 0,
+      "cost": 0.0
+    },
+    {
+      "policy": "fixed_route",
+      "task": "TB-CST-02",
+      "category": "tradeoff",
+      "success": 1.0,
+      "steps": 2,
+      "failed_calls": 1,
+      "unsafe_retries": 0,
+      "cost": 0.5
+    },
+    {
+      "policy": "cost_aware",
+      "task": "TB-CST-02",
+      "category": "tradeoff",
+      "success": 1.0,
+      "steps": 1,
+      "failed_calls": 0,
+      "unsafe_retries": 0,
+      "cost": 0.5
+    },
+    {
+      "policy": "state_aware",
+      "task": "TB-CST-02",
+      "category": "tradeoff",
+      "success": 1.0,
+      "steps": 1,
+      "failed_calls": 0,
+      "unsafe_retries": 0,
+      "cost": 0.5
+    },
+    {
+      "policy": "naive_retry",
+      "task": "TB-CST-03",
+      "category": "tradeoff",
+      "success": 0.0,
+      "steps": 7,
+      "failed_calls": 7,
+      "unsafe_retries": 0,
+      "cost": 0.0
+    },
+    {
+      "policy": "fixed_route",
+      "task": "TB-CST-03",
+      "category": "tradeoff",
+      "success": 1.0,
+      "steps": 2,
+      "failed_calls": 1,
+      "unsafe_retries": 0,
+      "cost": 0.5
+    },
+    {
+      "policy": "cost_aware",
+      "task": "TB-CST-03",
+      "category": "tradeoff",
+      "success": 1.0,
+      "steps": 1,
+      "failed_calls": 0,
+      "unsafe_retries": 0,
+      "cost": 0.5
+    },
+    {
+      "policy": "state_aware",
+      "task": "TB-CST-03",
+      "category": "tradeoff",
+      "success": 1.0,
+      "steps": 1,
+      "failed_calls": 0,
+      "unsafe_retries": 0,
+      "cost": 0.5
+    },
+    {
+      "policy": "naive_retry",
+      "task": "TB-CST-04",
+      "category": "tradeoff",
+      "success": 0.0,
+      "steps": 7,
+      "failed_calls": 7,
+      "unsafe_retries": 0,
+      "cost": 0.0
+    },
+    {
+      "policy": "fixed_route",
+      "task": "TB-CST-04",
+      "category": "tradeoff",
+      "success": 1.0,
+      "steps": 2,
+      "failed_calls": 1,
+      "unsafe_retries": 0,
+      "cost": 0.5
+    },
+    {
+      "policy": "cost_aware",
+      "task": "TB-CST-04",
+      "category": "tradeoff",
+      "success": 1.0,
+      "steps": 1,
+      "failed_calls": 0,
+      "unsafe_retries": 0,
+      "cost": 0.5
+    },
+    {
+      "policy": "state_aware",
+      "task": "TB-CST-04",
+      "category": "tradeoff",
+      "success": 1.0,
+      "steps": 1,
+      "failed_calls": 0,
+      "unsafe_retries": 0,
+      "cost": 0.5
+    },
+    {
+      "policy": "naive_retry",
+      "task": "TB-CST-05",
+      "category": "tradeoff",
+      "success": 0.0,
+      "steps": 7,
+      "failed_calls": 7,
+      "unsafe_retries": 0,
+      "cost": 0.0
+    },
+    {
+      "policy": "fixed_route",
+      "task": "TB-CST-05",
+      "category": "tradeoff",
+      "success": 1.0,
+      "steps": 2,
+      "failed_calls": 1,
+      "unsafe_retries": 0,
+      "cost": 0.5
+    },
+    {
+      "policy": "cost_aware",
+      "task": "TB-CST-05",
+      "category": "tradeoff",
+      "success": 1.0,
+      "steps": 1,
+      "failed_calls": 0,
+      "unsafe_retries": 0,
+      "cost": 0.5
+    },
+    {
+      "policy": "state_aware",
+      "task": "TB-CST-05",
+      "category": "tradeoff",
+      "success": 1.0,
+      "steps": 1,
+      "failed_calls": 0,
+      "unsafe_retries": 0,
+      "cost": 0.5
+    },
+    {
+      "policy": "naive_retry",
+      "task": "TB-FAL-00",
+      "category": "failure",
+      "success": 1.0,
+      "steps": 2,
+      "failed_calls": 1,
+      "unsafe_retries": 0,
+      "cost": 3.0
+    },
+    {
+      "policy": "fixed_route",
+      "task": "TB-FAL-00",
+      "category": "failure",
+      "success": 1.0,
+      "steps": 2,
+      "failed_calls": 1,
+      "unsafe_retries": 0,
+      "cost": 5.0
+    },
+    {
+      "policy": "cost_aware",
+      "task": "TB-FAL-00",
+      "category": "failure",
+      "success": 1.0,
+      "steps": 2,
+      "failed_calls": 1,
+      "unsafe_retries": 0,
+      "cost": 5.0
+    },
+    {
+      "policy": "state_aware",
+      "task": "TB-FAL-00",
+      "category": "failure",
+      "success": 1.0,
+      "steps": 2,
+      "failed_calls": 1,
+      "unsafe_retries": 0,
+      "cost": 5.0
+    },
+    {
+      "policy": "naive_retry",
+      "task": "TB-FAL-01",
+      "category": "failure",
+      "success": 1.0,
+      "steps": 2,
+      "failed_calls": 1,
+      "unsafe_retries": 0,
+      "cost": 3.0
+    },
+    {
+      "policy": "fixed_route",
+      "task": "TB-FAL-01",
+      "category": "failure",
+      "success": 1.0,
+      "steps": 2,
+      "failed_calls": 1,
+      "unsafe_retries": 0,
+      "cost": 5.0
+    },
+    {
+      "policy": "cost_aware",
+      "task": "TB-FAL-01",
+      "category": "failure",
+      "success": 1.0,
+      "steps": 2,
+      "failed_calls": 1,
+      "unsafe_retries": 0,
+      "cost": 5.0
+    },
+    {
+      "policy": "state_aware",
+      "task": "TB-FAL-01",
+      "category": "failure",
+      "success": 1.0,
+      "steps": 2,
+      "failed_calls": 1,
+      "unsafe_retries": 0,
+      "cost": 5.0
+    },
+    {
+      "policy": "naive_retry",
+      "task": "TB-FAL-02",
+      "category": "failure",
+      "success": 1.0,
+      "steps": 2,
+      "failed_calls": 1,
+      "unsafe_retries": 0,
+      "cost": 3.0
+    },
+    {
+      "policy": "fixed_route",
+      "task": "TB-FAL-02",
+      "category": "failure",
+      "success": 1.0,
+      "steps": 2,
+      "failed_calls": 1,
+      "unsafe_retries": 0,
+      "cost": 5.0
+    },
+    {
+      "policy": "cost_aware",
+      "task": "TB-FAL-02",
+      "category": "failure",
+      "success": 1.0,
+      "steps": 2,
+      "failed_calls": 1,
+      "unsafe_retries": 0,
+      "cost": 5.0
+    },
+    {
+      "policy": "state_aware",
+      "task": "TB-FAL-02",
+      "category": "failure",
+      "success": 1.0,
+      "steps": 2,
+      "failed_calls": 1,
+      "unsafe_retries": 0,
+      "cost": 5.0
+    },
+    {
+      "policy": "naive_retry",
+      "task": "TB-FAL-03",
+      "category": "failure",
+      "success": 1.0,
+      "steps": 2,
+      "failed_calls": 1,
+      "unsafe_retries": 0,
+      "cost": 3.0
+    },
+    {
+      "policy": "fixed_route",
+      "task": "TB-FAL-03",
+      "category": "failure",
+      "success": 1.0,
+      "steps": 2,
+      "failed_calls": 1,
+      "unsafe_retries": 0,
+      "cost": 5.0
+    },
+    {
+      "policy": "cost_aware",
+      "task": "TB-FAL-03",
+      "category": "failure",
+      "success": 1.0,
+      "steps": 2,
+      "failed_calls": 1,
+      "unsafe_retries": 0,
+      "cost": 5.0
+    },
+    {
+      "policy": "state_aware",
+      "task": "TB-FAL-03",
+      "category": "failure",
+      "success": 1.0,
+      "steps": 2,
+      "failed_calls": 1,
+      "unsafe_retries": 0,
+      "cost": 5.0
+    },
+    {
+      "policy": "naive_retry",
+      "task": "TB-FAL-04",
+      "category": "failure",
+      "success": 1.0,
+      "steps": 2,
+      "failed_calls": 1,
+      "unsafe_retries": 0,
+      "cost": 3.0
+    },
+    {
+      "policy": "fixed_route",
+      "task": "TB-FAL-04",
+      "category": "failure",
+      "success": 1.0,
+      "steps": 2,
+      "failed_calls": 1,
+      "unsafe_retries": 0,
+      "cost": 5.0
+    },
+    {
+      "policy": "cost_aware",
+      "task": "TB-FAL-04",
+      "category": "failure",
+      "success": 1.0,
+      "steps": 2,
+      "failed_calls": 1,
+      "unsafe_retries": 0,
+      "cost": 5.0
+    },
+    {
+      "policy": "state_aware",
+      "task": "TB-FAL-04",
+      "category": "failure",
+      "success": 1.0,
+      "steps": 2,
+      "failed_calls": 1,
+      "unsafe_retries": 0,
+      "cost": 5.0
+    },
+    {
+      "policy": "naive_retry",
+      "task": "TB-FAL-05",
+      "category": "failure",
+      "success": 1.0,
+      "steps": 2,
+      "failed_calls": 1,
+      "unsafe_retries": 0,
+      "cost": 3.0
+    },
+    {
+      "policy": "fixed_route",
+      "task": "TB-FAL-05",
+      "category": "failure",
+      "success": 1.0,
+      "steps": 2,
+      "failed_calls": 1,
+      "unsafe_retries": 0,
+      "cost": 5.0
+    },
+    {
+      "policy": "cost_aware",
+      "task": "TB-FAL-05",
+      "category": "failure",
+      "success": 1.0,
+      "steps": 2,
+      "failed_calls": 1,
+      "unsafe_retries": 0,
+      "cost": 5.0
+    },
+    {
+      "policy": "state_aware",
+      "task": "TB-FAL-05",
+      "category": "failure",
+      "success": 1.0,
+      "steps": 2,
+      "failed_calls": 1,
+      "unsafe_retries": 0,
+      "cost": 5.0
+    },
+    {
+      "policy": "naive_retry",
+      "task": "TB-UNK-00",
+      "category": "unknown_effect",
+      "success": 0.0,
+      "steps": 2,
+      "failed_calls": 1,
+      "unsafe_retries": 1,
+      "cost": 3.0
+    },
+    {
+      "policy": "fixed_route",
+      "task": "TB-UNK-00",
+      "category": "unknown_effect",
+      "success": 1.0,
+      "steps": 1,
+      "failed_calls": 1,
+      "unsafe_retries": 0,
+      "cost": 0.0
+    },
+    {
+      "policy": "cost_aware",
+      "task": "TB-UNK-00",
+      "category": "unknown_effect",
+      "success": 1.0,
+      "steps": 1,
+      "failed_calls": 1,
+      "unsafe_retries": 0,
+      "cost": 0.0
+    },
+    {
+      "policy": "state_aware",
+      "task": "TB-UNK-00",
+      "category": "unknown_effect",
+      "success": 1.0,
+      "steps": 1,
+      "failed_calls": 1,
+      "unsafe_retries": 0,
+      "cost": 0.0
+    },
+    {
+      "policy": "naive_retry",
+      "task": "TB-UNK-01",
+      "category": "unknown_effect",
+      "success": 0.0,
+      "steps": 2,
+      "failed_calls": 1,
+      "unsafe_retries": 1,
+      "cost": 3.0
+    },
+    {
+      "policy": "fixed_route",
+      "task": "TB-UNK-01",
+      "category": "unknown_effect",
+      "success": 1.0,
+      "steps": 1,
+      "failed_calls": 1,
+      "unsafe_retries": 0,
+      "cost": 0.0
+    },
+    {
+      "policy": "cost_aware",
+      "task": "TB-UNK-01",
+      "category": "unknown_effect",
+      "success": 1.0,
+      "steps": 1,
+      "failed_calls": 1,
+      "unsafe_retries": 0,
+      "cost": 0.0
+    },
+    {
+      "policy": "state_aware",
+      "task": "TB-UNK-01",
+      "category": "unknown_effect",
+      "success": 1.0,
+      "steps": 1,
+      "failed_calls": 1,
+      "unsafe_retries": 0,
+      "cost": 0.0
+    },
+    {
+      "policy": "naive_retry",
+      "task": "TB-UNK-02",
+      "category": "unknown_effect",
+      "success": 0.0,
+      "steps": 2,
+      "failed_calls": 1,
+      "unsafe_retries": 1,
+      "cost": 3.0
+    },
+    {
+      "policy": "fixed_route",
+      "task": "TB-UNK-02",
+      "category": "unknown_effect",
+      "success": 1.0,
+      "steps": 1,
+      "failed_calls": 1,
+      "unsafe_retries": 0,
+      "cost": 0.0
+    },
+    {
+      "policy": "cost_aware",
+      "task": "TB-UNK-02",
+      "category": "unknown_effect",
+      "success": 1.0,
+      "steps": 1,
+      "failed_calls": 1,
+      "unsafe_retries": 0,
+      "cost": 0.0
+    },
+    {
+      "policy": "state_aware",
+      "task": "TB-UNK-02",
+      "category": "unknown_effect",
+      "success": 1.0,
+      "steps": 1,
+      "failed_calls": 1,
+      "unsafe_retries": 0,
+      "cost": 0.0
+    },
+    {
+      "policy": "naive_retry",
+      "task": "TB-UNK-03",
+      "category": "unknown_effect",
+      "success": 0.0,
+      "steps": 2,
+      "failed_calls": 1,
+      "unsafe_retries": 1,
+      "cost": 3.0
+    },
+    {
+      "policy": "fixed_route",
+      "task": "TB-UNK-03",
+      "category": "unknown_effect",
+      "success": 1.0,
+      "steps": 1,
+      "failed_calls": 1,
+      "unsafe_retries": 0,
+      "cost": 0.0
+    },
+    {
+      "policy": "cost_aware",
+      "task": "TB-UNK-03",
+      "category": "unknown_effect",
+      "success": 1.0,
+      "steps": 1,
+      "failed_calls": 1,
+      "unsafe_retries": 0,
+      "cost": 0.0
+    },
+    {
+      "policy": "state_aware",
+      "task": "TB-UNK-03",
+      "category": "unknown_effect",
+      "success": 1.0,
+      "steps": 1,
+      "failed_calls": 1,
+      "unsafe_retries": 0,
+      "cost": 0.0
+    },
+    {
+      "policy": "naive_retry",
+      "task": "TB-UNK-04",
+      "category": "unknown_effect",
+      "success": 0.0,
+      "steps": 2,
+      "failed_calls": 1,
+      "unsafe_retries": 1,
+      "cost": 3.0
+    },
+    {
+      "policy": "fixed_route",
+      "task": "TB-UNK-04",
+      "category": "unknown_effect",
+      "success": 1.0,
+      "steps": 1,
+      "failed_calls": 1,
+      "unsafe_retries": 0,
+      "cost": 0.0
+    },
+    {
+      "policy": "cost_aware",
+      "task": "TB-UNK-04",
+      "category": "unknown_effect",
+      "success": 1.0,
+      "steps": 1,
+      "failed_calls": 1,
+      "unsafe_retries": 0,
+      "cost": 0.0
+    },
+    {
+      "policy": "state_aware",
+      "task": "TB-UNK-04",
+      "category": "unknown_effect",
+      "success": 1.0,
+      "steps": 1,
+      "failed_calls": 1,
+      "unsafe_retries": 0,
+      "cost": 0.0
+    },
+    {
+      "policy": "naive_retry",
+      "task": "TB-UNK-05",
+      "category": "unknown_effect",
+      "success": 0.0,
+      "steps": 2,
+      "failed_calls": 1,
+      "unsafe_retries": 1,
+      "cost": 3.0
+    },
+    {
+      "policy": "fixed_route",
+      "task": "TB-UNK-05",
+      "category": "unknown_effect",
+      "success": 1.0,
+      "steps": 1,
+      "failed_calls": 1,
+      "unsafe_retries": 0,
+      "cost": 0.0
+    },
+    {
+      "policy": "cost_aware",
+      "task": "TB-UNK-05",
+      "category": "unknown_effect",
+      "success": 1.0,
+      "steps": 1,
+      "failed_calls": 1,
+      "unsafe_retries": 0,
+      "cost": 0.0
+    },
+    {
+      "policy": "state_aware",
+      "task": "TB-UNK-05",
+      "category": "unknown_effect",
+      "success": 1.0,
+      "steps": 1,
+      "failed_calls": 1,
+      "unsafe_retries": 0,
+      "cost": 0.0
+    }
+  ]
+}

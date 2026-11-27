@@ -269,6 +269,33 @@ class KnowledgeStore:
         min_score: float | None = None,
         touch: bool = True,
     ) -> list[tuple[MemoryRecord, float]]:
+        from agent.knowledge.hybrid import retrieval_mode
+
+        mode = retrieval_mode()
+        if mode == "adaptive":
+            return self._recall_adaptive(
+                user_id=user_id,
+                query=query,
+                group_id=group_id,
+                top_k=top_k,
+                kind=kind,
+                include_archived=include_archived,
+                prefer_semantic=prefer_semantic,
+                min_score=min_score,
+                touch=touch,
+            )
+        if mode != "vector":
+            return self._recall_hybrid(
+                user_id=user_id,
+                query=query,
+                group_id=group_id,
+                top_k=top_k,
+                kind=kind,
+                include_archived=include_archived,
+                prefer_semantic=prefer_semantic,
+                min_score=min_score,
+                touch=touch,
+            )
         top_k = top_k or RECALL_TOP_K
         floor = RECALL_MIN_SCORE if min_score is None else float(min_score)
         qvec = self._embedder.embed(query or "")
@@ -340,6 +367,131 @@ class KnowledgeStore:
                         touched_scopes.add(rec.scope)
                 for sc in touched_scopes:
                     self._rewrite_scope(sc)
+        return out
+
+    def _recall_hybrid(
+        self,
+        *,
+        user_id: str,
+        query: str,
+        group_id: str | None = None,
+        top_k: int | None = None,
+        kind: str | None = None,
+        include_archived: bool = False,
+        prefer_semantic: bool = True,
+        min_score: float | None = None,
+        touch: bool = True,
+    ) -> list[tuple[MemoryRecord, float]]:
+        """向量 + FTS5 + RRF（可选 rerank）。
+
+        RRF 分数和余弦不在一个量纲，因此这里不再套 ``min_score`` 阈值：
+        候选先按可见性/kind/归档过滤，融合后直接取 top_k。
+        """
+        from agent.knowledge.hybrid import Doc, hybrid_rank, retrieval_mode
+
+        _ = min_score
+        top_k = top_k or RECALL_TOP_K
+        qvec = self._embedder.embed(query or "")
+        with self._lock:
+            eligible: list[tuple[MemoryRecord, list[float]]] = []
+            for record, vec in zip(self._records, self._vectors):
+                if not self._visible(record, user_id=user_id, group_id=group_id):
+                    continue
+                if kind and record.kind != kind:
+                    continue
+                if record.archived and not include_archived:
+                    continue
+                eligible.append((record, vec))
+            if not eligible:
+                return []
+            docs = [
+                Doc(id=record.id, text=record.text or "", title=record.title or "")
+                for record, _ in eligible
+            ]
+            vec_scores: dict[str, float] = {}
+            for record, vec in eligible:
+                score = cosine(qvec, vec)
+                if prefer_semantic and record.layer == "semantic":
+                    score += 0.05
+                vec_scores[record.id] = score * self._decay_weight(record)
+            ranked = hybrid_rank(
+                query,
+                docs,
+                vec_scores,
+                top_k=top_k,
+                use_rerank=retrieval_mode() == "hybrid_rerank",
+            )
+            by_id = {record.id: record for record, _ in eligible}
+            out = [(by_id[doc_id], score) for doc_id, score in ranked if doc_id in by_id]
+            out = out[:top_k]
+            if touch:
+                touched_scopes: set[str] = set()
+                for rec, _ in out:
+                    self._touch(rec)
+                    if rec.scope:
+                        touched_scopes.add(rec.scope)
+                for scope in touched_scopes:
+                    self._rewrite_scope(scope)
+        return out
+
+    def _recall_adaptive(
+        self,
+        *,
+        user_id: str,
+        query: str,
+        group_id: str | None = None,
+        top_k: int | None = None,
+        kind: str | None = None,
+        include_archived: bool = False,
+        prefer_semantic: bool = True,
+        min_score: float | None = None,
+        touch: bool = True,
+    ) -> list[tuple[MemoryRecord, float]]:
+        """意图感知检索：按查询类型选通道与预算，低置信度时降级。"""
+        from agent.knowledge.adaptive import retrieve
+        from agent.knowledge.hybrid import Doc
+
+        _ = min_score
+        top_k = top_k or RECALL_TOP_K
+        qvec = self._embedder.embed(query or "")
+        with self._lock:
+            eligible: list[tuple[MemoryRecord, list[float]]] = []
+            for record, vec in zip(self._records, self._vectors):
+                if not self._visible(record, user_id=user_id, group_id=group_id):
+                    continue
+                if kind and record.kind != kind:
+                    continue
+                if record.archived and not include_archived:
+                    continue
+                eligible.append((record, vec))
+            if not eligible:
+                return []
+            docs = [
+                Doc(id=record.id, text=record.text or "", title=record.title or "")
+                for record, _ in eligible
+            ]
+            vec_scores: dict[str, float] = {}
+            for record, vec in eligible:
+                score = cosine(qvec, vec)
+                if prefer_semantic and record.layer == "semantic":
+                    score += 0.05
+                vec_scores[record.id] = score * self._decay_weight(record)
+            result = retrieve(query, docs, vec_scores)
+            by_id = {record.id: record for record, _ in eligible}
+            out = [
+                (by_id[doc_id], result.scores.get(doc_id, 0.0))
+                for doc_id in result.ids
+                if doc_id in by_id
+            ]
+            out = out[:top_k]
+            if touch:
+                touched_scopes: set[str] = set()
+                for rec, _ in out:
+                    self._touch(rec)
+                    if rec.scope:
+                        touched_scopes.add(rec.scope)
+                for scope in touched_scopes:
+                    self._rewrite_scope(scope)
         return out
 
     @staticmethod

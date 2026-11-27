@@ -12,7 +12,9 @@
 - **资料同步。** 读取 Vault 笔记，把待办写成可重写草稿。草稿正文必须来自已经读到的原文。
 - **提醒。** 截止时间对应不可逆催办。写之前再核对来源。确认方式见下面的工程可靠性。
 - **Coding CLI。** `python -m agent.main` 使用 ReAct，工具是命令、文件和任务图。它不打开 QQ Run，也不写 QQ 账本。
-- **追踪。** QQ Run 的 Intent 在 `runs/`，决策原因在 `decisions/`。控制台打开后可看 `/harness/runs/{run_id}`。
+- **网页对话。** 控制台「对话」页签：左边聊天，右边实时看每一步（决策/工具/压缩/token）。和 QQ 共用同一个 Engine 与账本，只是入口不同。
+- **状态化记忆。** 多轮里的改口、生产/测试分作用域、已作废的信息由状态机维护，渲染进 system；`QQ_STATE_MEMORY=0` 可关回纯 RAG 记忆。
+- **追踪。** 每一步写进 `harness/traces/{trace_id}.jsonl`：决策、工具参数与结果、每步 token、上下文字符数。控制台「运行」页签可按轮次看完整时间线，`/harness/runs/{run_id}` 保留账本视图。
 
 ## 一次真实运行
 
@@ -73,7 +75,7 @@ flowchart TD
 | 资料 | SQLite，SHA-256，Obsidian Vault | 检索笔记、落盘草稿。同一来源内容变了才登记下一个修订 |
 | 语义检索 | `fastembed`，`sqlite-vec` | 可选。不装也能走关键词检索 |
 | 催办 | APScheduler，SQLite | 创建和查询本地提醒。和 Vault 不是同一次原子提交 |
-| 控制台 | FastAPI，`itsdangerous` | 可选。按 Run ID 查看 Intent 和未知回执 |
+| 控制台 | FastAPI，`itsdangerous` | 按 Run ID 查看 Intent 和未知回执；「运行」页签看逐步 trace |
 | 评测 | `unittest`，StateBench | 离线世界、冻结划分和回合后评分 |
 
 依赖见 `requirements.txt`。密钥放在 `agent/.env`，模板是 `agent/.env.example`。
@@ -110,13 +112,75 @@ flowchart TD
 
 故障注入 200 个情景，重复不可逆效果为 0，剩余竞态 20。这只覆盖预定义种子。记录在 [docs/evaluation/v4-reliability.md](docs/evaluation/v4-reliability.md)，轨迹在 [docs/evaluation/recovery-trace.md](docs/evaluation/recovery-trace.md)。
 
+## AgentBench v1
+
+60 条多轮任务（六类各 10 条），冻结后按 sha256 校验，评测只读冻结文件。所有策略共用同一个规则抽取器，差异只来自状态管理。
+
+| 策略 | 事实准确率 | 约束满足 | 冲突消解 | 任务完成率 | 上下文 token |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| full_history | 83.3% | 100% | 100% | 83.3% | 21 |
+| vector_memory | 59.2% | 100% | 76.7% | 55.0% | 18 |
+| hybrid_memory | 59.2% | 100% | 76.7% | 55.0% | 18 |
+| structured | 91.7% | 100% | 100% | 83.3% | 14 |
+| **state_engine** | **100%** | **100%** | **100%** | **100%** | 23 |
+
+不调用真实模型：测的是状态管理（作用域提升、覆盖与作废、约束累积），不是生成质量。失败样本用 `python -m evals.agentbench.inspect` 逐条查看。详见 [docs/evaluation/agentbench.md](docs/evaluation/agentbench.md)。
+
+## 检索：意图感知
+
+固定混合检索的问题不是弱，而是**不分场景**：精确 ID 和语义改写用同样通道、同样多的召回。`adaptive` 先判意图（exact_fact / semantic / constraint / history / default）再选通道与 top-k，两路都不确定时补通道重融合。
+
+36 条查询、24 篇文档，按 query 配对做 bootstrap（2000 次）：
+
+| 对比（adaptive − hybrid_rerank） | 差值 | 95% 区间 |
+| --- | ---: | --- |
+| 集合召回率 | −2.8 pt | [−6.9, +0.0] |
+| nDCG@10 | −2.6 pt | [−6.4, +0.0] |
+| 浪费率 | **−3.3 pt** | [−5.5, −0.9] |
+| 上下文 token | **−11** | [−15, −7] |
+
+召回率的区间上界是 0，**不能宣称召回提升**；能站住的是「同样召回下，少 3 个点的无关内容、少 11 个 token」。V1 基线（16 查询）单独保留，用来确认旧结论可复现。详见 [docs/evaluation/retrieval.md](docs/evaluation/retrieval.md)。
+
+## 上下文压缩：预算内选择
+
+不压缩基线 3490 token。约束与关键事实埋在对话中段，比较的是「同一预算下还能不能继续干活」（answerable = 约束与事实全保住）。
+
+| 预算 | 方案 | 压缩后 token | 约束 | 事实 | answerable |
+| ---: | --- | ---: | ---: | ---: | ---: |
+| 400 | structured | 1039（超 2.6×） | 100% | 100% | 100% |
+| 400 | optimizer | 366 | 100% | 25% | 0% |
+| 700 | structured | 1039（超 48%） | 100% | 100% | 100% |
+| 700 | **optimizer** | **651** | 100% | 100% | **100%** |
+| 1600 | optimizer | 651 | 100% | 100% | 100% |
+
+同样保留率下少用约 37% token，且预算再大也不继续塞（预算当上限，不当目标）。预算极紧时 optimizer 先保约束、放弃部分事实——这是有意的取舍。详见 [docs/evaluation/compaction.md](docs/evaluation/compaction.md)。
+
+## 工具选择与失败恢复
+
+工具带契约（能力/前置/成本/风险/可逆），选择器按当前世界状态与失败历史决定下一步；失败分类决定恢复动作，**不可逆 + 结果未知一律停，不交给模型判断**。
+
+30 条冻结任务（直接 / 需前置 / 多路径 / 可恢复失败 / 不可逆未知）：
+
+| 策略 | 成功率 | 平均调用 | 不可逆重试 | 每成功任务成本 |
+| --- | ---: | ---: | ---: | ---: |
+| naive_retry（代理"模型自选"） | 40.0% | 3.80 | **6** | 4.00 |
+| fixed_route | 80.0% | 1.40 | 0 | 1.88 |
+| cost_aware | 80.0% | 1.00 | 0 | 1.88 |
+| **state_aware** | **100%** | 1.40 | **0** | 2.10 |
+
+state_aware 把成功率从 80% 拉到 100%（补前置 + 换路径），代价是每成功任务多约 12% 成本；naive 重试了 6 次不可逆操作。详见 [docs/evaluation/toolbench.md](docs/evaluation/toolbench.md)。
+
 ## 复现与限制
 
 不调用模型，也不连接 QQ：
 
 ```bash
 python scripts/demo_whaleagent.py
+python scripts/seed_demo_traces.py
 python -m evals.statebench.v3.audit
+python -m evals.compaction.evaluate
+python -m evals.retrieval.evaluate
+python -m evals.agentbench.evaluate
 python -m unittest tests.statebench.test_v3_dataset tests.harness.test_fault_matrix -q
 ```
 

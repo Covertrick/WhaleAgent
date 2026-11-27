@@ -13,12 +13,22 @@ from agent.config import (
     ADMIN_PUBLIC_HOST,
     ADMIN_PUBLIC_URL,
     ADMIN_SECRET,
-    API_KEY,
 )
 
 
 def _secret() -> str:
-    raw = ADMIN_SECRET or API_KEY or "tiny-qq-agent-dev"
+    """签名密钥必须显式配置。
+
+    不再回退 API_KEY，也不再回退硬编码串：前者会把模型密钥变成会话密钥，
+    后者在仓库里公开，等于任何人都能伪造 Dashboard 会话。
+    """
+    raw = (ADMIN_SECRET or "").strip()
+    if not raw:
+        raise RuntimeError(
+            "未配置 QQ_ADMIN_SECRET。控制台拒绝签发/校验会话。"
+            "请在 agent/.env 里设置一个随机串，例如 "
+            "python -c \"import secrets;print(secrets.token_urlsafe(32))\""
+        )
     return hashlib.sha256(f"admin-magic:{raw}".encode()).hexdigest()
 
 
@@ -28,6 +38,11 @@ def _serializer():
     except ImportError as e:
         raise RuntimeError("需要 itsdangerous（通常随 starlette/fastapi 安装）") from e
     return URLSafeTimedSerializer(_secret(), salt="qq-admin-magic")
+
+
+def validate_secret() -> None:
+    """启动时调用：缺 QQ_ADMIN_SECRET 直接拒绝启动，不静默降级。"""
+    _secret()
 
 
 def detect_lan_ip() -> str:
@@ -74,11 +89,11 @@ def public_base_url(*, port: int | None = None) -> str:
     return f"http://{public_host()}:{port}"
 
 
-def issue_magic_token(*, user_qq: str) -> str:
+def issue_magic_token(*, user_qq: str, role: str = "user") -> str:
     qq = str(user_qq or "").strip()
     if not qq:
         raise ValueError("缺少用户 QQ")
-    return _serializer().dumps({"qq": qq, "role": "user"})
+    return _serializer().dumps({"qq": qq, "role": str(role or "user")})
 
 
 def verify_magic_token(token: str, *, max_age: int | None = None) -> dict[str, Any]:
@@ -99,14 +114,36 @@ def magic_link_url(token: str, *, port: int, host: str | None = None) -> str:
     return f"{base}/dash?token={token}"
 
 
-def build_magic_link(*, user_qq: str, port: int) -> str:
-    token = issue_magic_token(user_qq=user_qq)
+def build_magic_link(*, user_qq: str, port: int, role: str = "user") -> str:
+    token = issue_magic_token(user_qq=user_qq, role=role)
     return magic_link_url(token, port=port)
 
 
 def cookie_secure_for_base() -> bool:
     base = public_base_url()
     return urlparse(base).scheme == "https"
+
+
+def is_operator(user: dict) -> bool:
+    """运维面（trace / metrics / plugins）的权限判断。
+
+    两种人：显式 role=admin 的令牌，或配置里的主人 QQ。
+    普通用户仍然可以看自己的记忆/待办/Vault，但看不到别人的运行轨迹。
+    """
+    from agent.config import OWNER_QQ
+
+    if str((user or {}).get("role") or "") == "admin":
+        return True
+    owner = str(OWNER_QQ or "").strip()
+    qq = str((user or {}).get("qq") or "").strip()
+    return bool(owner) and bool(qq) and qq == owner
+
+
+def operator_hint() -> str:
+    return (
+        "需要运维权限：把 QQ_OWNER_QQ 设成你的 QQ，"
+        "或在本机执行 `python -m agent.admin` 生成 admin 链接。"
+    )
 
 
 def build_owner_magic_link(*, port: int, user_qq: str = "") -> str:

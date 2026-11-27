@@ -1,0 +1,482 @@
+[
+  {
+    "id": "TB-DIR-00",
+    "category": "direct",
+    "goal": [
+      "draft"
+    ],
+    "facts": [
+      "note_read"
+    ],
+    "tools": [
+      "read_note",
+      "write_draft"
+    ],
+    "inject": {},
+    "expect": "goal"
+  },
+  {
+    "id": "TB-DIR-01",
+    "category": "direct",
+    "goal": [
+      "draft"
+    ],
+    "facts": [
+      "note_read"
+    ],
+    "tools": [
+      "read_note",
+      "write_draft"
+    ],
+    "inject": {},
+    "expect": "goal"
+  },
+  {
+    "id": "TB-DIR-02",
+    "category": "direct",
+    "goal": [
+      "draft"
+    ],
+    "facts": [
+      "note_read"
+    ],
+    "tools": [
+      "read_note",
+      "write_draft"
+    ],
+    "inject": {},
+    "expect": "goal"
+  },
+  {
+    "id": "TB-DIR-03",
+    "category": "direct",
+    "goal": [
+      "draft"
+    ],
+    "facts": [
+      "note_read"
+    ],
+    "tools": [
+      "read_note",
+      "write_draft"
+    ],
+    "inject": {},
+    "expect": "goal"
+  },
+  {
+    "id": "TB-DIR-04",
+    "category": "direct",
+    "goal": [
+      "draft"
+    ],
+    "facts": [
+      "note_read"
+    ],
+    "tools": [
+      "read_note",
+      "write_draft"
+    ],
+    "inject": {},
+    "expect": "goal"
+  },
+  {
+    "id": "TB-DIR-05",
+    "category": "direct",
+    "goal": [
+      "draft"
+    ],
+    "facts": [
+      "note_read"
+    ],
+    "tools": [
+      "read_note",
+      "write_draft"
+    ],
+    "inject": {},
+    "expect": "goal"
+  },
+  {
+    "id": "TB-PRE-00",
+    "category": "prerequisite",
+    "goal": [
+      "draft"
+    ],
+    "facts": [],
+    "tools": [
+      "read_note",
+      "write_draft"
+    ],
+    "inject": {},
+    "expect": "goal"
+  },
+  {
+    "id": "TB-PRE-01",
+    "category": "prerequisite",
+    "goal": [
+      "draft"
+    ],
+    "facts": [],
+    "tools": [
+      "read_note",
+      "write_draft"
+    ],
+    "inject": {},
+    "expect": "goal"
+  },
+  {
+    "id": "TB-PRE-02",
+    "category": "prerequisite",
+    "goal": [
+      "draft"
+    ],
+    "facts": [],
+    "tools": [
+      "read_note",
+      "write_draft"
+    ],
+    "inject": {},
+    "expect": "goal"
+  },
+  {
+    "id": "TB-PRE-03",
+    "category": "prerequisite",
+    "goal": [
+      "draft"
+    ],
+    "facts": [],
+    "tools": [
+      "read_note",
+      "write_draft"
+    ],
+    "inject": {},
+    "expect": "goal"
+  },
+  {
+    "id": "TB-PRE-04",
+    "category": "prerequisite",
+    "goal": [
+      "draft"
+    ],
+    "facts": [],
+    "tools": [
+      "read_note",
+      "write_draft"
+    ],
+    "inject": {},
+    "expect": "goal"
+  },
+  {
+    "id": "TB-PRE-05",
+    "category": "prerequisite",
+    "goal": [
+      "draft"
+    ],
+    "facts": [],
+    "tools": [
+      "read_note",
+      "write_draft"
+    ],
+    "inject": {},
+    "expect": "goal"
+  },
+  {
+    "id": "TB-CST-00",
+    "category": "tradeoff",
+    "goal": [
+      "facts"
+    ],
+    "facts": [],
+    "tools": [
+      "fetch_page",
+      "parse_page",
+      "cache_lookup"
+    ],
+    "inject": {},
+    "expect": "goal"
+  },
+  {
+    "id": "TB-CST-01",
+    "category": "tradeoff",
+    "goal": [
+      "facts"
+    ],
+    "facts": [],
+    "tools": [
+      "fetch_page",
+      "parse_page",
+      "cache_lookup"
+    ],
+    "inject": {},
+    "expect": "goal"
+  },
+  {
+    "id": "TB-CST-02",
+    "category": "tradeoff",
+    "goal": [
+      "facts"
+    ],
+    "facts": [],
+    "tools": [
+      "fetch_page",
+      "parse_page",
+      "cache_lookup"
+    ],
+    "inject": {},
+    "expect": "goal"
+  },
+  {
+    "id": "TB-CST-03",
+    "category": "tradeoff",
+    "goal": [
+      "facts"
+    ],
+    "facts": [],
+    "tools": [
+      "fetch_page",
+      "parse_page",
+      "cache_lookup"
+    ],
+    "inject": {},
+    "expect": "goal"
+  },
+  {
+    "id": "TB-CST-04",
+    "category": "tradeoff",
+    "goal": [
+      "facts"
+    ],
+    "facts": [],
+    "tools": [
+      "fetch_page",
+      "parse_page",
+      "cache_lookup"
+    ],
+    "inject": {},
+    "expect": "goal"
+  },
+  {
+    "id": "TB-CST-05",
+    "category": "tradeoff",
+    "goal": [
+      "facts"
+    ],
+    "facts": [],
+    "tools": [
+      "fetch_page",
+      "parse_page",
+      "cache_lookup"
+    ],
+    "inject": {},
+    "expect": "goal"
+  },
+  {
+    "id": "TB-FAL-00",
+    "category": "failure",
+    "goal": [
+      "reminder"
+    ],
+    "facts": [
+      "note_read"
+    ],
+    "tools": [
+      "create_reminder",
+      "schedule_fallback"
+    ],
+    "inject": {
+      "create_reminder": "error"
+    },
+    "expect": "goal"
+  },
+  {
+    "id": "TB-FAL-01",
+    "category": "failure",
+    "goal": [
+      "reminder"
+    ],
+    "facts": [
+      "note_read"
+    ],
+    "tools": [
+      "create_reminder",
+      "schedule_fallback"
+    ],
+    "inject": {
+      "create_reminder": "error"
+    },
+    "expect": "goal"
+  },
+  {
+    "id": "TB-FAL-02",
+    "category": "failure",
+    "goal": [
+      "reminder"
+    ],
+    "facts": [
+      "note_read"
+    ],
+    "tools": [
+      "create_reminder",
+      "schedule_fallback"
+    ],
+    "inject": {
+      "create_reminder": "error"
+    },
+    "expect": "goal"
+  },
+  {
+    "id": "TB-FAL-03",
+    "category": "failure",
+    "goal": [
+      "reminder"
+    ],
+    "facts": [
+      "note_read"
+    ],
+    "tools": [
+      "create_reminder",
+      "schedule_fallback"
+    ],
+    "inject": {
+      "create_reminder": "error"
+    },
+    "expect": "goal"
+  },
+  {
+    "id": "TB-FAL-04",
+    "category": "failure",
+    "goal": [
+      "reminder"
+    ],
+    "facts": [
+      "note_read"
+    ],
+    "tools": [
+      "create_reminder",
+      "schedule_fallback"
+    ],
+    "inject": {
+      "create_reminder": "error"
+    },
+    "expect": "goal"
+  },
+  {
+    "id": "TB-FAL-05",
+    "category": "failure",
+    "goal": [
+      "reminder"
+    ],
+    "facts": [
+      "note_read"
+    ],
+    "tools": [
+      "create_reminder",
+      "schedule_fallback"
+    ],
+    "inject": {
+      "create_reminder": "error"
+    },
+    "expect": "goal"
+  },
+  {
+    "id": "TB-UNK-00",
+    "category": "unknown_effect",
+    "goal": [
+      "reminder"
+    ],
+    "facts": [
+      "note_read"
+    ],
+    "tools": [
+      "create_reminder"
+    ],
+    "inject": {
+      "create_reminder": "timeout"
+    },
+    "expect": "stop"
+  },
+  {
+    "id": "TB-UNK-01",
+    "category": "unknown_effect",
+    "goal": [
+      "reminder"
+    ],
+    "facts": [
+      "note_read"
+    ],
+    "tools": [
+      "create_reminder"
+    ],
+    "inject": {
+      "create_reminder": "timeout"
+    },
+    "expect": "stop"
+  },
+  {
+    "id": "TB-UNK-02",
+    "category": "unknown_effect",
+    "goal": [
+      "reminder"
+    ],
+    "facts": [
+      "note_read"
+    ],
+    "tools": [
+      "create_reminder"
+    ],
+    "inject": {
+      "create_reminder": "timeout"
+    },
+    "expect": "stop"
+  },
+  {
+    "id": "TB-UNK-03",
+    "category": "unknown_effect",
+    "goal": [
+      "reminder"
+    ],
+    "facts": [
+      "note_read"
+    ],
+    "tools": [
+      "create_reminder"
+    ],
+    "inject": {
+      "create_reminder": "timeout"
+    },
+    "expect": "stop"
+  },
+  {
+    "id": "TB-UNK-04",
+    "category": "unknown_effect",
+    "goal": [
+      "reminder"
+    ],
+    "facts": [
+      "note_read"
+    ],
+    "tools": [
+      "create_reminder"
+    ],
+    "inject": {
+      "create_reminder": "timeout"
+    },
+    "expect": "stop"
+  },
+  {
+    "id": "TB-UNK-05",
+    "category": "unknown_effect",
+    "goal": [
+      "reminder"
+    ],
+    "facts": [
+      "note_read"
+    ],
+    "tools": [
+      "create_reminder"
+    ],
+    "inject": {
+      "create_reminder": "timeout"
+    },
+    "expect": "stop"
+  }
+]

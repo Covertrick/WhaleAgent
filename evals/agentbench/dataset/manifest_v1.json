@@ -1,0 +1,14 @@
+{
+  "version": "v1",
+  "tasks": 60,
+  "per_category": 10,
+  "categories": [
+    "add",
+    "update",
+    "scope",
+    "correction",
+    "constraint",
+    "distractor"
+  ],
+  "sha256": "81ef45337001f7b97d25e15386d96fabe1bf317de2dd7bdbc7dbfdb0b4c1b91a"
+}

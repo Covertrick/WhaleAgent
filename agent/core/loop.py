@@ -83,8 +83,13 @@ def agent_loop(
     max_rounds: int | None = None,
     executor: ToolExecutor | None = None,
     temperature: float | None = None,
+    trace_channel: str = "",
 ) -> str | None:
-    """兼容入口。真正的轮次在 Engine，本函数返回最后一条 assistant 文本。"""
+    """兼容入口。真正的轮次在 Engine，本函数返回最后一条 assistant 文本。
+
+    ``trace_channel`` 非空时才会为没有 Harness Run 的入口（CLI、评测）
+    写轨迹；QQ 路径由 Run 自动触发，不用传。
+    """
     from agent.engine.runner import run_engine
     from agent.policies.react import ReActPolicy
 
@@ -102,6 +107,6 @@ def agent_loop(
     from agent.application.run_driver import _freeze_policy
 
     _freeze_policy(policy.policy_name, policy.policy_version)
-    result = run_engine(policy, executor, max_rounds=max_rounds)
+    result = run_engine(policy, executor, max_rounds=max_rounds, channel=trace_channel)
     text = (result.text or "").strip()
     return text or None

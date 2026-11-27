@@ -1,0 +1,526 @@
+{
+  "corpus": [
+    {
+      "id": "d0_0",
+      "title": "上线窗口",
+      "text": "上线窗口改到了 2026-12-05T21:00:00+08:00，灰度批次 B3 分批放量。",
+      "topic": 0,
+      "primary": true
+    },
+    {
+      "id": "d0_1",
+      "title": "上线窗口",
+      "text": "上线窗口的背景材料：与 上线窗口 相关的历史讨论。",
+      "topic": 0,
+      "primary": false
+    },
+    {
+      "id": "d0_2",
+      "title": "上线窗口（附录）",
+      "text": "上线窗口附录里列了流程与检查清单。",
+      "topic": 0,
+      "primary": false
+    },
+    {
+      "id": "d1_0",
+      "title": "回滚预案",
+      "text": "回滚检查项包括数据库迁移与缓存预热，operation_id=op_7f31。",
+      "topic": 1,
+      "primary": true
+    },
+    {
+      "id": "d1_1",
+      "title": "回滚预案",
+      "text": "回滚预案的背景材料：与 回滚预案 相关的历史讨论。",
+      "topic": 1,
+      "primary": false
+    },
+    {
+      "id": "d1_2",
+      "title": "回滚预案（附录）",
+      "text": "回滚预案附录里列了流程与检查清单。",
+      "topic": 1,
+      "primary": false
+    },
+    {
+      "id": "d2_0",
+      "title": "预算审批",
+      "text": "本季度预算上限 12 万，超出部分需要走加签流程。",
+      "topic": 2,
+      "primary": true
+    },
+    {
+      "id": "d2_1",
+      "title": "预算审批",
+      "text": "预算审批的背景材料：与 预算审批 相关的历史讨论。",
+      "topic": 2,
+      "primary": false
+    },
+    {
+      "id": "d2_2",
+      "title": "预算审批（附录）",
+      "text": "预算审批附录里列了流程与检查清单。",
+      "topic": 2,
+      "primary": false
+    },
+    {
+      "id": "d3_0",
+      "title": "会议纪要",
+      "text": "周三例会确认了负责人分工，纪要写在 vault/项目/例会.md。",
+      "topic": 3,
+      "primary": true
+    },
+    {
+      "id": "d3_1",
+      "title": "会议纪要",
+      "text": "会议纪要的背景材料：与 会议纪要 相关的历史讨论。",
+      "topic": 3,
+      "primary": false
+    },
+    {
+      "id": "d3_2",
+      "title": "会议纪要（附录）",
+      "text": "会议纪要附录里列了流程与检查清单。",
+      "topic": 3,
+      "primary": false
+    },
+    {
+      "id": "d4_0",
+      "title": "简历投递",
+      "text": "简历投递记录：字节 Agent 岗已投，等一面通知。",
+      "topic": 4,
+      "primary": true
+    },
+    {
+      "id": "d4_1",
+      "title": "简历投递",
+      "text": "简历投递的背景材料：与 简历投递 相关的历史讨论。",
+      "topic": 4,
+      "primary": false
+    },
+    {
+      "id": "d4_2",
+      "title": "简历投递（附录）",
+      "text": "简历投递附录里列了流程与检查清单。",
+      "topic": 4,
+      "primary": false
+    },
+    {
+      "id": "d5_0",
+      "title": "检索方案",
+      "text": "检索用混合方式，向量召回再叠关键词，减少专有名词漏召。",
+      "topic": 5,
+      "primary": true
+    },
+    {
+      "id": "d5_1",
+      "title": "检索方案",
+      "text": "检索方案的背景材料：与 检索方案 相关的历史讨论。",
+      "topic": 5,
+      "primary": false
+    },
+    {
+      "id": "d5_2",
+      "title": "检索方案（附录）",
+      "text": "检索方案附录里列了流程与检查清单。",
+      "topic": 5,
+      "primary": false
+    },
+    {
+      "id": "d6_0",
+      "title": "压缩策略",
+      "text": "上下文压缩保留用户约束，历史对话归档为转录文件。",
+      "topic": 6,
+      "primary": true
+    },
+    {
+      "id": "d6_1",
+      "title": "压缩策略",
+      "text": "压缩策略的背景材料：与 压缩策略 相关的历史讨论。",
+      "topic": 6,
+      "primary": false
+    },
+    {
+      "id": "d6_2",
+      "title": "压缩策略（附录）",
+      "text": "压缩策略附录里列了流程与检查清单。",
+      "topic": 6,
+      "primary": false
+    },
+    {
+      "id": "d7_0",
+      "title": "提醒机制",
+      "text": "截止提醒只在两侧资料都读完后创建，回执未知不重发。",
+      "topic": 7,
+      "primary": true
+    },
+    {
+      "id": "d7_1",
+      "title": "提醒机制",
+      "text": "提醒机制的背景材料：与 提醒机制 相关的历史讨论。",
+      "topic": 7,
+      "primary": false
+    },
+    {
+      "id": "d7_2",
+      "title": "提醒机制（附录）",
+      "text": "提醒机制附录里列了流程与检查清单。",
+      "topic": 7,
+      "primary": false
+    }
+  ],
+  "queries": [
+    {
+      "id": "q0_kw",
+      "query": "上线窗口",
+      "type": "keyword",
+      "intent": "exact_fact",
+      "relevant": [
+        "d0_0",
+        "d0_1"
+      ]
+    },
+    {
+      "id": "q0_pp",
+      "query": "发布时间为什么推迟",
+      "type": "paraphrase",
+      "intent": "semantic",
+      "relevant": [
+        "d0_0",
+        "d0_1"
+      ]
+    },
+    {
+      "id": "q1_kw",
+      "query": "回滚预案",
+      "type": "keyword",
+      "intent": "exact_fact",
+      "relevant": [
+        "d1_0",
+        "d1_1"
+      ]
+    },
+    {
+      "id": "q1_pp",
+      "query": "出问题怎么退回去",
+      "type": "paraphrase",
+      "intent": "semantic",
+      "relevant": [
+        "d1_0",
+        "d1_1"
+      ]
+    },
+    {
+      "id": "q2_kw",
+      "query": "预算审批",
+      "type": "keyword",
+      "intent": "exact_fact",
+      "relevant": [
+        "d2_0",
+        "d2_1"
+      ]
+    },
+    {
+      "id": "q2_pp",
+      "query": "钱不够了找谁批",
+      "type": "paraphrase",
+      "intent": "semantic",
+      "relevant": [
+        "d2_0",
+        "d2_1"
+      ]
+    },
+    {
+      "id": "q3_kw",
+      "query": "会议纪要",
+      "type": "keyword",
+      "intent": "exact_fact",
+      "relevant": [
+        "d3_0",
+        "d3_1"
+      ]
+    },
+    {
+      "id": "q3_pp",
+      "query": "上次开会谁负责什么",
+      "type": "paraphrase",
+      "intent": "semantic",
+      "relevant": [
+        "d3_0",
+        "d3_1"
+      ]
+    },
+    {
+      "id": "q4_kw",
+      "query": "简历投递",
+      "type": "keyword",
+      "intent": "exact_fact",
+      "relevant": [
+        "d4_0",
+        "d4_1"
+      ]
+    },
+    {
+      "id": "q4_pp",
+      "query": "找工作进展到哪一步",
+      "type": "paraphrase",
+      "intent": "semantic",
+      "relevant": [
+        "d4_0",
+        "d4_1"
+      ]
+    },
+    {
+      "id": "q5_kw",
+      "query": "检索方案",
+      "type": "keyword",
+      "intent": "exact_fact",
+      "relevant": [
+        "d5_0",
+        "d5_1"
+      ]
+    },
+    {
+      "id": "q5_pp",
+      "query": "怎么让搜索更准",
+      "type": "paraphrase",
+      "intent": "semantic",
+      "relevant": [
+        "d5_0",
+        "d5_1"
+      ]
+    },
+    {
+      "id": "q6_kw",
+      "query": "压缩策略",
+      "type": "keyword",
+      "intent": "exact_fact",
+      "relevant": [
+        "d6_0",
+        "d6_1"
+      ]
+    },
+    {
+      "id": "q6_pp",
+      "query": "聊太久怎么节省上下文",
+      "type": "paraphrase",
+      "intent": "semantic",
+      "relevant": [
+        "d6_0",
+        "d6_1"
+      ]
+    },
+    {
+      "id": "q7_kw",
+      "query": "提醒机制",
+      "type": "keyword",
+      "intent": "exact_fact",
+      "relevant": [
+        "d7_0",
+        "d7_1"
+      ]
+    },
+    {
+      "id": "q7_pp",
+      "query": "到点怎么催我",
+      "type": "paraphrase",
+      "intent": "semantic",
+      "relevant": [
+        "d7_0",
+        "d7_1"
+      ]
+    },
+    {
+      "id": "q0_ex",
+      "query": "2026-12-05T21:00:00+08:00",
+      "type": "exact_fact",
+      "intent": "exact_fact",
+      "relevant": [
+        "d0_0"
+      ]
+    },
+    {
+      "id": "q1_ex",
+      "query": "operation_id=op_7f31",
+      "type": "exact_fact",
+      "intent": "exact_fact",
+      "relevant": [
+        "d1_0"
+      ]
+    },
+    {
+      "id": "q2_ex",
+      "query": "vault/项目/例会.md",
+      "type": "exact_fact",
+      "intent": "exact_fact",
+      "relevant": [
+        "d3_0"
+      ]
+    },
+    {
+      "id": "q3_ex",
+      "query": "预算上限 12 万",
+      "type": "exact_fact",
+      "intent": "exact_fact",
+      "relevant": [
+        "d2_0"
+      ]
+    },
+    {
+      "id": "q0_cs",
+      "query": "必须包含灰度批次",
+      "type": "constraint",
+      "intent": "constraint",
+      "relevant": [
+        "d0_0"
+      ]
+    },
+    {
+      "id": "q1_cs",
+      "query": "必须提到回滚检查项",
+      "type": "constraint",
+      "intent": "constraint",
+      "relevant": [
+        "d1_0"
+      ]
+    },
+    {
+      "id": "q2_cs",
+      "query": "预算上限必须写清楚",
+      "type": "constraint",
+      "intent": "constraint",
+      "relevant": [
+        "d2_0"
+      ]
+    },
+    {
+      "id": "q3_cs",
+      "query": "负责人分工必须保留",
+      "type": "constraint",
+      "intent": "constraint",
+      "relevant": [
+        "d3_0"
+      ]
+    },
+    {
+      "id": "q0_hs",
+      "query": "历史上讨论的上线窗口",
+      "type": "history",
+      "intent": "history",
+      "relevant": [
+        "d0_0",
+        "d0_1"
+      ]
+    },
+    {
+      "id": "q1_hs",
+      "query": "之前定的回滚预案",
+      "type": "history",
+      "intent": "history",
+      "relevant": [
+        "d1_0",
+        "d1_1"
+      ]
+    },
+    {
+      "id": "q2_hs",
+      "query": "上次聊的检索方案",
+      "type": "history",
+      "intent": "history",
+      "relevant": [
+        "d5_0",
+        "d5_1"
+      ]
+    },
+    {
+      "id": "q3_hs",
+      "query": "过去定的截止提醒",
+      "type": "history",
+      "intent": "history",
+      "relevant": [
+        "d7_0",
+        "d7_1"
+      ]
+    },
+    {
+      "id": "q0_pp2",
+      "query": "上线时间往后挪了是怎么回事",
+      "type": "paraphrase",
+      "intent": "semantic",
+      "relevant": [
+        "d0_0",
+        "d0_1"
+      ]
+    },
+    {
+      "id": "q1_pp2",
+      "query": "回滚要准备哪些动作",
+      "type": "paraphrase",
+      "intent": "semantic",
+      "relevant": [
+        "d1_0",
+        "d1_1"
+      ]
+    },
+    {
+      "id": "q2_pp2",
+      "query": "预算超了走什么流程",
+      "type": "paraphrase",
+      "intent": "semantic",
+      "relevant": [
+        "d2_0",
+        "d2_1"
+      ]
+    },
+    {
+      "id": "q3_pp2",
+      "query": "例会定下来的分工",
+      "type": "paraphrase",
+      "intent": "semantic",
+      "relevant": [
+        "d3_0",
+        "d3_1"
+      ]
+    },
+    {
+      "id": "q4_pp2",
+      "query": "简历投到哪一步了",
+      "type": "paraphrase",
+      "intent": "semantic",
+      "relevant": [
+        "d4_0",
+        "d4_1"
+      ]
+    },
+    {
+      "id": "q5_pp2",
+      "query": "搜索怎么才能召回得准",
+      "type": "paraphrase",
+      "intent": "semantic",
+      "relevant": [
+        "d5_0",
+        "d5_1"
+      ]
+    },
+    {
+      "id": "q6_pp2",
+      "query": "上下文太长该怎么处理",
+      "type": "paraphrase",
+      "intent": "semantic",
+      "relevant": [
+        "d6_0",
+        "d6_1"
+      ]
+    },
+    {
+      "id": "q7_pp2",
+      "query": "到点提醒是怎么触发的",
+      "type": "paraphrase",
+      "intent": "semantic",
+      "relevant": [
+        "d7_0",
+        "d7_1"
+      ]
+    }
+  ]
+}

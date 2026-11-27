@@ -3,18 +3,17 @@
 打开 Run 后选定一次 Policy 并冻结，再进入同一个 Engine。
 项目资料协同用 EGAA，其它消息用 ReAct。两条路径都只注入 tools.qq。
 冻结评测不经过本入口，见 evals.statebench。
+
+本轮的执行细节在 ``agent.channel.turn``，与 Web 通道共用。
 """
 
 from __future__ import annotations
 
-from agent.application.workflow import project_sync_requested, run_project_sync
+from agent.application.workflow import project_sync_requested
 from agent.channel.context import ChatContext
 from agent.channel.prompts import build_system_prompt
+from agent.channel.turn import TurnSpec, drain_notices, execute_turn, open_turn
 from agent.channel.trust import wrap_untrusted
-from agent.core.loop import agent_loop
-from agent.harness.adapters import HarnessExecutorAdapter
-from agent.harness.effect import RunStatus
-from agent.harness.runtime import get_runtime
 from agent.search import extract_urls, fetch_urls_from_text
 from agent.tools.qq import build_tools
 
@@ -43,63 +42,36 @@ def run_qq_agent(
     max_rounds: int = 6,
 ) -> str:
     """用主 agent_loop 处理一条 QQ 消息，返回最终回复文本。"""
-    runtime = get_runtime()
-    # 上次崩溃留下的 UNKNOWN 说明，先讲给用户
-    pending = runtime.consume_notices(
-        "qq", ctx.user_id, ctx.group_id if ctx.is_group else None
-    )
-    run = runtime.start_run(
+    group_id = ctx.group_id if ctx.is_group else None
+    tools, handlers = build_tools(ctx)
+    from agent.memory import session_state
+
+    session_key = f"qq:{ctx.user_id}:{group_id or 'private'}"
+    session_state.ingest(session_key, ctx.text or "")
+    system = build_system_prompt(ctx)
+    state_block = session_state.render_block(session_key)
+    if state_block:
+        system = f"{system}\n\n{state_block}"
+    spec = TurnSpec(
         channel="qq",
         user_id=ctx.user_id,
-        group_id=ctx.group_id if ctx.is_group else None,
-        text=ctx.text or "",
-        require_contract=True,
+        group_id=group_id,
+        text=_user_content_with_pages(ctx.text),
+        active_request=ctx.text or "",
+        history=list(history),
+        tools=tools,
+        handlers=handlers,
+        system=system,
+        max_rounds=max_rounds,
+        project_sync=project_sync_requested(ctx.text),
     )
-    tools, handlers = build_tools(ctx)
-    executor = HarnessExecutorAdapter(handlers)
-    system = build_system_prompt(ctx)
 
-    def system_provider(_messages: list) -> str:
-        return system
-
-    user_content = _user_content_with_pages(ctx.text)
-
-    messages: list[dict] = [
-        {"role": "system", "content": system},
-        *history,
-        {"role": "user", "content": user_content},
-    ]
-
-    try:
-        if project_sync_requested(ctx.text):
-            runtime.bind_policy(run, "egaa", "2")
-            report = run_project_sync(executor, user_text=user_content, mode="live")
-            reply = report.reply
-        else:
-            runtime.bind_policy(run, "react", "1")
-            reply = agent_loop(
-                messages,
-                active_request=ctx.text,
-                tools=tools,
-                handlers=handlers,
-                system_provider=system_provider,
-                use_mcp=False,
-                extract_memory=False,  # QQ 长期记忆走 save_memory，不用 Coding MEMORY.md
-                todo_reminder=False,
-                max_rounds=max_rounds,
-                executor=executor,
-            )
-    except Exception as e:
-        runtime.finish(run, status=RunStatus.FAILED, error=str(e))
-        raise
-    text = (reply or "").strip() or "（空回复）"
-    runtime.finish(run, status=RunStatus.SUCCEEDED, reply=text)
+    # 上次崩溃留下的 UNKNOWN 说明，先讲给用户
+    pending = drain_notices("qq", ctx.user_id, group_id)
+    run = open_turn(spec)
+    text = execute_turn(run, spec)
     # 本轮工具若进入 UNKNOWN，说明在 finish 前已写入 session
-    pending.extend(
-        runtime.consume_notices(
-            "qq", ctx.user_id, ctx.group_id if ctx.is_group else None
-        )
-    )
+    pending.extend(drain_notices("qq", ctx.user_id, group_id))
     if pending:
         text = "\n".join(pending) + "\n" + text
     return text

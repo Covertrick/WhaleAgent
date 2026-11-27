@@ -1,0 +1,12 @@
+{
+  "version": "v1",
+  "tasks": 30,
+  "categories": [
+    "direct",
+    "failure",
+    "prerequisite",
+    "tradeoff",
+    "unknown_effect"
+  ],
+  "sha256": "2e9f984933759089e5bd8bc276c140dfd6a2536eb93d3ac0bb1653acccf3404c"
+}

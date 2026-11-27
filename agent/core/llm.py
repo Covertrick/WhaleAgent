@@ -8,6 +8,8 @@ from ..config import API_KEY, END_POINT, MODEL_NAME
 from ..http_client import async_post_json, http_backend, run_coro, sync_post_json
 
 usage_phase: ContextVar[str] = ContextVar("llm_usage_phase", default="unspecified")
+# 本次请求发出的估算 token 数，用于用真实 usage 校准估算器
+_prompt_estimate: ContextVar[int] = ContextVar("llm_prompt_estimate", default=0)
 
 # 评测等可选：每次 chat 后收到 usage dict（若 API 返回）
 _usage_hook = None
@@ -40,6 +42,14 @@ def _payload(
     if tools is not None:
         payload["tools"] = tools
         payload["tool_choice"] = "auto"
+    try:
+        from agent.compaction import tokens as _tokens
+
+        _prompt_estimate.set(
+            _tokens.count_messages(messages) + _tokens.count_tools(tools)
+        )
+    except Exception:
+        _prompt_estimate.set(0)
     return payload
 
 
@@ -52,8 +62,25 @@ def _headers() -> dict:
 
 def _apply_usage(data: dict) -> None:
     usage = data.get("usage") or {}
+    if usage:
+        # 用真实 prompt_tokens 校准估算比例，下次预算判断更准
+        try:
+            from agent.compaction import tokens as _tokens
+
+            _tokens.calibrate(
+                _prompt_estimate.get(), int(usage.get("prompt_tokens") or 0)
+            )
+        except Exception:
+            pass
     if _usage_hook is not None:
         _usage_hook(usage)
+    if usage:
+        try:
+            from agent.observability import trace_store
+
+            trace_store.record_llm_usage(usage)
+        except Exception:
+            pass
     if not _phase_recording:
         return
     from agent.core.phase_usage import usage_from_api

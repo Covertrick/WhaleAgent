@@ -22,7 +22,7 @@ def main() -> None:
 
         trigger_hook("UserPromptSubmit", query)
         history.append({"role": "user", "content": query})
-        agent_loop(history, active_request=query, executor=executor)
+        agent_loop(history, active_request=query, executor=executor, trace_channel="cli")
 
         final_resp = history[-1]
         if final_resp.get("role") == "assistant" and final_resp.get("content"):

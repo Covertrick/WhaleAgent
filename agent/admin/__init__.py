@@ -15,5 +15,11 @@ def maybe_start_admin() -> None:
         from agent.admin.server import start_admin_thread
 
         start_admin_thread(ADMIN_PORT)
+    except ImportError as e:
+        print(
+            f"[admin] 未启动控制面：缺依赖 {e}。"
+            "先跑 `pip install fastapi uvicorn itsdangerous`，"
+            "再设 QQ_ADMIN_SECRET（见 agent/.env.example）。"
+        )
     except Exception as e:
         print(f"[admin] 未启动控制面: {e}")

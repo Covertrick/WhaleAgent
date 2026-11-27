@@ -3,7 +3,8 @@
 from __future__ import annotations
 
 import contextvars
-from typing import Any
+from contextlib import contextmanager
+from typing import Any, Iterator
 
 from agent.harness.effect import (
     OPEN_RUN,
@@ -97,6 +98,19 @@ class HarnessRuntime:
             print(f"[harness] acquire 跳过: {e}")
         _current.set(run)
         return run
+
+    @contextmanager
+    def activate(self, run: RunRecord) -> Iterator[RunRecord]:
+        """把 Run 绑定到当前上下文。
+
+        网页通道在后台线程里执行一轮，新线程拿不到请求线程的 contextvar，
+        所以要在进入线程时显式激活这个 Run。
+        """
+        token = _current.set(run)
+        try:
+            yield run
+        finally:
+            _current.reset(token)
 
     def bind_policy(self, run: RunRecord, name: str, version: str) -> None:
         """Run 开始后冻结策略。同一次 Run 不能改用另一种 Policy。"""

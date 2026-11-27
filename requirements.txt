@@ -4,12 +4,15 @@ python-dotenv>=1.0.0
 PyYAML>=6.0
 websocket-client>=1.6.0
 APScheduler>=3.10,<4
+# 控制台（Run Inspector / Dashboard）：现在默认启用，见 docs/roadmap/portfolio-plan.md
+fastapi>=0.110
+uvicorn>=0.27
+itsdangerous>=2.1
 # Phase 5：语义嵌入 + 向量索引（推荐）
 #   pip install fastembed sqlite-vec
 #   QQ_FORCE_SEMANTIC=1
 #   QQ_VECTOR_BACKEND=auto
 # 可选：duckduckgo-search（失败时 agent.search 走 HTML 兜底）
-# Phase 4 控制台 + Vault（推荐）
-# fastapi uvicorn itsdangerous watchdog GitPython
-#   QQ_ADMIN_PORT=8787
+# Phase 4 Vault（推荐）
+#   pip install watchdog GitPython
 #   QQ_VAULT_PATH=D:/Obsidian/MyVault

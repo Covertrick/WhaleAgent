@@ -136,8 +136,8 @@ ADMIN_SECRET = (os.getenv("QQ_ADMIN_SECRET") or "").strip()
 ADMIN_MAGIC_TTL = int(os.getenv("QQ_ADMIN_MAGIC_TTL", "900") or "900")  # 秒
 # 链接里的主机：auto=局域网 IP（无公网隧道时兜底）
 ADMIN_PUBLIC_HOST = (os.getenv("QQ_ADMIN_PUBLIC_HOST") or "auto").strip()
-# 监听地址
-ADMIN_BIND = (os.getenv("QQ_ADMIN_BIND") or "0.0.0.0").strip() or "0.0.0.0"
+# 监听地址：默认只听本机。要手机/局域网访问显式设 QQ_ADMIN_BIND=0.0.0.0
+ADMIN_BIND = (os.getenv("QQ_ADMIN_BIND") or "127.0.0.1").strip() or "127.0.0.1"
 # 公网隧道：cloudflare（默认，免账号）| off；或直接写死 QQ_ADMIN_PUBLIC_URL
 ADMIN_TUNNEL = (os.getenv("QQ_ADMIN_TUNNEL") or "cloudflare").strip().lower()
 ADMIN_PUBLIC_URL = (os.getenv("QQ_ADMIN_PUBLIC_URL") or "").strip().rstrip("/")

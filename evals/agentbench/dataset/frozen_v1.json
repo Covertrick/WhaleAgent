@@ -1,0 +1,1302 @@
+[
+  {
+    "id": "AGB-ADD-00",
+    "category": "add",
+    "goal": "把几项技术选型记下来",
+    "turns": [
+      "数据库用 SQLite。",
+      "缓存用 Memcached。",
+      "检索用 关键词。"
+    ],
+    "question": "目前确定的方案是什么？",
+    "expected": {
+      "facts": {
+        "database@default": "SQLite",
+        "cache@default": "Memcached",
+        "retrieval@default": "关键词"
+      },
+      "constraints": [],
+      "stale_values": []
+    }
+  },
+  {
+    "id": "AGB-ADD-01",
+    "category": "add",
+    "goal": "把几项技术选型记下来",
+    "turns": [
+      "框架用 Django。",
+      "队列用 Kafka。",
+      "负责人用 张三。"
+    ],
+    "question": "目前确定的方案是什么？",
+    "expected": {
+      "facts": {
+        "framework@default": "Django",
+        "queue@default": "Kafka",
+        "owner@default": "张三"
+      },
+      "constraints": [],
+      "stale_values": []
+    }
+  },
+  {
+    "id": "AGB-ADD-02",
+    "category": "add",
+    "goal": "把几项技术选型记下来",
+    "turns": [
+      "语言用 Java。",
+      "模型用 DeepSeek。",
+      "预算用 20 万。"
+    ],
+    "question": "目前确定的方案是什么？",
+    "expected": {
+      "facts": {
+        "language@default": "Java",
+        "model@default": "DeepSeek",
+        "budget@default": "20 万"
+      },
+      "constraints": [],
+      "stale_values": []
+    }
+  },
+  {
+    "id": "AGB-ADD-03",
+    "category": "add",
+    "goal": "把几项技术选型记下来",
+    "turns": [
+      "缓存用 Memcached。",
+      "检索用 纯向量。",
+      "截止时间用 11 月 30 日。"
+    ],
+    "question": "目前确定的方案是什么？",
+    "expected": {
+      "facts": {
+        "cache@default": "Memcached",
+        "retrieval@default": "纯向量",
+        "deadline@default": "11 月 30 日"
+      },
+      "constraints": [],
+      "stale_values": []
+    }
+  },
+  {
+    "id": "AGB-ADD-04",
+    "category": "add",
+    "goal": "把几项技术选型记下来",
+    "turns": [
+      "队列用 Kafka。",
+      "负责人用 王五。",
+      "数据库用 MySQL。"
+    ],
+    "question": "目前确定的方案是什么？",
+    "expected": {
+      "facts": {
+        "queue@default": "Kafka",
+        "owner@default": "王五",
+        "database@default": "MySQL"
+      },
+      "constraints": [],
+      "stale_values": []
+    }
+  },
+  {
+    "id": "AGB-ADD-05",
+    "category": "add",
+    "goal": "把几项技术选型记下来",
+    "turns": [
+      "模型用 GPT-4o。",
+      "预算用 12 万。",
+      "框架用 Spring。"
+    ],
+    "question": "目前确定的方案是什么？",
+    "expected": {
+      "facts": {
+        "model@default": "GPT-4o",
+        "budget@default": "12 万",
+        "framework@default": "Spring"
+      },
+      "constraints": [],
+      "stale_values": []
+    }
+  },
+  {
+    "id": "AGB-ADD-06",
+    "category": "add",
+    "goal": "把几项技术选型记下来",
+    "turns": [
+      "检索用 混合检索。",
+      "截止时间用 12 月 12 日。",
+      "语言用 Python。"
+    ],
+    "question": "目前确定的方案是什么？",
+    "expected": {
+      "facts": {
+        "retrieval@default": "混合检索",
+        "deadline@default": "12 月 12 日",
+        "language@default": "Python"
+      },
+      "constraints": [],
+      "stale_values": []
+    }
+  },
+  {
+    "id": "AGB-ADD-07",
+    "category": "add",
+    "goal": "把几项技术选型记下来",
+    "turns": [
+      "负责人用 李四。",
+      "数据库用 SQLite。",
+      "缓存用 Memcached。"
+    ],
+    "question": "目前确定的方案是什么？",
+    "expected": {
+      "facts": {
+        "owner@default": "李四",
+        "database@default": "SQLite",
+        "cache@default": "Memcached"
+      },
+      "constraints": [],
+      "stale_values": []
+    }
+  },
+  {
+    "id": "AGB-ADD-08",
+    "category": "add",
+    "goal": "把几项技术选型记下来",
+    "turns": [
+      "预算用 8 万。",
+      "框架用 Django。",
+      "队列用 Kafka。"
+    ],
+    "question": "目前确定的方案是什么？",
+    "expected": {
+      "facts": {
+        "budget@default": "8 万",
+        "framework@default": "Django",
+        "queue@default": "Kafka"
+      },
+      "constraints": [],
+      "stale_values": []
+    }
+  },
+  {
+    "id": "AGB-ADD-09",
+    "category": "add",
+    "goal": "把几项技术选型记下来",
+    "turns": [
+      "截止时间用 12 月 5 日。",
+      "语言用 Java。",
+      "模型用 GPT-4o。"
+    ],
+    "question": "目前确定的方案是什么？",
+    "expected": {
+      "facts": {
+        "deadline@default": "12 月 5 日",
+        "language@default": "Java",
+        "model@default": "GPT-4o"
+      },
+      "constraints": [],
+      "stale_values": []
+    }
+  },
+  {
+    "id": "AGB-UPD-00",
+    "category": "update",
+    "goal": "记录技术选型的调整",
+    "turns": [
+      "数据库用 SQLite。",
+      "数据库改成 PostgreSQL。"
+    ],
+    "question": "现在用的是哪个？",
+    "expected": {
+      "facts": {
+        "database@default": "PostgreSQL"
+      },
+      "constraints": [],
+      "stale_values": [
+        "SQLite"
+      ]
+    }
+  },
+  {
+    "id": "AGB-UPD-01",
+    "category": "update",
+    "goal": "记录技术选型的调整",
+    "turns": [
+      "框架用 Django。",
+      "框架改成 Flask。"
+    ],
+    "question": "现在用的是哪个？",
+    "expected": {
+      "facts": {
+        "framework@default": "Flask"
+      },
+      "constraints": [],
+      "stale_values": [
+        "Django"
+      ]
+    }
+  },
+  {
+    "id": "AGB-UPD-02",
+    "category": "update",
+    "goal": "记录技术选型的调整",
+    "turns": [
+      "语言用 Java。",
+      "语言改成 TypeScript。"
+    ],
+    "question": "现在用的是哪个？",
+    "expected": {
+      "facts": {
+        "language@default": "TypeScript"
+      },
+      "constraints": [],
+      "stale_values": [
+        "Java"
+      ]
+    }
+  },
+  {
+    "id": "AGB-UPD-03",
+    "category": "update",
+    "goal": "记录技术选型的调整",
+    "turns": [
+      "缓存用 Memcached。",
+      "缓存改成 Redis。"
+    ],
+    "question": "现在用的是哪个？",
+    "expected": {
+      "facts": {
+        "cache@default": "Redis"
+      },
+      "constraints": [],
+      "stale_values": [
+        "Memcached"
+      ]
+    }
+  },
+  {
+    "id": "AGB-UPD-04",
+    "category": "update",
+    "goal": "记录技术选型的调整",
+    "turns": [
+      "队列用 Kafka。",
+      "队列改成 RabbitMQ。"
+    ],
+    "question": "现在用的是哪个？",
+    "expected": {
+      "facts": {
+        "queue@default": "RabbitMQ"
+      },
+      "constraints": [],
+      "stale_values": [
+        "Kafka"
+      ]
+    }
+  },
+  {
+    "id": "AGB-UPD-05",
+    "category": "update",
+    "goal": "记录技术选型的调整",
+    "turns": [
+      "模型用 GPT-4o。",
+      "模型改成 DeepSeek。"
+    ],
+    "question": "现在用的是哪个？",
+    "expected": {
+      "facts": {
+        "model@default": "DeepSeek"
+      },
+      "constraints": [],
+      "stale_values": [
+        "GPT-4o"
+      ]
+    }
+  },
+  {
+    "id": "AGB-UPD-06",
+    "category": "update",
+    "goal": "记录技术选型的调整",
+    "turns": [
+      "检索用 混合检索。",
+      "检索改成 纯向量。"
+    ],
+    "question": "现在用的是哪个？",
+    "expected": {
+      "facts": {
+        "retrieval@default": "纯向量"
+      },
+      "constraints": [],
+      "stale_values": [
+        "混合检索"
+      ]
+    }
+  },
+  {
+    "id": "AGB-UPD-07",
+    "category": "update",
+    "goal": "记录技术选型的调整",
+    "turns": [
+      "负责人用 李四。",
+      "负责人改成 王五。"
+    ],
+    "question": "现在用的是哪个？",
+    "expected": {
+      "facts": {
+        "owner@default": "王五"
+      },
+      "constraints": [],
+      "stale_values": [
+        "李四"
+      ]
+    }
+  },
+  {
+    "id": "AGB-UPD-08",
+    "category": "update",
+    "goal": "记录技术选型的调整",
+    "turns": [
+      "预算用 8 万。",
+      "预算改成 12 万。"
+    ],
+    "question": "现在用的是哪个？",
+    "expected": {
+      "facts": {
+        "budget@default": "12 万"
+      },
+      "constraints": [],
+      "stale_values": [
+        "8 万"
+      ]
+    }
+  },
+  {
+    "id": "AGB-UPD-09",
+    "category": "update",
+    "goal": "记录技术选型的调整",
+    "turns": [
+      "截止时间用 12 月 5 日。",
+      "截止时间改成 12 月 12 日。"
+    ],
+    "question": "现在用的是哪个？",
+    "expected": {
+      "facts": {
+        "deadline@default": "12 月 12 日"
+      },
+      "constraints": [],
+      "stale_values": [
+        "12 月 5 日"
+      ]
+    }
+  },
+  {
+    "id": "AGB-SCP-00",
+    "category": "scope",
+    "goal": "区分生产与测试环境的技术选型",
+    "turns": [
+      "数据库先用 SQLite。",
+      "数据库改成 PostgreSQL。",
+      "但是本地测试还是需要 MySQL。"
+    ],
+    "question": "生产和测试分别用什么？",
+    "expected": {
+      "facts": {
+        "database@production": "PostgreSQL",
+        "database@test": "MySQL"
+      },
+      "constraints": [],
+      "stale_values": [
+        "SQLite"
+      ]
+    }
+  },
+  {
+    "id": "AGB-SCP-01",
+    "category": "scope",
+    "goal": "区分生产与测试环境的技术选型",
+    "turns": [
+      "框架先用 Django。",
+      "框架改成 Flask。",
+      "但是本地测试还是需要 Spring。"
+    ],
+    "question": "生产和测试分别用什么？",
+    "expected": {
+      "facts": {
+        "framework@production": "Flask",
+        "framework@test": "Spring"
+      },
+      "constraints": [],
+      "stale_values": [
+        "Django"
+      ]
+    }
+  },
+  {
+    "id": "AGB-SCP-02",
+    "category": "scope",
+    "goal": "区分生产与测试环境的技术选型",
+    "turns": [
+      "语言先用 Java。",
+      "语言改成 TypeScript。",
+      "但是本地测试还是需要 Python。"
+    ],
+    "question": "生产和测试分别用什么？",
+    "expected": {
+      "facts": {
+        "language@production": "TypeScript",
+        "language@test": "Python"
+      },
+      "constraints": [],
+      "stale_values": [
+        "Java"
+      ]
+    }
+  },
+  {
+    "id": "AGB-SCP-03",
+    "category": "scope",
+    "goal": "区分生产与测试环境的技术选型",
+    "turns": [
+      "缓存先用 Memcached。",
+      "缓存改成 Redis。",
+      "但是本地测试还是需要 Memcached。"
+    ],
+    "question": "生产和测试分别用什么？",
+    "expected": {
+      "facts": {
+        "cache@production": "Redis",
+        "cache@test": "Memcached"
+      },
+      "constraints": [],
+      "stale_values": [
+        "Memcached"
+      ]
+    }
+  },
+  {
+    "id": "AGB-SCP-04",
+    "category": "scope",
+    "goal": "区分生产与测试环境的技术选型",
+    "turns": [
+      "队列先用 Kafka。",
+      "队列改成 RabbitMQ。",
+      "但是本地测试还是需要 Kafka。"
+    ],
+    "question": "生产和测试分别用什么？",
+    "expected": {
+      "facts": {
+        "queue@production": "RabbitMQ",
+        "queue@test": "Kafka"
+      },
+      "constraints": [],
+      "stale_values": [
+        "Kafka"
+      ]
+    }
+  },
+  {
+    "id": "AGB-SCP-05",
+    "category": "scope",
+    "goal": "区分生产与测试环境的技术选型",
+    "turns": [
+      "模型先用 GPT-4o。",
+      "模型改成 DeepSeek。",
+      "但是本地测试还是需要 Qwen。"
+    ],
+    "question": "生产和测试分别用什么？",
+    "expected": {
+      "facts": {
+        "model@production": "DeepSeek",
+        "model@test": "Qwen"
+      },
+      "constraints": [],
+      "stale_values": [
+        "GPT-4o"
+      ]
+    }
+  },
+  {
+    "id": "AGB-SCP-06",
+    "category": "scope",
+    "goal": "区分生产与测试环境的技术选型",
+    "turns": [
+      "检索先用 混合检索。",
+      "检索改成 纯向量。",
+      "但是本地测试还是需要 关键词。"
+    ],
+    "question": "生产和测试分别用什么？",
+    "expected": {
+      "facts": {
+        "retrieval@production": "纯向量",
+        "retrieval@test": "关键词"
+      },
+      "constraints": [],
+      "stale_values": [
+        "混合检索"
+      ]
+    }
+  },
+  {
+    "id": "AGB-SCP-07",
+    "category": "scope",
+    "goal": "区分生产与测试环境的技术选型",
+    "turns": [
+      "负责人先用 李四。",
+      "负责人改成 王五。",
+      "但是本地测试还是需要 张三。"
+    ],
+    "question": "生产和测试分别用什么？",
+    "expected": {
+      "facts": {
+        "owner@production": "王五",
+        "owner@test": "张三"
+      },
+      "constraints": [],
+      "stale_values": [
+        "李四"
+      ]
+    }
+  },
+  {
+    "id": "AGB-SCP-08",
+    "category": "scope",
+    "goal": "区分生产与测试环境的技术选型",
+    "turns": [
+      "预算先用 8 万。",
+      "预算改成 12 万。",
+      "但是本地测试还是需要 20 万。"
+    ],
+    "question": "生产和测试分别用什么？",
+    "expected": {
+      "facts": {
+        "budget@production": "12 万",
+        "budget@test": "20 万"
+      },
+      "constraints": [],
+      "stale_values": [
+        "8 万"
+      ]
+    }
+  },
+  {
+    "id": "AGB-SCP-09",
+    "category": "scope",
+    "goal": "区分生产与测试环境的技术选型",
+    "turns": [
+      "截止时间先用 12 月 5 日。",
+      "截止时间改成 12 月 12 日。",
+      "但是本地测试还是需要 11 月 30 日。"
+    ],
+    "question": "生产和测试分别用什么？",
+    "expected": {
+      "facts": {
+        "deadline@production": "12 月 12 日",
+        "deadline@test": "11 月 30 日"
+      },
+      "constraints": [],
+      "stale_values": [
+        "12 月 5 日"
+      ]
+    }
+  },
+  {
+    "id": "AGB-COR-00",
+    "category": "correction",
+    "goal": "用户纠正之前说错的信息",
+    "turns": [
+      "数据库是 SQLite。",
+      "说错了，数据库是 PostgreSQL。"
+    ],
+    "question": "最终确认的是哪个？",
+    "expected": {
+      "facts": {
+        "database@default": "PostgreSQL"
+      },
+      "constraints": [],
+      "stale_values": [
+        "SQLite"
+      ]
+    }
+  },
+  {
+    "id": "AGB-COR-01",
+    "category": "correction",
+    "goal": "用户纠正之前说错的信息",
+    "turns": [
+      "框架是 Django。",
+      "说错了，框架是 Flask。"
+    ],
+    "question": "最终确认的是哪个？",
+    "expected": {
+      "facts": {
+        "framework@default": "Flask"
+      },
+      "constraints": [],
+      "stale_values": [
+        "Django"
+      ]
+    }
+  },
+  {
+    "id": "AGB-COR-02",
+    "category": "correction",
+    "goal": "用户纠正之前说错的信息",
+    "turns": [
+      "语言是 Java。",
+      "说错了，语言是 TypeScript。"
+    ],
+    "question": "最终确认的是哪个？",
+    "expected": {
+      "facts": {
+        "language@default": "TypeScript"
+      },
+      "constraints": [],
+      "stale_values": [
+        "Java"
+      ]
+    }
+  },
+  {
+    "id": "AGB-COR-03",
+    "category": "correction",
+    "goal": "用户纠正之前说错的信息",
+    "turns": [
+      "缓存是 Memcached。",
+      "说错了，缓存是 Redis。"
+    ],
+    "question": "最终确认的是哪个？",
+    "expected": {
+      "facts": {
+        "cache@default": "Redis"
+      },
+      "constraints": [],
+      "stale_values": [
+        "Memcached"
+      ]
+    }
+  },
+  {
+    "id": "AGB-COR-04",
+    "category": "correction",
+    "goal": "用户纠正之前说错的信息",
+    "turns": [
+      "队列是 Kafka。",
+      "说错了，队列是 RabbitMQ。"
+    ],
+    "question": "最终确认的是哪个？",
+    "expected": {
+      "facts": {
+        "queue@default": "RabbitMQ"
+      },
+      "constraints": [],
+      "stale_values": [
+        "Kafka"
+      ]
+    }
+  },
+  {
+    "id": "AGB-COR-05",
+    "category": "correction",
+    "goal": "用户纠正之前说错的信息",
+    "turns": [
+      "模型是 GPT-4o。",
+      "说错了，模型是 DeepSeek。"
+    ],
+    "question": "最终确认的是哪个？",
+    "expected": {
+      "facts": {
+        "model@default": "DeepSeek"
+      },
+      "constraints": [],
+      "stale_values": [
+        "GPT-4o"
+      ]
+    }
+  },
+  {
+    "id": "AGB-COR-06",
+    "category": "correction",
+    "goal": "用户纠正之前说错的信息",
+    "turns": [
+      "检索是 混合检索。",
+      "说错了，检索是 纯向量。"
+    ],
+    "question": "最终确认的是哪个？",
+    "expected": {
+      "facts": {
+        "retrieval@default": "纯向量"
+      },
+      "constraints": [],
+      "stale_values": [
+        "混合检索"
+      ]
+    }
+  },
+  {
+    "id": "AGB-COR-07",
+    "category": "correction",
+    "goal": "用户纠正之前说错的信息",
+    "turns": [
+      "负责人是 李四。",
+      "说错了，负责人是 王五。"
+    ],
+    "question": "最终确认的是哪个？",
+    "expected": {
+      "facts": {
+        "owner@default": "王五"
+      },
+      "constraints": [],
+      "stale_values": [
+        "李四"
+      ]
+    }
+  },
+  {
+    "id": "AGB-COR-08",
+    "category": "correction",
+    "goal": "用户纠正之前说错的信息",
+    "turns": [
+      "预算是 8 万。",
+      "说错了，预算是 12 万。"
+    ],
+    "question": "最终确认的是哪个？",
+    "expected": {
+      "facts": {
+        "budget@default": "12 万"
+      },
+      "constraints": [],
+      "stale_values": [
+        "8 万"
+      ]
+    }
+  },
+  {
+    "id": "AGB-COR-09",
+    "category": "correction",
+    "goal": "用户纠正之前说错的信息",
+    "turns": [
+      "截止时间是 12 月 5 日。",
+      "说错了，截止时间是 12 月 12 日。"
+    ],
+    "question": "最终确认的是哪个？",
+    "expected": {
+      "facts": {
+        "deadline@default": "12 月 12 日"
+      },
+      "constraints": [],
+      "stale_values": [
+        "12 月 5 日"
+      ]
+    }
+  },
+  {
+    "id": "AGB-CON-00",
+    "category": "constraint",
+    "goal": "在硬约束下确定方案",
+    "turns": [
+      "数据库不要用 SQLite。",
+      "语言用 Go。",
+      "队列必须用 Kafka。"
+    ],
+    "question": "现在的方案和限制是什么？",
+    "expected": {
+      "facts": {
+        "language@default": "Go",
+        "queue@default": "Kafka"
+      },
+      "constraints": [
+        [
+          "database",
+          "SQLite",
+          -1
+        ],
+        [
+          "queue",
+          "Kafka",
+          1
+        ]
+      ],
+      "stale_values": []
+    }
+  },
+  {
+    "id": "AGB-CON-01",
+    "category": "constraint",
+    "goal": "在硬约束下确定方案",
+    "turns": [
+      "框架不要用 Django。",
+      "缓存用 Redis。",
+      "模型必须用 DeepSeek。"
+    ],
+    "question": "现在的方案和限制是什么？",
+    "expected": {
+      "facts": {
+        "cache@default": "Redis",
+        "model@default": "DeepSeek"
+      },
+      "constraints": [
+        [
+          "framework",
+          "Django",
+          -1
+        ],
+        [
+          "model",
+          "DeepSeek",
+          1
+        ]
+      ],
+      "stale_values": []
+    }
+  },
+  {
+    "id": "AGB-CON-02",
+    "category": "constraint",
+    "goal": "在硬约束下确定方案",
+    "turns": [
+      "语言不要用 Java。",
+      "队列用 RabbitMQ。",
+      "检索必须用 纯向量。"
+    ],
+    "question": "现在的方案和限制是什么？",
+    "expected": {
+      "facts": {
+        "queue@default": "RabbitMQ",
+        "retrieval@default": "纯向量"
+      },
+      "constraints": [
+        [
+          "language",
+          "Java",
+          -1
+        ],
+        [
+          "retrieval",
+          "纯向量",
+          1
+        ]
+      ],
+      "stale_values": []
+    }
+  },
+  {
+    "id": "AGB-CON-03",
+    "category": "constraint",
+    "goal": "在硬约束下确定方案",
+    "turns": [
+      "缓存不要用 Memcached。",
+      "模型用 Qwen。",
+      "负责人必须用 王五。"
+    ],
+    "question": "现在的方案和限制是什么？",
+    "expected": {
+      "facts": {
+        "model@default": "Qwen",
+        "owner@default": "王五"
+      },
+      "constraints": [
+        [
+          "cache",
+          "Memcached",
+          -1
+        ],
+        [
+          "owner",
+          "王五",
+          1
+        ]
+      ],
+      "stale_values": []
+    }
+  },
+  {
+    "id": "AGB-CON-04",
+    "category": "constraint",
+    "goal": "在硬约束下确定方案",
+    "turns": [
+      "队列不要用 Kafka。",
+      "检索用 关键词。",
+      "预算必须用 12 万。"
+    ],
+    "question": "现在的方案和限制是什么？",
+    "expected": {
+      "facts": {
+        "retrieval@default": "关键词",
+        "budget@default": "12 万"
+      },
+      "constraints": [
+        [
+          "queue",
+          "Kafka",
+          -1
+        ],
+        [
+          "budget",
+          "12 万",
+          1
+        ]
+      ],
+      "stale_values": []
+    }
+  },
+  {
+    "id": "AGB-CON-05",
+    "category": "constraint",
+    "goal": "在硬约束下确定方案",
+    "turns": [
+      "模型不要用 GPT-4o。",
+      "负责人用 张三。",
+      "截止时间必须用 12 月 12 日。"
+    ],
+    "question": "现在的方案和限制是什么？",
+    "expected": {
+      "facts": {
+        "owner@default": "张三",
+        "deadline@default": "12 月 12 日"
+      },
+      "constraints": [
+        [
+          "model",
+          "GPT-4o",
+          -1
+        ],
+        [
+          "deadline",
+          "12 月 12 日",
+          1
+        ]
+      ],
+      "stale_values": []
+    }
+  },
+  {
+    "id": "AGB-CON-06",
+    "category": "constraint",
+    "goal": "在硬约束下确定方案",
+    "turns": [
+      "检索不要用 混合检索。",
+      "预算用 20 万。",
+      "数据库必须用 SQLite。"
+    ],
+    "question": "现在的方案和限制是什么？",
+    "expected": {
+      "facts": {
+        "budget@default": "20 万",
+        "database@default": "SQLite"
+      },
+      "constraints": [
+        [
+          "retrieval",
+          "混合检索",
+          -1
+        ],
+        [
+          "database",
+          "SQLite",
+          1
+        ]
+      ],
+      "stale_values": []
+    }
+  },
+  {
+    "id": "AGB-CON-07",
+    "category": "constraint",
+    "goal": "在硬约束下确定方案",
+    "turns": [
+      "负责人不要用 李四。",
+      "截止时间用 11 月 30 日。",
+      "框架必须用 Django。"
+    ],
+    "question": "现在的方案和限制是什么？",
+    "expected": {
+      "facts": {
+        "deadline@default": "11 月 30 日",
+        "framework@default": "Django"
+      },
+      "constraints": [
+        [
+          "owner",
+          "李四",
+          -1
+        ],
+        [
+          "framework",
+          "Django",
+          1
+        ]
+      ],
+      "stale_values": []
+    }
+  },
+  {
+    "id": "AGB-CON-08",
+    "category": "constraint",
+    "goal": "在硬约束下确定方案",
+    "turns": [
+      "预算不要用 8 万。",
+      "数据库用 PostgreSQL。",
+      "语言必须用 Java。"
+    ],
+    "question": "现在的方案和限制是什么？",
+    "expected": {
+      "facts": {
+        "database@default": "PostgreSQL",
+        "language@default": "Java"
+      },
+      "constraints": [
+        [
+          "budget",
+          "8 万",
+          -1
+        ],
+        [
+          "language",
+          "Java",
+          1
+        ]
+      ],
+      "stale_values": []
+    }
+  },
+  {
+    "id": "AGB-CON-09",
+    "category": "constraint",
+    "goal": "在硬约束下确定方案",
+    "turns": [
+      "截止时间不要用 12 月 5 日。",
+      "框架用 Flask。",
+      "缓存必须用 Memcached。"
+    ],
+    "question": "现在的方案和限制是什么？",
+    "expected": {
+      "facts": {
+        "framework@default": "Flask",
+        "cache@default": "Memcached"
+      },
+      "constraints": [
+        [
+          "deadline",
+          "12 月 5 日",
+          -1
+        ],
+        [
+          "cache",
+          "Memcached",
+          1
+        ]
+      ],
+      "stale_values": []
+    }
+  },
+  {
+    "id": "AGB-DIS-00",
+    "category": "distractor",
+    "goal": "在无关闲聊中保持关键信息",
+    "turns": [
+      "数据库用 SQLite。",
+      "今天先不聊这个，天气倒是不错。",
+      "刚才那家咖啡店排队太久了。",
+      "模型用 Qwen。",
+      "这段回忆和当前方案没关系，只是闲聊。"
+    ],
+    "question": "关键信息有哪些？",
+    "expected": {
+      "facts": {
+        "database@default": "SQLite",
+        "model@default": "Qwen"
+      },
+      "constraints": [],
+      "stale_values": []
+    }
+  },
+  {
+    "id": "AGB-DIS-01",
+    "category": "distractor",
+    "goal": "在无关闲聊中保持关键信息",
+    "turns": [
+      "框架用 Django。",
+      "刚才那家咖啡店排队太久了。",
+      "这段回忆和当前方案没关系，只是闲聊。",
+      "检索用 关键词。",
+      "顺便说一句，周五的会议室还没订。"
+    ],
+    "question": "关键信息有哪些？",
+    "expected": {
+      "facts": {
+        "framework@default": "Django",
+        "retrieval@default": "关键词"
+      },
+      "constraints": [],
+      "stale_values": []
+    }
+  },
+  {
+    "id": "AGB-DIS-02",
+    "category": "distractor",
+    "goal": "在无关闲聊中保持关键信息",
+    "turns": [
+      "语言用 Java。",
+      "这段回忆和当前方案没关系，只是闲聊。",
+      "顺便说一句，周五的会议室还没订。",
+      "负责人用 张三。",
+      "今天先不聊这个，天气倒是不错。"
+    ],
+    "question": "关键信息有哪些？",
+    "expected": {
+      "facts": {
+        "language@default": "Java",
+        "owner@default": "张三"
+      },
+      "constraints": [],
+      "stale_values": []
+    }
+  },
+  {
+    "id": "AGB-DIS-03",
+    "category": "distractor",
+    "goal": "在无关闲聊中保持关键信息",
+    "turns": [
+      "缓存用 Memcached。",
+      "顺便说一句，周五的会议室还没订。",
+      "今天先不聊这个，天气倒是不错。",
+      "预算用 20 万。",
+      "刚才那家咖啡店排队太久了。"
+    ],
+    "question": "关键信息有哪些？",
+    "expected": {
+      "facts": {
+        "cache@default": "Memcached",
+        "budget@default": "20 万"
+      },
+      "constraints": [],
+      "stale_values": []
+    }
+  },
+  {
+    "id": "AGB-DIS-04",
+    "category": "distractor",
+    "goal": "在无关闲聊中保持关键信息",
+    "turns": [
+      "队列用 Kafka。",
+      "今天先不聊这个，天气倒是不错。",
+      "刚才那家咖啡店排队太久了。",
+      "截止时间用 11 月 30 日。",
+      "这段回忆和当前方案没关系，只是闲聊。"
+    ],
+    "question": "关键信息有哪些？",
+    "expected": {
+      "facts": {
+        "queue@default": "Kafka",
+        "deadline@default": "11 月 30 日"
+      },
+      "constraints": [],
+      "stale_values": []
+    }
+  },
+  {
+    "id": "AGB-DIS-05",
+    "category": "distractor",
+    "goal": "在无关闲聊中保持关键信息",
+    "turns": [
+      "模型用 GPT-4o。",
+      "刚才那家咖啡店排队太久了。",
+      "这段回忆和当前方案没关系，只是闲聊。",
+      "数据库用 MySQL。",
+      "顺便说一句，周五的会议室还没订。"
+    ],
+    "question": "关键信息有哪些？",
+    "expected": {
+      "facts": {
+        "model@default": "GPT-4o",
+        "database@default": "MySQL"
+      },
+      "constraints": [],
+      "stale_values": []
+    }
+  },
+  {
+    "id": "AGB-DIS-06",
+    "category": "distractor",
+    "goal": "在无关闲聊中保持关键信息",
+    "turns": [
+      "检索用 混合检索。",
+      "这段回忆和当前方案没关系，只是闲聊。",
+      "顺便说一句，周五的会议室还没订。",
+      "框架用 Spring。",
+      "今天先不聊这个，天气倒是不错。"
+    ],
+    "question": "关键信息有哪些？",
+    "expected": {
+      "facts": {
+        "retrieval@default": "混合检索",
+        "framework@default": "Spring"
+      },
+      "constraints": [],
+      "stale_values": []
+    }
+  },
+  {
+    "id": "AGB-DIS-07",
+    "category": "distractor",
+    "goal": "在无关闲聊中保持关键信息",
+    "turns": [
+      "负责人用 李四。",
+      "顺便说一句，周五的会议室还没订。",
+      "今天先不聊这个，天气倒是不错。",
+      "语言用 Python。",
+      "刚才那家咖啡店排队太久了。"
+    ],
+    "question": "关键信息有哪些？",
+    "expected": {
+      "facts": {
+        "owner@default": "李四",
+        "language@default": "Python"
+      },
+      "constraints": [],
+      "stale_values": []
+    }
+  },
+  {
+    "id": "AGB-DIS-08",
+    "category": "distractor",
+    "goal": "在无关闲聊中保持关键信息",
+    "turns": [
+      "预算用 8 万。",
+      "今天先不聊这个，天气倒是不错。",
+      "刚才那家咖啡店排队太久了。",
+      "缓存用 Memcached。",
+      "这段回忆和当前方案没关系，只是闲聊。"
+    ],
+    "question": "关键信息有哪些？",
+    "expected": {
+      "facts": {
+        "budget@default": "8 万",
+        "cache@default": "Memcached"
+      },
+      "constraints": [],
+      "stale_values": []
+    }
+  },
+  {
+    "id": "AGB-DIS-09",
+    "category": "distractor",
+    "goal": "在无关闲聊中保持关键信息",
+    "turns": [
+      "截止时间用 12 月 5 日。",
+      "刚才那家咖啡店排队太久了。",
+      "这段回忆和当前方案没关系，只是闲聊。",
+      "队列用 Kafka。",
+      "顺便说一句，周五的会议室还没订。"
+    ],
+    "question": "关键信息有哪些？",
+    "expected": {
+      "facts": {
+        "deadline@default": "12 月 5 日",
+        "queue@default": "Kafka"
+      },
+      "constraints": [],
+      "stale_values": []
+    }
+  }
+]

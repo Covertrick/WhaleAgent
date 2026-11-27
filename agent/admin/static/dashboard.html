@@ -43,6 +43,30 @@
       background: #0c1016; border-radius: 10px; padding: 12px;
       font-size: 13px; line-height: 1.5;
     }
+    /* 运行页签：标签与代码块（自定义类，避免依赖 CDN 工具类的层叠顺序） */
+    .tag {
+      display: inline-block; font-size: 11px; padding: 2px 8px;
+      border-radius: 999px; background: #243040; color: #dbe4ee;
+    }
+    .tag-teal { background: #115e59; color: #ccfbf1; }
+    .tag-sky { background: #075985; color: #e0f2fe; }
+    .tag-violet { background: #4c1d95; color: #ede9fe; }
+    .tag-amber { background: #92400e; color: #fef3c7; }
+    .tag-rose { background: #9f1239; color: #ffe4e6; }
+    .tag-slate { background: #334155; color: #e2e8f0; }
+    .trace-pre {
+      white-space: pre-wrap; word-break: break-word;
+      max-height: 200px; overflow: auto;
+      background: #0c1016; border-radius: 10px; padding: 10px;
+      font-size: 12px; line-height: 1.45;
+    }
+    /* 对话页签：右侧轨迹里的工具参数 / 结果预览（紧凑） */
+    .chat-pre {
+      white-space: pre-wrap; word-break: break-word;
+      max-height: 160px; overflow: auto;
+      background: #0c1016; border-radius: 8px; padding: 8px;
+      font-size: 11px; line-height: 1.45;
+    }
   </style>
 </head>
 <body class="min-h-screen">
@@ -154,7 +178,426 @@
         </div>
       </template>
     </section>
+
+    <!-- 运行 -->
+    <section v-show="tab==='runs'" class="space-y-3">
+      <!-- 列表 -->
+      <template v-if="!curTrace">
+        <div class="flex items-center justify-between gap-2">
+          <h2 class="text-sm font-medium">运行记录</h2>
+          <button @click="loadTraces" :disabled="runsLoading"
+                  class="tap px-4 py-2 rounded-xl bg-teal-700/80 text-sm disabled:opacity-60">
+            {{ runsLoading ? '加载中…' : '刷新' }}
+          </button>
+        </div>
+
+        <div v-if="runsErr" class="card p-4 text-sm text-rose-300 break-words space-y-2">
+          <p>{{ runsErr }}</p>
+          <button @click="loadTraces" class="tap px-3 py-1 rounded-lg bg-slate-700 text-xs">重试</button>
+        </div>
+
+        <p v-else-if="!runs.length" class="card p-6 text-center text-sm text-slate-500">
+          {{ runsLoading ? '加载中…' : '还没有运行记录。跑一条任务后刷新。' }}
+        </p>
+
+        <div v-else class="card overflow-x-auto">
+          <table class="w-full text-sm min-w-[520px]">
+            <thead class="text-[11px] text-slate-500">
+              <tr class="text-left">
+                <th class="px-3 py-2 font-normal">时间</th>
+                <th class="px-3 py-2 font-normal">状态</th>
+                <th class="px-3 py-2 font-normal hidden sm:table-cell">策略</th>
+                <th class="px-3 py-2 font-normal">轮次</th>
+                <th class="px-3 py-2 font-normal">token</th>
+                <th class="px-3 py-2 font-normal hidden sm:table-cell">工具</th>
+                <th class="px-3 py-2 font-normal">输入摘要</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr v-for="t in runs" :key="t.trace_id" @click="openTrace(t)"
+                  class="border-t border-[#2a3542] cursor-pointer hover:bg-white/5">
+                <td class="px-3 py-2 text-xs text-slate-300 whitespace-nowrap">{{ fmtTime(t.started_at) }}</td>
+                <td class="px-3 py-2"><span class="tag" :class="statusCls(t.status)">{{ statusText(t.status) }}</span></td>
+                <td class="px-3 py-2 text-xs text-slate-300 hidden sm:table-cell">{{ t.policy || '—' }}</td>
+                <td class="px-3 py-2 text-xs text-slate-300">{{ t.rounds ?? '—' }}</td>
+                <td class="px-3 py-2 text-xs text-slate-300">{{ fmtNum(t.usage?.total_tokens) }}</td>
+                <td class="px-3 py-2 text-xs text-slate-300 hidden sm:table-cell">{{ t.tool_calls ?? 0 }}</td>
+                <td class="px-3 py-2 text-xs text-slate-400">{{ t.text || t.reply_preview || '—' }}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </template>
+
+      <!-- 详情 -->
+      <template v-else>
+        <div class="flex flex-wrap items-center gap-2">
+          <button @click="closeTrace" class="tap px-3 py-2 rounded-xl bg-slate-700 text-sm">← 返回列表</button>
+          <button @click="refreshTrace" :disabled="traceLoading"
+                  class="tap px-3 py-2 rounded-xl bg-slate-700 text-sm disabled:opacity-60">
+            {{ traceLoading ? '加载中…' : '刷新' }}
+          </button>
+          <label class="tap inline-flex items-center gap-2 px-3 py-2 rounded-xl border text-sm cursor-pointer"
+                 :class="live ? 'bg-teal-700/80 border-teal-500' : 'bg-black/20 border-slate-700'">
+            <input type="checkbox" :checked="live" @change="toggleLive" class="accent-teal-500" />
+            实时
+          </label>
+          <span v-if="live" class="tag tag-sky">已连接</span>
+        </div>
+
+        <div v-if="traceErr" class="card p-4 text-sm text-rose-300 break-words space-y-2">
+          <p>{{ traceErr }}</p>
+          <button @click="refreshTrace" class="tap px-3 py-1 rounded-lg bg-slate-700 text-xs">重试</button>
+        </div>
+
+        <!-- 摘要条 -->
+        <div class="card p-3 space-y-2">
+          <div class="flex flex-wrap items-center gap-1.5">
+            <span class="tag" :class="statusCls(traceSummary.status)">{{ statusText(traceSummary.status) }}</span>
+            <span class="text-xs text-slate-400 font-mono break-all">{{ curTrace.trace_id }}</span>
+            <span v-if="curTrace.run_id" class="tag tag-slate">run {{ curTrace.run_id }}</span>
+            <span v-if="traceSummary.termination" class="tag tag-slate">{{ traceSummary.termination }}</span>
+          </div>
+          <p v-if="traceSummary.reply_preview" class="text-xs text-slate-400 break-words">
+            回复预览：{{ traceSummary.reply_preview }}
+          </p>
+          <p v-if="traceSummary.error" class="text-xs text-rose-300 break-words">错误：{{ traceSummary.error }}</p>
+
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+            <div class="rounded-xl bg-black/20 p-2">
+              <p class="text-[11px] text-slate-500">策略</p>
+              <p class="text-sm break-all">{{ traceSummary.policy || '—' }}</p>
+            </div>
+            <div class="rounded-xl bg-black/20 p-2">
+              <p class="text-[11px] text-slate-500">轮次</p>
+              <p class="text-sm">{{ traceSummary.rounds ?? '—' }}</p>
+            </div>
+            <div class="rounded-xl bg-black/20 p-2">
+              <p class="text-[11px] text-slate-500">耗时</p>
+              <p class="text-sm">{{ fmtDur(traceSummary.duration_ms) }}</p>
+            </div>
+            <div class="rounded-xl bg-black/20 p-2">
+              <p class="text-[11px] text-slate-500">总 token</p>
+              <p class="text-sm">{{ fmtNum(traceSummary.usage?.total_tokens) }}</p>
+            </div>
+            <div class="rounded-xl bg-black/20 p-2">
+              <p class="text-[11px] text-slate-500">模型调用</p>
+              <p class="text-sm">{{ traceSummary.model_calls ?? '—' }}</p>
+            </div>
+            <div class="rounded-xl bg-black/20 p-2">
+              <p class="text-[11px] text-slate-500">工具调用</p>
+              <p class="text-sm">{{ traceSummary.tool_calls ?? '—' }}</p>
+            </div>
+            <div class="rounded-xl bg-black/20 p-2">
+              <p class="text-[11px] text-slate-500">记录条数</p>
+              <p class="text-sm">{{ (traceDetail?.records || []).length }}</p>
+            </div>
+            <div class="rounded-xl bg-black/20 p-2">
+              <p class="text-[11px] text-slate-500">入口渠道</p>
+              <p class="text-sm truncate">{{ traceSummary.channel || '—' }}</p>
+            </div>
+          </div>
+
+          <div class="rounded-xl bg-teal-900/30 border border-teal-600/40 p-3">
+            <p class="text-[11px] text-teal-300/80">上下文峰值字符数（记忆压缩的关键指标）</p>
+            <p class="text-2xl font-semibold text-teal-200">{{ fmtNum(traceSummary.max_context_chars) }}</p>
+          </div>
+        </div>
+
+        <!-- 时间线 -->
+        <p v-if="traceLoading && !(traceDetail?.records || []).length"
+           class="card p-6 text-center text-sm text-slate-500">加载中…</p>
+        <p v-else-if="!traceErr && !(traceDetail?.records || []).length"
+           class="card p-6 text-center text-sm text-slate-500">这条运行还没有记录。</p>
+
+        <div v-for="g in traceGroups" :key="g.key" class="space-y-2">
+          <p class="text-xs text-teal-300/80 font-medium">{{ g.label }}</p>
+          <div class="space-y-2">
+            <template v-for="it in g.items" :key="it.key">
+
+              <!-- 模型步 -->
+              <div v-if="it.kind==='model'" class="card p-3">
+                <div class="flex flex-wrap items-center gap-1.5 text-xs">
+                  <span class="tag tag-sky">模型</span>
+                  <span class="text-slate-300">耗时 {{ fmtDur(it.rec.latency_ms) }}</span>
+                  <span class="text-slate-400">上下文 {{ fmtNum(it.rec.context_chars) }} 字符</span>
+                  <span class="text-slate-400">token {{ fmtNum(it.rec.usage?.total_tokens) }}</span>
+                </div>
+              </div>
+
+              <!-- 决策 -->
+              <div v-else-if="it.kind==='decision'" class="card p-3 space-y-2">
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <span class="tag tag-violet">决策 {{ it.rec.kind || '—' }}</span>
+                  <span v-for="(rc, rci) in (it.rec.reason_codes || [])" :key="rci" class="tag tag-slate">{{ rc }}</span>
+                </div>
+                <div v-if="(it.rec.tools || []).length" class="flex flex-wrap items-center gap-1.5">
+                  <span class="text-[11px] text-slate-500">工具</span>
+                  <span v-for="(tl, tli) in it.rec.tools" :key="tli" class="tag tag-slate">{{ tl }}</span>
+                </div>
+                <p v-if="it.rec.answer_chars" class="text-[11px] text-slate-500">回答 {{ it.rec.answer_chars }} 字符</p>
+              </div>
+
+              <!-- 工具卡（start / end 合并） -->
+              <div v-else-if="it.kind==='tool'" class="card overflow-hidden">
+                <button type="button" @click="toggleGroup(it.key)"
+                        class="tap w-full text-left p-3 flex flex-wrap items-center gap-1.5">
+                  <span class="tag tag-amber">工具</span>
+                  <span class="text-sm break-all">{{ it.tool }}</span>
+                  <span v-if="it.end" class="tag" :class="outcomeCls(it.end.outcome)">{{ outcomeText(it.end.outcome) }}</span>
+                  <span v-else class="tag tag-sky">进行中</span>
+                  <span v-if="it.end" class="text-[11px] text-slate-400">{{ fmtDur(it.end.latency_ms) }}</span>
+                  <span class="text-[11px] text-slate-500 ml-auto">{{ expanded[it.key] ? '收起 ▴' : '展开 ▾' }}</span>
+                </button>
+                <div v-if="expanded[it.key]" class="px-3 pb-3 space-y-2">
+                  <div v-if="it.start && it.start.args">
+                    <p class="text-[11px] text-slate-500 mb-1">参数</p>
+                    <pre class="trace-pre">{{ argsText(it.start.args) }}</pre>
+                  </div>
+                  <div v-if="it.end">
+                    <p class="text-[11px] text-slate-500 mb-1">结果预览</p>
+                    <pre class="trace-pre">{{ it.end.result_preview || '（无结果预览）' }}</pre>
+                  </div>
+                  <div v-if="it.end && it.end.intent" class="flex flex-wrap items-center gap-1.5">
+                    <span v-for="(v, k) in it.end.intent" :key="k" class="tag tag-slate">{{ k }}: {{ v }}</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 计划快照 -->
+              <div v-else-if="it.kind==='plan'" class="card p-3">
+                <p class="text-xs text-slate-400 mb-2">计划快照</p>
+                <div class="space-y-1.5">
+                  <div v-for="n in (it.rec.nodes || [])" :key="n.id"
+                       class="rounded-lg bg-black/20 p-2 flex flex-wrap items-center gap-1.5">
+                    <span class="tag tag-teal font-mono">{{ n.id }}</span>
+                    <span class="text-xs break-words">{{ n.action }}</span>
+                    <span v-if="n.irreversible" class="tag tag-rose">不可逆</span>
+                    <span v-if="(n.depends_on || []).length" class="tag tag-slate">
+                      依赖 {{ (n.depends_on || []).join(',') }}
+                    </span>
+                    <span v-if="(n.requires_evidence || []).length" class="tag tag-slate">需证据</span>
+                  </div>
+                  <p v-if="!(it.rec.nodes || []).length" class="text-xs text-slate-500">（空计划）</p>
+                </div>
+              </div>
+
+              <!-- 开始 -->
+              <div v-else-if="it.kind==='start'" class="card p-3 space-y-2">
+                <div class="flex flex-wrap items-center gap-1.5 text-xs">
+                  <span class="tag tag-teal">开始</span>
+                  <span class="text-slate-300">{{ it.rec.channel || '—' }}</span>
+                  <span class="text-slate-400">{{ it.rec.policy || '—' }}</span>
+                  <span class="text-slate-500">{{ fmtTime(it.rec.started_at) }}</span>
+                </div>
+                <p v-if="it.rec.text" class="text-xs text-slate-400 break-words">输入：{{ it.rec.text }}</p>
+              </div>
+
+              <!-- 错误 -->
+              <div v-else-if="it.kind==='error'" class="card p-3 border-rose-700/60">
+                <p class="text-xs text-rose-300 break-words">运行错误：{{ it.rec.error || '—' }}</p>
+              </div>
+
+              <!-- 结束 -->
+              <div v-else-if="it.kind==='finish'" class="card p-3 space-y-2">
+                <div class="flex flex-wrap items-center gap-1.5 text-xs">
+                  <span class="tag" :class="statusCls(it.rec.status)">{{ statusText(it.rec.status) }}</span>
+                  <span class="text-slate-300">终止原因 {{ it.rec.termination || '—' }}</span>
+                  <span class="text-slate-400">轮次 {{ it.rec.rounds ?? '—' }}</span>
+                  <span class="text-slate-400">耗时 {{ fmtDur(it.rec.duration_ms) }}</span>
+                  <span class="text-slate-400">token {{ fmtNum(it.rec.total_usage?.total_tokens) }}</span>
+                </div>
+                <p v-if="it.rec.error" class="text-xs text-rose-300 break-words">错误：{{ it.rec.error }}</p>
+                <div v-if="it.rec.reply_preview">
+                  <p class="text-[11px] text-slate-500 mb-1">回复预览</p>
+                  <pre class="trace-pre">{{ it.rec.reply_preview }}</pre>
+                </div>
+              </div>
+
+              <!-- 其他记录 -->
+              <div v-else class="card p-3 text-xs text-slate-400 break-words">
+                {{ it.rec.type || '记录' }} · seq {{ it.rec.seq }}
+              </div>
+            </template>
+          </div>
+        </div>
+      </template>
+    </section>
+
+    <!-- 对话 -->
+    <section v-show="tab==='chat'" class="space-y-3">
+      <div class="lg:hidden">
+        <button @click="toggleChatPane"
+                class="tap w-full px-4 py-2 rounded-xl bg-slate-700 text-sm">
+          {{ chatPane === 'chat' ? '查看实时轨迹 →' : '← 返回聊天' }}
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-3 items-start">
+        <!-- 左：聊天 -->
+        <div class="card p-3 space-y-2" :class="chatPane === 'chat' ? 'block' : 'hidden lg:block'">
+          <div class="flex items-center justify-between gap-2">
+            <h2 class="text-sm font-medium">对话</h2>
+            <button @click="resetChat" class="tap px-3 py-1 rounded-lg bg-slate-700 text-xs">清空会话</button>
+          </div>
+
+          <div ref="chatScrollEl" class="h-[52vh] min-h-[200px] overflow-y-auto space-y-2 pr-1">
+            <p v-if="chatHistLoading" class="text-xs text-slate-500 text-center py-8">加载历史…</p>
+            <div v-else-if="chatHistErr" class="text-center py-8 space-y-2">
+              <p class="text-xs text-rose-300 break-words">{{ chatHistErr }}</p>
+              <button @click="loadChatHistory" class="tap px-3 py-1 rounded-lg bg-slate-700 text-xs">重试</button>
+            </div>
+            <template v-else>
+              <p v-if="!chatMessages.length" class="text-xs text-slate-500 text-center py-12 px-4 leading-relaxed">
+                问点什么，右边会实时显示它每一步在做什么。
+              </p>
+              <div v-for="(m, i) in chatMessages" :key="'chat-msg-' + i" class="flex"
+                   :class="m.role === 'user' ? 'justify-end' : 'justify-start'">
+                <div class="max-w-[88%] rounded-2xl px-3 py-2 text-sm break-words"
+                     :class="m.role === 'user'
+                       ? 'bg-teal-700/70 text-white'
+                       : (m.error ? 'bg-rose-900/40 border border-rose-700/70 text-rose-100' : 'bg-[#222b36] border border-[#314050] text-slate-100')">
+                  <p class="text-[10px] opacity-60 mb-1">{{ m.role === 'user' ? '我' : '助手' }}<span v-if="m.error && m.status"> · {{ statusText(m.status) }}</span></p>
+                  <p class="whitespace-pre-wrap break-words">{{ m.content }}</p>
+                </div>
+              </div>
+            </template>
+          </div>
+
+          <p v-if="chatErr" class="text-xs text-rose-300 break-words">{{ chatErr }}</p>
+
+          <textarea v-model="chatInput" rows="3" @keydown="onChatKeydown"
+                    placeholder="输入消息…（Enter 发送，Shift+Enter 换行）"
+                    class="w-full bg-black/30 border border-slate-600 rounded-xl px-3 py-2 text-sm"></textarea>
+          <button @click="sendChat" :disabled="chatSending || !chatInput.trim()"
+                  class="tap w-full py-2 rounded-xl bg-teal-600 text-sm font-medium disabled:opacity-60">
+            {{ chatSending ? '发送中…' : '发送' }}
+          </button>
+        </div>
+
+        <!-- 右：实时轨迹（紧凑版，不复用运行页签的大卡片） -->
+        <div class="card p-3 space-y-2" :class="chatPane === 'trace' ? 'block' : 'hidden lg:block'">
+          <div class="flex flex-wrap items-center gap-1.5">
+            <h2 class="text-sm font-medium mr-auto">实时轨迹</h2>
+            <span v-if="chatRunStatus" class="tag" :class="statusCls(chatRunStatus)">{{ statusText(chatRunStatus) }}</span>
+            <span v-if="chatPolling" class="tag tag-amber">兜底查询中…</span>
+          </div>
+          <p v-if="chatRunId" class="text-[10px] text-slate-500 font-mono break-all">{{ chatRunId }}</p>
+
+          <div class="grid grid-cols-3 gap-2 text-center">
+            <div class="rounded-xl bg-black/20 p-2">
+              <p class="text-[10px] text-slate-500">轮次</p>
+              <p class="text-sm">{{ chatMetrics.rounds }}</p>
+            </div>
+            <div class="rounded-xl bg-black/20 p-2">
+              <p class="text-[10px] text-slate-500">token</p>
+              <p class="text-sm">{{ fmtNum(chatMetrics.tokens) }}</p>
+            </div>
+            <div class="rounded-xl bg-black/20 p-2">
+              <p class="text-[10px] text-slate-500">上下文字符</p>
+              <p class="text-sm">{{ fmtNum(chatMetrics.ctx) }}</p>
+            </div>
+          </div>
+
+          <p v-if="chatErr" class="text-xs text-rose-300 break-words">{{ chatErr }}</p>
+
+          <p v-if="!chatRecords.length" class="text-xs text-slate-600 text-center py-10">
+            {{ chatSending ? '等待第一步…' : '发送消息后，这里会实时显示每一步。' }}
+          </p>
+
+          <div v-else class="max-h-[52vh] overflow-y-auto space-y-1.5 pr-1">
+            <div v-for="rec in chatRecords" :key="chatRowKey(rec)"
+                 class="rounded-xl bg-black/20 px-2 py-1.5">
+              <!-- 工具记录：可展开看参数 / 结果预览 -->
+              <template v-if="rec.type === 'tool.start' || rec.type === 'tool.end'">
+                <button type="button" @click="toggleChatRow(rec)"
+                        class="w-full text-left flex flex-wrap items-center gap-1.5 text-xs">
+                  <span class="text-[10px] text-slate-500 font-mono">#{{ rec.seq }}</span>
+                  <span class="tag tag-amber">{{ rec.type === 'tool.start' ? '工具' : '工具结束' }}</span>
+                  <span class="text-slate-200 break-all">{{ rec.tool || '工具' }}</span>
+                  <span v-if="rec.type === 'tool.end'" class="tag" :class="outcomeCls(rec.outcome)">{{ outcomeText(rec.outcome) }}</span>
+                  <span v-else class="tag tag-slate">开始</span>
+                  <span v-if="rec.type === 'tool.end'" class="text-[10px] text-slate-400">{{ fmtDur(rec.latency_ms) }}</span>
+                  <span class="text-[10px] text-slate-500 ml-auto">{{ chatExpanded[chatRowKey(rec)] ? '收起 ▴' : '展开 ▾' }}</span>
+                </button>
+                <div v-if="chatExpanded[chatRowKey(rec)]" class="pt-2 space-y-2">
+                  <div v-if="chatToolArgs(rec) !== null">
+                    <p class="text-[10px] text-slate-500 mb-1">参数</p>
+                    <pre class="chat-pre">{{ argsText(chatToolArgs(rec)) }}</pre>
+                  </div>
+                  <div v-if="rec.type === 'tool.end'">
+                    <p class="text-[10px] text-slate-500 mb-1">结果预览</p>
+                    <pre class="chat-pre">{{ rec.result_preview || '（无结果预览）' }}</pre>
+                  </div>
+                </div>
+              </template>
+
+              <!-- 上下文压缩：醒目的提示行 -->
+              <div v-else-if="rec.type === 'compact'"
+                   class="rounded-xl border border-teal-500/60 bg-teal-900/30 px-2.5 py-2">
+                <div class="flex flex-wrap items-center gap-1.5 text-xs">
+                  <span class="text-[10px] text-teal-300/70 font-mono">#{{ rec.seq }}</span>
+                  <span class="tag tag-teal">压缩</span>
+                  <span class="text-teal-100 break-all">
+                    {{ chatStageText(rec.stage) }} · {{ fmtNum(rec.tokens_before) }} → {{ fmtNum(rec.tokens_after) }} token
+                  </span>
+                  <span class="text-teal-200/80">剩 {{ fmtNum(rec.messages_after) }} 条消息</span>
+                  <span v-if="chatDropPct(rec) !== null" class="tag tag-violet">降 {{ chatDropPct(rec) }}%</span>
+                </div>
+              </div>
+
+              <!-- 其它记录：一行摘要 -->
+              <div v-else class="flex flex-wrap items-center gap-1.5 text-xs">
+                <span class="text-[10px] text-slate-500 font-mono">#{{ rec.seq }}</span>
+                <span class="tag" :class="chatChip(rec).cls">{{ chatChip(rec).label }}</span>
+                <template v-if="rec.type === 'model.step'">
+                  <span class="text-slate-400">耗时 {{ fmtDur(rec.latency_ms) }}</span>
+                  <span class="text-slate-400">上下文 {{ fmtNum(rec.context_chars) }} 字符</span>
+                  <span class="text-slate-400">token {{ fmtNum(rec.usage?.total_tokens) }}</span>
+                </template>
+                <template v-else-if="rec.type === 'decision'">
+                  <span class="text-slate-300 break-all">{{ rec.kind || '—' }}</span>
+                  <span v-for="(rc, rci) in (rec.reason_codes || [])" :key="rci" class="tag tag-slate">{{ rc }}</span>
+                </template>
+                <template v-else-if="rec.type === 'plan.snapshot'">
+                  <span class="text-slate-400">节点 {{ (rec.nodes || []).length }}</span>
+                </template>
+                <template v-else-if="rec.type === 'run.start'">
+                  <span class="text-slate-300">{{ rec.channel || '—' }}</span>
+                  <span class="text-slate-400">{{ rec.policy || '—' }}</span>
+                  <span v-if="rec.text" class="text-slate-500 break-all">输入：{{ rec.text }}</span>
+                </template>
+                <template v-else-if="rec.type === 'run.error'">
+                  <span class="text-rose-300 break-words">{{ rec.error || '—' }}</span>
+                </template>
+                <template v-else-if="rec.type === 'run.finish'">
+                  <span class="text-slate-300">轮次 {{ rec.rounds ?? '—' }}</span>
+                  <span class="text-slate-400">耗时 {{ fmtDur(rec.duration_ms) }}</span>
+                  <span class="text-slate-400">token {{ fmtNum(rec.total_usage?.total_tokens) }}</span>
+                  <span v-if="rec.error" class="text-rose-300 break-words">{{ rec.error }}</span>
+                </template>
+                <template v-else>
+                  <span class="text-slate-400 break-words">{{ rec.type || '记录' }}</span>
+                </template>
+              </div>
+            </div>
+          </div>
+
+          <button @click="openFullTrace" :disabled="!chatRunId && !chatHasTrace"
+                  class="tap w-full px-3 py-2 rounded-xl bg-slate-700 text-sm disabled:opacity-60">
+            在运行页签查看完整轨迹
+          </button>
+        </div>
+      </div>
+    </section>
   </template>
+
+  <!-- 错误提示条 -->
+  <div v-if="toast"
+       class="fixed left-1/2 -translate-x-1/2 bottom-4 z-[60] w-[92vw] sm:w-auto sm:max-w-md
+              px-4 py-3 rounded-xl bg-rose-800 text-white text-sm shadow-xl break-words">
+    {{ toast }}
+  </div>
 
   <!-- Modal -->
   <div v-if="modal.open" class="fixed inset-0 z-50 modal-bg flex items-end sm:items-center justify-center p-0 sm:p-4"
@@ -207,7 +650,7 @@
 </div>
 
 <script>
-const { createApp, ref, reactive, onMounted, nextTick } = Vue;
+const { createApp, ref, reactive, computed, watch, onMounted, onBeforeUnmount, nextTick } = Vue;
 createApp({
   setup() {
     const me = ref(null), err = ref(''), metrics = ref(null);
@@ -220,6 +663,8 @@ createApp({
       { id: 'sched', label: '待办' },
       { id: 'mem', label: '记忆' },
       { id: 'vault', label: 'Vault' },
+      { id: 'runs', label: '运行' },
+      { id: 'chat', label: '对话' },
     ];
     const boardCols = [
       { key: 'pending', label: '进行中' },
@@ -232,12 +677,44 @@ createApp({
     });
     const form = reactive({ title: '', text: '', due_at: '', category: 'todo', kind: 'note', path: '' });
 
+    // —— 运行页签（Run Inspector）——
+    const runs = ref([]), runsLoading = ref(false), runsErr = ref('');
+    const curTrace = ref(null), traceDetail = ref(null);
+    const traceLoading = ref(false), traceErr = ref('');
+    const live = ref(false);
+    const expanded = reactive({});
+    const toast = ref('');
+    let toastTimer = null, es = null;
+
     async function api(path, opts) {
       const r = await fetch(path, { credentials: 'same-origin', ...opts });
-      if (!r.ok) throw new Error((await r.text()) || r.statusText);
+      if (!r.ok) throw new Error(await errText(r));
       const ct = r.headers.get('content-type') || '';
       if (ct.includes('application/json')) return r.json();
       return r.text();
+    }
+    // 把 FastAPI 的 {"detail": "..."} 还原成人能读的一句话
+    async function errText(r) {
+      const raw = await r.text();
+      try {
+        const j = JSON.parse(raw);
+        if (j && j.detail) return String(j.detail);
+        if (j && j.error) return String(j.error);
+      } catch (_) { /* 非 JSON，原样返回 */ }
+      return raw || r.statusText || ('HTTP ' + r.status);
+    }
+    function showToast(msg) {
+      toast.value = String(msg || '操作失败');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => { toast.value = ''; }, 6000);
+    }
+    // 写操作统一兜底：失败弹提示，不再静默
+    async function guard(label, fn) {
+      try { return await fn(); }
+      catch (e) {
+        showToast(label + '失败：' + String((e && e.message) || e));
+        return null;
+      }
     }
     function byStatus(st) {
       return schedules.value.filter(s => {
@@ -275,30 +752,46 @@ createApp({
           lineStyle: { color: '#3d5468' }, itemStyle: { color: '#14b8a6' },
         }],
       });
-      chart.resize();
+      resizeGraph();
     }
+    // 图谱在 v-show 隐藏的页签里 init 会拿到 0 宽 → 显式 resize
+    function resizeGraph() {
+      if (!chart) return;
+      try { chart.resize(); } catch (_) { /* 图表未就绪，忽略 */ }
+    }
+    function onWindowResize() { resizeGraph(); }
 
     async function setStatus(s, status) {
-      await api('/api/schedules/' + s.id + '/status', {
-        method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ status }),
+      await guard('修改待办状态', async () => {
+        await api('/api/schedules/' + s.id + '/status', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ status }),
+        });
+        await loadSchedules();
       });
-      await loadSchedules();
     }
     async function delSched(s) {
       if (!confirm('删除待办「' + s.title + '」？')) return;
-      await api('/api/schedules/' + s.id, { method: 'DELETE' });
-      await loadSchedules();
+      await guard('删除待办', async () => {
+        await api('/api/schedules/' + s.id, { method: 'DELETE' });
+        await loadSchedules();
+      });
     }
     async function delMem(k) {
       if (!confirm('删除记忆？')) return;
-      await api('/api/knowledge/' + k.id, { method: 'DELETE' });
-      await loadKnowledge(); loadMetrics();
+      await guard('删除记忆', async () => {
+        await api('/api/knowledge/' + k.id, { method: 'DELETE' });
+        await loadKnowledge();
+        await loadMetrics();
+      });
     }
     async function delVault(f) {
       if (!confirm('删除笔记 ' + f.path + '？')) return;
-      await api('/api/vault/file?path=' + encodeURIComponent(f.path), { method: 'DELETE' });
-      await loadVault(); loadMe();
+      await guard('删除笔记', async () => {
+        await api('/api/vault/file?path=' + encodeURIComponent(f.path), { method: 'DELETE' });
+        await loadVault();
+        await loadMe();
+      });
     }
 
     async function previewMem(k) {
@@ -390,6 +883,597 @@ createApp({
       }
     }
 
+    // ============ 运行页签（Run Inspector）============
+    const STATUS_TEXT = {
+      succeeded: '成功', unknown: '未知', failed: '失败',
+      max_rounds: '轮次用尽', incomplete: '未完成', running: '运行中',
+    };
+    const OUTCOME_TEXT = { succeeded: '成功', failed: '失败', unknown: '未知' };
+
+    function statusText(s) { return STATUS_TEXT[s] || s || '未知'; }
+    function statusCls(s) {
+      if (s === 'succeeded') return 'tag-teal';
+      if (s === 'running') return 'tag-sky';
+      if (s === 'failed') return 'tag-rose';
+      if (s === 'max_rounds' || s === 'incomplete') return 'tag-amber';
+      return 'tag-slate';
+    }
+    function outcomeText(o) { return OUTCOME_TEXT[o] || o || '未知'; }
+    function outcomeCls(o) {
+      if (o === 'succeeded') return 'tag-teal';
+      if (o === 'failed') return 'tag-rose';
+      return 'tag-amber';
+    }
+    function fmtTime(iso) {
+      if (!iso) return '—';
+      const d = new Date(iso);
+      if (isNaN(d.getTime())) return String(iso);
+      const p = n => String(n).padStart(2, '0');
+      return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate())
+        + ' ' + p(d.getHours()) + ':' + p(d.getMinutes()) + ':' + p(d.getSeconds());
+    }
+    function fmtNum(n) {
+      if (n === null || n === undefined || n === '') return '—';
+      const v = Number(n);
+      return isFinite(v) ? v.toLocaleString('zh-CN') : String(n);
+    }
+    function fmtDur(ms) {
+      if (ms === null || ms === undefined || ms === '') return '—';
+      const v = Number(ms);
+      if (!isFinite(v)) return '—';
+      return v >= 1000 ? (v / 1000).toFixed(2) + 's' : v + 'ms';
+    }
+    function argsText(a) {
+      try { return JSON.stringify(a === undefined ? {} : a, null, 2); }
+      catch (_) { return String(a); }
+    }
+    function itemKind(type) {
+      if (type === 'model.step') return 'model';
+      if (type === 'decision') return 'decision';
+      if (type === 'plan.snapshot') return 'plan';
+      if (type === 'run.start') return 'start';
+      if (type === 'run.error') return 'error';
+      if (type === 'run.finish') return 'finish';
+      return 'other';
+    }
+
+    async function loadTraces() {
+      runsLoading.value = true; runsErr.value = '';
+      try {
+        const r = await fetch('/api/traces?limit=50', { credentials: 'same-origin' });
+        if (!r.ok) throw new Error(await errText(r));
+        const d = await r.json();
+        runs.value = Array.isArray(d && d.traces) ? d.traces : [];
+      } catch (e) {
+        runsErr.value = String((e && e.message) || e);
+        runs.value = [];
+      } finally {
+        runsLoading.value = false;
+      }
+    }
+    async function loadTrace(id) {
+      if (!id) return;
+      traceLoading.value = true; traceErr.value = '';
+      try {
+        const r = await fetch('/api/traces/' + encodeURIComponent(id), { credentials: 'same-origin' });
+        if (!r.ok) throw new Error(await errText(r));
+        const d = await r.json();
+        traceDetail.value = {
+          summary: (d && d.summary) || {},
+          records: (d && Array.isArray(d.records)) ? d.records.slice() : [],
+        };
+      } catch (e) {
+        traceErr.value = String((e && e.message) || e);
+      } finally {
+        traceLoading.value = false;
+      }
+    }
+    function openTrace(t) {
+      if (!t || !t.trace_id) return;
+      stopStream();
+      curTrace.value = t;
+      traceDetail.value = null;
+      traceErr.value = '';
+      Object.keys(expanded).forEach(k => { delete expanded[k]; });
+      loadTrace(t.trace_id);
+    }
+    function closeTrace() {
+      stopStream();
+      curTrace.value = null;
+      traceDetail.value = null;
+      traceErr.value = '';
+    }
+    function refreshTrace() {
+      if (curTrace.value) loadTrace(curTrace.value.trace_id);
+    }
+    function toggleGroup(key) { expanded[key] = !expanded[key]; }
+
+    const traceSummary = computed(() => {
+      const d = traceDetail.value;
+      const s = d && d.summary;
+      if (s && Object.keys(s).length) return s;
+      return curTrace.value || {};
+    });
+
+    // 按 round 分组；tool.start / tool.end 按 call_id 合并成同一张卡
+    const traceGroups = computed(() => {
+      const d = traceDetail.value;
+      const recs = (d && Array.isArray(d.records)) ? d.records.slice() : [];
+      recs.sort((a, b) => (Number(a && a.seq) || 0) - (Number(b && b.seq) || 0));
+      const groups = [], index = new Map(), toolCards = new Map();
+      for (const rec of recs) {
+        if (!rec || typeof rec !== 'object') continue;
+        const type = rec.type || '';
+        let gkey, glabel;
+        if (type === 'run.finish') { gkey = 'finish'; glabel = '运行结束'; }
+        else if (rec.round === null || rec.round === undefined) { gkey = 'meta'; glabel = '运行信息'; }
+        else { gkey = 'round:' + rec.round; glabel = '第 ' + rec.round + ' 轮'; }
+        let g = index.get(gkey);
+        if (!g) { g = { key: gkey, label: glabel, items: [] }; index.set(gkey, g); groups.push(g); }
+        if (type === 'tool.start' || type === 'tool.end') {
+          const cid = rec.call_id || ('seq' + rec.seq);
+          const tk = gkey + '#' + cid;
+          let card = toolCards.get(tk);
+          if (!card) {
+            card = {
+              kind: 'tool', key: tk, seq: Number(rec.seq) || 0,
+              tool: rec.tool || '工具', call_id: cid, start: null, end: null,
+            };
+            toolCards.set(tk, card);
+            g.items.push(card);
+          }
+          if (type === 'tool.start') card.start = rec; else card.end = rec;
+        } else {
+          g.items.push({
+            kind: itemKind(type),
+            key: gkey + '#' + (rec.seq === null || rec.seq === undefined ? 'x' : rec.seq) + '-' + type,
+            seq: Number(rec.seq) || 0,
+            rec,
+          });
+        }
+      }
+      groups.forEach(g => g.items.sort((a, b) => (a.seq || 0) - (b.seq || 0)));
+      return groups;
+    });
+
+    // —— SSE：新 record 直接 push 进时间线 ——
+    function stopStream() {
+      if (es) {
+        try { es.close(); } catch (_) { /* 已关闭 */ }
+        es = null;
+      }
+      live.value = false;
+    }
+    function applyFinish(rec) {
+      const d = traceDetail.value;
+      if (!d) return;
+      const s = d.summary || (d.summary = {});
+      if (rec.status !== undefined) s.status = rec.status;
+      if (rec.termination !== undefined) s.termination = rec.termination;
+      if (rec.rounds !== undefined) s.rounds = rec.rounds;
+      if (rec.error !== undefined) s.error = rec.error;
+      if (rec.reply_preview !== undefined) s.reply_preview = rec.reply_preview;
+      if (rec.model_calls !== undefined) s.model_calls = rec.model_calls;
+      if (rec.tool_calls !== undefined) s.tool_calls = rec.tool_calls;
+      if (rec.max_context_chars !== undefined) s.max_context_chars = rec.max_context_chars;
+      if (rec.duration_ms !== undefined) s.duration_ms = rec.duration_ms;
+      if (rec.total_usage) s.usage = rec.total_usage;
+    }
+    function startStream() {
+      const t = curTrace.value;
+      if (!t || !t.trace_id) return;
+      if (typeof window.EventSource !== 'function') {
+        showToast('当前浏览器不支持实时推送');
+        live.value = false;
+        return;
+      }
+      stopStream();
+      if (!traceDetail.value) traceDetail.value = { summary: t, records: [] };
+      if (!Array.isArray(traceDetail.value.records)) traceDetail.value.records = [];
+      try {
+        es = new EventSource('/api/traces/' + encodeURIComponent(t.trace_id) + '/stream');
+      } catch (e) {
+        showToast('实时连接失败：' + String((e && e.message) || e));
+        es = null; live.value = false;
+        return;
+      }
+      live.value = true;
+      es.onmessage = (ev) => {
+        let rec = null;
+        try { rec = JSON.parse(ev.data); } catch (_) { return; }
+        if (!rec) return;
+        const d = traceDetail.value;
+        if (!d) traceDetail.value = { summary: {}, records: [] };
+        if (!Array.isArray(traceDetail.value.records)) traceDetail.value.records = [];
+        // 若服务端从头回放，按 seq 去重，避免时间线重复
+        const seen = (rec.seq !== undefined && rec.seq !== null)
+          && traceDetail.value.records.some(r => r && r.seq === rec.seq && r.type === rec.type);
+        if (!seen) traceDetail.value.records.push(rec);
+        if (rec.type === 'run.finish') { applyFinish(rec); stopStream(); }
+      };
+      es.addEventListener('done', () => { stopStream(); });
+      es.onerror = () => { stopStream(); };
+    }
+    function toggleLive() {
+      if (live.value) stopStream();
+      else startStream();
+    }
+
+    // ============ 对话页签（左聊天 / 右实时轨迹）============
+    const CHAT_SESSION_KEY = 'dsh-chat-session';
+    const CHAT_TIMEOUT_MS = 60000;
+
+    function readChatSession() {
+      try {
+        let s = localStorage.getItem(CHAT_SESSION_KEY);
+        if (!s) {
+          s = (window.crypto && typeof window.crypto.randomUUID === 'function')
+            ? window.crypto.randomUUID()
+            : 'sess-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 10);
+          localStorage.setItem(CHAT_SESSION_KEY, s);
+        }
+        return s;
+      } catch (_) {
+        // 隐私模式/禁用存储：退化为内存里的临时会话
+        return 'sess-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 10);
+      }
+    }
+
+    const chatSession = ref(readChatSession());
+    const chatMessages = ref([]);
+    const chatInput = ref('');
+    const chatSending = ref(false), chatPolling = ref(false);
+    const chatErr = ref(''), chatHistErr = ref(''), chatHistLoading = ref(false);
+    const chatRecords = ref([]), chatRunId = ref('');
+    const chatExpanded = reactive({});
+    const chatPane = ref('chat');
+    const chatScrollEl = ref(null);
+    let chatEs = null, chatTimer = null;
+
+    const CHAT_CHIP = {
+      'run.start': { label: '开始', cls: 'tag-teal' },
+      'model.step': { label: '模型', cls: 'tag-sky' },
+      'decision': { label: '决策', cls: 'tag-violet' },
+      'tool.start': { label: '工具', cls: 'tag-amber' },
+      'tool.end': { label: '工具结束', cls: 'tag-amber' },
+      'plan.snapshot': { label: '计划', cls: 'tag-teal' },
+      'compact': { label: '压缩', cls: 'tag-teal' },
+      'run.error': { label: '错误', cls: 'tag-rose' },
+      'run.finish': { label: '结束', cls: 'tag-slate' },
+    };
+    function chatChip(rec) {
+      const t = rec && rec.type;
+      if (t === 'run.finish') return { label: '结束', cls: statusCls(rec.status) };
+      return CHAT_CHIP[t] || { label: t || '记录', cls: 'tag-slate' };
+    }
+    function chatRowKey(rec) {
+      if (!rec) return 'x';
+      const seq = (rec.seq === undefined || rec.seq === null) ? 'x' : rec.seq;
+      return (rec.type || 'rec') + '#' + seq + (rec.call_id ? '@' + rec.call_id : '');
+    }
+    function toggleChatRow(rec) {
+      const k = chatRowKey(rec);
+      chatExpanded[k] = !chatExpanded[k];
+    }
+    // tool.start 的参数：tool.end 行也把配对 start 的 args 展示出来
+    function chatToolArgs(rec) {
+      if (!rec) return null;
+      if (rec.type === 'tool.start') return (rec.args === undefined) ? null : rec.args;
+      if (!rec.call_id) return null;
+      const s = chatRecords.value.find(x => x && x.type === 'tool.start' && x.call_id === rec.call_id);
+      if (!s || s.args === undefined) return null;
+      return s.args;
+    }
+    function chatStageText(stage) {
+      if (stage === 'structured') return '结构化';
+      if (stage === 'legacy') return '旧版';
+      return stage || '未知';
+    }
+    // 压缩降幅百分比：(1 - after/before)*100，before 缺失/非正数时不显示
+    function chatDropPct(rec) {
+      if (!rec) return null;
+      const before = Number(rec.tokens_before);
+      const after = Number(rec.tokens_after);
+      if (!isFinite(before) || !isFinite(after) || before <= 0) return null;
+      const pct = (1 - after / before) * 100;
+      if (!isFinite(pct)) return null;
+      return Math.round(pct);
+    }
+
+    const chatMetrics = computed(() => {
+      let rounds = 0, tokens = 0, ctx = 0, finishTokens = -1;
+      for (const rec of chatRecords.value) {
+        if (!rec) continue;
+        if (rec.type === 'model.step') {
+          const r = Number(rec.round);
+          if (isFinite(r)) rounds = Math.max(rounds, r);
+          const t = Number(rec.usage && rec.usage.total_tokens);
+          if (isFinite(t)) tokens += t;
+          const c = Number(rec.context_chars);
+          if (isFinite(c)) ctx = Math.max(ctx, c);
+        } else if (rec.type === 'run.finish') {
+          const r = Number(rec.rounds);
+          if (isFinite(r)) rounds = Math.max(rounds, r);
+          const t = Number(rec.total_usage && rec.total_usage.total_tokens);
+          if (isFinite(t)) finishTokens = t;
+          const c = Number(rec.max_context_chars);
+          if (isFinite(c)) ctx = Math.max(ctx, c);
+        }
+      }
+      return { rounds, tokens: finishTokens >= 0 ? finishTokens : tokens, ctx };
+    });
+    const chatRunStatus = computed(() => {
+      if (chatSending.value) return 'running';
+      for (let i = chatRecords.value.length - 1; i >= 0; i -= 1) {
+        const rec = chatRecords.value[i];
+        if (rec && rec.type === 'run.finish') return rec.status || 'unknown';
+      }
+      return '';
+    });
+    const chatHasTrace = computed(() => chatRecords.value.some(r => r && r.trace_id));
+
+    function scrollChatEnd() {
+      nextTick(() => {
+        const el = chatScrollEl.value;
+        if (el) el.scrollTop = el.scrollHeight;
+      });
+    }
+
+    // SSE 的所有退出路径都走这里：成功 / 错误 / 超时 / 切页签 / 卸载 / 清空会话
+    function closeChatStream() {
+      if (chatTimer) { clearTimeout(chatTimer); chatTimer = null; }
+      if (chatEs) {
+        try { chatEs.close(); } catch (_) { /* 已关闭 */ }
+        chatEs = null;
+      }
+    }
+    function chatFail(msg) {
+      closeChatStream();
+      chatPolling.value = false;
+      chatSending.value = false;
+      chatErr.value = String(msg || '出错了');
+      showToast(String(msg || '出错了'));
+    }
+    // 终止：用 run.finish 的完整 reply 收尾（status 非 succeeded 时气泡标红）
+    function finishChat(rec) {
+      if (!chatSending.value) return;
+      closeChatStream();
+      chatPolling.value = false;
+      const rawStatus = (rec && rec.status) ? String(rec.status) : '';
+      const ok = !rawStatus || rawStatus === 'succeeded';
+      const errorText = (rec && rec.error) ? String(rec.error) : '';
+      let content = (rec && rec.reply !== undefined && rec.reply !== null) ? String(rec.reply) : '';
+      if (!content && rec && rec.reply_preview) content = String(rec.reply_preview);
+      if (!ok) {
+        const tail = errorText || ('状态：' + statusText(rawStatus));
+        content = content ? (content + '\n\n【未完成】' + tail) : ('【未完成】' + tail);
+      }
+      if (!content) content = '（本轮没有文本回复）';
+      chatMessages.value.push({
+        role: 'assistant', content, error: !ok, status: rawStatus,
+      });
+      chatErr.value = ok ? '' : ('本轮未完成' + (errorText ? '：' + errorText : (rawStatus ? '（' + statusText(rawStatus) + '）' : '')));
+      chatSending.value = false;
+      scrollChatEnd();
+    }
+    // 兜底：GET /api/chat/{run_id} 轮询一次
+    async function pollChat(runId, timedOut) {
+      if (!runId) {
+        chatFail((timedOut ? '超时：' : '') + '没有 run_id，无法查询结果。');
+        return;
+      }
+      closeChatStream();
+      chatPolling.value = true;
+      try {
+        const r = await fetch('/api/chat/' + encodeURIComponent(runId), { credentials: 'same-origin' });
+        if (!r.ok) throw new Error(await errText(r));
+        const d = await r.json();
+        const st = (d && d.status) ? String(d.status) : '';
+        if (st && st !== 'running') {
+          finishChat({ type: 'run.finish', status: st, reply: d.reply, error: d.error, policy: d.policy });
+          return;
+        }
+        chatPolling.value = false;
+        chatFail(timedOut
+          ? '超时：60 秒没等到 run.finish，兜底查询显示任务还在运行。'
+          : '实时连接已断开，兜底查询显示任务还在运行。');
+      } catch (e) {
+        chatPolling.value = false;
+        chatFail((timedOut ? '超时：' : '') + '查询结果失败：' + String((e && e.message) || e));
+      }
+    }
+    function openChatStream(runId) {
+      closeChatStream();
+      if (!runId) { chatFail('没有拿到 run_id，无法接收实时轨迹。'); return; }
+      if (typeof window.EventSource !== 'function') {
+        pollChat(runId, true);
+        return;
+      }
+      try {
+        chatEs = new EventSource('/api/traces/' + encodeURIComponent(runId) + '/stream');
+      } catch (e) {
+        chatEs = null;
+        pollChat(runId, false);
+        return;
+      }
+      chatTimer = setTimeout(() => {
+        chatTimer = null;
+        if (!chatSending.value) return;
+        closeChatStream();
+        pollChat(runId, true);
+      }, CHAT_TIMEOUT_MS);
+      chatEs.onmessage = (ev) => {
+        let rec = null;
+        try { rec = JSON.parse(ev.data); } catch (_) { return; }
+        if (!rec || typeof rec !== 'object') return;
+        // 服务端可能从头回放：按 seq + type 去重
+        const seen = (rec.seq !== undefined && rec.seq !== null)
+          && chatRecords.value.some(r => r && r.seq === rec.seq && r.type === rec.type);
+        if (!seen) chatRecords.value.push(rec);
+        if (rec.type === 'run.finish') { finishChat(rec); return; }
+        if (rec.type === 'run.error') chatErr.value = '运行错误：' + (rec.error || '未知');
+      };
+      chatEs.addEventListener('done', () => {
+        // 流正常结束但还没收到 run.finish：轮询一次确认
+        closeChatStream();
+        if (chatSending.value) pollChat(runId, false);
+      });
+      chatEs.onerror = () => {
+        closeChatStream();
+        if (chatSending.value) pollChat(runId, false);
+      };
+    }
+
+    async function loadChatHistory() {
+      if (!chatSession.value) chatSession.value = readChatSession();
+      if (chatSending.value) return;
+      chatHistLoading.value = true; chatHistErr.value = '';
+      try {
+        const r = await fetch('/api/chat/history?session_id=' + encodeURIComponent(chatSession.value), { credentials: 'same-origin' });
+        if (!r.ok) throw new Error(await errText(r));
+        const d = await r.json();
+        const list = Array.isArray(d && d.messages) ? d.messages : [];
+        chatMessages.value = list
+          .filter(m => m && typeof m === 'object')
+          .map(m => ({
+            role: m.role === 'user' ? 'user' : 'assistant',
+            content: String(m.content === null || m.content === undefined ? '' : m.content),
+            error: false,
+            status: '',
+          }));
+        scrollChatEnd();
+      } catch (e) {
+        chatHistErr.value = String((e && e.message) || e);
+      } finally {
+        chatHistLoading.value = false;
+      }
+    }
+
+    async function sendChat() {
+      const text = String(chatInput.value || '').trim();
+      if (!text || chatSending.value) return;
+      chatErr.value = '';
+      chatHistErr.value = '';
+      chatSending.value = true;
+      chatPolling.value = false;
+      chatRecords.value = [];
+      chatRunId.value = '';
+      Object.keys(chatExpanded).forEach(k => { delete chatExpanded[k]; });
+      const optimistic = { role: 'user', content: text, error: false, status: '' };
+      chatMessages.value.push(optimistic);
+      chatInput.value = '';
+      scrollChatEnd();
+      try {
+        const r = await fetch('/api/chat', {
+          method: 'POST',
+          credentials: 'same-origin',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ session_id: chatSession.value, text }),
+        });
+        if (!r.ok) throw new Error(await errText(r));
+        const d = await r.json();
+        const runId = (d && d.run_id) ? String(d.run_id) : '';
+        if (!runId) throw new Error('服务端没有返回 run_id');
+        chatRunId.value = runId;
+        openChatStream(runId);
+      } catch (e) {
+        // 400/409：把 detail 显示出来，并恢复发送按钮（气泡回滚、文字放回输入框）
+        const msg = String((e && e.message) || e);
+        const i = chatMessages.value.indexOf(optimistic);
+        if (i >= 0) chatMessages.value.splice(i, 1);
+        chatInput.value = text;
+        chatSending.value = false;
+        chatErr.value = msg;
+        showToast('发送失败：' + msg);
+        scrollChatEnd();
+      }
+    }
+
+    async function resetChat() {
+      if (!confirm('清空当前会话的消息？')) return;
+      closeChatStream();
+      chatSending.value = false;
+      chatPolling.value = false;
+      chatRecords.value = [];
+      chatRunId.value = '';
+      chatErr.value = '';
+      chatHistErr.value = '';
+      chatInput.value = '';
+      chatMessages.value = [];
+      Object.keys(chatExpanded).forEach(k => { delete chatExpanded[k]; });
+      try {
+        const r = await fetch('/api/chat/reset', {
+          method: 'POST',
+          credentials: 'same-origin',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ session_id: chatSession.value }),
+        });
+        if (!r.ok) throw new Error(await errText(r));
+        showToast('会话已清空');
+      } catch (e) {
+        showToast('清空会话失败：' + String((e && e.message) || e));
+      }
+    }
+
+    function toggleChatPane() {
+      chatPane.value = chatPane.value === 'chat' ? 'trace' : 'chat';
+    }
+    function onChatKeydown(e) {
+      if (!e || e.key !== 'Enter') return;
+      if (e.shiftKey || e.isComposing || e.keyCode === 229) return;
+      e.preventDefault();
+      sendChat();
+    }
+    // 跳到运行页签看完整轨迹：优先按 run_id 匹配，找不到就用记录里的 trace_id
+    async function openFullTrace() {
+      const runId = chatRunId.value;
+      const recTrace = (chatRecords.value.find(r => r && r.trace_id) || {}).trace_id || '';
+      if (!runId && !recTrace) { showToast('还没有可查看的轨迹'); return; }
+      tab.value = 'runs';
+      closeChatStream();
+      runsLoading.value = true;
+      try {
+        const r = await fetch('/api/traces?limit=50', { credentials: 'same-origin' });
+        if (r.ok) {
+          const d = await r.json();
+          runs.value = Array.isArray(d && d.traces) ? d.traces : [];
+        }
+      } catch (_) { /* 列表拿不到时仍尝试用记录里的 trace_id */ }
+      finally { runsLoading.value = false; }
+      const hit = (runs.value || []).find(t => t
+        && ((runId && t.run_id === runId) || (recTrace && t.trace_id === recTrace)));
+      if (hit) openTrace(hit);
+      else if (recTrace) openTrace({ trace_id: recTrace });
+      else showToast('运行列表里没找到这条轨迹（run ' + runId + '）');
+    }
+
+    watch(tab, (v) => {
+      if (v === 'runs') {
+        loadTraces();
+        if (curTrace.value) refreshTrace();
+      } else {
+        stopStream();
+      }
+      if (v === 'chat') {
+        chatHistErr.value = '';
+        if (!chatSending.value) loadChatHistory();
+        nextTick(() => {
+          const el = chatScrollEl.value;
+          if (el) el.scrollTop = el.scrollHeight;
+        });
+      } else {
+        // 切换页签：必须关闭对话 SSE；本轮仍在跑则解除发送态
+        closeChatStream();
+        if (chatSending.value) {
+          chatSending.value = false;
+          chatPolling.value = false;
+          chatErr.value = '已离开对话页签，本轮实时轨迹已断开。';
+        }
+      }
+      // 图谱页签从 display:none 变为可见后补一次 resize
+      if (v === 'vault') nextTick(() => resizeGraph());
+    });
+
     async function reloadAll() {
       err.value = '';
       try {
@@ -399,12 +1483,33 @@ createApp({
         err.value = String(e.message || e); me.value = null;
       }
     }
-    onMounted(reloadAll);
+    onMounted(() => {
+      window.addEventListener('resize', onWindowResize);
+      reloadAll();
+    });
+    onBeforeUnmount(() => {
+      window.removeEventListener('resize', onWindowResize);
+      stopStream();
+      closeChatStream();
+    });
     return {
       me, err, metrics, schedules, knowledge, vault, memQ, vaultQ, tab, tabs, boardCols,
       graphEl, modal, form, byStatus, reloadAll, loadKnowledge, loadVault,
       setStatus, delSched, delMem, delVault, previewMem, previewSched, previewVault,
       openCreate, editMem, editSched, editVault, saveModal, closeModal,
+      // 运行页签（Run Inspector）
+      runs, runsLoading, runsErr, curTrace, traceDetail, traceLoading, traceErr,
+      live, expanded, toast, traceSummary, traceGroups,
+      loadTraces, loadTrace, openTrace, closeTrace, refreshTrace, toggleLive, toggleGroup,
+      statusText, statusCls, outcomeText, outcomeCls, fmtTime, fmtNum, fmtDur, argsText,
+      // 对话页签（聊天 + 实时轨迹）
+      chatSession, chatMessages, chatInput, chatSending, chatPolling, chatErr,
+      chatHistErr, chatHistLoading, chatRecords, chatRunId, chatExpanded, chatPane,
+      chatScrollEl, chatMetrics, chatRunStatus, chatHasTrace, readChatSession,
+      chatChip, chatRowKey, toggleChatRow, chatToolArgs, loadChatHistory, sendChat,
+      resetChat, toggleChatPane, onChatKeydown, openFullTrace, closeChatStream,
+      openChatStream, finishChat, pollChat, chatFail, scrollChatEnd,
+      chatStageText, chatDropPct,
     };
   },
 }).mount('#app');

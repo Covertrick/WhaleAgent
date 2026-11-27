@@ -12,18 +12,30 @@ _STATIC = Path(__file__).resolve().parent / "static"
 def start_admin_thread(port: int) -> None:
     import uvicorn
     from fastapi import Cookie, Depends, FastAPI, HTTPException, Query, Response
-    from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, RedirectResponse
+    from fastapi.responses import (
+        FileResponse,
+        HTMLResponse,
+        JSONResponse,
+        RedirectResponse,
+        StreamingResponse,
+    )
     from fastapi.staticfiles import StaticFiles
 
     from agent.admin.auth import (
         build_magic_link,
         cookie_secure_for_base,
+        is_operator,
         issue_magic_token,
+        operator_hint,
         public_base_url,
+        validate_secret,
         verify_magic_token,
     )
     from agent.admin.metrics import snapshot_metrics
     from agent.config import ADMIN_MAGIC_TTL
+
+    # 没有签名密钥就不启动：旧实现会回退到硬编码串，等于人人可登录。
+    validate_secret()
 
     app = FastAPI(title="Tiny QQ Agent Admin", version="0.4.0")
     if _STATIC.is_dir():
@@ -31,8 +43,8 @@ def start_admin_thread(port: int) -> None:
 
     SESSION_COOKIE = "qq_admin_sess"
 
-    def _set_session(resp: Response, qq: str) -> None:
-        token = issue_magic_token(user_qq=qq)
+    def _set_session(resp: Response, qq: str, role: str = "user") -> None:
+        token = issue_magic_token(user_qq=qq, role=role)
         secure = cookie_secure_for_base()
         resp.set_cookie(
             SESSION_COOKIE,
@@ -55,16 +67,22 @@ def start_admin_thread(port: int) -> None:
         except Exception as e:
             raise HTTPException(401, f"登录失效：{e}") from e
 
+    def require_operator(user: dict = Depends(require_owner)) -> dict:
+        """运维面：运行轨迹、指标、插件。普通用户看不到。"""
+        if not is_operator(user):
+            raise HTTPException(403, operator_hint())
+        return user
+
     @app.get("/health")
     def health():
         return {"ok": True}
 
     @app.get("/metrics")
-    def metrics(_: dict = Depends(require_owner)):
+    def metrics(_: dict = Depends(require_operator)):
         return snapshot_metrics()
 
     @app.get("/plugins")
-    def plugins(_: dict = Depends(require_owner)):
+    def plugins(_: dict = Depends(require_operator)):
         try:
             from plugins.loader import get_registry
 
@@ -80,19 +98,19 @@ def start_admin_thread(port: int) -> None:
             return {"error": str(e)}
 
     @app.post("/plugins/{name}/reload")
-    def reload(name: str, _: dict = Depends(require_owner)):
+    def reload(name: str, _: dict = Depends(require_operator)):
         from plugins.loader import reload_plugin
 
         return {"name": name, "ok": reload_plugin(name)}
 
     @app.get("/harness/runs")
-    def harness_runs(_: dict = Depends(require_owner)):
+    def harness_runs(_: dict = Depends(require_operator)):
         from agent.harness.trace import list_traces
 
         return {"runs": list_traces()}
 
     @app.get("/harness/runs/{run_id}")
-    def harness_trace(run_id: str, _: dict = Depends(require_owner)):
+    def harness_trace(run_id: str, _: dict = Depends(require_operator)):
         from agent.harness.trace import trace_for
 
         data = trace_for(run_id)
@@ -100,8 +118,98 @@ def start_admin_thread(port: int) -> None:
             raise HTTPException(404, "run 不存在")
         return data
 
+    # —— 网页聊天（与 QQ 共用 Runtime/Engine/账本）——
+    @app.post("/api/chat")
+    def chat_send(payload: dict, _: dict = Depends(require_operator)):
+        import uuid
+
+        from agent.channel.web import TurnBusyError, start_turn
+
+        body = payload or {}
+        text = str(body.get("text") or "").strip()
+        session_id = str(body.get("session_id") or "").strip() or uuid.uuid4().hex[:12]
+        if not text:
+            raise HTTPException(400, "消息为空")
+        try:
+            run_id = start_turn(session_id, text)
+        except TurnBusyError as e:
+            raise HTTPException(409, str(e)) from e
+        except Exception as e:
+            raise HTTPException(500, f"启动失败：{e}") from e
+        return {"session_id": session_id, "run_id": run_id}
+
+    @app.get("/api/chat/history")
+    def chat_history(session_id: str = Query(...), _: dict = Depends(require_operator)):
+        from agent.channel.web import history
+
+        return {"messages": history(session_id)}
+
+    @app.post("/api/chat/reset")
+    def chat_reset(payload: dict, _: dict = Depends(require_operator)):
+        from agent.channel.web import reset
+
+        body = payload or {}
+        reset(str(body.get("session_id") or ""))
+        return {"ok": True}
+
+    @app.get("/api/chat/{run_id}")
+    def chat_status(run_id: str, _: dict = Depends(require_operator)):
+        """轮询兜底：SSE 不可用时靠它取最终回复。"""
+        from agent.harness.store import HarnessStore
+
+        run = HarnessStore().load(run_id)
+        if run is None:
+            raise HTTPException(404, "run 不存在")
+        return {
+            "run_id": run.run_id,
+            "status": run.status,
+            "reply": run.reply,
+            "error": run.error,
+            "policy": f"{run.policy_name}@{run.policy_version}",
+        }
+
+    # —— 运行轨迹（Run Inspector）——
+    @app.get("/api/traces")
+    def trace_list(
+        limit: int = Query(50, ge=1, le=500),
+        _: dict = Depends(require_operator),
+    ):
+        from agent.observability.trace_store import list_traces
+
+        return {"traces": list_traces(limit=limit)}
+
+    @app.get("/api/traces/{trace_id}")
+    def trace_detail(trace_id: str, _: dict = Depends(require_operator)):
+        from agent.observability.trace_store import read_trace
+
+        data = read_trace(trace_id)
+        if data is None:
+            raise HTTPException(404, "trace 不存在")
+        return data
+
+    @app.get("/api/traces/{trace_id}/stream")
+    def trace_stream(trace_id: str, _: dict = Depends(require_operator)):
+        from agent.observability.trace_store import stream_trace
+
+        def _events():
+            import json as _json
+
+            try:
+                for record in stream_trace(trace_id):
+                    yield f"data: {_json.dumps(record, ensure_ascii=False)}\n\n"
+            except Exception as e:
+                payload = _json.dumps({"type": "stream.error", "error": str(e)})
+                yield f"data: {payload}\n\n"
+            yield "event: done\ndata: {}\n\n"
+
+        return StreamingResponse(
+            _events(),
+            media_type="text/event-stream",
+            headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"},
+        )
+
     @app.get("/sessions")
-    def sessions(_: dict = Depends(require_owner)):
+    def sessions(_: dict = Depends(require_operator)):
         try:
             from agent.channel.session import SESSIONS
 
@@ -126,7 +234,12 @@ def start_admin_thread(port: int) -> None:
             try:
                 data = verify_magic_token(token)
                 resp = RedirectResponse("/dash", status_code=302)
-                _set_session(resp, str(data.get("qq") or ""))
+                # 必须带上 role：否则 admin 链接落地后被重签成普通用户
+                _set_session(
+                    resp,
+                    str(data.get("qq") or ""),
+                    str(data.get("role") or "user"),
+                )
                 return resp
             except Exception as e:
                 return HTMLResponse(
@@ -157,9 +270,12 @@ def start_admin_thread(port: int) -> None:
     app.include_router(build_crud_router(require_owner))
 
     @app.get("/api/magic/issue")
-    def issue_link(user: dict = Depends(require_owner)):
+    def issue_link(user: dict = Depends(require_operator)):
         try:
-            url = build_magic_link(user_qq=str(user.get("qq") or ""), port=port)
+            role = "admin" if is_operator(user) else "user"
+            url = build_magic_link(
+                user_qq=str(user.get("qq") or ""), port=port, role=role
+            )
             return {"url": url, "ttl": ADMIN_MAGIC_TTL}
         except Exception as e:
             raise HTTPException(400, str(e)) from e
@@ -167,7 +283,7 @@ def start_admin_thread(port: int) -> None:
     from agent.admin.auth import public_host
     from agent.config import ADMIN_BIND, ADMIN_TUNNEL
 
-    bind = ADMIN_BIND or "0.0.0.0"
+    bind = ADMIN_BIND or "127.0.0.1"
 
     def _run() -> None:
         uvicorn.run(app, host=bind, port=port, log_level="warning")
@@ -187,4 +303,8 @@ def start_admin_thread(port: int) -> None:
         f"本机 http://127.0.0.1:{port}/dash "
         f"局域网 http://{lan}:{port}/dash "
         f"| 公网地址就绪后「打开控制台」会自动用 https"
+    )
+    print(
+        "[admin] 运维面（运行轨迹/指标/插件）需要 QQ_OWNER_QQ 或 admin 令牌；"
+        "本机可用：python -m agent.admin"
     )
