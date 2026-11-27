@@ -54,8 +54,61 @@ def open_turn(spec: TurnSpec) -> RunRecord:
     )
 
 
+def _orchestrator_enabled() -> bool:
+    """QQ_ORCHESTRATOR=1 时走统一 Agent Loop；默认关，保证可回退。"""
+    import os
+
+    raw = (os.getenv("QQ_ORCHESTRATOR") or "0").strip().lower()
+    return raw in ("1", "on", "true", "yes")
+
+
+def _execute_orchestrated(run, spec: TurnSpec) -> str:
+    """在已有的 Harness Run 里跑 Orchestrator：账本、幂等、恢复语义都不变。"""
+    from agent.orchestrator import Orchestrator, get_store
+
+    runtime = get_runtime()
+    orchestrator = Orchestrator(store=get_store())
+    base_system = spec.system or ""
+
+    def system_builder(block: str) -> str:
+        return f"{base_system}\n\n{block}" if block else base_system
+
+    try:
+        # 策略冻结与账本写入都走 runtime；Orchestrator 只负责编排
+        runtime.bind_policy(run, "react", "1")
+        with runtime.activate(run):
+            outcome = orchestrator.run_turn(
+                task_id=f"task:{run.session_key}",
+                text=spec.text,
+                history=list(spec.history),
+                tools=spec.tools,
+                handlers=spec.handlers,
+                system_builder=system_builder,
+                max_rounds=spec.max_rounds,
+                channel=spec.channel,
+                executor=HarnessExecutorAdapter(spec.handlers),
+            )
+    except Exception as e:
+        runtime.finish(run, status=RunStatus.FAILED, error=str(e))
+        raise
+    text = (outcome.reply or "").strip() or "（空回复）"
+    status = RunStatus.SUCCEEDED if outcome.success else RunStatus.FAILED
+    runtime.finish(run, status=status, reply=text, error="" if outcome.success else "orchestrator_unsuccessful")
+    return text
+
+
 def execute_turn(run: RunRecord, spec: TurnSpec) -> str:
-    """在已经打开的 Run 上跑完一轮，返回最终回复。"""
+    """在已经打开的 Run 上跑完一轮，返回最终回复。
+
+    ``project_sync``（EGAA 计划流程）暂时仍走旧路径：Orchestrator 目前只实现
+    单步 ReAct 编排，直接接管会丢掉 EGAA 的证据槽语义。等移植后再一起切。
+    """
+    if _orchestrator_enabled() and not spec.project_sync:
+        return _execute_orchestrated(run, spec)
+    return _execute_legacy(run, spec)
+
+
+def _execute_legacy(run: RunRecord, spec: TurnSpec) -> str:
     runtime = get_runtime()
     executor = HarnessExecutorAdapter(spec.handlers)
     messages: list[dict] = [

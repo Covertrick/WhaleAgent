@@ -9,7 +9,7 @@
         "waste_rate": 0.3542,
         "context_tokens": 23,
         "retrieved": 1.44,
-        "latency_ms": 1.8,
+        "latency_ms": 1.9,
         "queries": 16
       },
       "hybrid": {
@@ -20,7 +20,7 @@
         "waste_rate": 0.8875,
         "context_tokens": 81,
         "retrieved": 5.0,
-        "latency_ms": 2.07,
+        "latency_ms": 2.06,
         "queries": 16
       },
       "hybrid_rerank": {
@@ -31,7 +31,7 @@
         "waste_rate": 0.875,
         "context_tokens": 81,
         "retrieved": 5.0,
-        "latency_ms": 2.3,
+        "latency_ms": 2.37,
         "queries": 16
       }
     },
@@ -45,7 +45,7 @@
           "waste_rate": 0.7084,
           "context_tokens": 46,
           "retrieved": 2.88,
-          "latency_ms": 1.43,
+          "latency_ms": 1.53,
           "queries": 8
         },
         "paraphrase": {
@@ -56,7 +56,7 @@
           "waste_rate": 0.0,
           "context_tokens": 0,
           "retrieved": 0.0,
-          "latency_ms": 2.18,
+          "latency_ms": 2.28,
           "queries": 8
         }
       },
@@ -69,7 +69,7 @@
           "waste_rate": 0.8,
           "context_tokens": 82,
           "retrieved": 5.0,
-          "latency_ms": 2.02,
+          "latency_ms": 2.22,
           "queries": 8
         },
         "paraphrase": {
@@ -80,7 +80,7 @@
           "waste_rate": 0.975,
           "context_tokens": 80,
           "retrieved": 5.0,
-          "latency_ms": 2.11,
+          "latency_ms": 1.89,
           "queries": 8
         }
       },
@@ -93,7 +93,7 @@
           "waste_rate": 0.8,
           "context_tokens": 82,
           "retrieved": 5.0,
-          "latency_ms": 2.37,
+          "latency_ms": 2.27,
           "queries": 8
         },
         "paraphrase": {
@@ -104,7 +104,7 @@
           "waste_rate": 0.95,
           "context_tokens": 80,
           "retrieved": 5.0,
-          "latency_ms": 2.24,
+          "latency_ms": 2.48,
           "queries": 8
         }
       }
@@ -130,7 +130,7 @@
       "ndcg@10": 0.5,
       "waste_rate": 0.6667,
       "context_tokens": 51,
-      "latency_ms": 3.798
+      "latency_ms": 4.08
     },
     {
       "mode": "vector",
@@ -146,7 +146,7 @@
       "ndcg@10": 0.0,
       "waste_rate": 0.0,
       "context_tokens": 0,
-      "latency_ms": 2.371
+      "latency_ms": 2.318
     },
     {
       "mode": "vector",
@@ -162,7 +162,7 @@
       "ndcg@10": 0.5,
       "waste_rate": 0.6667,
       "context_tokens": 49,
-      "latency_ms": 1.092
+      "latency_ms": 1.061
     },
     {
       "mode": "vector",
@@ -178,7 +178,7 @@
       "ndcg@10": 0.0,
       "waste_rate": 0.0,
       "context_tokens": 0,
-      "latency_ms": 2.031
+      "latency_ms": 2.057
     },
     {
       "mode": "vector",
@@ -194,7 +194,7 @@
       "ndcg@10": 0.5,
       "waste_rate": 0.6667,
       "context_tokens": 47,
-      "latency_ms": 1.057
+      "latency_ms": 1.138
     },
     {
       "mode": "vector",
@@ -210,7 +210,7 @@
       "ndcg@10": 0.0,
       "waste_rate": 0.0,
       "context_tokens": 0,
-      "latency_ms": 2.429
+      "latency_ms": 2.052
     },
     {
       "mode": "vector",
@@ -226,7 +226,7 @@
       "ndcg@10": 0.5,
       "waste_rate": 0.6667,
       "context_tokens": 49,
-      "latency_ms": 1.086
+      "latency_ms": 1.178
     },
     {
       "mode": "vector",
@@ -242,7 +242,7 @@
       "ndcg@10": 0.0,
       "waste_rate": 0.0,
       "context_tokens": 0,
-      "latency_ms": 2.041
+      "latency_ms": 2.091
     },
     {
       "mode": "vector",
@@ -258,7 +258,7 @@
       "ndcg@10": 0.6309,
       "waste_rate": 0.6667,
       "context_tokens": 46,
-      "latency_ms": 1.057
+      "latency_ms": 1.065
     },
     {
       "mode": "vector",
@@ -274,7 +274,7 @@
       "ndcg@10": 0.0,
       "waste_rate": 0.0,
       "context_tokens": 0,
-      "latency_ms": 2.05
+      "latency_ms": 2.89
     },
     {
       "mode": "vector",
@@ -290,7 +290,7 @@
       "ndcg@10": 0.5,
       "waste_rate": 0.6667,
       "context_tokens": 50,
-      "latency_ms": 1.199
+      "latency_ms": 1.277
     },
     {
       "mode": "vector",
@@ -306,7 +306,7 @@
       "ndcg@10": 0.0,
       "waste_rate": 0.0,
       "context_tokens": 0,
-      "latency_ms": 2.454
+      "latency_ms": 2.516
     },
     {
       "mode": "vector",
@@ -322,7 +322,7 @@
       "ndcg@10": 0.0,
       "waste_rate": 1.0,
       "context_tokens": 30,
-      "latency_ms": 1.089
+      "latency_ms": 1.325
     },
     {
       "mode": "vector",
@@ -338,7 +338,7 @@
       "ndcg@10": 0.0,
       "waste_rate": 0.0,
       "context_tokens": 0,
-      "latency_ms": 2.059
+      "latency_ms": 2.106
     },
     {
       "mode": "vector",
@@ -354,7 +354,7 @@
       "ndcg@10": 0.5,
       "waste_rate": 0.6667,
       "context_tokens": 48,
-      "latency_ms": 1.038
+      "latency_ms": 1.078
     },
     {
       "mode": "vector",
@@ -370,7 +370,7 @@
       "ndcg@10": 0.0,
       "waste_rate": 0.0,
       "context_tokens": 0,
-      "latency_ms": 2.017
+      "latency_ms": 2.227
     },
     {
       "mode": "hybrid",
@@ -386,7 +386,7 @@
       "ndcg@10": 0.5,
       "waste_rate": 0.8,
       "context_tokens": 89,
-      "latency_ms": 2.792
+      "latency_ms": 2.64
     },
     {
       "mode": "hybrid",
@@ -402,7 +402,7 @@
       "ndcg@10": 0.0,
       "waste_rate": 1.0,
       "context_tokens": 74,
-      "latency_ms": 2.642
+      "latency_ms": 2.214
     },
     {
       "mode": "hybrid",
@@ -418,7 +418,7 @@
       "ndcg@10": 0.5,
       "waste_rate": 0.8,
       "context_tokens": 73,
-      "latency_ms": 2.009
+      "latency_ms": 1.911
     },
     {
       "mode": "hybrid",
@@ -434,7 +434,7 @@
       "ndcg@10": 0.0,
       "waste_rate": 1.0,
       "context_tokens": 87,
-      "latency_ms": 1.794
+      "latency_ms": 1.834
     },
     {
       "mode": "hybrid",
@@ -450,7 +450,7 @@
       "ndcg@10": 0.5,
       "waste_rate": 0.8,
       "context_tokens": 83,
-      "latency_ms": 1.925
+      "latency_ms": 2.397
     },
     {
       "mode": "hybrid",
@@ -466,7 +466,7 @@
       "ndcg@10": 0.0,
       "waste_rate": 1.0,
       "context_tokens": 89,
-      "latency_ms": 1.762
+      "latency_ms": 1.947
     },
     {
       "mode": "hybrid",
@@ -482,7 +482,7 @@
       "ndcg@10": 0.5,
       "waste_rate": 0.8,
       "context_tokens": 85,
-      "latency_ms": 1.835
+      "latency_ms": 1.896
     },
     {
       "mode": "hybrid",
@@ -498,7 +498,7 @@
       "ndcg@10": 0.0,
       "waste_rate": 1.0,
       "context_tokens": 73,
-      "latency_ms": 1.781
+      "latency_ms": 1.789
     },
     {
       "mode": "hybrid",
@@ -514,7 +514,7 @@
       "ndcg@10": 0.6309,
       "waste_rate": 0.8,
       "context_tokens": 82,
-      "latency_ms": 1.901
+      "latency_ms": 3.202
     },
     {
       "mode": "hybrid",
@@ -530,7 +530,7 @@
       "ndcg@10": 0.0,
       "waste_rate": 1.0,
       "context_tokens": 85,
-      "latency_ms": 3.567
+      "latency_ms": 1.907
     },
     {
       "mode": "hybrid",
@@ -546,7 +546,7 @@
       "ndcg@10": 0.5,
       "waste_rate": 0.8,
       "context_tokens": 80,
-      "latency_ms": 2.036
+      "latency_ms": 1.809
     },
     {
       "mode": "hybrid",
@@ -562,7 +562,7 @@
       "ndcg@10": 0.0,
       "waste_rate": 1.0,
       "context_tokens": 66,
-      "latency_ms": 1.831
+      "latency_ms": 1.783
     },
     {
       "mode": "hybrid",
@@ -578,7 +578,7 @@
       "ndcg@10": 0.5,
       "waste_rate": 0.8,
       "context_tokens": 86,
-      "latency_ms": 1.837
+      "latency_ms": 2.079
     },
     {
       "mode": "hybrid",
@@ -594,7 +594,7 @@
       "ndcg@10": 0.3869,
       "waste_rate": 0.8,
       "context_tokens": 87,
-      "latency_ms": 1.802
+      "latency_ms": 1.891
     },
     {
       "mode": "hybrid",
@@ -610,7 +610,7 @@
       "ndcg@10": 0.5,
       "waste_rate": 0.8,
       "context_tokens": 82,
-      "latency_ms": 1.824
+      "latency_ms": 1.855
     },
     {
       "mode": "hybrid",
@@ -626,7 +626,7 @@
       "ndcg@10": 0.0,
       "waste_rate": 1.0,
       "context_tokens": 79,
-      "latency_ms": 1.737
+      "latency_ms": 1.777
     },
     {
       "mode": "hybrid_rerank",
@@ -642,7 +642,7 @@
       "ndcg@10": 0.5,
       "waste_rate": 0.8,
       "context_tokens": 89,
-      "latency_ms": 2.616
+      "latency_ms": 2.373
     },
     {
       "mode": "hybrid_rerank",
@@ -658,7 +658,7 @@
       "ndcg@10": 0.0,
       "waste_rate": 1.0,
       "context_tokens": 74,
-      "latency_ms": 2.237
+      "latency_ms": 2.205
     },
     {
       "mode": "hybrid_rerank",
@@ -674,7 +674,7 @@
       "ndcg@10": 0.5,
       "waste_rate": 0.8,
       "context_tokens": 73,
-      "latency_ms": 2.165
+      "latency_ms": 2.124
     },
     {
       "mode": "hybrid_rerank",
@@ -690,7 +690,7 @@
       "ndcg@10": 0.0,
       "waste_rate": 1.0,
       "context_tokens": 87,
-      "latency_ms": 2.157
+      "latency_ms": 2.537
     },
     {
       "mode": "hybrid_rerank",
@@ -706,7 +706,7 @@
       "ndcg@10": 0.5,
       "waste_rate": 0.8,
       "context_tokens": 83,
-      "latency_ms": 2.142
+      "latency_ms": 2.172
     },
     {
       "mode": "hybrid_rerank",
@@ -722,7 +722,7 @@
       "ndcg@10": 0.0,
       "waste_rate": 1.0,
       "context_tokens": 89,
-      "latency_ms": 2.133
+      "latency_ms": 2.128
     },
     {
       "mode": "hybrid_rerank",
@@ -738,7 +738,7 @@
       "ndcg@10": 0.5,
       "waste_rate": 0.8,
       "context_tokens": 85,
-      "latency_ms": 3.071
+      "latency_ms": 2.261
     },
     {
       "mode": "hybrid_rerank",
@@ -754,7 +754,7 @@
       "ndcg@10": 1.0,
       "waste_rate": 0.8,
       "context_tokens": 75,
-      "latency_ms": 2.399
+      "latency_ms": 2.891
     },
     {
       "mode": "hybrid_rerank",
@@ -770,7 +770,7 @@
       "ndcg@10": 0.6309,
       "waste_rate": 0.8,
       "context_tokens": 82,
-      "latency_ms": 2.196
+      "latency_ms": 2.191
     },
     {
       "mode": "hybrid_rerank",
@@ -786,7 +786,7 @@
       "ndcg@10": 0.0,
       "waste_rate": 1.0,
       "context_tokens": 85,
-      "latency_ms": 2.182
+      "latency_ms": 2.212
     },
     {
       "mode": "hybrid_rerank",
@@ -802,7 +802,7 @@
       "ndcg@10": 0.5,
       "waste_rate": 0.8,
       "context_tokens": 80,
-      "latency_ms": 2.119
+      "latency_ms": 2.603
     },
     {
       "mode": "hybrid_rerank",
@@ -818,7 +818,7 @@
       "ndcg@10": 0.0,
       "waste_rate": 1.0,
       "context_tokens": 66,
-      "latency_ms": 2.122
+      "latency_ms": 2.133
     },
     {
       "mode": "hybrid_rerank",
@@ -834,7 +834,7 @@
       "ndcg@10": 0.5,
       "waste_rate": 0.8,
       "context_tokens": 86,
-      "latency_ms": 2.178
+      "latency_ms": 2.083
     },
     {
       "mode": "hybrid_rerank",
@@ -850,7 +850,7 @@
       "ndcg@10": 1.0,
       "waste_rate": 0.8,
       "context_tokens": 87,
-      "latency_ms": 2.466
+      "latency_ms": 3.617
     },
     {
       "mode": "hybrid_rerank",
@@ -866,7 +866,7 @@
       "ndcg@10": 0.5,
       "waste_rate": 0.8,
       "context_tokens": 82,
-      "latency_ms": 2.433
+      "latency_ms": 2.319
     },
     {
       "mode": "hybrid_rerank",
@@ -882,7 +882,7 @@
       "ndcg@10": 0.0,
       "waste_rate": 1.0,
       "context_tokens": 79,
-      "latency_ms": 2.221
+      "latency_ms": 2.093
     }
   ],
   "queries": 16,

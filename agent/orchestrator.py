@@ -49,6 +49,32 @@ STAGES = (
 )
 
 
+_STORE: TaskStateStore | None = None
+
+
+def get_store() -> TaskStateStore:
+    """进程内单例：QQ/Web 的会话任务状态要跨轮存活。"""
+    global _STORE
+    if _STORE is None:
+        _STORE = TaskStateStore()
+    return _STORE
+
+
+def reset_store() -> None:
+    """测试用：清掉单例，避免跨用例串状态。"""
+    global _STORE
+    _STORE = None
+
+
+def _current_run():
+    try:
+        from agent.harness.runtime import current_run
+
+        return current_run()
+    except Exception:
+        return None
+
+
 @dataclass(frozen=True)
 class Features:
     """集成件的开关，供基线消融使用。默认全开。"""
@@ -259,6 +285,11 @@ class Orchestrator:
     ) -> TurnOutcome:
         features = features or Features()
         task = self._ensure_task(task_id, text)
+        active_run = _current_run()
+        if trace_id is None and active_run is not None:
+            # 通道入口已经有 Harness Run：复用它的 id，别再开一条轨迹
+            trace_id = active_run.run_id
+            channel = active_run.channel or channel
         writer = trace_store.start_trace(
             trace_id=trace_id or f"trace_{uuid.uuid4().hex[:12]}",
             channel=channel,
