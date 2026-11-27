@@ -26,12 +26,27 @@ from agent.memory import session_state
 from agent.memory.state_engine import TaskState as EngineState
 from agent.observability import trace_store
 from agent.policies.react import ReActPolicy
-from agent.state.protocol import ConstraintSlot, FactSlot, SupersededRecord, TaskState
+from agent.state.protocol import (
+    ConstraintSlot,
+    ExecutionPlan,
+    FactSlot,
+    SupersededRecord,
+    TaskState,
+)
 from agent.state.store import TaskStateStore
 from agent.tools.routing_executor import RoutingExecutor
 from agent.tools.runtime_specs import build_specs
 
-STAGES = ("understand", "state", "retrieval", "context", "tool_select", "engine", "outcome")
+STAGES = (
+    "understand",
+    "state",
+    "retrieval",
+    "context",
+    "plan",
+    "tool_select",
+    "engine",
+    "outcome",
+)
 
 
 @dataclass
@@ -107,6 +122,7 @@ class Orchestrator:
 
     def __init__(self, *, store: TaskStateStore | None = None) -> None:
         self.store = store or TaskStateStore()
+        self._plans: dict[str, ExecutionPlan] = {}
 
     # —— 阶段 ——
     @contextmanager
@@ -177,6 +193,44 @@ class Orchestrator:
             expected_version=current.version,
         )
 
+    # —— 计划：版本 + 失效 ——
+    def _make_plan(self, task: TaskState, *, cause: str) -> ExecutionPlan:
+        """计划依赖当前仍有效的事实。粒度是「全部有效事实」——没有真实 Planner
+        之前无法知道每一步具体依赖哪条，宁可粗也不能漏。"""
+        plan = ExecutionPlan(
+            plan_id=f"plan_{uuid.uuid4().hex[:8]}",
+            task_state_version=task.version,
+            dependencies=tuple(sorted(task.active_facts().keys())),
+            steps=tuple(task.pending_actions) or ("respond",),
+        )
+        self._plans[task.task_id] = plan
+        trace_store.emit(
+            "plan.created",
+            plan_id=plan.plan_id,
+            task_state_version=plan.task_state_version,
+            dependencies=len(plan.dependencies),
+            cause=cause,
+        )
+        return plan
+
+    def _ensure_plan(self, task_id: str, task: TaskState) -> tuple[ExecutionPlan, bool]:
+        """有旧计划就先校验；失效则写事件并重建。"""
+        current = self._plans.get(task_id)
+        if current is None:
+            return self._make_plan(task, cause="initial"), False
+        checked = self.store.validate_plan(current, task_id)
+        if checked.status == "active":
+            self._plans[task_id] = checked
+            return checked, False
+        trace_store.emit(
+            "plan.invalidated",
+            plan_id=current.plan_id,
+            reason=checked.invalidated_by,
+            from_version=current.task_state_version,
+            to_version=task.version,
+        )
+        return self._make_plan(task, cause="replan"), True
+
     # —— 主循环 ——
     def run_turn(
         self,
@@ -240,6 +294,13 @@ class Orchestrator:
                 context_tokens = count_text(system)
                 info["system_tokens"] = context_tokens
 
+            with self._stage("plan") as info:
+                plan, invalidated = self._ensure_plan(task_id, task)
+                info["plan_id"] = plan.plan_id
+                info["plan_state_version"] = plan.task_state_version
+                info["dependencies"] = len(plan.dependencies)
+                info["invalidated_previous"] = invalidated
+
             with self._stage("tool_select") as info:
                 specs = build_specs()
                 info["specs"] = len(specs)
@@ -298,6 +359,10 @@ class Orchestrator:
                         task.derive(updated_by="orchestrator", reason="turn_completed"),
                         expected_version=task.version,
                     )
+                # 执行期可能改过事实；收口前再校验一次计划
+                plan, invalidated_after = self._ensure_plan(task_id, task)
+                info["plan_id"] = plan.plan_id
+                info["plan_invalidated_after_engine"] = invalidated_after
         finally:
             writer.end(
                 status="succeeded" if success else "failed",

@@ -16,7 +16,7 @@
 | S1 协议层 | ✅ | `aa4f1d4` | 18 个协议测试：版本/CAS/计划失效 |
 | S2 Orchestrator（CLI） | ✅ | `08256a8` | 7 个测试：阶段事件、状态版本、与旧路径输出一致 |
 | S3 Tool Selection/Recovery | ✅ | 本轮 | 8 个测试：前置拦截、失败分类、不可逆封禁、状态回写 |
-| S4 计划版本与失效 | ⏳ | — | `validate_plan` 已具备，尚未接进 Orchestrator |
+| S4 计划版本与失效 | ✅ | 本轮 | 4 个测试：计划记录版本与依赖、事实变化触发 invalidated+replan、无关轮次不误伤 |
 | S5 IntegrationBench 50 条 | ⏳ | — | — |
 | S6 QQ/Web 切换 | ⏳ | — | — |
 
