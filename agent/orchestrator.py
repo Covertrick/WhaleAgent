@@ -28,8 +28,10 @@ from agent.observability import trace_store
 from agent.policies.react import ReActPolicy
 from agent.state.protocol import ConstraintSlot, FactSlot, SupersededRecord, TaskState
 from agent.state.store import TaskStateStore
+from agent.tools.routing_executor import RoutingExecutor
+from agent.tools.runtime_specs import build_specs
 
-STAGES = ("understand", "state", "retrieval", "context", "engine", "outcome")
+STAGES = ("understand", "state", "retrieval", "context", "tool_select", "engine", "outcome")
 
 
 @dataclass
@@ -154,6 +156,27 @@ class Orchestrator:
         )
         return self.store.commit(candidate, expected_version=current.version), True
 
+    # —— 世界状态：给前置校验用 ——
+    def _world(self, task_id: str) -> set[str]:
+        state = self.store.load(task_id)
+        return set(state.active_facts().keys()) | set(state.completed_actions)
+
+    def _note_action(self, task_id: str, tool: str) -> None:
+        """工具成功后写回状态：``did:<tool>``。这是 ExecutionResult → State 的最小闭环。"""
+        try:
+            current = self.store.load(task_id)
+        except KeyError:
+            return
+        done = tuple(dict.fromkeys((*current.completed_actions, f"did:{tool}")))
+        if done == current.completed_actions:
+            return
+        self.store.commit(
+            current.derive(
+                updated_by="runtime", reason=f"tool_ok:{tool}", completed_actions=done
+            ),
+            expected_version=current.version,
+        )
+
     # —— 主循环 ——
     def run_turn(
         self,
@@ -217,6 +240,25 @@ class Orchestrator:
                 context_tokens = count_text(system)
                 info["system_tokens"] = context_tokens
 
+            with self._stage("tool_select") as info:
+                specs = build_specs()
+                info["specs"] = len(specs)
+                info["requires_configured"] = sum(
+                    1 for spec in specs.values() if spec.requires
+                )
+                # 前置表默认空：真实链路不会凭空拦截；装配了 REQUIRES 才生效
+                info["enforced"] = "executor"
+                base_executor = (
+                    executor if executor is not None else CodingExecutorAdapter()
+                )
+                routing = RoutingExecutor(
+                    base_executor,
+                    specs=specs,
+                    world_provider=lambda: self._world(task_id),
+                    on_success=lambda tool: self._note_action(task_id, tool),
+                    emit=trace_store.emit,
+                )
+
             with self._stage("engine") as info:
                 policy = ReActPolicy(
                     messages,
@@ -230,7 +272,7 @@ class Orchestrator:
                 )
                 result = run_engine(
                     policy,
-                    executor if executor is not None else CodingExecutorAdapter(),
+                    routing,
                     max_rounds=max_rounds,
                     channel=channel,
                 )
@@ -239,6 +281,10 @@ class Orchestrator:
                 termination = result.termination
                 info["rounds"] = rounds
                 info["termination"] = termination
+                info["tool_calls"] = len(routing.calls)
+                info["blocked"] = sorted(routing.blocked)
+                # 执行期可能写过状态，重新读当前版本
+                task = self.store.load(task_id)
 
             with self._stage("outcome") as info:
                 success = bool(reply) and termination not in {

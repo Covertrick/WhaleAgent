@@ -41,7 +41,7 @@ legacy/structured 的 summarizer 是确定性替身（`naive` 回显前 800 字�
 | 组合 | 压缩后 token | 约束保留 | 事实召回 | answerable |
 | --- | ---: | ---: | ---: | ---: |
 | `legacy/naive` | 454 | 20.0% | 25.0% | 0% |
-| `legacy/empty` | 93 | 0.0% | 0.0% | 0% |
+| `legacy/empty` | 92 | 0.0% | 0.0% | 0% |
 | `structured` | 1039 | 100.0% | 100.0% | 100% |
 | `optimizer` | 651 | 100.0% | 100.0% | 100% |
 
