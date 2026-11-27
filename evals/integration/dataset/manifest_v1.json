@@ -1,0 +1,12 @@
+{
+  "version": "v1",
+  "tasks": 50,
+  "categories": [
+    "dependency",
+    "failure",
+    "long_context",
+    "project",
+    "requirement_change"
+  ],
+  "sha256": "1c944b06e0adf0af508f817b2c3f28b5bb24d881be0676f7e19fc74fa1c4bb06"
+}

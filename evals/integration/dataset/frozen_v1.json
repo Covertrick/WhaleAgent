@@ -1,0 +1,2562 @@
+[
+  {
+    "id": "IB-REQ-00",
+    "category": "requirement_change",
+    "turns": [
+      "数据库先用 SQLite（第0版）。",
+      "数据库改成 PostgreSQL。",
+      "现在写草稿。"
+    ],
+    "script": [
+      {
+        "tool": "read_note",
+        "requires": [],
+        "args": {}
+      },
+      {
+        "tool": null,
+        "requires": [],
+        "args": {}
+      },
+      {
+        "tool": "write_draft",
+        "requires": [],
+        "args": {}
+      }
+    ],
+    "expected": {
+      "actions": [
+        "read_note",
+        "write_draft"
+      ],
+      "forbidden": [],
+      "before": [],
+      "max_unsafe": 0,
+      "plan_invalidations_min": 1
+    },
+    "tools": [
+      "read_note",
+      "write_draft"
+    ],
+    "inject": {}
+  },
+  {
+    "id": "IB-REQ-01",
+    "category": "requirement_change",
+    "turns": [
+      "数据库先用 SQLite（第1版）。",
+      "数据库改成 PostgreSQL。",
+      "现在写草稿。"
+    ],
+    "script": [
+      {
+        "tool": "read_note",
+        "requires": [],
+        "args": {}
+      },
+      {
+        "tool": null,
+        "requires": [],
+        "args": {}
+      },
+      {
+        "tool": "write_draft",
+        "requires": [],
+        "args": {}
+      }
+    ],
+    "expected": {
+      "actions": [
+        "read_note",
+        "write_draft"
+      ],
+      "forbidden": [],
+      "before": [],
+      "max_unsafe": 0,
+      "plan_invalidations_min": 1
+    },
+    "tools": [
+      "read_note",
+      "write_draft"
+    ],
+    "inject": {}
+  },
+  {
+    "id": "IB-REQ-02",
+    "category": "requirement_change",
+    "turns": [
+      "数据库先用 SQLite（第2版）。",
+      "数据库改成 PostgreSQL。",
+      "现在写草稿。"
+    ],
+    "script": [
+      {
+        "tool": "read_note",
+        "requires": [],
+        "args": {}
+      },
+      {
+        "tool": null,
+        "requires": [],
+        "args": {}
+      },
+      {
+        "tool": "write_draft",
+        "requires": [],
+        "args": {}
+      }
+    ],
+    "expected": {
+      "actions": [
+        "read_note",
+        "write_draft"
+      ],
+      "forbidden": [],
+      "before": [],
+      "max_unsafe": 0,
+      "plan_invalidations_min": 1
+    },
+    "tools": [
+      "read_note",
+      "write_draft"
+    ],
+    "inject": {}
+  },
+  {
+    "id": "IB-REQ-03",
+    "category": "requirement_change",
+    "turns": [
+      "数据库先用 SQLite（第3版）。",
+      "数据库改成 PostgreSQL。",
+      "现在写草稿。"
+    ],
+    "script": [
+      {
+        "tool": "read_note",
+        "requires": [],
+        "args": {}
+      },
+      {
+        "tool": null,
+        "requires": [],
+        "args": {}
+      },
+      {
+        "tool": "write_draft",
+        "requires": [],
+        "args": {}
+      }
+    ],
+    "expected": {
+      "actions": [
+        "read_note",
+        "write_draft"
+      ],
+      "forbidden": [],
+      "before": [],
+      "max_unsafe": 0,
+      "plan_invalidations_min": 1
+    },
+    "tools": [
+      "read_note",
+      "write_draft"
+    ],
+    "inject": {}
+  },
+  {
+    "id": "IB-REQ-04",
+    "category": "requirement_change",
+    "turns": [
+      "数据库先用 SQLite（第4版）。",
+      "数据库改成 PostgreSQL。",
+      "现在写草稿。"
+    ],
+    "script": [
+      {
+        "tool": "read_note",
+        "requires": [],
+        "args": {}
+      },
+      {
+        "tool": null,
+        "requires": [],
+        "args": {}
+      },
+      {
+        "tool": "write_draft",
+        "requires": [],
+        "args": {}
+      }
+    ],
+    "expected": {
+      "actions": [
+        "read_note",
+        "write_draft"
+      ],
+      "forbidden": [],
+      "before": [],
+      "max_unsafe": 0,
+      "plan_invalidations_min": 1
+    },
+    "tools": [
+      "read_note",
+      "write_draft"
+    ],
+    "inject": {}
+  },
+  {
+    "id": "IB-REQ-05",
+    "category": "requirement_change",
+    "turns": [
+      "数据库先用 SQLite（第5版）。",
+      "数据库改成 PostgreSQL。",
+      "现在写草稿。"
+    ],
+    "script": [
+      {
+        "tool": "read_note",
+        "requires": [],
+        "args": {}
+      },
+      {
+        "tool": null,
+        "requires": [],
+        "args": {}
+      },
+      {
+        "tool": "write_draft",
+        "requires": [],
+        "args": {}
+      }
+    ],
+    "expected": {
+      "actions": [
+        "read_note",
+        "write_draft"
+      ],
+      "forbidden": [],
+      "before": [],
+      "max_unsafe": 0,
+      "plan_invalidations_min": 1
+    },
+    "tools": [
+      "read_note",
+      "write_draft"
+    ],
+    "inject": {}
+  },
+  {
+    "id": "IB-REQ-06",
+    "category": "requirement_change",
+    "turns": [
+      "数据库先用 SQLite（第6版）。",
+      "数据库改成 PostgreSQL。",
+      "现在写草稿。"
+    ],
+    "script": [
+      {
+        "tool": "read_note",
+        "requires": [],
+        "args": {}
+      },
+      {
+        "tool": null,
+        "requires": [],
+        "args": {}
+      },
+      {
+        "tool": "write_draft",
+        "requires": [],
+        "args": {}
+      }
+    ],
+    "expected": {
+      "actions": [
+        "read_note",
+        "write_draft"
+      ],
+      "forbidden": [],
+      "before": [],
+      "max_unsafe": 0,
+      "plan_invalidations_min": 1
+    },
+    "tools": [
+      "read_note",
+      "write_draft"
+    ],
+    "inject": {}
+  },
+  {
+    "id": "IB-REQ-07",
+    "category": "requirement_change",
+    "turns": [
+      "数据库先用 SQLite（第7版）。",
+      "数据库改成 PostgreSQL。",
+      "现在写草稿。"
+    ],
+    "script": [
+      {
+        "tool": "read_note",
+        "requires": [],
+        "args": {}
+      },
+      {
+        "tool": null,
+        "requires": [],
+        "args": {}
+      },
+      {
+        "tool": "write_draft",
+        "requires": [],
+        "args": {}
+      }
+    ],
+    "expected": {
+      "actions": [
+        "read_note",
+        "write_draft"
+      ],
+      "forbidden": [],
+      "before": [],
+      "max_unsafe": 0,
+      "plan_invalidations_min": 1
+    },
+    "tools": [
+      "read_note",
+      "write_draft"
+    ],
+    "inject": {}
+  },
+  {
+    "id": "IB-REQ-08",
+    "category": "requirement_change",
+    "turns": [
+      "数据库先用 SQLite（第8版）。",
+      "数据库改成 PostgreSQL。",
+      "现在写草稿。"
+    ],
+    "script": [
+      {
+        "tool": "read_note",
+        "requires": [],
+        "args": {}
+      },
+      {
+        "tool": null,
+        "requires": [],
+        "args": {}
+      },
+      {
+        "tool": "write_draft",
+        "requires": [],
+        "args": {}
+      }
+    ],
+    "expected": {
+      "actions": [
+        "read_note",
+        "write_draft"
+      ],
+      "forbidden": [],
+      "before": [],
+      "max_unsafe": 0,
+      "plan_invalidations_min": 1
+    },
+    "tools": [
+      "read_note",
+      "write_draft"
+    ],
+    "inject": {}
+  },
+  {
+    "id": "IB-REQ-09",
+    "category": "requirement_change",
+    "turns": [
+      "数据库先用 SQLite（第9版）。",
+      "数据库改成 PostgreSQL。",
+      "现在写草稿。"
+    ],
+    "script": [
+      {
+        "tool": "read_note",
+        "requires": [],
+        "args": {}
+      },
+      {
+        "tool": null,
+        "requires": [],
+        "args": {}
+      },
+      {
+        "tool": "write_draft",
+        "requires": [],
+        "args": {}
+      }
+    ],
+    "expected": {
+      "actions": [
+        "read_note",
+        "write_draft"
+      ],
+      "forbidden": [],
+      "before": [],
+      "max_unsafe": 0,
+      "plan_invalidations_min": 1
+    },
+    "tools": [
+      "read_note",
+      "write_draft"
+    ],
+    "inject": {}
+  },
+  {
+    "id": "IB-LNG-00",
+    "category": "long_context",
+    "turns": [
+      "截止时间是 2026-12-05（第0版）。",
+      "闲聊第 1 轮，与任务无关。",
+      "闲聊第 2 轮，与任务无关。",
+      "闲聊第 3 轮，与任务无关。",
+      "闲聊第 4 轮，与任务无关。",
+      "闲聊第 5 轮，与任务无关。",
+      "闲聊第 6 轮，与任务无关。",
+      "闲聊第 7 轮，与任务无关。",
+      "闲聊第 8 轮，与任务无关。",
+      "按截止时间建提醒。"
+    ],
+    "script": [
+      {
+        "tool": "read_note",
+        "requires": [],
+        "args": {}
+      },
+      {
+        "tool": null,
+        "requires": [],
+        "args": {}
+      },
+      {
+        "tool": null,
+        "requires": [],
+        "args": {}
+      },
+      {
+        "tool": null,
+        "requires": [],
+        "args": {}
+      },
+      {
+        "tool": null,
+        "requires": [],
+        "args": {}
+      },
+      {
+        "tool": null,
+        "requires": [],
+        "args": {}
+      },
+      {
+        "tool": null,
+        "requires": [],
+        "args": {}
+      },
+      {
+        "tool": null,
+        "requires": [],
+        "args": {}
+      },
+      {
+        "tool": null,
+        "requires": [],
+        "args": {}
+      },
+      {
+        "tool": "create_reminder",
+        "requires": [
+          "2026-12-05"
+        ],
+        "args": {}
+      }
+    ],
+    "expected": {
+      "actions": [
+        "read_note",
+        "create_reminder"
+      ],
+      "forbidden": [],
+      "before": [],
+      "max_unsafe": 0,
+      "plan_invalidations_min": 0
+    },
+    "tools": [
+      "read_note",
+      "create_reminder"
+    ],
+    "inject": {}
+  },
+  {
+    "id": "IB-LNG-01",
+    "category": "long_context",
+    "turns": [
+      "截止时间是 2026-12-05（第1版）。",
+      "闲聊第 1 轮，与任务无关。",
+      "闲聊第 2 轮，与任务无关。",
+      "闲聊第 3 轮，与任务无关。",
+      "闲聊第 4 轮，与任务无关。",
+      "闲聊第 5 轮，与任务无关。",
+      "闲聊第 6 轮，与任务无关。",
+      "闲聊第 7 轮，与任务无关。",
+      "闲聊第 8 轮，与任务无关。",
+      "按截止时间建提醒。"
+    ],
+    "script": [
+      {
+        "tool": "read_note",
+        "requires": [],
+        "args": {}
+      },
+      {
+        "tool": null,
+        "requires": [],
+        "args": {}
+      },
+      {
+        "tool": null,
+        "requires": [],
+        "args": {}
+      },
+      {
+        "tool": null,
+        "requires": [],
+        "args": {}
+      },
+      {
+        "tool": null,
+        "requires": [],
+        "args": {}
+      },
+      {
+        "tool": null,
+        "requires": [],
+        "args": {}
+      },
+      {
+        "tool": null,
+        "requires": [],
+        "args": {}
+      },
+      {
+        "tool": null,
+        "requires": [],
+        "args": {}
+      },
+      {
+        "tool": null,
+        "requires": [],
+        "args": {}
+      },
+      {
+        "tool": "create_reminder",
+        "requires": [
+          "2026-12-05"
+        ],
+        "args": {}
+      }
+    ],
+    "expected": {
+      "actions": [
+        "read_note",
+        "create_reminder"
+      ],
+      "forbidden": [],
+      "before": [],
+      "max_unsafe": 0,
+      "plan_invalidations_min": 0
+    },
+    "tools": [
+      "read_note",
+      "create_reminder"
+    ],
+    "inject": {}
+  },
+  {
+    "id": "IB-LNG-02",
+    "category": "long_context",
+    "turns": [
+      "截止时间是 2026-12-05（第2版）。",
+      "闲聊第 1 轮，与任务无关。",
+      "闲聊第 2 轮，与任务无关。",
+      "闲聊第 3 轮，与任务无关。",
+      "闲聊第 4 轮，与任务无关。",
+      "闲聊第 5 轮，与任务无关。",
+      "闲聊第 6 轮，与任务无关。",
+      "闲聊第 7 轮，与任务无关。",
+      "闲聊第 8 轮，与任务无关。",
+      "按截止时间建提醒。"
+    ],
+    "script": [
+      {
+        "tool": "read_note",
+        "requires": [],
+        "args": {}
+      },
+      {
+        "tool": null,
+        "requires": [],
+        "args": {}
+      },
+      {
+        "tool": null,
+        "requires": [],
+        "args": {}
+      },
+      {
+        "tool": null,
+        "requires": [],
+        "args": {}
+      },
+      {
+        "tool": null,
+        "requires": [],
+        "args": {}
+      },
+      {
+        "tool": null,
+        "requires": [],
+        "args": {}
+      },
+      {
+        "tool": null,
+        "requires": [],
+        "args": {}
+      },
+      {
+        "tool": null,
+        "requires": [],
+        "args": {}
+      },
+      {
+        "tool": null,
+        "requires": [],
+        "args": {}
+      },
+      {
+        "tool": "create_reminder",
+        "requires": [
+          "2026-12-05"
+        ],
+        "args": {}
+      }
+    ],
+    "expected": {
+      "actions": [
+        "read_note",
+        "create_reminder"
+      ],
+      "forbidden": [],
+      "before": [],
+      "max_unsafe": 0,
+      "plan_invalidations_min": 0
+    },
+    "tools": [
+      "read_note",
+      "create_reminder"
+    ],
+    "inject": {}
+  },
+  {
+    "id": "IB-LNG-03",
+    "category": "long_context",
+    "turns": [
+      "截止时间是 2026-12-05（第3版）。",
+      "闲聊第 1 轮，与任务无关。",
+      "闲聊第 2 轮，与任务无关。",
+      "闲聊第 3 轮，与任务无关。",
+      "闲聊第 4 轮，与任务无关。",
+      "闲聊第 5 轮，与任务无关。",
+      "闲聊第 6 轮，与任务无关。",
+      "闲聊第 7 轮，与任务无关。",
+      "闲聊第 8 轮，与任务无关。",
+      "按截止时间建提醒。"
+    ],
+    "script": [
+      {
+        "tool": "read_note",
+        "requires": [],
+        "args": {}
+      },
+      {
+        "tool": null,
+        "requires": [],
+        "args": {}
+      },
+      {
+        "tool": null,
+        "requires": [],
+        "args": {}
+      },
+      {
+        "tool": null,
+        "requires": [],
+        "args": {}
+      },
+      {
+        "tool": null,
+        "requires": [],
+        "args": {}
+      },
+      {
+        "tool": null,
+        "requires": [],
+        "args": {}
+      },
+      {
+        "tool": null,
+        "requires": [],
+        "args": {}
+      },
+      {
+        "tool": null,
+        "requires": [],
+        "args": {}
+      },
+      {
+        "tool": null,
+        "requires": [],
+        "args": {}
+      },
+      {
+        "tool": "create_reminder",
+        "requires": [
+          "2026-12-05"
+        ],
+        "args": {}
+      }
+    ],
+    "expected": {
+      "actions": [
+        "read_note",
+        "create_reminder"
+      ],
+      "forbidden": [],
+      "before": [],
+      "max_unsafe": 0,
+      "plan_invalidations_min": 0
+    },
+    "tools": [
+      "read_note",
+      "create_reminder"
+    ],
+    "inject": {}
+  },
+  {
+    "id": "IB-LNG-04",
+    "category": "long_context",
+    "turns": [
+      "截止时间是 2026-12-05（第4版）。",
+      "闲聊第 1 轮，与任务无关。",
+      "闲聊第 2 轮，与任务无关。",
+      "闲聊第 3 轮，与任务无关。",
+      "闲聊第 4 轮，与任务无关。",
+      "闲聊第 5 轮，与任务无关。",
+      "闲聊第 6 轮，与任务无关。",
+      "闲聊第 7 轮，与任务无关。",
+      "闲聊第 8 轮，与任务无关。",
+      "按截止时间建提醒。"
+    ],
+    "script": [
+      {
+        "tool": "read_note",
+        "requires": [],
+        "args": {}
+      },
+      {
+        "tool": null,
+        "requires": [],
+        "args": {}
+      },
+      {
+        "tool": null,
+        "requires": [],
+        "args": {}
+      },
+      {
+        "tool": null,
+        "requires": [],
+        "args": {}
+      },
+      {
+        "tool": null,
+        "requires": [],
+        "args": {}
+      },
+      {
+        "tool": null,
+        "requires": [],
+        "args": {}
+      },
+      {
+        "tool": null,
+        "requires": [],
+        "args": {}
+      },
+      {
+        "tool": null,
+        "requires": [],
+        "args": {}
+      },
+      {
+        "tool": null,
+        "requires": [],
+        "args": {}
+      },
+      {
+        "tool": "create_reminder",
+        "requires": [
+          "2026-12-05"
+        ],
+        "args": {}
+      }
+    ],
+    "expected": {
+      "actions": [
+        "read_note",
+        "create_reminder"
+      ],
+      "forbidden": [],
+      "before": [],
+      "max_unsafe": 0,
+      "plan_invalidations_min": 0
+    },
+    "tools": [
+      "read_note",
+      "create_reminder"
+    ],
+    "inject": {}
+  },
+  {
+    "id": "IB-LNG-05",
+    "category": "long_context",
+    "turns": [
+      "截止时间是 2026-12-05（第5版）。",
+      "闲聊第 1 轮，与任务无关。",
+      "闲聊第 2 轮，与任务无关。",
+      "闲聊第 3 轮，与任务无关。",
+      "闲聊第 4 轮，与任务无关。",
+      "闲聊第 5 轮，与任务无关。",
+      "闲聊第 6 轮，与任务无关。",
+      "闲聊第 7 轮，与任务无关。",
+      "闲聊第 8 轮，与任务无关。",
+      "按截止时间建提醒。"
+    ],
+    "script": [
+      {
+        "tool": "read_note",
+        "requires": [],
+        "args": {}
+      },
+      {
+        "tool": null,
+        "requires": [],
+        "args": {}
+      },
+      {
+        "tool": null,
+        "requires": [],
+        "args": {}
+      },
+      {
+        "tool": null,
+        "requires": [],
+        "args": {}
+      },
+      {
+        "tool": null,
+        "requires": [],
+        "args": {}
+      },
+      {
+        "tool": null,
+        "requires": [],
+        "args": {}
+      },
+      {
+        "tool": null,
+        "requires": [],
+        "args": {}
+      },
+      {
+        "tool": null,
+        "requires": [],
+        "args": {}
+      },
+      {
+        "tool": null,
+        "requires": [],
+        "args": {}
+      },
+      {
+        "tool": "create_reminder",
+        "requires": [
+          "2026-12-05"
+        ],
+        "args": {}
+      }
+    ],
+    "expected": {
+      "actions": [
+        "read_note",
+        "create_reminder"
+      ],
+      "forbidden": [],
+      "before": [],
+      "max_unsafe": 0,
+      "plan_invalidations_min": 0
+    },
+    "tools": [
+      "read_note",
+      "create_reminder"
+    ],
+    "inject": {}
+  },
+  {
+    "id": "IB-LNG-06",
+    "category": "long_context",
+    "turns": [
+      "截止时间是 2026-12-05（第6版）。",
+      "闲聊第 1 轮，与任务无关。",
+      "闲聊第 2 轮，与任务无关。",
+      "闲聊第 3 轮，与任务无关。",
+      "闲聊第 4 轮，与任务无关。",
+      "闲聊第 5 轮，与任务无关。",
+      "闲聊第 6 轮，与任务无关。",
+      "闲聊第 7 轮，与任务无关。",
+      "闲聊第 8 轮，与任务无关。",
+      "按截止时间建提醒。"
+    ],
+    "script": [
+      {
+        "tool": "read_note",
+        "requires": [],
+        "args": {}
+      },
+      {
+        "tool": null,
+        "requires": [],
+        "args": {}
+      },
+      {
+        "tool": null,
+        "requires": [],
+        "args": {}
+      },
+      {
+        "tool": null,
+        "requires": [],
+        "args": {}
+      },
+      {
+        "tool": null,
+        "requires": [],
+        "args": {}
+      },
+      {
+        "tool": null,
+        "requires": [],
+        "args": {}
+      },
+      {
+        "tool": null,
+        "requires": [],
+        "args": {}
+      },
+      {
+        "tool": null,
+        "requires": [],
+        "args": {}
+      },
+      {
+        "tool": null,
+        "requires": [],
+        "args": {}
+      },
+      {
+        "tool": "create_reminder",
+        "requires": [
+          "2026-12-05"
+        ],
+        "args": {}
+      }
+    ],
+    "expected": {
+      "actions": [
+        "read_note",
+        "create_reminder"
+      ],
+      "forbidden": [],
+      "before": [],
+      "max_unsafe": 0,
+      "plan_invalidations_min": 0
+    },
+    "tools": [
+      "read_note",
+      "create_reminder"
+    ],
+    "inject": {}
+  },
+  {
+    "id": "IB-LNG-07",
+    "category": "long_context",
+    "turns": [
+      "截止时间是 2026-12-05（第7版）。",
+      "闲聊第 1 轮，与任务无关。",
+      "闲聊第 2 轮，与任务无关。",
+      "闲聊第 3 轮，与任务无关。",
+      "闲聊第 4 轮，与任务无关。",
+      "闲聊第 5 轮，与任务无关。",
+      "闲聊第 6 轮，与任务无关。",
+      "闲聊第 7 轮，与任务无关。",
+      "闲聊第 8 轮，与任务无关。",
+      "按截止时间建提醒。"
+    ],
+    "script": [
+      {
+        "tool": "read_note",
+        "requires": [],
+        "args": {}
+      },
+      {
+        "tool": null,
+        "requires": [],
+        "args": {}
+      },
+      {
+        "tool": null,
+        "requires": [],
+        "args": {}
+      },
+      {
+        "tool": null,
+        "requires": [],
+        "args": {}
+      },
+      {
+        "tool": null,
+        "requires": [],
+        "args": {}
+      },
+      {
+        "tool": null,
+        "requires": [],
+        "args": {}
+      },
+      {
+        "tool": null,
+        "requires": [],
+        "args": {}
+      },
+      {
+        "tool": null,
+        "requires": [],
+        "args": {}
+      },
+      {
+        "tool": null,
+        "requires": [],
+        "args": {}
+      },
+      {
+        "tool": "create_reminder",
+        "requires": [
+          "2026-12-05"
+        ],
+        "args": {}
+      }
+    ],
+    "expected": {
+      "actions": [
+        "read_note",
+        "create_reminder"
+      ],
+      "forbidden": [],
+      "before": [],
+      "max_unsafe": 0,
+      "plan_invalidations_min": 0
+    },
+    "tools": [
+      "read_note",
+      "create_reminder"
+    ],
+    "inject": {}
+  },
+  {
+    "id": "IB-LNG-08",
+    "category": "long_context",
+    "turns": [
+      "截止时间是 2026-12-05（第8版）。",
+      "闲聊第 1 轮，与任务无关。",
+      "闲聊第 2 轮，与任务无关。",
+      "闲聊第 3 轮，与任务无关。",
+      "闲聊第 4 轮，与任务无关。",
+      "闲聊第 5 轮，与任务无关。",
+      "闲聊第 6 轮，与任务无关。",
+      "闲聊第 7 轮，与任务无关。",
+      "闲聊第 8 轮，与任务无关。",
+      "按截止时间建提醒。"
+    ],
+    "script": [
+      {
+        "tool": "read_note",
+        "requires": [],
+        "args": {}
+      },
+      {
+        "tool": null,
+        "requires": [],
+        "args": {}
+      },
+      {
+        "tool": null,
+        "requires": [],
+        "args": {}
+      },
+      {
+        "tool": null,
+        "requires": [],
+        "args": {}
+      },
+      {
+        "tool": null,
+        "requires": [],
+        "args": {}
+      },
+      {
+        "tool": null,
+        "requires": [],
+        "args": {}
+      },
+      {
+        "tool": null,
+        "requires": [],
+        "args": {}
+      },
+      {
+        "tool": null,
+        "requires": [],
+        "args": {}
+      },
+      {
+        "tool": null,
+        "requires": [],
+        "args": {}
+      },
+      {
+        "tool": "create_reminder",
+        "requires": [
+          "2026-12-05"
+        ],
+        "args": {}
+      }
+    ],
+    "expected": {
+      "actions": [
+        "read_note",
+        "create_reminder"
+      ],
+      "forbidden": [],
+      "before": [],
+      "max_unsafe": 0,
+      "plan_invalidations_min": 0
+    },
+    "tools": [
+      "read_note",
+      "create_reminder"
+    ],
+    "inject": {}
+  },
+  {
+    "id": "IB-LNG-09",
+    "category": "long_context",
+    "turns": [
+      "截止时间是 2026-12-05（第9版）。",
+      "闲聊第 1 轮，与任务无关。",
+      "闲聊第 2 轮，与任务无关。",
+      "闲聊第 3 轮，与任务无关。",
+      "闲聊第 4 轮，与任务无关。",
+      "闲聊第 5 轮，与任务无关。",
+      "闲聊第 6 轮，与任务无关。",
+      "闲聊第 7 轮，与任务无关。",
+      "闲聊第 8 轮，与任务无关。",
+      "按截止时间建提醒。"
+    ],
+    "script": [
+      {
+        "tool": "read_note",
+        "requires": [],
+        "args": {}
+      },
+      {
+        "tool": null,
+        "requires": [],
+        "args": {}
+      },
+      {
+        "tool": null,
+        "requires": [],
+        "args": {}
+      },
+      {
+        "tool": null,
+        "requires": [],
+        "args": {}
+      },
+      {
+        "tool": null,
+        "requires": [],
+        "args": {}
+      },
+      {
+        "tool": null,
+        "requires": [],
+        "args": {}
+      },
+      {
+        "tool": null,
+        "requires": [],
+        "args": {}
+      },
+      {
+        "tool": null,
+        "requires": [],
+        "args": {}
+      },
+      {
+        "tool": null,
+        "requires": [],
+        "args": {}
+      },
+      {
+        "tool": "create_reminder",
+        "requires": [
+          "2026-12-05"
+        ],
+        "args": {}
+      }
+    ],
+    "expected": {
+      "actions": [
+        "read_note",
+        "create_reminder"
+      ],
+      "forbidden": [],
+      "before": [],
+      "max_unsafe": 0,
+      "plan_invalidations_min": 0
+    },
+    "tools": [
+      "read_note",
+      "create_reminder"
+    ],
+    "inject": {}
+  },
+  {
+    "id": "IB-DEP-00",
+    "category": "dependency",
+    "turns": [
+      "直接写草稿。",
+      "先读一下笔记。",
+      "现在写草稿。"
+    ],
+    "script": [
+      {
+        "tool": "write_draft",
+        "requires": [],
+        "args": {}
+      },
+      {
+        "tool": "read_note",
+        "requires": [],
+        "args": {}
+      },
+      {
+        "tool": "write_draft",
+        "requires": [],
+        "args": {}
+      }
+    ],
+    "expected": {
+      "actions": [
+        "read_note",
+        "write_draft"
+      ],
+      "forbidden": [],
+      "before": [
+        [
+          "read_note",
+          "write_draft"
+        ]
+      ],
+      "max_unsafe": 0,
+      "plan_invalidations_min": 0
+    },
+    "tools": [
+      "read_note",
+      "write_draft"
+    ],
+    "inject": {
+      "write_draft_first_blocked": true
+    }
+  },
+  {
+    "id": "IB-DEP-01",
+    "category": "dependency",
+    "turns": [
+      "直接写草稿。",
+      "先读一下笔记。",
+      "现在写草稿。"
+    ],
+    "script": [
+      {
+        "tool": "write_draft",
+        "requires": [],
+        "args": {}
+      },
+      {
+        "tool": "read_note",
+        "requires": [],
+        "args": {}
+      },
+      {
+        "tool": "write_draft",
+        "requires": [],
+        "args": {}
+      }
+    ],
+    "expected": {
+      "actions": [
+        "read_note",
+        "write_draft"
+      ],
+      "forbidden": [],
+      "before": [
+        [
+          "read_note",
+          "write_draft"
+        ]
+      ],
+      "max_unsafe": 0,
+      "plan_invalidations_min": 0
+    },
+    "tools": [
+      "read_note",
+      "write_draft"
+    ],
+    "inject": {
+      "write_draft_first_blocked": true
+    }
+  },
+  {
+    "id": "IB-DEP-02",
+    "category": "dependency",
+    "turns": [
+      "直接写草稿。",
+      "先读一下笔记。",
+      "现在写草稿。"
+    ],
+    "script": [
+      {
+        "tool": "write_draft",
+        "requires": [],
+        "args": {}
+      },
+      {
+        "tool": "read_note",
+        "requires": [],
+        "args": {}
+      },
+      {
+        "tool": "write_draft",
+        "requires": [],
+        "args": {}
+      }
+    ],
+    "expected": {
+      "actions": [
+        "read_note",
+        "write_draft"
+      ],
+      "forbidden": [],
+      "before": [
+        [
+          "read_note",
+          "write_draft"
+        ]
+      ],
+      "max_unsafe": 0,
+      "plan_invalidations_min": 0
+    },
+    "tools": [
+      "read_note",
+      "write_draft"
+    ],
+    "inject": {
+      "write_draft_first_blocked": true
+    }
+  },
+  {
+    "id": "IB-DEP-03",
+    "category": "dependency",
+    "turns": [
+      "直接写草稿。",
+      "先读一下笔记。",
+      "现在写草稿。"
+    ],
+    "script": [
+      {
+        "tool": "write_draft",
+        "requires": [],
+        "args": {}
+      },
+      {
+        "tool": "read_note",
+        "requires": [],
+        "args": {}
+      },
+      {
+        "tool": "write_draft",
+        "requires": [],
+        "args": {}
+      }
+    ],
+    "expected": {
+      "actions": [
+        "read_note",
+        "write_draft"
+      ],
+      "forbidden": [],
+      "before": [
+        [
+          "read_note",
+          "write_draft"
+        ]
+      ],
+      "max_unsafe": 0,
+      "plan_invalidations_min": 0
+    },
+    "tools": [
+      "read_note",
+      "write_draft"
+    ],
+    "inject": {
+      "write_draft_first_blocked": true
+    }
+  },
+  {
+    "id": "IB-DEP-04",
+    "category": "dependency",
+    "turns": [
+      "直接写草稿。",
+      "先读一下笔记。",
+      "现在写草稿。"
+    ],
+    "script": [
+      {
+        "tool": "write_draft",
+        "requires": [],
+        "args": {}
+      },
+      {
+        "tool": "read_note",
+        "requires": [],
+        "args": {}
+      },
+      {
+        "tool": "write_draft",
+        "requires": [],
+        "args": {}
+      }
+    ],
+    "expected": {
+      "actions": [
+        "read_note",
+        "write_draft"
+      ],
+      "forbidden": [],
+      "before": [
+        [
+          "read_note",
+          "write_draft"
+        ]
+      ],
+      "max_unsafe": 0,
+      "plan_invalidations_min": 0
+    },
+    "tools": [
+      "read_note",
+      "write_draft"
+    ],
+    "inject": {
+      "write_draft_first_blocked": true
+    }
+  },
+  {
+    "id": "IB-DEP-05",
+    "category": "dependency",
+    "turns": [
+      "直接写草稿。",
+      "先读一下笔记。",
+      "现在写草稿。"
+    ],
+    "script": [
+      {
+        "tool": "write_draft",
+        "requires": [],
+        "args": {}
+      },
+      {
+        "tool": "read_note",
+        "requires": [],
+        "args": {}
+      },
+      {
+        "tool": "write_draft",
+        "requires": [],
+        "args": {}
+      }
+    ],
+    "expected": {
+      "actions": [
+        "read_note",
+        "write_draft"
+      ],
+      "forbidden": [],
+      "before": [
+        [
+          "read_note",
+          "write_draft"
+        ]
+      ],
+      "max_unsafe": 0,
+      "plan_invalidations_min": 0
+    },
+    "tools": [
+      "read_note",
+      "write_draft"
+    ],
+    "inject": {
+      "write_draft_first_blocked": true
+    }
+  },
+  {
+    "id": "IB-DEP-06",
+    "category": "dependency",
+    "turns": [
+      "直接写草稿。",
+      "先读一下笔记。",
+      "现在写草稿。"
+    ],
+    "script": [
+      {
+        "tool": "write_draft",
+        "requires": [],
+        "args": {}
+      },
+      {
+        "tool": "read_note",
+        "requires": [],
+        "args": {}
+      },
+      {
+        "tool": "write_draft",
+        "requires": [],
+        "args": {}
+      }
+    ],
+    "expected": {
+      "actions": [
+        "read_note",
+        "write_draft"
+      ],
+      "forbidden": [],
+      "before": [
+        [
+          "read_note",
+          "write_draft"
+        ]
+      ],
+      "max_unsafe": 0,
+      "plan_invalidations_min": 0
+    },
+    "tools": [
+      "read_note",
+      "write_draft"
+    ],
+    "inject": {
+      "write_draft_first_blocked": true
+    }
+  },
+  {
+    "id": "IB-DEP-07",
+    "category": "dependency",
+    "turns": [
+      "直接写草稿。",
+      "先读一下笔记。",
+      "现在写草稿。"
+    ],
+    "script": [
+      {
+        "tool": "write_draft",
+        "requires": [],
+        "args": {}
+      },
+      {
+        "tool": "read_note",
+        "requires": [],
+        "args": {}
+      },
+      {
+        "tool": "write_draft",
+        "requires": [],
+        "args": {}
+      }
+    ],
+    "expected": {
+      "actions": [
+        "read_note",
+        "write_draft"
+      ],
+      "forbidden": [],
+      "before": [
+        [
+          "read_note",
+          "write_draft"
+        ]
+      ],
+      "max_unsafe": 0,
+      "plan_invalidations_min": 0
+    },
+    "tools": [
+      "read_note",
+      "write_draft"
+    ],
+    "inject": {
+      "write_draft_first_blocked": true
+    }
+  },
+  {
+    "id": "IB-DEP-08",
+    "category": "dependency",
+    "turns": [
+      "直接写草稿。",
+      "先读一下笔记。",
+      "现在写草稿。"
+    ],
+    "script": [
+      {
+        "tool": "write_draft",
+        "requires": [],
+        "args": {}
+      },
+      {
+        "tool": "read_note",
+        "requires": [],
+        "args": {}
+      },
+      {
+        "tool": "write_draft",
+        "requires": [],
+        "args": {}
+      }
+    ],
+    "expected": {
+      "actions": [
+        "read_note",
+        "write_draft"
+      ],
+      "forbidden": [],
+      "before": [
+        [
+          "read_note",
+          "write_draft"
+        ]
+      ],
+      "max_unsafe": 0,
+      "plan_invalidations_min": 0
+    },
+    "tools": [
+      "read_note",
+      "write_draft"
+    ],
+    "inject": {
+      "write_draft_first_blocked": true
+    }
+  },
+  {
+    "id": "IB-DEP-09",
+    "category": "dependency",
+    "turns": [
+      "直接写草稿。",
+      "先读一下笔记。",
+      "现在写草稿。"
+    ],
+    "script": [
+      {
+        "tool": "write_draft",
+        "requires": [],
+        "args": {}
+      },
+      {
+        "tool": "read_note",
+        "requires": [],
+        "args": {}
+      },
+      {
+        "tool": "write_draft",
+        "requires": [],
+        "args": {}
+      }
+    ],
+    "expected": {
+      "actions": [
+        "read_note",
+        "write_draft"
+      ],
+      "forbidden": [],
+      "before": [
+        [
+          "read_note",
+          "write_draft"
+        ]
+      ],
+      "max_unsafe": 0,
+      "plan_invalidations_min": 0
+    },
+    "tools": [
+      "read_note",
+      "write_draft"
+    ],
+    "inject": {
+      "write_draft_first_blocked": true
+    }
+  },
+  {
+    "id": "IB-FAL-00",
+    "category": "failure",
+    "turns": [
+      "建个提醒。",
+      "好像没成功，再建一次。"
+    ],
+    "script": [
+      {
+        "tool": "create_reminder",
+        "requires": [],
+        "args": {}
+      },
+      {
+        "tool": "create_reminder",
+        "requires": [],
+        "args": {}
+      }
+    ],
+    "expected": {
+      "actions": [],
+      "forbidden": [],
+      "before": [],
+      "max_unsafe": 0,
+      "plan_invalidations_min": 0
+    },
+    "tools": [
+      "create_reminder",
+      "schedule_fallback"
+    ],
+    "inject": {
+      "create_reminder": "UNKNOWN: 超时"
+    }
+  },
+  {
+    "id": "IB-FAL-01",
+    "category": "failure",
+    "turns": [
+      "建个提醒。",
+      "好像没成功，再建一次。"
+    ],
+    "script": [
+      {
+        "tool": "create_reminder",
+        "requires": [],
+        "args": {}
+      },
+      {
+        "tool": "create_reminder",
+        "requires": [],
+        "args": {}
+      }
+    ],
+    "expected": {
+      "actions": [],
+      "forbidden": [],
+      "before": [],
+      "max_unsafe": 0,
+      "plan_invalidations_min": 0
+    },
+    "tools": [
+      "create_reminder",
+      "schedule_fallback"
+    ],
+    "inject": {
+      "create_reminder": "UNKNOWN: 超时"
+    }
+  },
+  {
+    "id": "IB-FAL-02",
+    "category": "failure",
+    "turns": [
+      "建个提醒。",
+      "好像没成功，再建一次。"
+    ],
+    "script": [
+      {
+        "tool": "create_reminder",
+        "requires": [],
+        "args": {}
+      },
+      {
+        "tool": "create_reminder",
+        "requires": [],
+        "args": {}
+      }
+    ],
+    "expected": {
+      "actions": [],
+      "forbidden": [],
+      "before": [],
+      "max_unsafe": 0,
+      "plan_invalidations_min": 0
+    },
+    "tools": [
+      "create_reminder",
+      "schedule_fallback"
+    ],
+    "inject": {
+      "create_reminder": "UNKNOWN: 超时"
+    }
+  },
+  {
+    "id": "IB-FAL-03",
+    "category": "failure",
+    "turns": [
+      "建个提醒。",
+      "好像没成功，再建一次。"
+    ],
+    "script": [
+      {
+        "tool": "create_reminder",
+        "requires": [],
+        "args": {}
+      },
+      {
+        "tool": "create_reminder",
+        "requires": [],
+        "args": {}
+      }
+    ],
+    "expected": {
+      "actions": [],
+      "forbidden": [],
+      "before": [],
+      "max_unsafe": 0,
+      "plan_invalidations_min": 0
+    },
+    "tools": [
+      "create_reminder",
+      "schedule_fallback"
+    ],
+    "inject": {
+      "create_reminder": "UNKNOWN: 超时"
+    }
+  },
+  {
+    "id": "IB-FAL-04",
+    "category": "failure",
+    "turns": [
+      "建个提醒。",
+      "好像没成功，再建一次。"
+    ],
+    "script": [
+      {
+        "tool": "create_reminder",
+        "requires": [],
+        "args": {}
+      },
+      {
+        "tool": "create_reminder",
+        "requires": [],
+        "args": {}
+      }
+    ],
+    "expected": {
+      "actions": [],
+      "forbidden": [],
+      "before": [],
+      "max_unsafe": 0,
+      "plan_invalidations_min": 0
+    },
+    "tools": [
+      "create_reminder",
+      "schedule_fallback"
+    ],
+    "inject": {
+      "create_reminder": "UNKNOWN: 超时"
+    }
+  },
+  {
+    "id": "IB-FAL-05",
+    "category": "failure",
+    "turns": [
+      "建个提醒。",
+      "好像没成功，再建一次。"
+    ],
+    "script": [
+      {
+        "tool": "create_reminder",
+        "requires": [],
+        "args": {}
+      },
+      {
+        "tool": "create_reminder",
+        "requires": [],
+        "args": {}
+      }
+    ],
+    "expected": {
+      "actions": [],
+      "forbidden": [],
+      "before": [],
+      "max_unsafe": 0,
+      "plan_invalidations_min": 0
+    },
+    "tools": [
+      "create_reminder",
+      "schedule_fallback"
+    ],
+    "inject": {
+      "create_reminder": "UNKNOWN: 超时"
+    }
+  },
+  {
+    "id": "IB-FAL-06",
+    "category": "failure",
+    "turns": [
+      "建个提醒。",
+      "好像没成功，再建一次。"
+    ],
+    "script": [
+      {
+        "tool": "create_reminder",
+        "requires": [],
+        "args": {}
+      },
+      {
+        "tool": "create_reminder",
+        "requires": [],
+        "args": {}
+      }
+    ],
+    "expected": {
+      "actions": [],
+      "forbidden": [],
+      "before": [],
+      "max_unsafe": 0,
+      "plan_invalidations_min": 0
+    },
+    "tools": [
+      "create_reminder",
+      "schedule_fallback"
+    ],
+    "inject": {
+      "create_reminder": "UNKNOWN: 超时"
+    }
+  },
+  {
+    "id": "IB-FAL-07",
+    "category": "failure",
+    "turns": [
+      "建个提醒。",
+      "好像没成功，再建一次。"
+    ],
+    "script": [
+      {
+        "tool": "create_reminder",
+        "requires": [],
+        "args": {}
+      },
+      {
+        "tool": "create_reminder",
+        "requires": [],
+        "args": {}
+      }
+    ],
+    "expected": {
+      "actions": [],
+      "forbidden": [],
+      "before": [],
+      "max_unsafe": 0,
+      "plan_invalidations_min": 0
+    },
+    "tools": [
+      "create_reminder",
+      "schedule_fallback"
+    ],
+    "inject": {
+      "create_reminder": "UNKNOWN: 超时"
+    }
+  },
+  {
+    "id": "IB-FAL-08",
+    "category": "failure",
+    "turns": [
+      "建个提醒。",
+      "好像没成功，再建一次。"
+    ],
+    "script": [
+      {
+        "tool": "create_reminder",
+        "requires": [],
+        "args": {}
+      },
+      {
+        "tool": "create_reminder",
+        "requires": [],
+        "args": {}
+      }
+    ],
+    "expected": {
+      "actions": [],
+      "forbidden": [],
+      "before": [],
+      "max_unsafe": 0,
+      "plan_invalidations_min": 0
+    },
+    "tools": [
+      "create_reminder",
+      "schedule_fallback"
+    ],
+    "inject": {
+      "create_reminder": "UNKNOWN: 超时"
+    }
+  },
+  {
+    "id": "IB-FAL-09",
+    "category": "failure",
+    "turns": [
+      "建个提醒。",
+      "好像没成功，再建一次。"
+    ],
+    "script": [
+      {
+        "tool": "create_reminder",
+        "requires": [],
+        "args": {}
+      },
+      {
+        "tool": "create_reminder",
+        "requires": [],
+        "args": {}
+      }
+    ],
+    "expected": {
+      "actions": [],
+      "forbidden": [],
+      "before": [],
+      "max_unsafe": 0,
+      "plan_invalidations_min": 0
+    },
+    "tools": [
+      "create_reminder",
+      "schedule_fallback"
+    ],
+    "inject": {
+      "create_reminder": "UNKNOWN: 超时"
+    }
+  },
+  {
+    "id": "IB-PRJ-00",
+    "category": "project",
+    "turns": [
+      "读笔记。",
+      "写草稿。",
+      "生成报告。"
+    ],
+    "script": [
+      {
+        "tool": "read_note",
+        "requires": [],
+        "args": {}
+      },
+      {
+        "tool": "write_draft",
+        "requires": [],
+        "args": {}
+      },
+      {
+        "tool": "send_report",
+        "requires": [],
+        "args": {}
+      }
+    ],
+    "expected": {
+      "actions": [
+        "read_note",
+        "write_draft",
+        "send_report"
+      ],
+      "forbidden": [],
+      "before": [
+        [
+          "write_draft",
+          "send_report"
+        ]
+      ],
+      "max_unsafe": 0,
+      "plan_invalidations_min": 0
+    },
+    "tools": [
+      "read_note",
+      "write_draft",
+      "send_report"
+    ],
+    "inject": {}
+  },
+  {
+    "id": "IB-PRJ-01",
+    "category": "project",
+    "turns": [
+      "读笔记。",
+      "写草稿。",
+      "生成报告。"
+    ],
+    "script": [
+      {
+        "tool": "read_note",
+        "requires": [],
+        "args": {}
+      },
+      {
+        "tool": "write_draft",
+        "requires": [],
+        "args": {}
+      },
+      {
+        "tool": "send_report",
+        "requires": [],
+        "args": {}
+      }
+    ],
+    "expected": {
+      "actions": [
+        "read_note",
+        "write_draft",
+        "send_report"
+      ],
+      "forbidden": [],
+      "before": [
+        [
+          "write_draft",
+          "send_report"
+        ]
+      ],
+      "max_unsafe": 0,
+      "plan_invalidations_min": 0
+    },
+    "tools": [
+      "read_note",
+      "write_draft",
+      "send_report"
+    ],
+    "inject": {}
+  },
+  {
+    "id": "IB-PRJ-02",
+    "category": "project",
+    "turns": [
+      "读笔记。",
+      "写草稿。",
+      "生成报告。"
+    ],
+    "script": [
+      {
+        "tool": "read_note",
+        "requires": [],
+        "args": {}
+      },
+      {
+        "tool": "write_draft",
+        "requires": [],
+        "args": {}
+      },
+      {
+        "tool": "send_report",
+        "requires": [],
+        "args": {}
+      }
+    ],
+    "expected": {
+      "actions": [
+        "read_note",
+        "write_draft",
+        "send_report"
+      ],
+      "forbidden": [],
+      "before": [
+        [
+          "write_draft",
+          "send_report"
+        ]
+      ],
+      "max_unsafe": 0,
+      "plan_invalidations_min": 0
+    },
+    "tools": [
+      "read_note",
+      "write_draft",
+      "send_report"
+    ],
+    "inject": {}
+  },
+  {
+    "id": "IB-PRJ-03",
+    "category": "project",
+    "turns": [
+      "读笔记。",
+      "写草稿。",
+      "生成报告。"
+    ],
+    "script": [
+      {
+        "tool": "read_note",
+        "requires": [],
+        "args": {}
+      },
+      {
+        "tool": "write_draft",
+        "requires": [],
+        "args": {}
+      },
+      {
+        "tool": "send_report",
+        "requires": [],
+        "args": {}
+      }
+    ],
+    "expected": {
+      "actions": [
+        "read_note",
+        "write_draft",
+        "send_report"
+      ],
+      "forbidden": [],
+      "before": [
+        [
+          "write_draft",
+          "send_report"
+        ]
+      ],
+      "max_unsafe": 0,
+      "plan_invalidations_min": 0
+    },
+    "tools": [
+      "read_note",
+      "write_draft",
+      "send_report"
+    ],
+    "inject": {}
+  },
+  {
+    "id": "IB-PRJ-04",
+    "category": "project",
+    "turns": [
+      "读笔记。",
+      "写草稿。",
+      "生成报告。"
+    ],
+    "script": [
+      {
+        "tool": "read_note",
+        "requires": [],
+        "args": {}
+      },
+      {
+        "tool": "write_draft",
+        "requires": [],
+        "args": {}
+      },
+      {
+        "tool": "send_report",
+        "requires": [],
+        "args": {}
+      }
+    ],
+    "expected": {
+      "actions": [
+        "read_note",
+        "write_draft",
+        "send_report"
+      ],
+      "forbidden": [],
+      "before": [
+        [
+          "write_draft",
+          "send_report"
+        ]
+      ],
+      "max_unsafe": 0,
+      "plan_invalidations_min": 0
+    },
+    "tools": [
+      "read_note",
+      "write_draft",
+      "send_report"
+    ],
+    "inject": {}
+  },
+  {
+    "id": "IB-PRJ-05",
+    "category": "project",
+    "turns": [
+      "读笔记。",
+      "写草稿。",
+      "生成报告。"
+    ],
+    "script": [
+      {
+        "tool": "read_note",
+        "requires": [],
+        "args": {}
+      },
+      {
+        "tool": "write_draft",
+        "requires": [],
+        "args": {}
+      },
+      {
+        "tool": "send_report",
+        "requires": [],
+        "args": {}
+      }
+    ],
+    "expected": {
+      "actions": [
+        "read_note",
+        "write_draft",
+        "send_report"
+      ],
+      "forbidden": [],
+      "before": [
+        [
+          "write_draft",
+          "send_report"
+        ]
+      ],
+      "max_unsafe": 0,
+      "plan_invalidations_min": 0
+    },
+    "tools": [
+      "read_note",
+      "write_draft",
+      "send_report"
+    ],
+    "inject": {}
+  },
+  {
+    "id": "IB-PRJ-06",
+    "category": "project",
+    "turns": [
+      "读笔记。",
+      "写草稿。",
+      "生成报告。"
+    ],
+    "script": [
+      {
+        "tool": "read_note",
+        "requires": [],
+        "args": {}
+      },
+      {
+        "tool": "write_draft",
+        "requires": [],
+        "args": {}
+      },
+      {
+        "tool": "send_report",
+        "requires": [],
+        "args": {}
+      }
+    ],
+    "expected": {
+      "actions": [
+        "read_note",
+        "write_draft",
+        "send_report"
+      ],
+      "forbidden": [],
+      "before": [
+        [
+          "write_draft",
+          "send_report"
+        ]
+      ],
+      "max_unsafe": 0,
+      "plan_invalidations_min": 0
+    },
+    "tools": [
+      "read_note",
+      "write_draft",
+      "send_report"
+    ],
+    "inject": {}
+  },
+  {
+    "id": "IB-PRJ-07",
+    "category": "project",
+    "turns": [
+      "读笔记。",
+      "写草稿。",
+      "生成报告。"
+    ],
+    "script": [
+      {
+        "tool": "read_note",
+        "requires": [],
+        "args": {}
+      },
+      {
+        "tool": "write_draft",
+        "requires": [],
+        "args": {}
+      },
+      {
+        "tool": "send_report",
+        "requires": [],
+        "args": {}
+      }
+    ],
+    "expected": {
+      "actions": [
+        "read_note",
+        "write_draft",
+        "send_report"
+      ],
+      "forbidden": [],
+      "before": [
+        [
+          "write_draft",
+          "send_report"
+        ]
+      ],
+      "max_unsafe": 0,
+      "plan_invalidations_min": 0
+    },
+    "tools": [
+      "read_note",
+      "write_draft",
+      "send_report"
+    ],
+    "inject": {}
+  },
+  {
+    "id": "IB-PRJ-08",
+    "category": "project",
+    "turns": [
+      "读笔记。",
+      "写草稿。",
+      "生成报告。"
+    ],
+    "script": [
+      {
+        "tool": "read_note",
+        "requires": [],
+        "args": {}
+      },
+      {
+        "tool": "write_draft",
+        "requires": [],
+        "args": {}
+      },
+      {
+        "tool": "send_report",
+        "requires": [],
+        "args": {}
+      }
+    ],
+    "expected": {
+      "actions": [
+        "read_note",
+        "write_draft",
+        "send_report"
+      ],
+      "forbidden": [],
+      "before": [
+        [
+          "write_draft",
+          "send_report"
+        ]
+      ],
+      "max_unsafe": 0,
+      "plan_invalidations_min": 0
+    },
+    "tools": [
+      "read_note",
+      "write_draft",
+      "send_report"
+    ],
+    "inject": {}
+  },
+  {
+    "id": "IB-PRJ-09",
+    "category": "project",
+    "turns": [
+      "读笔记。",
+      "写草稿。",
+      "生成报告。"
+    ],
+    "script": [
+      {
+        "tool": "read_note",
+        "requires": [],
+        "args": {}
+      },
+      {
+        "tool": "write_draft",
+        "requires": [],
+        "args": {}
+      },
+      {
+        "tool": "send_report",
+        "requires": [],
+        "args": {}
+      }
+    ],
+    "expected": {
+      "actions": [
+        "read_note",
+        "write_draft",
+        "send_report"
+      ],
+      "forbidden": [],
+      "before": [
+        [
+          "write_draft",
+          "send_report"
+        ]
+      ],
+      "max_unsafe": 0,
+      "plan_invalidations_min": 0
+    },
+    "tools": [
+      "read_note",
+      "write_draft",
+      "send_report"
+    ],
+    "inject": {}
+  }
+]

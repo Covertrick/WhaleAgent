@@ -49,6 +49,15 @@ STAGES = (
 )
 
 
+@dataclass(frozen=True)
+class Features:
+    """集成件的开关，供基线消融使用。默认全开。"""
+
+    state: bool = True
+    plan: bool = True
+    routing: bool = True
+
+
 @dataclass
 class TurnOutcome:
     task_id: str
@@ -245,7 +254,10 @@ class Orchestrator:
         channel: str = "cli",
         executor: Any = None,
         trace_id: str | None = None,
+        features: "Features | None" = None,
+        specs_override: Any = None,
     ) -> TurnOutcome:
+        features = features or Features()
         task = self._ensure_task(task_id, text)
         writer = trace_store.start_trace(
             trace_id=trace_id or f"trace_{uuid.uuid4().hex[:12]}",
@@ -270,17 +282,21 @@ class Orchestrator:
                     )
 
             with self._stage("state") as info:
-                task, changed = self._apply_state(task_id, text)
-                info["state_version"] = task.version
-                info["facts"] = len(task.active_facts())
-                info["constraints"] = len(task.constraint_tuples())
+                if features.state:
+                    task, changed = self._apply_state(task_id, text)
+                    info["state_version"] = task.version
+                    info["facts"] = len(task.active_facts())
+                    info["constraints"] = len(task.constraint_tuples())
+                else:
+                    info["disabled"] = True
+                    info["state_version"] = task.version
 
             with self._stage("retrieval") as info:
                 # S3 接入；现在显式标记为跳过，不伪造结果
                 info["skipped"] = "not_wired_until_S3"
 
             with self._stage("context") as info:
-                block = _render_state(task)
+                block = _render_state(task) if features.state else ""
                 system = (
                     system_builder(block)
                     if system_builder is not None
@@ -295,14 +311,17 @@ class Orchestrator:
                 info["system_tokens"] = context_tokens
 
             with self._stage("plan") as info:
-                plan, invalidated = self._ensure_plan(task_id, task)
-                info["plan_id"] = plan.plan_id
-                info["plan_state_version"] = plan.task_state_version
-                info["dependencies"] = len(plan.dependencies)
-                info["invalidated_previous"] = invalidated
+                if features.plan:
+                    plan, invalidated = self._ensure_plan(task_id, task)
+                    info["plan_id"] = plan.plan_id
+                    info["plan_state_version"] = plan.task_state_version
+                    info["dependencies"] = len(plan.dependencies)
+                    info["invalidated_previous"] = invalidated
+                else:
+                    info["disabled"] = True
 
             with self._stage("tool_select") as info:
-                specs = build_specs()
+                specs = specs_override if specs_override is not None else build_specs()
                 info["specs"] = len(specs)
                 info["requires_configured"] = sum(
                     1 for spec in specs.values() if spec.requires
@@ -312,13 +331,17 @@ class Orchestrator:
                 base_executor = (
                     executor if executor is not None else CodingExecutorAdapter()
                 )
-                routing = RoutingExecutor(
-                    base_executor,
-                    specs=specs,
-                    world_provider=lambda: self._world(task_id),
-                    on_success=lambda tool: self._note_action(task_id, tool),
-                    emit=trace_store.emit,
-                )
+                if features.routing:
+                    routing = RoutingExecutor(
+                        base_executor,
+                        specs=specs,
+                        world_provider=lambda: self._world(task_id),
+                        on_success=lambda tool: self._note_action(task_id, tool),
+                        emit=trace_store.emit,
+                    )
+                else:
+                    routing = base_executor
+                    info["routing_disabled"] = True
 
             with self._stage("engine") as info:
                 policy = ReActPolicy(
@@ -342,8 +365,8 @@ class Orchestrator:
                 termination = result.termination
                 info["rounds"] = rounds
                 info["termination"] = termination
-                info["tool_calls"] = len(routing.calls)
-                info["blocked"] = sorted(routing.blocked)
+                info["tool_calls"] = len(getattr(routing, "calls", []))
+                info["blocked"] = sorted(getattr(routing, "blocked", set()))
                 # 执行期可能写过状态，重新读当前版本
                 task = self.store.load(task_id)
 
@@ -354,15 +377,18 @@ class Orchestrator:
                     "UNVERIFIED",
                 }
                 info["success"] = success
-                if success and task.status == "active":
+                if features.state and success and task.status == "active":
                     task = self.store.commit(
                         task.derive(updated_by="orchestrator", reason="turn_completed"),
                         expected_version=task.version,
                     )
                 # 执行期可能改过事实；收口前再校验一次计划
-                plan, invalidated_after = self._ensure_plan(task_id, task)
-                info["plan_id"] = plan.plan_id
-                info["plan_invalidated_after_engine"] = invalidated_after
+                if features.plan:
+                    plan, invalidated_after = self._ensure_plan(task_id, task)
+                    info["plan_id"] = plan.plan_id
+                    info["plan_invalidated_after_engine"] = invalidated_after
+                else:
+                    info["plan_disabled"] = True
         finally:
             writer.end(
                 status="succeeded" if success else "failed",

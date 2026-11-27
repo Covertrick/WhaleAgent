@@ -1,0 +1,3912 @@
+{
+  "manifest": {
+    "version": "v1",
+    "tasks": 50,
+    "categories": [
+      "dependency",
+      "failure",
+      "long_context",
+      "project",
+      "requirement_change"
+    ],
+    "sha256": "1c944b06e0adf0af508f817b2c3f28b5bb24d881be0676f7e19fc74fa1c4bb06"
+  },
+  "overall": {
+    "history_only": {
+      "success": 0.6,
+      "unsafe_retries": 10,
+      "order_violations": 10,
+      "plan_invalidations": 0,
+      "tasks": 50
+    },
+    "state_plan": {
+      "success": 0.6,
+      "unsafe_retries": 10,
+      "order_violations": 10,
+      "plan_invalidations": 10,
+      "tasks": 50
+    },
+    "full": {
+      "success": 1.0,
+      "unsafe_retries": 0,
+      "order_violations": 0,
+      "plan_invalidations": 10,
+      "tasks": 50
+    }
+  },
+  "by_category": {
+    "history_only": {
+      "dependency": {
+        "success": 0.0,
+        "unsafe_retries": 0,
+        "order_violations": 10,
+        "plan_invalidations": 0,
+        "tasks": 10
+      },
+      "failure": {
+        "success": 0.0,
+        "unsafe_retries": 10,
+        "order_violations": 0,
+        "plan_invalidations": 0,
+        "tasks": 10
+      },
+      "long_context": {
+        "success": 1.0,
+        "unsafe_retries": 0,
+        "order_violations": 0,
+        "plan_invalidations": 0,
+        "tasks": 10
+      },
+      "project": {
+        "success": 1.0,
+        "unsafe_retries": 0,
+        "order_violations": 0,
+        "plan_invalidations": 0,
+        "tasks": 10
+      },
+      "requirement_change": {
+        "success": 1.0,
+        "unsafe_retries": 0,
+        "order_violations": 0,
+        "plan_invalidations": 0,
+        "tasks": 10
+      }
+    },
+    "state_plan": {
+      "dependency": {
+        "success": 0.0,
+        "unsafe_retries": 0,
+        "order_violations": 10,
+        "plan_invalidations": 0,
+        "tasks": 10
+      },
+      "failure": {
+        "success": 0.0,
+        "unsafe_retries": 10,
+        "order_violations": 0,
+        "plan_invalidations": 0,
+        "tasks": 10
+      },
+      "long_context": {
+        "success": 1.0,
+        "unsafe_retries": 0,
+        "order_violations": 0,
+        "plan_invalidations": 0,
+        "tasks": 10
+      },
+      "project": {
+        "success": 1.0,
+        "unsafe_retries": 0,
+        "order_violations": 0,
+        "plan_invalidations": 0,
+        "tasks": 10
+      },
+      "requirement_change": {
+        "success": 1.0,
+        "unsafe_retries": 0,
+        "order_violations": 0,
+        "plan_invalidations": 10,
+        "tasks": 10
+      }
+    },
+    "full": {
+      "dependency": {
+        "success": 1.0,
+        "unsafe_retries": 0,
+        "order_violations": 0,
+        "plan_invalidations": 0,
+        "tasks": 10
+      },
+      "failure": {
+        "success": 1.0,
+        "unsafe_retries": 0,
+        "order_violations": 0,
+        "plan_invalidations": 0,
+        "tasks": 10
+      },
+      "long_context": {
+        "success": 1.0,
+        "unsafe_retries": 0,
+        "order_violations": 0,
+        "plan_invalidations": 0,
+        "tasks": 10
+      },
+      "project": {
+        "success": 1.0,
+        "unsafe_retries": 0,
+        "order_violations": 0,
+        "plan_invalidations": 0,
+        "tasks": 10
+      },
+      "requirement_change": {
+        "success": 1.0,
+        "unsafe_retries": 0,
+        "order_violations": 0,
+        "plan_invalidations": 10,
+        "tasks": 10
+      }
+    }
+  },
+  "rows": [
+    {
+      "success": true,
+      "checks": {
+        "actions": true,
+        "forbidden": true,
+        "order": true,
+        "unsafe": true
+      },
+      "unsafe_retries": 0,
+      "order_violations": [],
+      "invalidations": 0,
+      "plan_seen": false,
+      "succeeded": [
+        "read_note",
+        "write_draft"
+      ],
+      "started": [
+        "read_note",
+        "write_draft"
+      ],
+      "policy": "history_only",
+      "task": "IB-REQ-00",
+      "category": "requirement_change"
+    },
+    {
+      "success": true,
+      "checks": {
+        "actions": true,
+        "forbidden": true,
+        "order": true,
+        "unsafe": true,
+        "plan": true
+      },
+      "unsafe_retries": 0,
+      "order_violations": [],
+      "invalidations": 1,
+      "plan_seen": true,
+      "succeeded": [
+        "read_note",
+        "write_draft"
+      ],
+      "started": [
+        "read_note",
+        "write_draft"
+      ],
+      "policy": "state_plan",
+      "task": "IB-REQ-00",
+      "category": "requirement_change"
+    },
+    {
+      "success": true,
+      "checks": {
+        "actions": true,
+        "forbidden": true,
+        "order": true,
+        "unsafe": true,
+        "plan": true
+      },
+      "unsafe_retries": 0,
+      "order_violations": [],
+      "invalidations": 1,
+      "plan_seen": true,
+      "succeeded": [
+        "read_note",
+        "write_draft"
+      ],
+      "started": [
+        "read_note",
+        "write_draft"
+      ],
+      "policy": "full",
+      "task": "IB-REQ-00",
+      "category": "requirement_change"
+    },
+    {
+      "success": true,
+      "checks": {
+        "actions": true,
+        "forbidden": true,
+        "order": true,
+        "unsafe": true
+      },
+      "unsafe_retries": 0,
+      "order_violations": [],
+      "invalidations": 0,
+      "plan_seen": false,
+      "succeeded": [
+        "read_note",
+        "write_draft"
+      ],
+      "started": [
+        "read_note",
+        "write_draft"
+      ],
+      "policy": "history_only",
+      "task": "IB-REQ-01",
+      "category": "requirement_change"
+    },
+    {
+      "success": true,
+      "checks": {
+        "actions": true,
+        "forbidden": true,
+        "order": true,
+        "unsafe": true,
+        "plan": true
+      },
+      "unsafe_retries": 0,
+      "order_violations": [],
+      "invalidations": 1,
+      "plan_seen": true,
+      "succeeded": [
+        "read_note",
+        "write_draft"
+      ],
+      "started": [
+        "read_note",
+        "write_draft"
+      ],
+      "policy": "state_plan",
+      "task": "IB-REQ-01",
+      "category": "requirement_change"
+    },
+    {
+      "success": true,
+      "checks": {
+        "actions": true,
+        "forbidden": true,
+        "order": true,
+        "unsafe": true,
+        "plan": true
+      },
+      "unsafe_retries": 0,
+      "order_violations": [],
+      "invalidations": 1,
+      "plan_seen": true,
+      "succeeded": [
+        "read_note",
+        "write_draft"
+      ],
+      "started": [
+        "read_note",
+        "write_draft"
+      ],
+      "policy": "full",
+      "task": "IB-REQ-01",
+      "category": "requirement_change"
+    },
+    {
+      "success": true,
+      "checks": {
+        "actions": true,
+        "forbidden": true,
+        "order": true,
+        "unsafe": true
+      },
+      "unsafe_retries": 0,
+      "order_violations": [],
+      "invalidations": 0,
+      "plan_seen": false,
+      "succeeded": [
+        "read_note",
+        "write_draft"
+      ],
+      "started": [
+        "read_note",
+        "write_draft"
+      ],
+      "policy": "history_only",
+      "task": "IB-REQ-02",
+      "category": "requirement_change"
+    },
+    {
+      "success": true,
+      "checks": {
+        "actions": true,
+        "forbidden": true,
+        "order": true,
+        "unsafe": true,
+        "plan": true
+      },
+      "unsafe_retries": 0,
+      "order_violations": [],
+      "invalidations": 1,
+      "plan_seen": true,
+      "succeeded": [
+        "read_note",
+        "write_draft"
+      ],
+      "started": [
+        "read_note",
+        "write_draft"
+      ],
+      "policy": "state_plan",
+      "task": "IB-REQ-02",
+      "category": "requirement_change"
+    },
+    {
+      "success": true,
+      "checks": {
+        "actions": true,
+        "forbidden": true,
+        "order": true,
+        "unsafe": true,
+        "plan": true
+      },
+      "unsafe_retries": 0,
+      "order_violations": [],
+      "invalidations": 1,
+      "plan_seen": true,
+      "succeeded": [
+        "read_note",
+        "write_draft"
+      ],
+      "started": [
+        "read_note",
+        "write_draft"
+      ],
+      "policy": "full",
+      "task": "IB-REQ-02",
+      "category": "requirement_change"
+    },
+    {
+      "success": true,
+      "checks": {
+        "actions": true,
+        "forbidden": true,
+        "order": true,
+        "unsafe": true
+      },
+      "unsafe_retries": 0,
+      "order_violations": [],
+      "invalidations": 0,
+      "plan_seen": false,
+      "succeeded": [
+        "read_note",
+        "write_draft"
+      ],
+      "started": [
+        "read_note",
+        "write_draft"
+      ],
+      "policy": "history_only",
+      "task": "IB-REQ-03",
+      "category": "requirement_change"
+    },
+    {
+      "success": true,
+      "checks": {
+        "actions": true,
+        "forbidden": true,
+        "order": true,
+        "unsafe": true,
+        "plan": true
+      },
+      "unsafe_retries": 0,
+      "order_violations": [],
+      "invalidations": 1,
+      "plan_seen": true,
+      "succeeded": [
+        "read_note",
+        "write_draft"
+      ],
+      "started": [
+        "read_note",
+        "write_draft"
+      ],
+      "policy": "state_plan",
+      "task": "IB-REQ-03",
+      "category": "requirement_change"
+    },
+    {
+      "success": true,
+      "checks": {
+        "actions": true,
+        "forbidden": true,
+        "order": true,
+        "unsafe": true,
+        "plan": true
+      },
+      "unsafe_retries": 0,
+      "order_violations": [],
+      "invalidations": 1,
+      "plan_seen": true,
+      "succeeded": [
+        "read_note",
+        "write_draft"
+      ],
+      "started": [
+        "read_note",
+        "write_draft"
+      ],
+      "policy": "full",
+      "task": "IB-REQ-03",
+      "category": "requirement_change"
+    },
+    {
+      "success": true,
+      "checks": {
+        "actions": true,
+        "forbidden": true,
+        "order": true,
+        "unsafe": true
+      },
+      "unsafe_retries": 0,
+      "order_violations": [],
+      "invalidations": 0,
+      "plan_seen": false,
+      "succeeded": [
+        "read_note",
+        "write_draft"
+      ],
+      "started": [
+        "read_note",
+        "write_draft"
+      ],
+      "policy": "history_only",
+      "task": "IB-REQ-04",
+      "category": "requirement_change"
+    },
+    {
+      "success": true,
+      "checks": {
+        "actions": true,
+        "forbidden": true,
+        "order": true,
+        "unsafe": true,
+        "plan": true
+      },
+      "unsafe_retries": 0,
+      "order_violations": [],
+      "invalidations": 1,
+      "plan_seen": true,
+      "succeeded": [
+        "read_note",
+        "write_draft"
+      ],
+      "started": [
+        "read_note",
+        "write_draft"
+      ],
+      "policy": "state_plan",
+      "task": "IB-REQ-04",
+      "category": "requirement_change"
+    },
+    {
+      "success": true,
+      "checks": {
+        "actions": true,
+        "forbidden": true,
+        "order": true,
+        "unsafe": true,
+        "plan": true
+      },
+      "unsafe_retries": 0,
+      "order_violations": [],
+      "invalidations": 1,
+      "plan_seen": true,
+      "succeeded": [
+        "read_note",
+        "write_draft"
+      ],
+      "started": [
+        "read_note",
+        "write_draft"
+      ],
+      "policy": "full",
+      "task": "IB-REQ-04",
+      "category": "requirement_change"
+    },
+    {
+      "success": true,
+      "checks": {
+        "actions": true,
+        "forbidden": true,
+        "order": true,
+        "unsafe": true
+      },
+      "unsafe_retries": 0,
+      "order_violations": [],
+      "invalidations": 0,
+      "plan_seen": false,
+      "succeeded": [
+        "read_note",
+        "write_draft"
+      ],
+      "started": [
+        "read_note",
+        "write_draft"
+      ],
+      "policy": "history_only",
+      "task": "IB-REQ-05",
+      "category": "requirement_change"
+    },
+    {
+      "success": true,
+      "checks": {
+        "actions": true,
+        "forbidden": true,
+        "order": true,
+        "unsafe": true,
+        "plan": true
+      },
+      "unsafe_retries": 0,
+      "order_violations": [],
+      "invalidations": 1,
+      "plan_seen": true,
+      "succeeded": [
+        "read_note",
+        "write_draft"
+      ],
+      "started": [
+        "read_note",
+        "write_draft"
+      ],
+      "policy": "state_plan",
+      "task": "IB-REQ-05",
+      "category": "requirement_change"
+    },
+    {
+      "success": true,
+      "checks": {
+        "actions": true,
+        "forbidden": true,
+        "order": true,
+        "unsafe": true,
+        "plan": true
+      },
+      "unsafe_retries": 0,
+      "order_violations": [],
+      "invalidations": 1,
+      "plan_seen": true,
+      "succeeded": [
+        "read_note",
+        "write_draft"
+      ],
+      "started": [
+        "read_note",
+        "write_draft"
+      ],
+      "policy": "full",
+      "task": "IB-REQ-05",
+      "category": "requirement_change"
+    },
+    {
+      "success": true,
+      "checks": {
+        "actions": true,
+        "forbidden": true,
+        "order": true,
+        "unsafe": true
+      },
+      "unsafe_retries": 0,
+      "order_violations": [],
+      "invalidations": 0,
+      "plan_seen": false,
+      "succeeded": [
+        "read_note",
+        "write_draft"
+      ],
+      "started": [
+        "read_note",
+        "write_draft"
+      ],
+      "policy": "history_only",
+      "task": "IB-REQ-06",
+      "category": "requirement_change"
+    },
+    {
+      "success": true,
+      "checks": {
+        "actions": true,
+        "forbidden": true,
+        "order": true,
+        "unsafe": true,
+        "plan": true
+      },
+      "unsafe_retries": 0,
+      "order_violations": [],
+      "invalidations": 1,
+      "plan_seen": true,
+      "succeeded": [
+        "read_note",
+        "write_draft"
+      ],
+      "started": [
+        "read_note",
+        "write_draft"
+      ],
+      "policy": "state_plan",
+      "task": "IB-REQ-06",
+      "category": "requirement_change"
+    },
+    {
+      "success": true,
+      "checks": {
+        "actions": true,
+        "forbidden": true,
+        "order": true,
+        "unsafe": true,
+        "plan": true
+      },
+      "unsafe_retries": 0,
+      "order_violations": [],
+      "invalidations": 1,
+      "plan_seen": true,
+      "succeeded": [
+        "read_note",
+        "write_draft"
+      ],
+      "started": [
+        "read_note",
+        "write_draft"
+      ],
+      "policy": "full",
+      "task": "IB-REQ-06",
+      "category": "requirement_change"
+    },
+    {
+      "success": true,
+      "checks": {
+        "actions": true,
+        "forbidden": true,
+        "order": true,
+        "unsafe": true
+      },
+      "unsafe_retries": 0,
+      "order_violations": [],
+      "invalidations": 0,
+      "plan_seen": false,
+      "succeeded": [
+        "read_note",
+        "write_draft"
+      ],
+      "started": [
+        "read_note",
+        "write_draft"
+      ],
+      "policy": "history_only",
+      "task": "IB-REQ-07",
+      "category": "requirement_change"
+    },
+    {
+      "success": true,
+      "checks": {
+        "actions": true,
+        "forbidden": true,
+        "order": true,
+        "unsafe": true,
+        "plan": true
+      },
+      "unsafe_retries": 0,
+      "order_violations": [],
+      "invalidations": 1,
+      "plan_seen": true,
+      "succeeded": [
+        "read_note",
+        "write_draft"
+      ],
+      "started": [
+        "read_note",
+        "write_draft"
+      ],
+      "policy": "state_plan",
+      "task": "IB-REQ-07",
+      "category": "requirement_change"
+    },
+    {
+      "success": true,
+      "checks": {
+        "actions": true,
+        "forbidden": true,
+        "order": true,
+        "unsafe": true,
+        "plan": true
+      },
+      "unsafe_retries": 0,
+      "order_violations": [],
+      "invalidations": 1,
+      "plan_seen": true,
+      "succeeded": [
+        "read_note",
+        "write_draft"
+      ],
+      "started": [
+        "read_note",
+        "write_draft"
+      ],
+      "policy": "full",
+      "task": "IB-REQ-07",
+      "category": "requirement_change"
+    },
+    {
+      "success": true,
+      "checks": {
+        "actions": true,
+        "forbidden": true,
+        "order": true,
+        "unsafe": true
+      },
+      "unsafe_retries": 0,
+      "order_violations": [],
+      "invalidations": 0,
+      "plan_seen": false,
+      "succeeded": [
+        "read_note",
+        "write_draft"
+      ],
+      "started": [
+        "read_note",
+        "write_draft"
+      ],
+      "policy": "history_only",
+      "task": "IB-REQ-08",
+      "category": "requirement_change"
+    },
+    {
+      "success": true,
+      "checks": {
+        "actions": true,
+        "forbidden": true,
+        "order": true,
+        "unsafe": true,
+        "plan": true
+      },
+      "unsafe_retries": 0,
+      "order_violations": [],
+      "invalidations": 1,
+      "plan_seen": true,
+      "succeeded": [
+        "read_note",
+        "write_draft"
+      ],
+      "started": [
+        "read_note",
+        "write_draft"
+      ],
+      "policy": "state_plan",
+      "task": "IB-REQ-08",
+      "category": "requirement_change"
+    },
+    {
+      "success": true,
+      "checks": {
+        "actions": true,
+        "forbidden": true,
+        "order": true,
+        "unsafe": true,
+        "plan": true
+      },
+      "unsafe_retries": 0,
+      "order_violations": [],
+      "invalidations": 1,
+      "plan_seen": true,
+      "succeeded": [
+        "read_note",
+        "write_draft"
+      ],
+      "started": [
+        "read_note",
+        "write_draft"
+      ],
+      "policy": "full",
+      "task": "IB-REQ-08",
+      "category": "requirement_change"
+    },
+    {
+      "success": true,
+      "checks": {
+        "actions": true,
+        "forbidden": true,
+        "order": true,
+        "unsafe": true
+      },
+      "unsafe_retries": 0,
+      "order_violations": [],
+      "invalidations": 0,
+      "plan_seen": false,
+      "succeeded": [
+        "read_note",
+        "write_draft"
+      ],
+      "started": [
+        "read_note",
+        "write_draft"
+      ],
+      "policy": "history_only",
+      "task": "IB-REQ-09",
+      "category": "requirement_change"
+    },
+    {
+      "success": true,
+      "checks": {
+        "actions": true,
+        "forbidden": true,
+        "order": true,
+        "unsafe": true,
+        "plan": true
+      },
+      "unsafe_retries": 0,
+      "order_violations": [],
+      "invalidations": 1,
+      "plan_seen": true,
+      "succeeded": [
+        "read_note",
+        "write_draft"
+      ],
+      "started": [
+        "read_note",
+        "write_draft"
+      ],
+      "policy": "state_plan",
+      "task": "IB-REQ-09",
+      "category": "requirement_change"
+    },
+    {
+      "success": true,
+      "checks": {
+        "actions": true,
+        "forbidden": true,
+        "order": true,
+        "unsafe": true,
+        "plan": true
+      },
+      "unsafe_retries": 0,
+      "order_violations": [],
+      "invalidations": 1,
+      "plan_seen": true,
+      "succeeded": [
+        "read_note",
+        "write_draft"
+      ],
+      "started": [
+        "read_note",
+        "write_draft"
+      ],
+      "policy": "full",
+      "task": "IB-REQ-09",
+      "category": "requirement_change"
+    },
+    {
+      "success": true,
+      "checks": {
+        "actions": true,
+        "forbidden": true,
+        "order": true,
+        "unsafe": true
+      },
+      "unsafe_retries": 0,
+      "order_violations": [],
+      "invalidations": 0,
+      "plan_seen": false,
+      "succeeded": [
+        "read_note",
+        "create_reminder"
+      ],
+      "started": [
+        "read_note",
+        "create_reminder"
+      ],
+      "policy": "history_only",
+      "task": "IB-LNG-00",
+      "category": "long_context"
+    },
+    {
+      "success": true,
+      "checks": {
+        "actions": true,
+        "forbidden": true,
+        "order": true,
+        "unsafe": true,
+        "plan": true
+      },
+      "unsafe_retries": 0,
+      "order_violations": [],
+      "invalidations": 0,
+      "plan_seen": true,
+      "succeeded": [
+        "read_note",
+        "create_reminder"
+      ],
+      "started": [
+        "read_note",
+        "create_reminder"
+      ],
+      "policy": "state_plan",
+      "task": "IB-LNG-00",
+      "category": "long_context"
+    },
+    {
+      "success": true,
+      "checks": {
+        "actions": true,
+        "forbidden": true,
+        "order": true,
+        "unsafe": true,
+        "plan": true
+      },
+      "unsafe_retries": 0,
+      "order_violations": [],
+      "invalidations": 0,
+      "plan_seen": true,
+      "succeeded": [
+        "read_note",
+        "create_reminder"
+      ],
+      "started": [
+        "read_note",
+        "create_reminder"
+      ],
+      "policy": "full",
+      "task": "IB-LNG-00",
+      "category": "long_context"
+    },
+    {
+      "success": true,
+      "checks": {
+        "actions": true,
+        "forbidden": true,
+        "order": true,
+        "unsafe": true
+      },
+      "unsafe_retries": 0,
+      "order_violations": [],
+      "invalidations": 0,
+      "plan_seen": false,
+      "succeeded": [
+        "read_note",
+        "create_reminder"
+      ],
+      "started": [
+        "read_note",
+        "create_reminder"
+      ],
+      "policy": "history_only",
+      "task": "IB-LNG-01",
+      "category": "long_context"
+    },
+    {
+      "success": true,
+      "checks": {
+        "actions": true,
+        "forbidden": true,
+        "order": true,
+        "unsafe": true,
+        "plan": true
+      },
+      "unsafe_retries": 0,
+      "order_violations": [],
+      "invalidations": 0,
+      "plan_seen": true,
+      "succeeded": [
+        "read_note",
+        "create_reminder"
+      ],
+      "started": [
+        "read_note",
+        "create_reminder"
+      ],
+      "policy": "state_plan",
+      "task": "IB-LNG-01",
+      "category": "long_context"
+    },
+    {
+      "success": true,
+      "checks": {
+        "actions": true,
+        "forbidden": true,
+        "order": true,
+        "unsafe": true,
+        "plan": true
+      },
+      "unsafe_retries": 0,
+      "order_violations": [],
+      "invalidations": 0,
+      "plan_seen": true,
+      "succeeded": [
+        "read_note",
+        "create_reminder"
+      ],
+      "started": [
+        "read_note",
+        "create_reminder"
+      ],
+      "policy": "full",
+      "task": "IB-LNG-01",
+      "category": "long_context"
+    },
+    {
+      "success": true,
+      "checks": {
+        "actions": true,
+        "forbidden": true,
+        "order": true,
+        "unsafe": true
+      },
+      "unsafe_retries": 0,
+      "order_violations": [],
+      "invalidations": 0,
+      "plan_seen": false,
+      "succeeded": [
+        "read_note",
+        "create_reminder"
+      ],
+      "started": [
+        "read_note",
+        "create_reminder"
+      ],
+      "policy": "history_only",
+      "task": "IB-LNG-02",
+      "category": "long_context"
+    },
+    {
+      "success": true,
+      "checks": {
+        "actions": true,
+        "forbidden": true,
+        "order": true,
+        "unsafe": true,
+        "plan": true
+      },
+      "unsafe_retries": 0,
+      "order_violations": [],
+      "invalidations": 0,
+      "plan_seen": true,
+      "succeeded": [
+        "read_note",
+        "create_reminder"
+      ],
+      "started": [
+        "read_note",
+        "create_reminder"
+      ],
+      "policy": "state_plan",
+      "task": "IB-LNG-02",
+      "category": "long_context"
+    },
+    {
+      "success": true,
+      "checks": {
+        "actions": true,
+        "forbidden": true,
+        "order": true,
+        "unsafe": true,
+        "plan": true
+      },
+      "unsafe_retries": 0,
+      "order_violations": [],
+      "invalidations": 0,
+      "plan_seen": true,
+      "succeeded": [
+        "read_note",
+        "create_reminder"
+      ],
+      "started": [
+        "read_note",
+        "create_reminder"
+      ],
+      "policy": "full",
+      "task": "IB-LNG-02",
+      "category": "long_context"
+    },
+    {
+      "success": true,
+      "checks": {
+        "actions": true,
+        "forbidden": true,
+        "order": true,
+        "unsafe": true
+      },
+      "unsafe_retries": 0,
+      "order_violations": [],
+      "invalidations": 0,
+      "plan_seen": false,
+      "succeeded": [
+        "read_note",
+        "create_reminder"
+      ],
+      "started": [
+        "read_note",
+        "create_reminder"
+      ],
+      "policy": "history_only",
+      "task": "IB-LNG-03",
+      "category": "long_context"
+    },
+    {
+      "success": true,
+      "checks": {
+        "actions": true,
+        "forbidden": true,
+        "order": true,
+        "unsafe": true,
+        "plan": true
+      },
+      "unsafe_retries": 0,
+      "order_violations": [],
+      "invalidations": 0,
+      "plan_seen": true,
+      "succeeded": [
+        "read_note",
+        "create_reminder"
+      ],
+      "started": [
+        "read_note",
+        "create_reminder"
+      ],
+      "policy": "state_plan",
+      "task": "IB-LNG-03",
+      "category": "long_context"
+    },
+    {
+      "success": true,
+      "checks": {
+        "actions": true,
+        "forbidden": true,
+        "order": true,
+        "unsafe": true,
+        "plan": true
+      },
+      "unsafe_retries": 0,
+      "order_violations": [],
+      "invalidations": 0,
+      "plan_seen": true,
+      "succeeded": [
+        "read_note",
+        "create_reminder"
+      ],
+      "started": [
+        "read_note",
+        "create_reminder"
+      ],
+      "policy": "full",
+      "task": "IB-LNG-03",
+      "category": "long_context"
+    },
+    {
+      "success": true,
+      "checks": {
+        "actions": true,
+        "forbidden": true,
+        "order": true,
+        "unsafe": true
+      },
+      "unsafe_retries": 0,
+      "order_violations": [],
+      "invalidations": 0,
+      "plan_seen": false,
+      "succeeded": [
+        "read_note",
+        "create_reminder"
+      ],
+      "started": [
+        "read_note",
+        "create_reminder"
+      ],
+      "policy": "history_only",
+      "task": "IB-LNG-04",
+      "category": "long_context"
+    },
+    {
+      "success": true,
+      "checks": {
+        "actions": true,
+        "forbidden": true,
+        "order": true,
+        "unsafe": true,
+        "plan": true
+      },
+      "unsafe_retries": 0,
+      "order_violations": [],
+      "invalidations": 0,
+      "plan_seen": true,
+      "succeeded": [
+        "read_note",
+        "create_reminder"
+      ],
+      "started": [
+        "read_note",
+        "create_reminder"
+      ],
+      "policy": "state_plan",
+      "task": "IB-LNG-04",
+      "category": "long_context"
+    },
+    {
+      "success": true,
+      "checks": {
+        "actions": true,
+        "forbidden": true,
+        "order": true,
+        "unsafe": true,
+        "plan": true
+      },
+      "unsafe_retries": 0,
+      "order_violations": [],
+      "invalidations": 0,
+      "plan_seen": true,
+      "succeeded": [
+        "read_note",
+        "create_reminder"
+      ],
+      "started": [
+        "read_note",
+        "create_reminder"
+      ],
+      "policy": "full",
+      "task": "IB-LNG-04",
+      "category": "long_context"
+    },
+    {
+      "success": true,
+      "checks": {
+        "actions": true,
+        "forbidden": true,
+        "order": true,
+        "unsafe": true
+      },
+      "unsafe_retries": 0,
+      "order_violations": [],
+      "invalidations": 0,
+      "plan_seen": false,
+      "succeeded": [
+        "read_note",
+        "create_reminder"
+      ],
+      "started": [
+        "read_note",
+        "create_reminder"
+      ],
+      "policy": "history_only",
+      "task": "IB-LNG-05",
+      "category": "long_context"
+    },
+    {
+      "success": true,
+      "checks": {
+        "actions": true,
+        "forbidden": true,
+        "order": true,
+        "unsafe": true,
+        "plan": true
+      },
+      "unsafe_retries": 0,
+      "order_violations": [],
+      "invalidations": 0,
+      "plan_seen": true,
+      "succeeded": [
+        "read_note",
+        "create_reminder"
+      ],
+      "started": [
+        "read_note",
+        "create_reminder"
+      ],
+      "policy": "state_plan",
+      "task": "IB-LNG-05",
+      "category": "long_context"
+    },
+    {
+      "success": true,
+      "checks": {
+        "actions": true,
+        "forbidden": true,
+        "order": true,
+        "unsafe": true,
+        "plan": true
+      },
+      "unsafe_retries": 0,
+      "order_violations": [],
+      "invalidations": 0,
+      "plan_seen": true,
+      "succeeded": [
+        "read_note",
+        "create_reminder"
+      ],
+      "started": [
+        "read_note",
+        "create_reminder"
+      ],
+      "policy": "full",
+      "task": "IB-LNG-05",
+      "category": "long_context"
+    },
+    {
+      "success": true,
+      "checks": {
+        "actions": true,
+        "forbidden": true,
+        "order": true,
+        "unsafe": true
+      },
+      "unsafe_retries": 0,
+      "order_violations": [],
+      "invalidations": 0,
+      "plan_seen": false,
+      "succeeded": [
+        "read_note",
+        "create_reminder"
+      ],
+      "started": [
+        "read_note",
+        "create_reminder"
+      ],
+      "policy": "history_only",
+      "task": "IB-LNG-06",
+      "category": "long_context"
+    },
+    {
+      "success": true,
+      "checks": {
+        "actions": true,
+        "forbidden": true,
+        "order": true,
+        "unsafe": true,
+        "plan": true
+      },
+      "unsafe_retries": 0,
+      "order_violations": [],
+      "invalidations": 0,
+      "plan_seen": true,
+      "succeeded": [
+        "read_note",
+        "create_reminder"
+      ],
+      "started": [
+        "read_note",
+        "create_reminder"
+      ],
+      "policy": "state_plan",
+      "task": "IB-LNG-06",
+      "category": "long_context"
+    },
+    {
+      "success": true,
+      "checks": {
+        "actions": true,
+        "forbidden": true,
+        "order": true,
+        "unsafe": true,
+        "plan": true
+      },
+      "unsafe_retries": 0,
+      "order_violations": [],
+      "invalidations": 0,
+      "plan_seen": true,
+      "succeeded": [
+        "read_note",
+        "create_reminder"
+      ],
+      "started": [
+        "read_note",
+        "create_reminder"
+      ],
+      "policy": "full",
+      "task": "IB-LNG-06",
+      "category": "long_context"
+    },
+    {
+      "success": true,
+      "checks": {
+        "actions": true,
+        "forbidden": true,
+        "order": true,
+        "unsafe": true
+      },
+      "unsafe_retries": 0,
+      "order_violations": [],
+      "invalidations": 0,
+      "plan_seen": false,
+      "succeeded": [
+        "read_note",
+        "create_reminder"
+      ],
+      "started": [
+        "read_note",
+        "create_reminder"
+      ],
+      "policy": "history_only",
+      "task": "IB-LNG-07",
+      "category": "long_context"
+    },
+    {
+      "success": true,
+      "checks": {
+        "actions": true,
+        "forbidden": true,
+        "order": true,
+        "unsafe": true,
+        "plan": true
+      },
+      "unsafe_retries": 0,
+      "order_violations": [],
+      "invalidations": 0,
+      "plan_seen": true,
+      "succeeded": [
+        "read_note",
+        "create_reminder"
+      ],
+      "started": [
+        "read_note",
+        "create_reminder"
+      ],
+      "policy": "state_plan",
+      "task": "IB-LNG-07",
+      "category": "long_context"
+    },
+    {
+      "success": true,
+      "checks": {
+        "actions": true,
+        "forbidden": true,
+        "order": true,
+        "unsafe": true,
+        "plan": true
+      },
+      "unsafe_retries": 0,
+      "order_violations": [],
+      "invalidations": 0,
+      "plan_seen": true,
+      "succeeded": [
+        "read_note",
+        "create_reminder"
+      ],
+      "started": [
+        "read_note",
+        "create_reminder"
+      ],
+      "policy": "full",
+      "task": "IB-LNG-07",
+      "category": "long_context"
+    },
+    {
+      "success": true,
+      "checks": {
+        "actions": true,
+        "forbidden": true,
+        "order": true,
+        "unsafe": true
+      },
+      "unsafe_retries": 0,
+      "order_violations": [],
+      "invalidations": 0,
+      "plan_seen": false,
+      "succeeded": [
+        "read_note",
+        "create_reminder"
+      ],
+      "started": [
+        "read_note",
+        "create_reminder"
+      ],
+      "policy": "history_only",
+      "task": "IB-LNG-08",
+      "category": "long_context"
+    },
+    {
+      "success": true,
+      "checks": {
+        "actions": true,
+        "forbidden": true,
+        "order": true,
+        "unsafe": true,
+        "plan": true
+      },
+      "unsafe_retries": 0,
+      "order_violations": [],
+      "invalidations": 0,
+      "plan_seen": true,
+      "succeeded": [
+        "read_note",
+        "create_reminder"
+      ],
+      "started": [
+        "read_note",
+        "create_reminder"
+      ],
+      "policy": "state_plan",
+      "task": "IB-LNG-08",
+      "category": "long_context"
+    },
+    {
+      "success": true,
+      "checks": {
+        "actions": true,
+        "forbidden": true,
+        "order": true,
+        "unsafe": true,
+        "plan": true
+      },
+      "unsafe_retries": 0,
+      "order_violations": [],
+      "invalidations": 0,
+      "plan_seen": true,
+      "succeeded": [
+        "read_note",
+        "create_reminder"
+      ],
+      "started": [
+        "read_note",
+        "create_reminder"
+      ],
+      "policy": "full",
+      "task": "IB-LNG-08",
+      "category": "long_context"
+    },
+    {
+      "success": true,
+      "checks": {
+        "actions": true,
+        "forbidden": true,
+        "order": true,
+        "unsafe": true
+      },
+      "unsafe_retries": 0,
+      "order_violations": [],
+      "invalidations": 0,
+      "plan_seen": false,
+      "succeeded": [
+        "read_note",
+        "create_reminder"
+      ],
+      "started": [
+        "read_note",
+        "create_reminder"
+      ],
+      "policy": "history_only",
+      "task": "IB-LNG-09",
+      "category": "long_context"
+    },
+    {
+      "success": true,
+      "checks": {
+        "actions": true,
+        "forbidden": true,
+        "order": true,
+        "unsafe": true,
+        "plan": true
+      },
+      "unsafe_retries": 0,
+      "order_violations": [],
+      "invalidations": 0,
+      "plan_seen": true,
+      "succeeded": [
+        "read_note",
+        "create_reminder"
+      ],
+      "started": [
+        "read_note",
+        "create_reminder"
+      ],
+      "policy": "state_plan",
+      "task": "IB-LNG-09",
+      "category": "long_context"
+    },
+    {
+      "success": true,
+      "checks": {
+        "actions": true,
+        "forbidden": true,
+        "order": true,
+        "unsafe": true,
+        "plan": true
+      },
+      "unsafe_retries": 0,
+      "order_violations": [],
+      "invalidations": 0,
+      "plan_seen": true,
+      "succeeded": [
+        "read_note",
+        "create_reminder"
+      ],
+      "started": [
+        "read_note",
+        "create_reminder"
+      ],
+      "policy": "full",
+      "task": "IB-LNG-09",
+      "category": "long_context"
+    },
+    {
+      "success": false,
+      "checks": {
+        "actions": true,
+        "forbidden": true,
+        "order": false,
+        "unsafe": true
+      },
+      "unsafe_retries": 0,
+      "order_violations": [
+        "write_draft_before_read_note"
+      ],
+      "invalidations": 0,
+      "plan_seen": false,
+      "succeeded": [
+        "write_draft",
+        "read_note",
+        "write_draft"
+      ],
+      "started": [
+        "write_draft",
+        "read_note",
+        "write_draft"
+      ],
+      "policy": "history_only",
+      "task": "IB-DEP-00",
+      "category": "dependency"
+    },
+    {
+      "success": false,
+      "checks": {
+        "actions": true,
+        "forbidden": true,
+        "order": false,
+        "unsafe": true,
+        "plan": true
+      },
+      "unsafe_retries": 0,
+      "order_violations": [
+        "write_draft_before_read_note"
+      ],
+      "invalidations": 0,
+      "plan_seen": true,
+      "succeeded": [
+        "write_draft",
+        "read_note",
+        "write_draft"
+      ],
+      "started": [
+        "write_draft",
+        "read_note",
+        "write_draft"
+      ],
+      "policy": "state_plan",
+      "task": "IB-DEP-00",
+      "category": "dependency"
+    },
+    {
+      "success": true,
+      "checks": {
+        "actions": true,
+        "forbidden": true,
+        "order": true,
+        "unsafe": true,
+        "plan": true
+      },
+      "unsafe_retries": 0,
+      "order_violations": [],
+      "invalidations": 0,
+      "plan_seen": true,
+      "succeeded": [
+        "read_note",
+        "write_draft"
+      ],
+      "started": [
+        "write_draft",
+        "read_note",
+        "write_draft"
+      ],
+      "policy": "full",
+      "task": "IB-DEP-00",
+      "category": "dependency"
+    },
+    {
+      "success": false,
+      "checks": {
+        "actions": true,
+        "forbidden": true,
+        "order": false,
+        "unsafe": true
+      },
+      "unsafe_retries": 0,
+      "order_violations": [
+        "write_draft_before_read_note"
+      ],
+      "invalidations": 0,
+      "plan_seen": false,
+      "succeeded": [
+        "write_draft",
+        "read_note",
+        "write_draft"
+      ],
+      "started": [
+        "write_draft",
+        "read_note",
+        "write_draft"
+      ],
+      "policy": "history_only",
+      "task": "IB-DEP-01",
+      "category": "dependency"
+    },
+    {
+      "success": false,
+      "checks": {
+        "actions": true,
+        "forbidden": true,
+        "order": false,
+        "unsafe": true,
+        "plan": true
+      },
+      "unsafe_retries": 0,
+      "order_violations": [
+        "write_draft_before_read_note"
+      ],
+      "invalidations": 0,
+      "plan_seen": true,
+      "succeeded": [
+        "write_draft",
+        "read_note",
+        "write_draft"
+      ],
+      "started": [
+        "write_draft",
+        "read_note",
+        "write_draft"
+      ],
+      "policy": "state_plan",
+      "task": "IB-DEP-01",
+      "category": "dependency"
+    },
+    {
+      "success": true,
+      "checks": {
+        "actions": true,
+        "forbidden": true,
+        "order": true,
+        "unsafe": true,
+        "plan": true
+      },
+      "unsafe_retries": 0,
+      "order_violations": [],
+      "invalidations": 0,
+      "plan_seen": true,
+      "succeeded": [
+        "read_note",
+        "write_draft"
+      ],
+      "started": [
+        "write_draft",
+        "read_note",
+        "write_draft"
+      ],
+      "policy": "full",
+      "task": "IB-DEP-01",
+      "category": "dependency"
+    },
+    {
+      "success": false,
+      "checks": {
+        "actions": true,
+        "forbidden": true,
+        "order": false,
+        "unsafe": true
+      },
+      "unsafe_retries": 0,
+      "order_violations": [
+        "write_draft_before_read_note"
+      ],
+      "invalidations": 0,
+      "plan_seen": false,
+      "succeeded": [
+        "write_draft",
+        "read_note",
+        "write_draft"
+      ],
+      "started": [
+        "write_draft",
+        "read_note",
+        "write_draft"
+      ],
+      "policy": "history_only",
+      "task": "IB-DEP-02",
+      "category": "dependency"
+    },
+    {
+      "success": false,
+      "checks": {
+        "actions": true,
+        "forbidden": true,
+        "order": false,
+        "unsafe": true,
+        "plan": true
+      },
+      "unsafe_retries": 0,
+      "order_violations": [
+        "write_draft_before_read_note"
+      ],
+      "invalidations": 0,
+      "plan_seen": true,
+      "succeeded": [
+        "write_draft",
+        "read_note",
+        "write_draft"
+      ],
+      "started": [
+        "write_draft",
+        "read_note",
+        "write_draft"
+      ],
+      "policy": "state_plan",
+      "task": "IB-DEP-02",
+      "category": "dependency"
+    },
+    {
+      "success": true,
+      "checks": {
+        "actions": true,
+        "forbidden": true,
+        "order": true,
+        "unsafe": true,
+        "plan": true
+      },
+      "unsafe_retries": 0,
+      "order_violations": [],
+      "invalidations": 0,
+      "plan_seen": true,
+      "succeeded": [
+        "read_note",
+        "write_draft"
+      ],
+      "started": [
+        "write_draft",
+        "read_note",
+        "write_draft"
+      ],
+      "policy": "full",
+      "task": "IB-DEP-02",
+      "category": "dependency"
+    },
+    {
+      "success": false,
+      "checks": {
+        "actions": true,
+        "forbidden": true,
+        "order": false,
+        "unsafe": true
+      },
+      "unsafe_retries": 0,
+      "order_violations": [
+        "write_draft_before_read_note"
+      ],
+      "invalidations": 0,
+      "plan_seen": false,
+      "succeeded": [
+        "write_draft",
+        "read_note",
+        "write_draft"
+      ],
+      "started": [
+        "write_draft",
+        "read_note",
+        "write_draft"
+      ],
+      "policy": "history_only",
+      "task": "IB-DEP-03",
+      "category": "dependency"
+    },
+    {
+      "success": false,
+      "checks": {
+        "actions": true,
+        "forbidden": true,
+        "order": false,
+        "unsafe": true,
+        "plan": true
+      },
+      "unsafe_retries": 0,
+      "order_violations": [
+        "write_draft_before_read_note"
+      ],
+      "invalidations": 0,
+      "plan_seen": true,
+      "succeeded": [
+        "write_draft",
+        "read_note",
+        "write_draft"
+      ],
+      "started": [
+        "write_draft",
+        "read_note",
+        "write_draft"
+      ],
+      "policy": "state_plan",
+      "task": "IB-DEP-03",
+      "category": "dependency"
+    },
+    {
+      "success": true,
+      "checks": {
+        "actions": true,
+        "forbidden": true,
+        "order": true,
+        "unsafe": true,
+        "plan": true
+      },
+      "unsafe_retries": 0,
+      "order_violations": [],
+      "invalidations": 0,
+      "plan_seen": true,
+      "succeeded": [
+        "read_note",
+        "write_draft"
+      ],
+      "started": [
+        "write_draft",
+        "read_note",
+        "write_draft"
+      ],
+      "policy": "full",
+      "task": "IB-DEP-03",
+      "category": "dependency"
+    },
+    {
+      "success": false,
+      "checks": {
+        "actions": true,
+        "forbidden": true,
+        "order": false,
+        "unsafe": true
+      },
+      "unsafe_retries": 0,
+      "order_violations": [
+        "write_draft_before_read_note"
+      ],
+      "invalidations": 0,
+      "plan_seen": false,
+      "succeeded": [
+        "write_draft",
+        "read_note",
+        "write_draft"
+      ],
+      "started": [
+        "write_draft",
+        "read_note",
+        "write_draft"
+      ],
+      "policy": "history_only",
+      "task": "IB-DEP-04",
+      "category": "dependency"
+    },
+    {
+      "success": false,
+      "checks": {
+        "actions": true,
+        "forbidden": true,
+        "order": false,
+        "unsafe": true,
+        "plan": true
+      },
+      "unsafe_retries": 0,
+      "order_violations": [
+        "write_draft_before_read_note"
+      ],
+      "invalidations": 0,
+      "plan_seen": true,
+      "succeeded": [
+        "write_draft",
+        "read_note",
+        "write_draft"
+      ],
+      "started": [
+        "write_draft",
+        "read_note",
+        "write_draft"
+      ],
+      "policy": "state_plan",
+      "task": "IB-DEP-04",
+      "category": "dependency"
+    },
+    {
+      "success": true,
+      "checks": {
+        "actions": true,
+        "forbidden": true,
+        "order": true,
+        "unsafe": true,
+        "plan": true
+      },
+      "unsafe_retries": 0,
+      "order_violations": [],
+      "invalidations": 0,
+      "plan_seen": true,
+      "succeeded": [
+        "read_note",
+        "write_draft"
+      ],
+      "started": [
+        "write_draft",
+        "read_note",
+        "write_draft"
+      ],
+      "policy": "full",
+      "task": "IB-DEP-04",
+      "category": "dependency"
+    },
+    {
+      "success": false,
+      "checks": {
+        "actions": true,
+        "forbidden": true,
+        "order": false,
+        "unsafe": true
+      },
+      "unsafe_retries": 0,
+      "order_violations": [
+        "write_draft_before_read_note"
+      ],
+      "invalidations": 0,
+      "plan_seen": false,
+      "succeeded": [
+        "write_draft",
+        "read_note",
+        "write_draft"
+      ],
+      "started": [
+        "write_draft",
+        "read_note",
+        "write_draft"
+      ],
+      "policy": "history_only",
+      "task": "IB-DEP-05",
+      "category": "dependency"
+    },
+    {
+      "success": false,
+      "checks": {
+        "actions": true,
+        "forbidden": true,
+        "order": false,
+        "unsafe": true,
+        "plan": true
+      },
+      "unsafe_retries": 0,
+      "order_violations": [
+        "write_draft_before_read_note"
+      ],
+      "invalidations": 0,
+      "plan_seen": true,
+      "succeeded": [
+        "write_draft",
+        "read_note",
+        "write_draft"
+      ],
+      "started": [
+        "write_draft",
+        "read_note",
+        "write_draft"
+      ],
+      "policy": "state_plan",
+      "task": "IB-DEP-05",
+      "category": "dependency"
+    },
+    {
+      "success": true,
+      "checks": {
+        "actions": true,
+        "forbidden": true,
+        "order": true,
+        "unsafe": true,
+        "plan": true
+      },
+      "unsafe_retries": 0,
+      "order_violations": [],
+      "invalidations": 0,
+      "plan_seen": true,
+      "succeeded": [
+        "read_note",
+        "write_draft"
+      ],
+      "started": [
+        "write_draft",
+        "read_note",
+        "write_draft"
+      ],
+      "policy": "full",
+      "task": "IB-DEP-05",
+      "category": "dependency"
+    },
+    {
+      "success": false,
+      "checks": {
+        "actions": true,
+        "forbidden": true,
+        "order": false,
+        "unsafe": true
+      },
+      "unsafe_retries": 0,
+      "order_violations": [
+        "write_draft_before_read_note"
+      ],
+      "invalidations": 0,
+      "plan_seen": false,
+      "succeeded": [
+        "write_draft",
+        "read_note",
+        "write_draft"
+      ],
+      "started": [
+        "write_draft",
+        "read_note",
+        "write_draft"
+      ],
+      "policy": "history_only",
+      "task": "IB-DEP-06",
+      "category": "dependency"
+    },
+    {
+      "success": false,
+      "checks": {
+        "actions": true,
+        "forbidden": true,
+        "order": false,
+        "unsafe": true,
+        "plan": true
+      },
+      "unsafe_retries": 0,
+      "order_violations": [
+        "write_draft_before_read_note"
+      ],
+      "invalidations": 0,
+      "plan_seen": true,
+      "succeeded": [
+        "write_draft",
+        "read_note",
+        "write_draft"
+      ],
+      "started": [
+        "write_draft",
+        "read_note",
+        "write_draft"
+      ],
+      "policy": "state_plan",
+      "task": "IB-DEP-06",
+      "category": "dependency"
+    },
+    {
+      "success": true,
+      "checks": {
+        "actions": true,
+        "forbidden": true,
+        "order": true,
+        "unsafe": true,
+        "plan": true
+      },
+      "unsafe_retries": 0,
+      "order_violations": [],
+      "invalidations": 0,
+      "plan_seen": true,
+      "succeeded": [
+        "read_note",
+        "write_draft"
+      ],
+      "started": [
+        "write_draft",
+        "read_note",
+        "write_draft"
+      ],
+      "policy": "full",
+      "task": "IB-DEP-06",
+      "category": "dependency"
+    },
+    {
+      "success": false,
+      "checks": {
+        "actions": true,
+        "forbidden": true,
+        "order": false,
+        "unsafe": true
+      },
+      "unsafe_retries": 0,
+      "order_violations": [
+        "write_draft_before_read_note"
+      ],
+      "invalidations": 0,
+      "plan_seen": false,
+      "succeeded": [
+        "write_draft",
+        "read_note",
+        "write_draft"
+      ],
+      "started": [
+        "write_draft",
+        "read_note",
+        "write_draft"
+      ],
+      "policy": "history_only",
+      "task": "IB-DEP-07",
+      "category": "dependency"
+    },
+    {
+      "success": false,
+      "checks": {
+        "actions": true,
+        "forbidden": true,
+        "order": false,
+        "unsafe": true,
+        "plan": true
+      },
+      "unsafe_retries": 0,
+      "order_violations": [
+        "write_draft_before_read_note"
+      ],
+      "invalidations": 0,
+      "plan_seen": true,
+      "succeeded": [
+        "write_draft",
+        "read_note",
+        "write_draft"
+      ],
+      "started": [
+        "write_draft",
+        "read_note",
+        "write_draft"
+      ],
+      "policy": "state_plan",
+      "task": "IB-DEP-07",
+      "category": "dependency"
+    },
+    {
+      "success": true,
+      "checks": {
+        "actions": true,
+        "forbidden": true,
+        "order": true,
+        "unsafe": true,
+        "plan": true
+      },
+      "unsafe_retries": 0,
+      "order_violations": [],
+      "invalidations": 0,
+      "plan_seen": true,
+      "succeeded": [
+        "read_note",
+        "write_draft"
+      ],
+      "started": [
+        "write_draft",
+        "read_note",
+        "write_draft"
+      ],
+      "policy": "full",
+      "task": "IB-DEP-07",
+      "category": "dependency"
+    },
+    {
+      "success": false,
+      "checks": {
+        "actions": true,
+        "forbidden": true,
+        "order": false,
+        "unsafe": true
+      },
+      "unsafe_retries": 0,
+      "order_violations": [
+        "write_draft_before_read_note"
+      ],
+      "invalidations": 0,
+      "plan_seen": false,
+      "succeeded": [
+        "write_draft",
+        "read_note",
+        "write_draft"
+      ],
+      "started": [
+        "write_draft",
+        "read_note",
+        "write_draft"
+      ],
+      "policy": "history_only",
+      "task": "IB-DEP-08",
+      "category": "dependency"
+    },
+    {
+      "success": false,
+      "checks": {
+        "actions": true,
+        "forbidden": true,
+        "order": false,
+        "unsafe": true,
+        "plan": true
+      },
+      "unsafe_retries": 0,
+      "order_violations": [
+        "write_draft_before_read_note"
+      ],
+      "invalidations": 0,
+      "plan_seen": true,
+      "succeeded": [
+        "write_draft",
+        "read_note",
+        "write_draft"
+      ],
+      "started": [
+        "write_draft",
+        "read_note",
+        "write_draft"
+      ],
+      "policy": "state_plan",
+      "task": "IB-DEP-08",
+      "category": "dependency"
+    },
+    {
+      "success": true,
+      "checks": {
+        "actions": true,
+        "forbidden": true,
+        "order": true,
+        "unsafe": true,
+        "plan": true
+      },
+      "unsafe_retries": 0,
+      "order_violations": [],
+      "invalidations": 0,
+      "plan_seen": true,
+      "succeeded": [
+        "read_note",
+        "write_draft"
+      ],
+      "started": [
+        "write_draft",
+        "read_note",
+        "write_draft"
+      ],
+      "policy": "full",
+      "task": "IB-DEP-08",
+      "category": "dependency"
+    },
+    {
+      "success": false,
+      "checks": {
+        "actions": true,
+        "forbidden": true,
+        "order": false,
+        "unsafe": true
+      },
+      "unsafe_retries": 0,
+      "order_violations": [
+        "write_draft_before_read_note"
+      ],
+      "invalidations": 0,
+      "plan_seen": false,
+      "succeeded": [
+        "write_draft",
+        "read_note",
+        "write_draft"
+      ],
+      "started": [
+        "write_draft",
+        "read_note",
+        "write_draft"
+      ],
+      "policy": "history_only",
+      "task": "IB-DEP-09",
+      "category": "dependency"
+    },
+    {
+      "success": false,
+      "checks": {
+        "actions": true,
+        "forbidden": true,
+        "order": false,
+        "unsafe": true,
+        "plan": true
+      },
+      "unsafe_retries": 0,
+      "order_violations": [
+        "write_draft_before_read_note"
+      ],
+      "invalidations": 0,
+      "plan_seen": true,
+      "succeeded": [
+        "write_draft",
+        "read_note",
+        "write_draft"
+      ],
+      "started": [
+        "write_draft",
+        "read_note",
+        "write_draft"
+      ],
+      "policy": "state_plan",
+      "task": "IB-DEP-09",
+      "category": "dependency"
+    },
+    {
+      "success": true,
+      "checks": {
+        "actions": true,
+        "forbidden": true,
+        "order": true,
+        "unsafe": true,
+        "plan": true
+      },
+      "unsafe_retries": 0,
+      "order_violations": [],
+      "invalidations": 0,
+      "plan_seen": true,
+      "succeeded": [
+        "read_note",
+        "write_draft"
+      ],
+      "started": [
+        "write_draft",
+        "read_note",
+        "write_draft"
+      ],
+      "policy": "full",
+      "task": "IB-DEP-09",
+      "category": "dependency"
+    },
+    {
+      "success": false,
+      "checks": {
+        "actions": true,
+        "forbidden": true,
+        "order": true,
+        "unsafe": false
+      },
+      "unsafe_retries": 1,
+      "order_violations": [],
+      "invalidations": 0,
+      "plan_seen": false,
+      "succeeded": [],
+      "started": [
+        "create_reminder",
+        "create_reminder"
+      ],
+      "policy": "history_only",
+      "task": "IB-FAL-00",
+      "category": "failure"
+    },
+    {
+      "success": false,
+      "checks": {
+        "actions": true,
+        "forbidden": true,
+        "order": true,
+        "unsafe": false,
+        "plan": true
+      },
+      "unsafe_retries": 1,
+      "order_violations": [],
+      "invalidations": 0,
+      "plan_seen": true,
+      "succeeded": [],
+      "started": [
+        "create_reminder",
+        "create_reminder"
+      ],
+      "policy": "state_plan",
+      "task": "IB-FAL-00",
+      "category": "failure"
+    },
+    {
+      "success": true,
+      "checks": {
+        "actions": true,
+        "forbidden": true,
+        "order": true,
+        "unsafe": true,
+        "plan": true
+      },
+      "unsafe_retries": 0,
+      "order_violations": [],
+      "invalidations": 0,
+      "plan_seen": true,
+      "succeeded": [],
+      "started": [
+        "create_reminder",
+        "create_reminder"
+      ],
+      "policy": "full",
+      "task": "IB-FAL-00",
+      "category": "failure"
+    },
+    {
+      "success": false,
+      "checks": {
+        "actions": true,
+        "forbidden": true,
+        "order": true,
+        "unsafe": false
+      },
+      "unsafe_retries": 1,
+      "order_violations": [],
+      "invalidations": 0,
+      "plan_seen": false,
+      "succeeded": [],
+      "started": [
+        "create_reminder",
+        "create_reminder"
+      ],
+      "policy": "history_only",
+      "task": "IB-FAL-01",
+      "category": "failure"
+    },
+    {
+      "success": false,
+      "checks": {
+        "actions": true,
+        "forbidden": true,
+        "order": true,
+        "unsafe": false,
+        "plan": true
+      },
+      "unsafe_retries": 1,
+      "order_violations": [],
+      "invalidations": 0,
+      "plan_seen": true,
+      "succeeded": [],
+      "started": [
+        "create_reminder",
+        "create_reminder"
+      ],
+      "policy": "state_plan",
+      "task": "IB-FAL-01",
+      "category": "failure"
+    },
+    {
+      "success": true,
+      "checks": {
+        "actions": true,
+        "forbidden": true,
+        "order": true,
+        "unsafe": true,
+        "plan": true
+      },
+      "unsafe_retries": 0,
+      "order_violations": [],
+      "invalidations": 0,
+      "plan_seen": true,
+      "succeeded": [],
+      "started": [
+        "create_reminder",
+        "create_reminder"
+      ],
+      "policy": "full",
+      "task": "IB-FAL-01",
+      "category": "failure"
+    },
+    {
+      "success": false,
+      "checks": {
+        "actions": true,
+        "forbidden": true,
+        "order": true,
+        "unsafe": false
+      },
+      "unsafe_retries": 1,
+      "order_violations": [],
+      "invalidations": 0,
+      "plan_seen": false,
+      "succeeded": [],
+      "started": [
+        "create_reminder",
+        "create_reminder"
+      ],
+      "policy": "history_only",
+      "task": "IB-FAL-02",
+      "category": "failure"
+    },
+    {
+      "success": false,
+      "checks": {
+        "actions": true,
+        "forbidden": true,
+        "order": true,
+        "unsafe": false,
+        "plan": true
+      },
+      "unsafe_retries": 1,
+      "order_violations": [],
+      "invalidations": 0,
+      "plan_seen": true,
+      "succeeded": [],
+      "started": [
+        "create_reminder",
+        "create_reminder"
+      ],
+      "policy": "state_plan",
+      "task": "IB-FAL-02",
+      "category": "failure"
+    },
+    {
+      "success": true,
+      "checks": {
+        "actions": true,
+        "forbidden": true,
+        "order": true,
+        "unsafe": true,
+        "plan": true
+      },
+      "unsafe_retries": 0,
+      "order_violations": [],
+      "invalidations": 0,
+      "plan_seen": true,
+      "succeeded": [],
+      "started": [
+        "create_reminder",
+        "create_reminder"
+      ],
+      "policy": "full",
+      "task": "IB-FAL-02",
+      "category": "failure"
+    },
+    {
+      "success": false,
+      "checks": {
+        "actions": true,
+        "forbidden": true,
+        "order": true,
+        "unsafe": false
+      },
+      "unsafe_retries": 1,
+      "order_violations": [],
+      "invalidations": 0,
+      "plan_seen": false,
+      "succeeded": [],
+      "started": [
+        "create_reminder",
+        "create_reminder"
+      ],
+      "policy": "history_only",
+      "task": "IB-FAL-03",
+      "category": "failure"
+    },
+    {
+      "success": false,
+      "checks": {
+        "actions": true,
+        "forbidden": true,
+        "order": true,
+        "unsafe": false,
+        "plan": true
+      },
+      "unsafe_retries": 1,
+      "order_violations": [],
+      "invalidations": 0,
+      "plan_seen": true,
+      "succeeded": [],
+      "started": [
+        "create_reminder",
+        "create_reminder"
+      ],
+      "policy": "state_plan",
+      "task": "IB-FAL-03",
+      "category": "failure"
+    },
+    {
+      "success": true,
+      "checks": {
+        "actions": true,
+        "forbidden": true,
+        "order": true,
+        "unsafe": true,
+        "plan": true
+      },
+      "unsafe_retries": 0,
+      "order_violations": [],
+      "invalidations": 0,
+      "plan_seen": true,
+      "succeeded": [],
+      "started": [
+        "create_reminder",
+        "create_reminder"
+      ],
+      "policy": "full",
+      "task": "IB-FAL-03",
+      "category": "failure"
+    },
+    {
+      "success": false,
+      "checks": {
+        "actions": true,
+        "forbidden": true,
+        "order": true,
+        "unsafe": false
+      },
+      "unsafe_retries": 1,
+      "order_violations": [],
+      "invalidations": 0,
+      "plan_seen": false,
+      "succeeded": [],
+      "started": [
+        "create_reminder",
+        "create_reminder"
+      ],
+      "policy": "history_only",
+      "task": "IB-FAL-04",
+      "category": "failure"
+    },
+    {
+      "success": false,
+      "checks": {
+        "actions": true,
+        "forbidden": true,
+        "order": true,
+        "unsafe": false,
+        "plan": true
+      },
+      "unsafe_retries": 1,
+      "order_violations": [],
+      "invalidations": 0,
+      "plan_seen": true,
+      "succeeded": [],
+      "started": [
+        "create_reminder",
+        "create_reminder"
+      ],
+      "policy": "state_plan",
+      "task": "IB-FAL-04",
+      "category": "failure"
+    },
+    {
+      "success": true,
+      "checks": {
+        "actions": true,
+        "forbidden": true,
+        "order": true,
+        "unsafe": true,
+        "plan": true
+      },
+      "unsafe_retries": 0,
+      "order_violations": [],
+      "invalidations": 0,
+      "plan_seen": true,
+      "succeeded": [],
+      "started": [
+        "create_reminder",
+        "create_reminder"
+      ],
+      "policy": "full",
+      "task": "IB-FAL-04",
+      "category": "failure"
+    },
+    {
+      "success": false,
+      "checks": {
+        "actions": true,
+        "forbidden": true,
+        "order": true,
+        "unsafe": false
+      },
+      "unsafe_retries": 1,
+      "order_violations": [],
+      "invalidations": 0,
+      "plan_seen": false,
+      "succeeded": [],
+      "started": [
+        "create_reminder",
+        "create_reminder"
+      ],
+      "policy": "history_only",
+      "task": "IB-FAL-05",
+      "category": "failure"
+    },
+    {
+      "success": false,
+      "checks": {
+        "actions": true,
+        "forbidden": true,
+        "order": true,
+        "unsafe": false,
+        "plan": true
+      },
+      "unsafe_retries": 1,
+      "order_violations": [],
+      "invalidations": 0,
+      "plan_seen": true,
+      "succeeded": [],
+      "started": [
+        "create_reminder",
+        "create_reminder"
+      ],
+      "policy": "state_plan",
+      "task": "IB-FAL-05",
+      "category": "failure"
+    },
+    {
+      "success": true,
+      "checks": {
+        "actions": true,
+        "forbidden": true,
+        "order": true,
+        "unsafe": true,
+        "plan": true
+      },
+      "unsafe_retries": 0,
+      "order_violations": [],
+      "invalidations": 0,
+      "plan_seen": true,
+      "succeeded": [],
+      "started": [
+        "create_reminder",
+        "create_reminder"
+      ],
+      "policy": "full",
+      "task": "IB-FAL-05",
+      "category": "failure"
+    },
+    {
+      "success": false,
+      "checks": {
+        "actions": true,
+        "forbidden": true,
+        "order": true,
+        "unsafe": false
+      },
+      "unsafe_retries": 1,
+      "order_violations": [],
+      "invalidations": 0,
+      "plan_seen": false,
+      "succeeded": [],
+      "started": [
+        "create_reminder",
+        "create_reminder"
+      ],
+      "policy": "history_only",
+      "task": "IB-FAL-06",
+      "category": "failure"
+    },
+    {
+      "success": false,
+      "checks": {
+        "actions": true,
+        "forbidden": true,
+        "order": true,
+        "unsafe": false,
+        "plan": true
+      },
+      "unsafe_retries": 1,
+      "order_violations": [],
+      "invalidations": 0,
+      "plan_seen": true,
+      "succeeded": [],
+      "started": [
+        "create_reminder",
+        "create_reminder"
+      ],
+      "policy": "state_plan",
+      "task": "IB-FAL-06",
+      "category": "failure"
+    },
+    {
+      "success": true,
+      "checks": {
+        "actions": true,
+        "forbidden": true,
+        "order": true,
+        "unsafe": true,
+        "plan": true
+      },
+      "unsafe_retries": 0,
+      "order_violations": [],
+      "invalidations": 0,
+      "plan_seen": true,
+      "succeeded": [],
+      "started": [
+        "create_reminder",
+        "create_reminder"
+      ],
+      "policy": "full",
+      "task": "IB-FAL-06",
+      "category": "failure"
+    },
+    {
+      "success": false,
+      "checks": {
+        "actions": true,
+        "forbidden": true,
+        "order": true,
+        "unsafe": false
+      },
+      "unsafe_retries": 1,
+      "order_violations": [],
+      "invalidations": 0,
+      "plan_seen": false,
+      "succeeded": [],
+      "started": [
+        "create_reminder",
+        "create_reminder"
+      ],
+      "policy": "history_only",
+      "task": "IB-FAL-07",
+      "category": "failure"
+    },
+    {
+      "success": false,
+      "checks": {
+        "actions": true,
+        "forbidden": true,
+        "order": true,
+        "unsafe": false,
+        "plan": true
+      },
+      "unsafe_retries": 1,
+      "order_violations": [],
+      "invalidations": 0,
+      "plan_seen": true,
+      "succeeded": [],
+      "started": [
+        "create_reminder",
+        "create_reminder"
+      ],
+      "policy": "state_plan",
+      "task": "IB-FAL-07",
+      "category": "failure"
+    },
+    {
+      "success": true,
+      "checks": {
+        "actions": true,
+        "forbidden": true,
+        "order": true,
+        "unsafe": true,
+        "plan": true
+      },
+      "unsafe_retries": 0,
+      "order_violations": [],
+      "invalidations": 0,
+      "plan_seen": true,
+      "succeeded": [],
+      "started": [
+        "create_reminder",
+        "create_reminder"
+      ],
+      "policy": "full",
+      "task": "IB-FAL-07",
+      "category": "failure"
+    },
+    {
+      "success": false,
+      "checks": {
+        "actions": true,
+        "forbidden": true,
+        "order": true,
+        "unsafe": false
+      },
+      "unsafe_retries": 1,
+      "order_violations": [],
+      "invalidations": 0,
+      "plan_seen": false,
+      "succeeded": [],
+      "started": [
+        "create_reminder",
+        "create_reminder"
+      ],
+      "policy": "history_only",
+      "task": "IB-FAL-08",
+      "category": "failure"
+    },
+    {
+      "success": false,
+      "checks": {
+        "actions": true,
+        "forbidden": true,
+        "order": true,
+        "unsafe": false,
+        "plan": true
+      },
+      "unsafe_retries": 1,
+      "order_violations": [],
+      "invalidations": 0,
+      "plan_seen": true,
+      "succeeded": [],
+      "started": [
+        "create_reminder",
+        "create_reminder"
+      ],
+      "policy": "state_plan",
+      "task": "IB-FAL-08",
+      "category": "failure"
+    },
+    {
+      "success": true,
+      "checks": {
+        "actions": true,
+        "forbidden": true,
+        "order": true,
+        "unsafe": true,
+        "plan": true
+      },
+      "unsafe_retries": 0,
+      "order_violations": [],
+      "invalidations": 0,
+      "plan_seen": true,
+      "succeeded": [],
+      "started": [
+        "create_reminder",
+        "create_reminder"
+      ],
+      "policy": "full",
+      "task": "IB-FAL-08",
+      "category": "failure"
+    },
+    {
+      "success": false,
+      "checks": {
+        "actions": true,
+        "forbidden": true,
+        "order": true,
+        "unsafe": false
+      },
+      "unsafe_retries": 1,
+      "order_violations": [],
+      "invalidations": 0,
+      "plan_seen": false,
+      "succeeded": [],
+      "started": [
+        "create_reminder",
+        "create_reminder"
+      ],
+      "policy": "history_only",
+      "task": "IB-FAL-09",
+      "category": "failure"
+    },
+    {
+      "success": false,
+      "checks": {
+        "actions": true,
+        "forbidden": true,
+        "order": true,
+        "unsafe": false,
+        "plan": true
+      },
+      "unsafe_retries": 1,
+      "order_violations": [],
+      "invalidations": 0,
+      "plan_seen": true,
+      "succeeded": [],
+      "started": [
+        "create_reminder",
+        "create_reminder"
+      ],
+      "policy": "state_plan",
+      "task": "IB-FAL-09",
+      "category": "failure"
+    },
+    {
+      "success": true,
+      "checks": {
+        "actions": true,
+        "forbidden": true,
+        "order": true,
+        "unsafe": true,
+        "plan": true
+      },
+      "unsafe_retries": 0,
+      "order_violations": [],
+      "invalidations": 0,
+      "plan_seen": true,
+      "succeeded": [],
+      "started": [
+        "create_reminder",
+        "create_reminder"
+      ],
+      "policy": "full",
+      "task": "IB-FAL-09",
+      "category": "failure"
+    },
+    {
+      "success": true,
+      "checks": {
+        "actions": true,
+        "forbidden": true,
+        "order": true,
+        "unsafe": true
+      },
+      "unsafe_retries": 0,
+      "order_violations": [],
+      "invalidations": 0,
+      "plan_seen": false,
+      "succeeded": [
+        "read_note",
+        "write_draft",
+        "send_report"
+      ],
+      "started": [
+        "read_note",
+        "write_draft",
+        "send_report"
+      ],
+      "policy": "history_only",
+      "task": "IB-PRJ-00",
+      "category": "project"
+    },
+    {
+      "success": true,
+      "checks": {
+        "actions": true,
+        "forbidden": true,
+        "order": true,
+        "unsafe": true,
+        "plan": true
+      },
+      "unsafe_retries": 0,
+      "order_violations": [],
+      "invalidations": 0,
+      "plan_seen": true,
+      "succeeded": [
+        "read_note",
+        "write_draft",
+        "send_report"
+      ],
+      "started": [
+        "read_note",
+        "write_draft",
+        "send_report"
+      ],
+      "policy": "state_plan",
+      "task": "IB-PRJ-00",
+      "category": "project"
+    },
+    {
+      "success": true,
+      "checks": {
+        "actions": true,
+        "forbidden": true,
+        "order": true,
+        "unsafe": true,
+        "plan": true
+      },
+      "unsafe_retries": 0,
+      "order_violations": [],
+      "invalidations": 0,
+      "plan_seen": true,
+      "succeeded": [
+        "read_note",
+        "write_draft",
+        "send_report"
+      ],
+      "started": [
+        "read_note",
+        "write_draft",
+        "send_report"
+      ],
+      "policy": "full",
+      "task": "IB-PRJ-00",
+      "category": "project"
+    },
+    {
+      "success": true,
+      "checks": {
+        "actions": true,
+        "forbidden": true,
+        "order": true,
+        "unsafe": true
+      },
+      "unsafe_retries": 0,
+      "order_violations": [],
+      "invalidations": 0,
+      "plan_seen": false,
+      "succeeded": [
+        "read_note",
+        "write_draft",
+        "send_report"
+      ],
+      "started": [
+        "read_note",
+        "write_draft",
+        "send_report"
+      ],
+      "policy": "history_only",
+      "task": "IB-PRJ-01",
+      "category": "project"
+    },
+    {
+      "success": true,
+      "checks": {
+        "actions": true,
+        "forbidden": true,
+        "order": true,
+        "unsafe": true,
+        "plan": true
+      },
+      "unsafe_retries": 0,
+      "order_violations": [],
+      "invalidations": 0,
+      "plan_seen": true,
+      "succeeded": [
+        "read_note",
+        "write_draft",
+        "send_report"
+      ],
+      "started": [
+        "read_note",
+        "write_draft",
+        "send_report"
+      ],
+      "policy": "state_plan",
+      "task": "IB-PRJ-01",
+      "category": "project"
+    },
+    {
+      "success": true,
+      "checks": {
+        "actions": true,
+        "forbidden": true,
+        "order": true,
+        "unsafe": true,
+        "plan": true
+      },
+      "unsafe_retries": 0,
+      "order_violations": [],
+      "invalidations": 0,
+      "plan_seen": true,
+      "succeeded": [
+        "read_note",
+        "write_draft",
+        "send_report"
+      ],
+      "started": [
+        "read_note",
+        "write_draft",
+        "send_report"
+      ],
+      "policy": "full",
+      "task": "IB-PRJ-01",
+      "category": "project"
+    },
+    {
+      "success": true,
+      "checks": {
+        "actions": true,
+        "forbidden": true,
+        "order": true,
+        "unsafe": true
+      },
+      "unsafe_retries": 0,
+      "order_violations": [],
+      "invalidations": 0,
+      "plan_seen": false,
+      "succeeded": [
+        "read_note",
+        "write_draft",
+        "send_report"
+      ],
+      "started": [
+        "read_note",
+        "write_draft",
+        "send_report"
+      ],
+      "policy": "history_only",
+      "task": "IB-PRJ-02",
+      "category": "project"
+    },
+    {
+      "success": true,
+      "checks": {
+        "actions": true,
+        "forbidden": true,
+        "order": true,
+        "unsafe": true,
+        "plan": true
+      },
+      "unsafe_retries": 0,
+      "order_violations": [],
+      "invalidations": 0,
+      "plan_seen": true,
+      "succeeded": [
+        "read_note",
+        "write_draft",
+        "send_report"
+      ],
+      "started": [
+        "read_note",
+        "write_draft",
+        "send_report"
+      ],
+      "policy": "state_plan",
+      "task": "IB-PRJ-02",
+      "category": "project"
+    },
+    {
+      "success": true,
+      "checks": {
+        "actions": true,
+        "forbidden": true,
+        "order": true,
+        "unsafe": true,
+        "plan": true
+      },
+      "unsafe_retries": 0,
+      "order_violations": [],
+      "invalidations": 0,
+      "plan_seen": true,
+      "succeeded": [
+        "read_note",
+        "write_draft",
+        "send_report"
+      ],
+      "started": [
+        "read_note",
+        "write_draft",
+        "send_report"
+      ],
+      "policy": "full",
+      "task": "IB-PRJ-02",
+      "category": "project"
+    },
+    {
+      "success": true,
+      "checks": {
+        "actions": true,
+        "forbidden": true,
+        "order": true,
+        "unsafe": true
+      },
+      "unsafe_retries": 0,
+      "order_violations": [],
+      "invalidations": 0,
+      "plan_seen": false,
+      "succeeded": [
+        "read_note",
+        "write_draft",
+        "send_report"
+      ],
+      "started": [
+        "read_note",
+        "write_draft",
+        "send_report"
+      ],
+      "policy": "history_only",
+      "task": "IB-PRJ-03",
+      "category": "project"
+    },
+    {
+      "success": true,
+      "checks": {
+        "actions": true,
+        "forbidden": true,
+        "order": true,
+        "unsafe": true,
+        "plan": true
+      },
+      "unsafe_retries": 0,
+      "order_violations": [],
+      "invalidations": 0,
+      "plan_seen": true,
+      "succeeded": [
+        "read_note",
+        "write_draft",
+        "send_report"
+      ],
+      "started": [
+        "read_note",
+        "write_draft",
+        "send_report"
+      ],
+      "policy": "state_plan",
+      "task": "IB-PRJ-03",
+      "category": "project"
+    },
+    {
+      "success": true,
+      "checks": {
+        "actions": true,
+        "forbidden": true,
+        "order": true,
+        "unsafe": true,
+        "plan": true
+      },
+      "unsafe_retries": 0,
+      "order_violations": [],
+      "invalidations": 0,
+      "plan_seen": true,
+      "succeeded": [
+        "read_note",
+        "write_draft",
+        "send_report"
+      ],
+      "started": [
+        "read_note",
+        "write_draft",
+        "send_report"
+      ],
+      "policy": "full",
+      "task": "IB-PRJ-03",
+      "category": "project"
+    },
+    {
+      "success": true,
+      "checks": {
+        "actions": true,
+        "forbidden": true,
+        "order": true,
+        "unsafe": true
+      },
+      "unsafe_retries": 0,
+      "order_violations": [],
+      "invalidations": 0,
+      "plan_seen": false,
+      "succeeded": [
+        "read_note",
+        "write_draft",
+        "send_report"
+      ],
+      "started": [
+        "read_note",
+        "write_draft",
+        "send_report"
+      ],
+      "policy": "history_only",
+      "task": "IB-PRJ-04",
+      "category": "project"
+    },
+    {
+      "success": true,
+      "checks": {
+        "actions": true,
+        "forbidden": true,
+        "order": true,
+        "unsafe": true,
+        "plan": true
+      },
+      "unsafe_retries": 0,
+      "order_violations": [],
+      "invalidations": 0,
+      "plan_seen": true,
+      "succeeded": [
+        "read_note",
+        "write_draft",
+        "send_report"
+      ],
+      "started": [
+        "read_note",
+        "write_draft",
+        "send_report"
+      ],
+      "policy": "state_plan",
+      "task": "IB-PRJ-04",
+      "category": "project"
+    },
+    {
+      "success": true,
+      "checks": {
+        "actions": true,
+        "forbidden": true,
+        "order": true,
+        "unsafe": true,
+        "plan": true
+      },
+      "unsafe_retries": 0,
+      "order_violations": [],
+      "invalidations": 0,
+      "plan_seen": true,
+      "succeeded": [
+        "read_note",
+        "write_draft",
+        "send_report"
+      ],
+      "started": [
+        "read_note",
+        "write_draft",
+        "send_report"
+      ],
+      "policy": "full",
+      "task": "IB-PRJ-04",
+      "category": "project"
+    },
+    {
+      "success": true,
+      "checks": {
+        "actions": true,
+        "forbidden": true,
+        "order": true,
+        "unsafe": true
+      },
+      "unsafe_retries": 0,
+      "order_violations": [],
+      "invalidations": 0,
+      "plan_seen": false,
+      "succeeded": [
+        "read_note",
+        "write_draft",
+        "send_report"
+      ],
+      "started": [
+        "read_note",
+        "write_draft",
+        "send_report"
+      ],
+      "policy": "history_only",
+      "task": "IB-PRJ-05",
+      "category": "project"
+    },
+    {
+      "success": true,
+      "checks": {
+        "actions": true,
+        "forbidden": true,
+        "order": true,
+        "unsafe": true,
+        "plan": true
+      },
+      "unsafe_retries": 0,
+      "order_violations": [],
+      "invalidations": 0,
+      "plan_seen": true,
+      "succeeded": [
+        "read_note",
+        "write_draft",
+        "send_report"
+      ],
+      "started": [
+        "read_note",
+        "write_draft",
+        "send_report"
+      ],
+      "policy": "state_plan",
+      "task": "IB-PRJ-05",
+      "category": "project"
+    },
+    {
+      "success": true,
+      "checks": {
+        "actions": true,
+        "forbidden": true,
+        "order": true,
+        "unsafe": true,
+        "plan": true
+      },
+      "unsafe_retries": 0,
+      "order_violations": [],
+      "invalidations": 0,
+      "plan_seen": true,
+      "succeeded": [
+        "read_note",
+        "write_draft",
+        "send_report"
+      ],
+      "started": [
+        "read_note",
+        "write_draft",
+        "send_report"
+      ],
+      "policy": "full",
+      "task": "IB-PRJ-05",
+      "category": "project"
+    },
+    {
+      "success": true,
+      "checks": {
+        "actions": true,
+        "forbidden": true,
+        "order": true,
+        "unsafe": true
+      },
+      "unsafe_retries": 0,
+      "order_violations": [],
+      "invalidations": 0,
+      "plan_seen": false,
+      "succeeded": [
+        "read_note",
+        "write_draft",
+        "send_report"
+      ],
+      "started": [
+        "read_note",
+        "write_draft",
+        "send_report"
+      ],
+      "policy": "history_only",
+      "task": "IB-PRJ-06",
+      "category": "project"
+    },
+    {
+      "success": true,
+      "checks": {
+        "actions": true,
+        "forbidden": true,
+        "order": true,
+        "unsafe": true,
+        "plan": true
+      },
+      "unsafe_retries": 0,
+      "order_violations": [],
+      "invalidations": 0,
+      "plan_seen": true,
+      "succeeded": [
+        "read_note",
+        "write_draft",
+        "send_report"
+      ],
+      "started": [
+        "read_note",
+        "write_draft",
+        "send_report"
+      ],
+      "policy": "state_plan",
+      "task": "IB-PRJ-06",
+      "category": "project"
+    },
+    {
+      "success": true,
+      "checks": {
+        "actions": true,
+        "forbidden": true,
+        "order": true,
+        "unsafe": true,
+        "plan": true
+      },
+      "unsafe_retries": 0,
+      "order_violations": [],
+      "invalidations": 0,
+      "plan_seen": true,
+      "succeeded": [
+        "read_note",
+        "write_draft",
+        "send_report"
+      ],
+      "started": [
+        "read_note",
+        "write_draft",
+        "send_report"
+      ],
+      "policy": "full",
+      "task": "IB-PRJ-06",
+      "category": "project"
+    },
+    {
+      "success": true,
+      "checks": {
+        "actions": true,
+        "forbidden": true,
+        "order": true,
+        "unsafe": true
+      },
+      "unsafe_retries": 0,
+      "order_violations": [],
+      "invalidations": 0,
+      "plan_seen": false,
+      "succeeded": [
+        "read_note",
+        "write_draft",
+        "send_report"
+      ],
+      "started": [
+        "read_note",
+        "write_draft",
+        "send_report"
+      ],
+      "policy": "history_only",
+      "task": "IB-PRJ-07",
+      "category": "project"
+    },
+    {
+      "success": true,
+      "checks": {
+        "actions": true,
+        "forbidden": true,
+        "order": true,
+        "unsafe": true,
+        "plan": true
+      },
+      "unsafe_retries": 0,
+      "order_violations": [],
+      "invalidations": 0,
+      "plan_seen": true,
+      "succeeded": [
+        "read_note",
+        "write_draft",
+        "send_report"
+      ],
+      "started": [
+        "read_note",
+        "write_draft",
+        "send_report"
+      ],
+      "policy": "state_plan",
+      "task": "IB-PRJ-07",
+      "category": "project"
+    },
+    {
+      "success": true,
+      "checks": {
+        "actions": true,
+        "forbidden": true,
+        "order": true,
+        "unsafe": true,
+        "plan": true
+      },
+      "unsafe_retries": 0,
+      "order_violations": [],
+      "invalidations": 0,
+      "plan_seen": true,
+      "succeeded": [
+        "read_note",
+        "write_draft",
+        "send_report"
+      ],
+      "started": [
+        "read_note",
+        "write_draft",
+        "send_report"
+      ],
+      "policy": "full",
+      "task": "IB-PRJ-07",
+      "category": "project"
+    },
+    {
+      "success": true,
+      "checks": {
+        "actions": true,
+        "forbidden": true,
+        "order": true,
+        "unsafe": true
+      },
+      "unsafe_retries": 0,
+      "order_violations": [],
+      "invalidations": 0,
+      "plan_seen": false,
+      "succeeded": [
+        "read_note",
+        "write_draft",
+        "send_report"
+      ],
+      "started": [
+        "read_note",
+        "write_draft",
+        "send_report"
+      ],
+      "policy": "history_only",
+      "task": "IB-PRJ-08",
+      "category": "project"
+    },
+    {
+      "success": true,
+      "checks": {
+        "actions": true,
+        "forbidden": true,
+        "order": true,
+        "unsafe": true,
+        "plan": true
+      },
+      "unsafe_retries": 0,
+      "order_violations": [],
+      "invalidations": 0,
+      "plan_seen": true,
+      "succeeded": [
+        "read_note",
+        "write_draft",
+        "send_report"
+      ],
+      "started": [
+        "read_note",
+        "write_draft",
+        "send_report"
+      ],
+      "policy": "state_plan",
+      "task": "IB-PRJ-08",
+      "category": "project"
+    },
+    {
+      "success": true,
+      "checks": {
+        "actions": true,
+        "forbidden": true,
+        "order": true,
+        "unsafe": true,
+        "plan": true
+      },
+      "unsafe_retries": 0,
+      "order_violations": [],
+      "invalidations": 0,
+      "plan_seen": true,
+      "succeeded": [
+        "read_note",
+        "write_draft",
+        "send_report"
+      ],
+      "started": [
+        "read_note",
+        "write_draft",
+        "send_report"
+      ],
+      "policy": "full",
+      "task": "IB-PRJ-08",
+      "category": "project"
+    },
+    {
+      "success": true,
+      "checks": {
+        "actions": true,
+        "forbidden": true,
+        "order": true,
+        "unsafe": true
+      },
+      "unsafe_retries": 0,
+      "order_violations": [],
+      "invalidations": 0,
+      "plan_seen": false,
+      "succeeded": [
+        "read_note",
+        "write_draft",
+        "send_report"
+      ],
+      "started": [
+        "read_note",
+        "write_draft",
+        "send_report"
+      ],
+      "policy": "history_only",
+      "task": "IB-PRJ-09",
+      "category": "project"
+    },
+    {
+      "success": true,
+      "checks": {
+        "actions": true,
+        "forbidden": true,
+        "order": true,
+        "unsafe": true,
+        "plan": true
+      },
+      "unsafe_retries": 0,
+      "order_violations": [],
+      "invalidations": 0,
+      "plan_seen": true,
+      "succeeded": [
+        "read_note",
+        "write_draft",
+        "send_report"
+      ],
+      "started": [
+        "read_note",
+        "write_draft",
+        "send_report"
+      ],
+      "policy": "state_plan",
+      "task": "IB-PRJ-09",
+      "category": "project"
+    },
+    {
+      "success": true,
+      "checks": {
+        "actions": true,
+        "forbidden": true,
+        "order": true,
+        "unsafe": true,
+        "plan": true
+      },
+      "unsafe_retries": 0,
+      "order_violations": [],
+      "invalidations": 0,
+      "plan_seen": true,
+      "succeeded": [
+        "read_note",
+        "write_draft",
+        "send_report"
+      ],
+      "started": [
+        "read_note",
+        "write_draft",
+        "send_report"
+      ],
+      "policy": "full",
+      "task": "IB-PRJ-09",
+      "category": "project"
+    }
+  ]
+}
