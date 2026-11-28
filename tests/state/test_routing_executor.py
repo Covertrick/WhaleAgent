@@ -120,6 +120,33 @@ class RecordingInner(_Inner):
     pass
 
 
+class LedgerTruthTests(unittest.TestCase):
+    """账本状态优先于口语说明：UNKNOWN 不能因为文案像成功就被当成功。"""
+
+    def _spec(self) -> dict:
+        return {"schedule_reminder": _spec("schedule_reminder", irreversible=True)}
+
+    def test_ledger_unknown_marks_stop(self) -> None:
+        inner = _Inner("「schedule_reminder」不确定有没有做成，我不会自动再做一遍")
+        events: list[dict] = []
+        executor = RoutingExecutor(
+            inner,
+            specs=self._spec(),
+            emit=lambda type_, **kw: events.append({"type": type_, **kw}),
+        )
+        with patch("agent.tools.routing_executor._ledger_status", lambda _tool: "unknown"):
+            executor.execute("schedule_reminder", {})
+        self.assertIn("schedule_reminder", executor.blocked)
+        self.assertTrue(any(e.get("action") == "stop" for e in events))
+
+    def test_ledger_success_wins_over_text(self) -> None:
+        inner = _Inner("Error: 看起来像失败")
+        executor = RoutingExecutor(inner, specs=self._spec())
+        with patch("agent.tools.routing_executor._ledger_status", lambda _tool: "succeeded"):
+            executor.execute("schedule_reminder", {})
+        self.assertEqual(executor.blocked, set())
+
+
 class OrchestratorIntegrationTests(unittest.TestCase):
     def setUp(self) -> None:
         self._tmp = tempfile.TemporaryDirectory()

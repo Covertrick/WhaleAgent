@@ -35,6 +35,22 @@ def classify_content(content: str) -> str:
     return "succeeded"
 
 
+def _ledger_status(tool: str) -> str:
+    """账本是执行真相；口语说明不能拿来判断成败。"""
+    try:
+        from agent.harness.runtime import current_run
+
+        run = current_run()
+        if run is None:
+            return ""
+        for intent in reversed(run.intents):
+            if intent.skill == tool:
+                return str(intent.status or "")
+    except Exception:
+        return ""
+    return ""
+
+
 def _failure_kind(content: str) -> str:
     text = str(content or "")
     if text.startswith("UNKNOWN:") or "超时" in text or "timeout" in text.lower():
@@ -55,6 +71,7 @@ class RoutingExecutor:
         world_provider: Callable[[], set[str]] | None = None,
         on_success: Callable[[str], None] | None = None,
         emit: Emit | None = None,
+        blocked: set[str] | None = None,
     ) -> None:
         self.inner = inner
         self.specs = dict(specs)
@@ -62,7 +79,8 @@ class RoutingExecutor:
         self.world_provider = world_provider
         self.on_success = on_success
         self.emit = emit
-        self.blocked: set[str] = set()
+        # 跨轮共享：同一任务里一旦不可逆结果未知，后续轮次也不能重放
+        self.blocked = blocked if blocked is not None else set()
         self.calls: list[dict] = []
         self._call_id = ""
 
@@ -144,6 +162,13 @@ class RoutingExecutor:
             content = str(result)
 
         outcome = classify_content(content)
+        ledger = _ledger_status(name)
+        if ledger == "unknown":
+            outcome = "unknown"
+        elif ledger == "failed":
+            outcome = "failed"
+        elif ledger == "succeeded":
+            outcome = "succeeded"
         self.calls.append({"tool": name, "outcome": outcome, "call_id": self._call_id})
         if outcome == "succeeded":
             if self.router is not None:
@@ -156,6 +181,9 @@ class RoutingExecutor:
             return result if isinstance(result, dict) else {"content": content}
 
         kind = _failure_kind(content)
+        if outcome == "unknown" and kind == "error":
+            # 账本已判未知：按超时处理，不可逆即 stop
+            kind = "timeout"
         plan = recovery_plan(kind, spec or ToolSpec(name))
         if self.router is not None:
             self.router.note_failure(name)

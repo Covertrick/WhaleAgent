@@ -168,6 +168,8 @@ class Orchestrator:
     def __init__(self, *, store: TaskStateStore | None = None) -> None:
         self.store = store or TaskStateStore()
         self._plans: dict[str, ExecutionPlan] = {}
+        # 每个任务一份：不可逆结果未知后的工具封禁要跨轮存活
+        self._blocked: dict[str, set[str]] = {}
 
     # —— 阶段 ——
     @contextmanager
@@ -379,6 +381,7 @@ class Orchestrator:
                         world_provider=lambda: self._world(task_id),
                         on_success=lambda tool: self._note_action(task_id, tool),
                         emit=trace_store.emit,
+                        blocked=self._blocked.setdefault(task_id, set()),
                     )
                 else:
                     routing = base_executor
