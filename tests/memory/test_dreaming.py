@@ -9,6 +9,7 @@ from pathlib import Path
 
 from agent.memory.dreaming.backfill import backfill
 from agent.memory.dreaming.notes import NoteStore
+from agent.memory.dreaming.pipeline import DreamingPipeline
 from agent.memory.dreaming.transcripts import TranscriptStore
 
 
@@ -170,6 +171,83 @@ class BackfillTests(unittest.TestCase):
         self.assertEqual(first["transcript_total"], second["transcript_total"])
         self.assertEqual(first["notes_total"], second["notes_total"])
         self.assertEqual(first["notes_incomplete"], second["notes_incomplete"])
+
+
+class PipelineTests(unittest.TestCase):
+    def setUp(self) -> None:
+        self._tmp = tempfile.TemporaryDirectory()
+        self.db = Path(self._tmp.name) / "dreaming.db"
+        self.tr = TranscriptStore(self.db)
+        self.notes = NoteStore(self.db)
+        self.pipe = DreamingPipeline(self.db)
+
+    def tearDown(self) -> None:
+        self._tmp.cleanup()
+
+    def _seed(self, owner: str, texts: list[str], day: str = "01") -> None:
+        for index, text in enumerate(texts):
+            self.tr.append(
+                owner_id=owner,
+                event_type="user_message",
+                content=text,
+                source_kind="test",
+                source_ref=f"{owner}-{day}#{index}",
+                role="user",
+                ts=f"2026-{day}-{index + 1:02d}T00:00:00+00:00",
+            )
+
+    def test_correction_supersedes_old_value(self) -> None:
+        self._seed("u1", ["生产数据库用 MySQL。", "生产数据库改成 PostgreSQL。"])
+        out = self.pipe.run(owner_id="u1")
+        rows = {n["content"]: n["status"] for n in self.notes.list_notes(owner_id="u1")}
+        self.assertEqual(rows["database=MySQL"], "SUPERSEDED")
+        self.assertEqual(rows["database=PostgreSQL"], "VERIFIED")
+        self.assertEqual(out["manifest"]["output_version"], "memory_v1")
+
+    def test_duplicates_merge_sources(self) -> None:
+        self._seed("u2", ["以后回答简短一点。"] * 3)
+        self.pipe.run(owner_id="u2")
+        prefs = [n for n in self.notes.list_notes(owner_id="u2") if n["type"] == "user_preference"]
+        self.assertEqual(len(prefs), 1)
+        self.assertEqual(len(prefs[0]["source_ids"]), 3)
+
+    def test_owners_do_not_mix(self) -> None:
+        self._seed("u3", ["数据库用 MySQL。"], day="03")
+        self._seed("u4", ["数据库用 PostgreSQL。"], day="04")
+        self.pipe.run(owner_id="u3")
+        self.pipe.run(owner_id="u4")
+        u3 = [n["content"] for n in self.notes.list_notes(owner_id="u3")]
+        u4 = [n["content"] for n in self.notes.list_notes(owner_id="u4")]
+        self.assertEqual(u3, ["database=MySQL"])
+        self.assertEqual(u4, ["database=PostgreSQL"])
+
+    def test_failed_validation_keeps_pointer(self) -> None:
+        self._seed("u5", ["数据库用 MySQL。"])
+        self.pipe.run(owner_id="u5")
+        before = self.pipe.current_version("u5")
+        self._seed("u5", ["数据库改成 PostgreSQL。"], day="06")
+
+        def boom(_manifest):
+            raise RuntimeError("validation failed")
+
+        with self.assertRaises(RuntimeError):
+            self.pipe.run(owner_id="u5", validate_hook=boom)
+        self.assertEqual(self.pipe.current_version("u5"), before)
+
+    def test_rollback_restores_snapshot(self) -> None:
+        self._seed("u6", ["数据库用 MySQL。"])
+        self.pipe.run(owner_id="u6")
+        self._seed("u6", ["数据库改成 PostgreSQL。"], day="07")
+        self.pipe.run(owner_id="u6")
+        self.pipe.rollback(owner_id="u6", version="memory_v1")
+        rows = {n["content"]: n["status"] for n in self.notes.list_notes(owner_id="u6")}
+        self.assertEqual(rows.get("database=MySQL"), "VERIFIED")
+
+    def test_injected_respects_budget(self) -> None:
+        self._seed("u7", ["数据库用 MySQL。"])
+        self.pipe.run(owner_id="u7")
+        injected = self.pipe.build_injected(owner_id="u7", budget_tokens=4)
+        self.assertLessEqual(injected["token_count"], 4)
 
 
 if __name__ == "__main__":

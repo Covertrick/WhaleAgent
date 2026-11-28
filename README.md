@@ -58,7 +58,8 @@ python -m agent.admin          # 打印本机控制台链接
 | 状态协议 | `agent/state` | 不可变快照 + 版本 + CAS 提交 + 计划失效检查 |
 | 执行账本 | `agent/harness` | `STARTED → SUCCEEDED / FAILED / UNKNOWN`，幂等键防同参数重放 |
 | 可观测 | `agent/observability` + `agent/state/query.py` | trace、状态事件、证据事件、查询 API、SSE |
-| 控制台 | `agent/admin` | Overview / State / Evidence / Plan / Ledger / Trace / Replay |
+| 记忆整理（影子） | `agent/memory/dreaming` | 四层记忆 L0/L1 已落地，Dreaming 五阶段可跑；`QQ_MEMORY_DREAMING=0` 默认关闭 |
+| 控制台 | `agent/admin` | Overview / State / Evidence / Plan / Ledger / Trace / Replay / Dreaming |
 
 ## 四、架构
 
@@ -159,7 +160,11 @@ python -m evals.compaction.evaluate
 python -m evals.toolbench.evaluate
 python -m evals.integration.run
 
-# 5) 测试
+# 5) Dreaming Memory（影子层，不接管现有记忆）
+python -m agent.memory.dreaming.backfill      # 回填 transcript / 旧笔记
+python scripts/dreaming_acceptance.py         # 五个验收实验（纠错/合并/隔离/注入/发布失败）
+
+# 6) 测试
 python -m unittest discover -s tests -t . -q
 ```
 

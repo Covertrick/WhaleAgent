@@ -7,6 +7,10 @@
 > `python -m agent.memory.dreaming.backfill` 已把现有数据回填为 L0/L1；真实 runtime 结果：
 > 1362 条 transcript、4 条 note（全部 `CANDIDATE + source_incomplete=1`），复跑幂等。
 > 旧 `memory.py` / `knowledge/store.py` 的读写未改，`QQ_MEMORY_DREAMING=0` 默认关闭。
+>
+> **S3 已落地（确定性 Dreaming）**：`pipeline.py` 五阶段 + 版本发布/回滚 + 注入层，
+> `scripts/dreaming_acceptance.py` 的 7 项断言全过（纠错、合并、隔离、注入预算、发布失败保旧、回滚）。
+> L2 Wiki 与 LLM 参与的 Consolidate 尚未开始。
 
 ---
 

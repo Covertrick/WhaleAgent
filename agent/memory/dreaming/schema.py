@@ -65,6 +65,60 @@ CREATE TABLE IF NOT EXISTS dreaming_meta (
   key TEXT PRIMARY KEY,
   value TEXT NOT NULL DEFAULT ''
 );
+
+CREATE TABLE IF NOT EXISTS note_snapshots (
+  version TEXT NOT NULL,
+  note_id TEXT NOT NULL,
+  status TEXT NOT NULL,
+  content TEXT NOT NULL DEFAULT '',
+  superseded_by TEXT NOT NULL DEFAULT '',
+  PRIMARY KEY(version, note_id)
+);
+
+CREATE TABLE IF NOT EXISTS memory_versions (
+  version TEXT PRIMARY KEY,
+  owner_id TEXT NOT NULL DEFAULT '',
+  created_at TEXT NOT NULL,
+  note_count INTEGER NOT NULL DEFAULT 0,
+  dream_id TEXT NOT NULL DEFAULT ''
+);
+
+CREATE TABLE IF NOT EXISTS memory_pointers (
+  tenant_id TEXT NOT NULL DEFAULT 'default',
+  owner_id TEXT NOT NULL,
+  current_version TEXT NOT NULL DEFAULT '',
+  PRIMARY KEY(tenant_id, owner_id)
+);
+
+CREATE TABLE IF NOT EXISTS injected_versions (
+  version_id TEXT PRIMARY KEY,
+  owner_id TEXT NOT NULL,
+  content TEXT NOT NULL DEFAULT '',
+  token_count INTEGER NOT NULL DEFAULT 0,
+  note_ids TEXT NOT NULL DEFAULT '',
+  created_at TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS dreams (
+  dream_id TEXT PRIMARY KEY,
+  owner_id TEXT NOT NULL,
+  input_version TEXT NOT NULL DEFAULT '',
+  output_version TEXT NOT NULL DEFAULT '',
+  status TEXT NOT NULL DEFAULT 'candidate',
+  manifest_json TEXT NOT NULL DEFAULT '{}',
+  started_at TEXT NOT NULL DEFAULT '',
+  finished_at TEXT NOT NULL DEFAULT '',
+  error TEXT NOT NULL DEFAULT ''
+);
+
+CREATE TABLE IF NOT EXISTS dream_changes (
+  dream_id TEXT NOT NULL,
+  entity_kind TEXT NOT NULL DEFAULT 'note',
+  entity_id TEXT NOT NULL,
+  change TEXT NOT NULL,
+  reason TEXT NOT NULL DEFAULT '',
+  source_event_ids TEXT NOT NULL DEFAULT ''
+);
 """
 
 NOTE_STATUS = ("CANDIDATE", "VERIFIED", "STALE", "SUPERSEDED", "DISPUTED", "ARCHIVED")

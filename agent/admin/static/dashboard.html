@@ -54,6 +54,10 @@
     .tag-amber { background: #92400e; color: #fef3c7; }
     .tag-rose { background: #9f1239; color: #ffe4e6; }
     .tag-slate { background: #334155; color: #e2e8f0; }
+    /* 记忆页签：CANDIDATE 黄 / STALE 橙 / ARCHIVED 更灰（补足 .tag-* 缺的颜色） */
+    .tag-yellow { background: #713f12; color: #fef9c3; }
+    .tag-orange { background: #7c2d12; color: #fed7aa; }
+    .tag-dim { background: #1e293b; color: #94a3b8; }
     .trace-pre {
       white-space: pre-wrap; word-break: break-word;
       max-height: 200px; overflow: auto;
@@ -64,6 +68,13 @@
     .replay-pre {
       white-space: pre-wrap; word-break: break-word;
       max-height: 240px; overflow: auto;
+      background: #0c1016; border-radius: 10px; padding: 10px;
+      font-size: 12px; line-height: 1.45;
+    }
+    /* 记忆页签：注入上下文（高度上限 260px，超出滚动） */
+    .mem-pre {
+      white-space: pre-wrap; word-break: break-word;
+      max-height: 260px; overflow: auto;
       background: #0c1016; border-radius: 10px; padding: 10px;
       font-size: 12px; line-height: 1.45;
     }
@@ -1411,6 +1422,240 @@
         </template>
       </template>
     </section>
+
+    <!-- 记忆（Dreaming）：概览 / Notes / Dreaming 历史 / 注入上下文，四块各自独立 -->
+    <section v-show="tab==='memory'" class="space-y-3">
+      <!-- 1. 概览：5 个统计块 -->
+      <div class="card p-3 space-y-3">
+        <div class="flex flex-wrap items-center gap-2">
+          <h2 class="text-sm font-medium mr-auto">记忆概览</h2>
+          <button @click="loadMemoryAll" :disabled="memAnyLoading"
+                  class="tap px-3 py-1 rounded-lg bg-slate-700 text-xs disabled:opacity-60">
+            {{ memAnyLoading ? '加载中…' : '刷新' }}
+          </button>
+        </div>
+
+        <div v-if="memOverviewErr" class="text-xs text-rose-300 break-words flex flex-wrap items-center gap-2">
+          <span>概览加载失败：{{ memOverviewErr }}</span>
+          <button @click="loadMemoryOverview" class="tap px-2 py-1 rounded-lg bg-slate-700 text-[11px]">重试</button>
+        </div>
+        <p v-else-if="memOverviewLoading && !memOverview" class="text-xs text-slate-500">加载中…</p>
+        <div v-else-if="memOverview && memOverview.recorded === false" class="space-y-1.5">
+          <div class="flex flex-wrap items-center gap-1.5">
+            <span class="nr">NOT_RECORDED</span>
+            <span class="text-sm text-amber-200/90">后端尚未记录记忆数据</span>
+          </div>
+          <p v-if="memOverview.note" class="text-xs text-slate-400 break-words">{{ memOverview.note }}</p>
+        </div>
+        <div v-else-if="!memOverview" class="text-xs text-slate-500 flex flex-wrap items-center gap-1.5">
+          <span class="nr">NOT_RECORDED</span><span>还没有概览数据</span>
+        </div>
+        <div v-else class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2">
+          <div class="rounded-xl bg-black/20 p-2 min-w-0">
+            <p class="text-[11px] text-slate-500">Transcripts</p>
+            <p class="text-2xl">{{ fmtNum(memOverview.transcripts) }}</p>
+          </div>
+          <div class="rounded-xl bg-black/20 p-2 min-w-0">
+            <p class="text-[11px] text-slate-500">Notes</p>
+            <p class="text-2xl">{{ fmtNum(memOverview.notes) }}</p>
+            <p class="text-[10px] text-slate-500 mt-0.5 flex flex-wrap gap-x-2 gap-y-0.5">
+              <span>VERIFIED <span class="text-teal-300">{{ memStatusSummary.verified }}</span></span>
+              <span>CANDIDATE <span class="text-amber-300">{{ memStatusSummary.candidate }}</span></span>
+              <span>SUPERSEDED <span class="text-slate-400">{{ memStatusSummary.superseded }}</span></span>
+            </p>
+          </div>
+          <div class="rounded-xl bg-black/20 p-2 min-w-0">
+            <p class="text-[11px] text-slate-500">Versions</p>
+            <p class="text-2xl">{{ fmtNum(memOverview.versions) }}</p>
+          </div>
+          <div class="rounded-xl bg-black/20 p-2 min-w-0">
+            <p class="text-[11px] text-slate-500">Dreams</p>
+            <p class="text-2xl">{{ fmtNum(memOverview.dreams) }}</p>
+          </div>
+          <div class="rounded-xl bg-black/20 p-2 min-w-0">
+            <p class="text-[11px] text-slate-500">Injected Token</p>
+            <p class="mt-0.5">
+              <span v-if="!memOverview.injected || missing(memOverview.injected.token_count)" class="nr">NOT_RECORDED</span>
+              <span v-else class="text-2xl">{{ fmtNum(memOverview.injected.token_count) }}</span>
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. Notes 表 -->
+      <div class="card p-3 space-y-3">
+        <div class="flex flex-wrap items-center gap-2">
+          <h2 class="text-sm font-medium mr-auto">记忆笔记（Notes）</h2>
+          <label class="text-xs text-slate-400" for="memory-note-status">状态</label>
+          <select id="memory-note-status" v-model="memNotesStatus"
+                  class="bg-black/30 border border-slate-600 rounded-xl px-3 py-2 text-sm">
+            <option value="">全部</option>
+            <option v-for="opt in MEM_NOTE_STATUS_FILTERS" :key="'mem-note-opt-'+opt" :value="opt">{{ opt }}</option>
+          </select>
+          <button @click="loadMemoryNotes" :disabled="memNotesLoading"
+                  class="tap px-3 py-1 rounded-lg bg-slate-700 text-xs disabled:opacity-60">
+            {{ memNotesLoading ? '加载中…' : '刷新' }}
+          </button>
+        </div>
+
+        <div v-if="memNotesErr" class="text-xs text-rose-300 break-words flex flex-wrap items-center gap-2">
+          <span>笔记加载失败：{{ memNotesErr }}</span>
+          <button @click="loadMemoryNotes" class="tap px-2 py-1 rounded-lg bg-slate-700 text-[11px]">重试</button>
+        </div>
+        <p v-else-if="memNotesLoading && !memNotes.length" class="text-xs text-slate-500">加载中…</p>
+        <div v-else-if="memNotesRecorded === false" class="text-xs text-slate-500 flex flex-wrap items-center gap-1.5">
+          <span class="nr">NOT_RECORDED</span><span>后端尚未记录笔记</span>
+        </div>
+        <div v-else-if="!memNotes.length" class="text-xs text-slate-500 flex flex-wrap items-center gap-1.5">
+          <span v-if="memNotesStatus" class="tag tag-slate">{{ memNotesStatus }}</span>
+          <span>没有匹配的笔记</span>
+        </div>
+        <div v-else>
+          <p class="text-[11px] text-slate-500 mb-1">共 {{ memNotes.length }} 条（最多 100 条）</p>
+          <div class="overflow-x-auto">
+            <table class="w-full text-sm min-w-[720px]">
+              <thead class="text-[11px] text-slate-500">
+                <tr class="text-left">
+                  <th class="px-3 py-2 font-normal">状态</th>
+                  <th class="px-3 py-2 font-normal">类型</th>
+                  <th class="px-3 py-2 font-normal">作用域</th>
+                  <th class="px-3 py-2 font-normal">内容</th>
+                  <th class="px-3 py-2 font-normal">来源数</th>
+                  <th class="px-3 py-2 font-normal">置信度</th>
+                  <th class="px-3 py-2 font-normal">更新时间</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr v-for="n in memNotes" :key="'mem-note-'+n.note_id" class="border-t border-[#2a3542] align-top">
+                  <td class="px-3 py-2">
+                    <span v-if="missing(n.status)" class="nr">NOT_RECORDED</span>
+                    <span v-else class="tag" :class="memNoteStatusCls(n.status)">{{ n.status }}</span>
+                  </td>
+                  <td class="px-3 py-2 text-xs">
+                    <span v-if="missing(n.type)" class="text-slate-500">—</span>
+                    <span v-else class="tag tag-slate">{{ n.type }}</span>
+                  </td>
+                  <td class="px-3 py-2 text-xs">
+                    <span v-if="missing(n.scope)" class="text-slate-500">—</span>
+                    <span v-else class="tag tag-slate">{{ n.scope }}</span>
+                  </td>
+                  <td class="px-3 py-2 text-xs text-slate-200 break-words whitespace-pre-wrap max-w-[320px]">
+                    {{ n.content || '—' }}
+                  </td>
+                  <td class="px-3 py-2 text-xs whitespace-nowrap">
+                    <span v-if="missing(n.source_count)" class="text-slate-500">—</span>
+                    <span v-else class="text-slate-300">{{ n.source_count }}</span>
+                    <span v-if="n.source_incomplete" class="nr ml-1">NOT_RECORDED</span>
+                  </td>
+                  <td class="px-3 py-2 text-xs">
+                    <span v-if="missing(n.confidence)" class="text-slate-500">—</span>
+                    <span v-else class="text-slate-300">{{ n.confidence }}</span>
+                  </td>
+                  <td class="px-3 py-2 text-xs text-slate-300 whitespace-nowrap">
+                    <span v-if="missing(n.updated_at)" class="text-slate-500">—</span>
+                    <span v-else>{{ fmtTime(n.updated_at) }}</span>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. Dreaming 历史 -->
+      <div class="card p-3 space-y-3">
+        <div class="flex flex-wrap items-center gap-2">
+          <h2 class="text-sm font-medium mr-auto">Dreaming 历史</h2>
+          <button @click="loadMemoryDreams" :disabled="memDreamsLoading"
+                  class="tap px-3 py-1 rounded-lg bg-slate-700 text-xs disabled:opacity-60">
+            {{ memDreamsLoading ? '加载中…' : '刷新' }}
+          </button>
+        </div>
+
+        <div v-if="memDreamsErr" class="text-xs text-rose-300 break-words flex flex-wrap items-center gap-2">
+          <span>Dreaming 历史加载失败：{{ memDreamsErr }}</span>
+          <button @click="loadMemoryDreams" class="tap px-2 py-1 rounded-lg bg-slate-700 text-[11px]">重试</button>
+        </div>
+        <p v-else-if="memDreamsLoading && !memDreams.length" class="text-xs text-slate-500">加载中…</p>
+        <div v-else-if="!memDreams.length" class="text-xs text-slate-500 flex flex-wrap items-center gap-1.5">
+          <span class="nr">NOT_RECORDED</span><span>还没有 Dreaming 运行</span>
+        </div>
+        <div v-else class="overflow-x-auto">
+          <table class="w-full text-sm min-w-[760px]">
+            <thead class="text-[11px] text-slate-500">
+              <tr class="text-left">
+                <th class="px-3 py-2 font-normal">dream_id</th>
+                <th class="px-3 py-2 font-normal">input → output</th>
+                <th class="px-3 py-2 font-normal">状态</th>
+                <th class="px-3 py-2 font-normal">changes</th>
+                <th class="px-3 py-2 font-normal">新增 / 合并 / 纠正</th>
+                <th class="px-3 py-2 font-normal">完成时间</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr v-for="dr in memDreams" :key="'mem-dream-'+dr.dream_id" class="border-t border-[#2a3542] align-top">
+                <td class="px-3 py-2 text-xs font-mono break-all">
+                  <span v-if="missing(dr.dream_id)" class="nr">NOT_RECORDED</span>
+                  <span v-else class="text-slate-200">{{ dr.dream_id }}</span>
+                  <p v-if="!missing(dr.error)" class="text-[10px] text-rose-300 break-words mt-1">{{ dr.error }}</p>
+                </td>
+                <td class="px-3 py-2 text-xs font-mono text-slate-300 whitespace-nowrap">
+                  <span v-if="missing(dr.input_version)">—</span><span v-else>v{{ dr.input_version }}</span>
+                  <span class="text-slate-500"> → </span>
+                  <span v-if="missing(dr.output_version)">—</span><span v-else>v{{ dr.output_version }}</span>
+                </td>
+                <td class="px-3 py-2">
+                  <span v-if="missing(dr.status)" class="nr">NOT_RECORDED</span>
+                  <span v-else class="tag" :class="memDreamStatusCls(dr.status)">{{ memDreamStatusText(dr.status) }}</span>
+                </td>
+                <td class="px-3 py-2 text-xs text-slate-300">{{ fmtNum(dr.changes) }}</td>
+                <td class="px-3 py-2 text-xs">
+                  <span class="inline-flex flex-wrap gap-1.5">
+                    <span class="tag tag-slate">新增 {{ memDreamCount(dr, 'notes_created') }}</span>
+                    <span class="tag tag-slate">合并 {{ memDreamCount(dr, 'notes_merged') }}</span>
+                    <span class="tag tag-slate">纠正 {{ memDreamCount(dr, 'notes_corrected') }}</span>
+                  </span>
+                </td>
+                <td class="px-3 py-2 text-xs text-slate-300 whitespace-nowrap">
+                  <span v-if="missing(dr.finished_at)" class="text-slate-500">—</span>
+                  <span v-else>{{ fmtTime(dr.finished_at) }}</span>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 4. 注入上下文 -->
+      <div class="card p-3 space-y-2">
+        <div class="flex flex-wrap items-center gap-2">
+          <h2 class="text-sm font-medium mr-auto">注入上下文（Injected Context）</h2>
+          <button @click="loadMemoryInjected" :disabled="memInjectedLoading"
+                  class="tap px-3 py-1 rounded-lg bg-slate-700 text-xs disabled:opacity-60">
+            {{ memInjectedLoading ? '加载中…' : '刷新' }}
+          </button>
+        </div>
+
+        <div v-if="memInjectedErr" class="text-xs text-rose-300 break-words flex flex-wrap items-center gap-2">
+          <span>注入上下文加载失败：{{ memInjectedErr }}</span>
+          <button @click="loadMemoryInjected" class="tap px-2 py-1 rounded-lg bg-slate-700 text-[11px]">重试</button>
+        </div>
+        <p v-else-if="memInjectedLoading && !memInjected" class="text-xs text-slate-500">加载中…</p>
+        <div v-else-if="memInjected && memInjected.recorded !== false" class="space-y-2">
+          <div class="flex flex-wrap items-center gap-1.5 text-xs">
+            <span class="tag tag-teal">token {{ fmtNum(memInjected.token_count) }}</span>
+            <span v-if="!missing(memInjected.version_id)" class="tag tag-slate font-mono break-all">v{{ memInjected.version_id }}</span>
+            <span v-if="!missing(memInjected.owner_id)" class="tag tag-violet break-all">{{ memInjected.owner_id }}</span>
+            <span class="text-slate-500">{{ fmtTime(memInjected.created_at) }}</span>
+            <span class="text-slate-500">笔记 {{ (memInjected.note_ids || []).length }} 条</span>
+          </div>
+          <pre class="mem-pre">{{ memInjected.content || '（空内容）' }}</pre>
+        </div>
+        <div v-else class="text-xs text-slate-500 flex flex-wrap items-center gap-1.5">
+          <span class="nr">NOT_RECORDED</span><span>后端尚未记录注入上下文</span>
+        </div>
+      </div>
+    </section>
       </main>
     </div>
   </template>
@@ -1496,6 +1741,7 @@ createApp({
       { id: 'plan', label: '计划' },
       { id: 'ledger', label: '账本' },
       { id: 'knowledge', label: '知识' },
+      { id: 'memory', label: 'Dreaming' },
     ];
     // 左侧导航分组：每个导航项对应一个 tab 值，未激活不高亮
     const TAB_MAP = {};
@@ -1504,6 +1750,7 @@ createApp({
       { key: 'observe', label: '观察', ids: ['overview', 'runs', 'state', 'evidence', 'replay'] },
       { key: 'talk', label: '对话', ids: ['chat'] },
       { key: 'exec', label: '执行', ids: ['plan', 'ledger'] },
+      { key: 'memory', label: '记忆', ids: ['memory'] },
       { key: 'data', label: '数据', ids: ['sched', 'knowledge', 'mem', 'vault'] },
     ];
     const navGroups = NAV_GROUPS.map(g => ({
@@ -2760,6 +3007,122 @@ createApp({
     function onReplaySeek() { stopReplayTimer(); replayPayloadOpen.value = false; }
     function toggleReplayPayload() { replayPayloadOpen.value = !replayPayloadOpen.value; }
 
+    // ============ 记忆页签（Dreaming）：概览 / Notes / 历史 / 注入上下文 ============
+    // 四块各自独立请求、独立错误与重试，任一失败不连坐其它三块。
+    const memOverview = ref(null), memOverviewErr = ref(''), memOverviewLoading = ref(false);
+    const memStatusSummary = computed(() => ({
+      verified: memStatusCount('VERIFIED'),
+      candidate: memStatusCount('CANDIDATE'),
+      superseded: memStatusCount('SUPERSEDED'),
+    }));
+    const memNotes = ref([]), memNotesErr = ref(''), memNotesLoading = ref(false);
+    const memNotesRecorded = ref(true);
+    const memNotesStatus = ref('');
+    const MEM_NOTE_STATUS_FILTERS = ['VERIFIED', 'CANDIDATE', 'SUPERSEDED'];
+    const memDreams = ref([]), memDreamsErr = ref(''), memDreamsLoading = ref(false);
+    const memInjected = ref(null), memInjectedErr = ref(''), memInjectedLoading = ref(false);
+
+    const memAnyLoading = computed(() => memOverviewLoading.value || memNotesLoading.value
+      || memDreamsLoading.value || memInjectedLoading.value);
+
+    function memStatusCount(status) {
+      const m = (memOverview.value && memOverview.value.notes_by_status) || {};
+      const v = m[status];
+      return (v === null || v === undefined) ? 0 : v;
+    }
+    // 状态色：VERIFIED 绿 / CANDIDATE 黄 / SUPERSEDED 灰 / DISPUTED 红 / STALE 橙 / ARCHIVED 更灰
+    function memNoteStatusCls(status) {
+      const v = String(status || '').toUpperCase();
+      if (v === 'VERIFIED') return 'tag-teal';
+      if (v === 'CANDIDATE') return 'tag-yellow';
+      if (v === 'SUPERSEDED') return 'tag-slate';
+      if (v === 'DISPUTED') return 'tag-rose';
+      if (v === 'STALE') return 'tag-orange';
+      if (v === 'ARCHIVED') return 'tag-dim';
+      return 'tag-slate';
+    }
+    function memDreamStatusText(status) {
+      const v = String(status || '').toLowerCase();
+      if (v === 'published') return '已发布';
+      if (v === 'running') return '进行中';
+      if (v === 'failed' || v === 'error') return '失败';
+      return status || '未知';
+    }
+    function memDreamStatusCls(status) {
+      const v = String(status || '').toLowerCase();
+      if (v === 'published' || v === 'succeeded') return 'tag-teal';
+      if (v === 'running') return 'tag-sky';
+      if (v === 'failed' || v === 'error') return 'tag-rose';
+      return 'tag-slate';
+    }
+    // manifest 缺键时显示 —（不臆造 0）
+    function memDreamCount(dream, key) {
+      const m = (dream && dream.manifest && typeof dream.manifest === 'object') ? dream.manifest : {};
+      const v = m[key];
+      return (v === null || v === undefined) ? '—' : v;
+    }
+
+    async function loadMemoryOverview() {
+      memOverviewLoading.value = true; memOverviewErr.value = '';
+      try {
+        const d = await api('/api/memory/overview');
+        memOverview.value = (d && typeof d === 'object' && !Array.isArray(d)) ? d : null;
+      } catch (e) {
+        memOverviewErr.value = String((e && e.message) || e);
+        memOverview.value = null;
+      } finally {
+        memOverviewLoading.value = false;
+      }
+    }
+    async function loadMemoryNotes() {
+      memNotesLoading.value = true; memNotesErr.value = '';
+      try {
+        const d = await api('/api/memory/notes?limit=100&status=' + encodeURIComponent(memNotesStatus.value || ''));
+        const items = (d && Array.isArray(d.items)) ? d.items : [];
+        memNotes.value = items.filter(n => n && typeof n === 'object');
+        memNotesRecorded.value = !(d && d.recorded === false);
+      } catch (e) {
+        memNotesErr.value = String((e && e.message) || e);
+        memNotes.value = [];
+      } finally {
+        memNotesLoading.value = false;
+      }
+    }
+    async function loadMemoryDreams() {
+      memDreamsLoading.value = true; memDreamsErr.value = '';
+      try {
+        const d = await api('/api/memory/dreams?limit=30');
+        const items = (d && Array.isArray(d.items)) ? d.items : [];
+        memDreams.value = items.filter(x => x && typeof x === 'object');
+      } catch (e) {
+        memDreamsErr.value = String((e && e.message) || e);
+        memDreams.value = [];
+      } finally {
+        memDreamsLoading.value = false;
+      }
+    }
+    async function loadMemoryInjected() {
+      memInjectedLoading.value = true; memInjectedErr.value = '';
+      try {
+        const d = await api('/api/memory/injected');
+        memInjected.value = (d && typeof d === 'object' && !Array.isArray(d)) ? d : null;
+      } catch (e) {
+        memInjectedErr.value = String((e && e.message) || e);
+        memInjected.value = null;
+      } finally {
+        memInjectedLoading.value = false;
+      }
+    }
+    function loadMemoryAll() {
+      return Promise.all([
+        loadMemoryOverview(), loadMemoryNotes(), loadMemoryDreams(), loadMemoryInjected(),
+      ]);
+    }
+    // 切换状态筛选：仅在记忆页签上自动重拉（离开页签不浪费请求）
+    watch(memNotesStatus, () => {
+      if (tab.value === 'memory') loadMemoryNotes();
+    });
+
     // 选中 Run 变化：清空四个 Inspector 的旧数据，只加载当前页签
     function loadInspectorForTab() {
       if (!selRunId.value) return Promise.resolve();
@@ -2817,6 +3180,8 @@ createApp({
       }
       // 图谱页签从 display:none 变为可见后补一次 resize
       if (v === 'vault') nextTick(() => resizeGraph());
+      // 记忆页签：进入时四块并行拉取（各自失败只影响自己）
+      if (v === 'memory') loadMemoryAll();
       // Inspector 页签：选中 Run 后按当前页签拉数据（未选中时不发请求）
       if (isInspectorTabId(v)) loadInspectorForTab();
     });
@@ -2888,6 +3253,14 @@ createApp({
       replayTotal, replayMax, replayPos, replayCur, replayPayloadText,
       loadTimeline, replayPrev, replayNext, replayToggle, jumpReplay, onReplaySeek,
       toggleReplayPayload,
+      // 记忆（Dreaming）：概览 / Notes / 历史 / 注入上下文
+      memOverview, memOverviewErr, memOverviewLoading, memStatusSummary, memStatusCount,
+      memNotes, memNotesErr, memNotesLoading, memNotesRecorded, memNotesStatus,
+      MEM_NOTE_STATUS_FILTERS, memNoteStatusCls,
+      memDreams, memDreamsErr, memDreamsLoading, memDreamStatusText, memDreamStatusCls,
+      memDreamCount,
+      memInjected, memInjectedErr, memInjectedLoading, memAnyLoading,
+      loadMemoryOverview, loadMemoryNotes, loadMemoryDreams, loadMemoryInjected, loadMemoryAll,
     };
   },
 }).mount('#app');

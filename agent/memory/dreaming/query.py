@@ -1,0 +1,150 @@
+"""Memory 查询层：只读聚合，供控制台渲染；缺数据返回 recorded=False。"""
+
+from __future__ import annotations
+
+import json
+from pathlib import Path
+from typing import Any
+
+from agent.memory.dreaming.notes import NoteStore
+from agent.memory.dreaming.schema import session
+from agent.memory.dreaming.transcripts import TranscriptStore
+
+
+def default_db() -> Path:
+    from agent.config import MEMORY_DIR
+
+    return Path(MEMORY_DIR) / "dreaming.db"
+
+
+def _db(db_path: Path | None = None) -> Path:
+    return Path(db_path or default_db())
+
+
+def overview(db_path: Path | None = None) -> dict[str, Any]:
+    path = _db(db_path)
+    if not path.is_file():
+        return {"recorded": False, "note": "尚无 Dreaming 数据库，先跑 backfill"}
+    tr, ns = TranscriptStore(path), NoteStore(path)
+    with session(path) as conn:
+        by_status = {
+            row[0]: int(row[1])
+            for row in conn.execute(
+                "SELECT status, COUNT(*) FROM notes GROUP BY status"
+            ).fetchall()
+        }
+        versions = int(conn.execute("SELECT COUNT(*) FROM memory_versions").fetchone()[0])
+        dreams = int(conn.execute("SELECT COUNT(*) FROM dreams").fetchone()[0])
+        last = conn.execute(
+            "SELECT dream_id, status, finished_at, manifest_json FROM dreams "
+            "ORDER BY finished_at DESC LIMIT 1"
+        ).fetchone()
+        injected = conn.execute(
+            "SELECT version_id, owner_id, token_count, created_at FROM injected_versions "
+            "ORDER BY created_at DESC LIMIT 1"
+        ).fetchone()
+    return {
+        "recorded": True,
+        "transcripts": tr.count(),
+        "notes": ns.count(),
+        "notes_by_status": by_status,
+        "versions": versions,
+        "dreams": dreams,
+        "last_dream": dict(last) if last else None,
+        "injected": dict(injected) if injected else None,
+        "db_path": str(path),
+    }
+
+
+def notes(db_path: Path | None = None, *, status: str = "", limit: int = 100) -> dict[str, Any]:
+    path = _db(db_path)
+    if not path.is_file():
+        return {"recorded": False, "items": []}
+    rows = NoteStore(path).list_notes(status=status, limit=limit)
+    items = [
+        {
+            "note_id": row["note_id"],
+            "owner_id": row["owner_id"],
+            "type": row["type"],
+            "scope": row["scope"],
+            "content": row["content"],
+            "status": row["status"],
+            "confidence": row["confidence"],
+            "importance": row["importance"],
+            "source_incomplete": bool(row["source_incomplete"]),
+            "source_count": len(row.get("source_ids") or []),
+            "superseded_by": row["superseded_by"],
+            "updated_at": row["updated_at"],
+        }
+        for row in rows
+    ]
+    return {"recorded": True, "items": items}
+
+
+def transcripts(db_path: Path | None = None, *, limit: int = 50) -> dict[str, Any]:
+    path = _db(db_path)
+    if not path.is_file():
+        return {"recorded": False, "items": []}
+    rows = list(TranscriptStore(path).iter_events(limit=limit))
+    items = [
+        {
+            "event_id": row["event_id"],
+            "owner_id": row["owner_id"],
+            "event_type": row["event_type"],
+            "role": row["role"],
+            "content": row["content"][:500],
+            "ts": row["ts"],
+            "channel": row["channel"],
+            "source_kind": row["source_kind"],
+        }
+        for row in rows
+    ]
+    return {"recorded": bool(items), "items": items}
+
+
+def dreams(db_path: Path | None = None, *, limit: int = 30) -> dict[str, Any]:
+    path = _db(db_path)
+    if not path.is_file():
+        return {"recorded": False, "items": []}
+    with session(path) as conn:
+        rows = conn.execute(
+            "SELECT dream_id, owner_id, input_version, output_version, status, "
+            "manifest_json, started_at, finished_at, error FROM dreams "
+            "ORDER BY finished_at DESC LIMIT ?",
+            (limit,),
+        ).fetchall()
+        changes = {
+            row[0]: int(row[1])
+            for row in conn.execute(
+                "SELECT dream_id, COUNT(*) FROM dream_changes GROUP BY dream_id"
+            ).fetchall()
+        }
+    items = []
+    for row in rows:
+        item = dict(row)
+        try:
+            item["manifest"] = json.loads(item.pop("manifest_json") or "{}")
+        except json.JSONDecodeError:
+            item["manifest"] = {}
+        item["changes"] = changes.get(item["dream_id"], 0)
+        items.append(item)
+    return {"recorded": bool(items), "items": items}
+
+
+def injected(db_path: Path | None = None) -> dict[str, Any]:
+    path = _db(db_path)
+    if not path.is_file():
+        return {"recorded": False, "content": "", "token_count": 0, "note_ids": []}
+    with session(path) as conn:
+        row = conn.execute(
+            "SELECT version_id, owner_id, content, token_count, note_ids, created_at "
+            "FROM injected_versions ORDER BY created_at DESC LIMIT 1"
+        ).fetchone()
+    if not row:
+        return {"recorded": False, "content": "", "token_count": 0, "note_ids": []}
+    item = dict(row)
+    try:
+        item["note_ids"] = json.loads(item["note_ids"] or "[]")
+    except json.JSONDecodeError:
+        item["note_ids"] = []
+    return {"recorded": True, **item}

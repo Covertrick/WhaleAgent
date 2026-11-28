@@ -327,6 +327,46 @@ def start_admin_thread(port: int) -> None:
             headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"},
         )
 
+    @app.get("/api/memory/overview")
+    def api_memory_overview(_: dict = Depends(require_operator)):
+        from agent.memory.dreaming import query as memory_query
+
+        return memory_query.overview()
+
+    @app.get("/api/memory/notes")
+    def api_memory_notes(
+        status: str = Query("", max_length=20),
+        limit: int = Query(100, ge=1, le=500),
+        _: dict = Depends(require_operator),
+    ):
+        from agent.memory.dreaming import query as memory_query
+
+        return memory_query.notes(status=status, limit=limit)
+
+    @app.get("/api/memory/transcripts")
+    def api_memory_transcripts(
+        limit: int = Query(50, ge=1, le=500),
+        _: dict = Depends(require_operator),
+    ):
+        from agent.memory.dreaming import query as memory_query
+
+        return memory_query.transcripts(limit=limit)
+
+    @app.get("/api/memory/dreams")
+    def api_memory_dreams(
+        limit: int = Query(30, ge=1, le=200),
+        _: dict = Depends(require_operator),
+    ):
+        from agent.memory.dreaming import query as memory_query
+
+        return memory_query.dreams(limit=limit)
+
+    @app.get("/api/memory/injected")
+    def api_memory_injected(_: dict = Depends(require_operator)):
+        from agent.memory.dreaming import query as memory_query
+
+        return memory_query.injected()
+
     # —— 运行轨迹（Run Inspector）——
     @app.get("/api/traces")
     def trace_list(

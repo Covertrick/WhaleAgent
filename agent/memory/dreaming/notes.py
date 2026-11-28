@@ -150,7 +150,20 @@ class NoteStore:
         sql += " ORDER BY updated_at DESC LIMIT ?"
         params.append(int(limit))
         with self._conn() as conn:
-            return [dict(row) for row in conn.execute(sql, params).fetchall()]
+            rows = [dict(row) for row in conn.execute(sql, params).fetchall()]
+            if not rows:
+                return []
+            marks = ",".join("?" for _ in rows)
+            pairs = conn.execute(
+                f"SELECT note_id, event_id FROM note_sources WHERE note_id IN ({marks})",
+                [row["note_id"] for row in rows],
+            ).fetchall()
+        sources: dict[str, list[str]] = {}
+        for pair in pairs:
+            sources.setdefault(str(pair[0]), []).append(str(pair[1]))
+        for row in rows:
+            row["source_ids"] = sources.get(row["note_id"], [])
+        return rows
 
     def count(self, *, status: str = "", tenant_id: str = "default") -> int:
         with self._conn() as conn:
