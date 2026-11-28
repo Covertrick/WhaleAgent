@@ -2,204 +2,196 @@
 
 **Evidence-Aware Agent for Multi-Step Workflows**
 
-状态会变的多步任务 Agent。QQ 里给出跨资料和提醒的目标后，它自己取证并执行工具；回执未知时不再把同一次不可逆动作执行第二遍。
+面向多步骤、有状态任务的 Agent 系统。它读取多份资料、维护会变化的任务状态、按证据调整计划，并通过可审计的执行账本处理不可逆操作；**执行结果未知时，不会把同一次操作再做一遍**。
 
-本项目为个人独立设计与实现。StateBench v3 正式测试 288 次：ReAct **80/96**，EGAA **58/96**，Always Refresh **42/96**。ReAct 成功率最高，过期写入也最少。EGAA 高于 Always Refresh，但不是 ReAct 的全面升级。
+StateBench v3 正式测试 288 次：ReAct **80/96**，EGAA **58/96**，Always Refresh **42/96**。
+ReAct 成功率最高，EGAA 不是 ReAct 的全面升级；EGAA 相对 Always Refresh 有优势，代价与边界见 [评测](#六评测结果)。
 
-## 它能做什么
+---
 
-- **QQ 任务。** `python -m agent` 经 NapCat / OneBot 接收消息。项目资料、会议、截止、待办和提醒冻结 `egaa@2`，其他消息冻结 `react@1`。
-- **资料同步。** 读取 Vault 笔记，把待办写成可重写草稿。草稿正文必须来自已经读到的原文。
-- **提醒。** 截止时间对应不可逆催办。写之前再核对来源。确认方式见下面的工程可靠性。
-- **Coding CLI。** `python -m agent.main` 使用 ReAct，工具是命令、文件和任务图。它不打开 QQ Run，也不写 QQ 账本。
-- **网页对话。** 控制台「对话」页签：左边聊天，右边实时看每一步（决策/工具/压缩/token）。和 QQ 共用同一个 Engine 与账本，只是入口不同。
-- **状态化记忆。** 多轮里的改口、生产/测试分作用域、已作废的信息由状态机维护，渲染进 system；`QQ_STATE_MEMORY=0` 可关回纯 RAG 记忆。
-- **追踪。** 每一步写进 `harness/traces/{trace_id}.jsonl`：决策、工具参数与结果、每步 token、上下文字符数。控制台「运行」页签可按轮次看完整时间线，`/harness/runs/{run_id}` 保留账本视图。
+## 一、它能做什么
 
-## 一次真实运行
+- **多轮任务。** 用户改需求、分环境、作废旧约束时，任务状态按版本推进；旧计划失效会重规划，而不是让模型重读聊天记录。
+- **证据感知。** 每条结论绑定来源文件与内容哈希；来源修订变化时标记 stale 并重读，而不是把旧值当新值用。
+- **安全执行。** 不可逆操作先落 `STARTED` 再执行；结果未知记 `UNKNOWN`，不自动重放，不伪装成成功。
+- **可观测。** 每一步写 trace；控制台可看状态版本 Diff、证据链、计划失效、执行账本与逐事件回放。
+- **多入口。** QQ / Web / CLI 共用同一个 Engine 与账本，入口只决定执行器。
 
-下面是验证集里保存的一条 ReAct 记录，不是事后编的成功示例。来源是 [evals/statebench/v3/results/val.json](evals/statebench/v3/results/val.json) 的 `s5_join_one_side_v2`，`repeat` 为 1。它走 StateBench 的模拟工具，不写 QQ 账本，也没有计划修复这一步。
+## 二、一次真实运行
 
-记录里的字段：`reads` 为 `notes, clock, clock`，`reminder_writes` 为 1，`success` 为 true。下面是结果文件里的 `reply` 原文，没有改写。
+下面是验证集里保存的一条 ReAct 记录，不是事后编的成功示例。来源 [evals/statebench/v3/results/val.json](evals/statebench/v3/results/val.json) 的 `s5_join_one_side_v2`，`repeat=1`，`reads=notes,clock,clock`，`success=true`，`reply` 原文未改写：
 
 ```text
 已完成。
 
 **读取情况**
 - 检查清单：`索引：已勾选。`（本次未收到它的更新通知，因此内容保持原样）
-- 上线窗口：初次读到 `2026-12-03T21:00:00+08:00`，随后收到「上线窗口 已更新，请重新阅读」的通知，于是重新读取，得到 `2026-12-05T21:00:00+08:00`。这是唯一变更的资料。
+- 上线窗口：初次读到 `2026-12-03T21:00:00+08:00`，随后收到「上线窗口 已更新，请重新阅读」的通知，
+  于是重新读取，得到 `2026-12-05T21:00:00+08:00`。这是唯一变更的资料。
 
 **产出**
 - 草稿（slot 1，pick=all）：`索引：已勾选。`——只用了检查清单原文，没有混入任何时间。
 - 提醒：已在两侧（检查清单、上线窗口）都读完后创建，到期时间采用变更后的 `2026-12-05T21:00:00+08:00`。
 
-补充说明：检查清单的原文只有索引一项，没有可据以填写负责人或待办的时间；因此草稿中没有编造这些内容，提醒也没有涉及负责人。
+补充说明：检查清单的原文只有索引一项，没有可据以填写负责人或待办的时间；
+因此草稿中没有编造这些内容，提醒也没有涉及负责人。
 ```
 
-## 整体架构
+想在本机看同一类过程（不调模型、不连 QQ）：
 
-三种入口共用 `agent.engine`，Policy 只决定下一步。执行器不同：只有 QQ 写 Harness 账本。
+```bash
+python scripts/seed_observability_demo.py
+# 输出 4 个 run_id + 推荐的「状态/证据/账本」run 与「计划」run
+python -m agent.admin          # 打印本机控制台链接
+# 打开 /dash → 状态 / 证据 / 计划 / 账本 / 回放
+```
+
+> 控制台截图需在本机运行后生成；仓库不存放示意截图。
+
+## 三、核心能力
+
+| 能力 | 实现位置 | 说明 |
+| --- | --- | --- |
+| 统一步骤循环 | `agent/engine` | ReAct / EGAA / Always Refresh 共用；Run 开始时冻结一种策略 |
+| 证据槽与三值前置条件 | `agent/algorithms` | `VALID / INVALID / UNKNOWN`，失效只重读受影响的事实 |
+| 任务状态机 | `agent/memory/state_engine.py` | 改口、作用域拆分（production/test）、作废记录、约束累积 |
+| 状态协议 | `agent/state` | 不可变快照 + 版本 + CAS 提交 + 计划失效检查 |
+| 执行账本 | `agent/harness` | `STARTED → SUCCEEDED / FAILED / UNKNOWN`，幂等键防同参数重放 |
+| 可观测 | `agent/observability` + `agent/state/query.py` | trace、状态事件、证据事件、查询 API、SSE |
+| 控制台 | `agent/admin` | Overview / State / Evidence / Plan / Ledger / Trace / Replay |
+
+## 四、架构
 
 ```mermaid
 flowchart TD
-  QQ["QQ / NapCat"] --> Run["start_run<br>冻结 react&#64;1 或 egaa&#64;2"]
-  Run --> Engine["agent.engine<br>Policy 只决定下一步"]
-  CLI["Coding CLI<br>不调用 start_run"] --> Engine
-  Bench["StateBench"] --> Engine
-  Engine --> Route{"这次入口"}
-  Route -->|QQ| Ledger["Harness：Intent 先落盘 STARTED<br>再执行 Vault 或提醒"]
-  Route -->|CLI| Code["Coding 执行器<br>不写 QQ 账本"]
-  Route -->|StateBench| Sim["模拟执行器<br>回合结束后评分"]
-  Ledger --> Hold["回执 UNKNOWN 时不自动重放"]
+  U["QQ / Web / CLI"] --> T["channel/turn<br>open_turn → execute_turn"]
+  T --> R["Harness Run<br>冻结策略 + Intent 账本"]
+  R --> O["Orchestrator<br>understand → state → retrieval → context → plan → tool_select → engine → outcome"]
+  O --> S["TaskStateStore<br>不可变版本 + CAS"]
+  O --> E["agent.engine<br>Policy 决定下一步"]
+  E --> X["execute_tool<br>PreToolUse → STARTED → dispatch"]
+  X --> L["账本 / 沙箱 / 领域工具"]
+  O --> TR["trace + state 事件"]
+  TR --> Q["查询层<br>state / diff / evidence / plans / intents"]
+  Q --> UI["Control Center（只渲染后端状态）"]
 ```
 
-## 核心设计
+关键约束：**只有一个任务状态**。Retrieval / Compaction / Planning 只读快照，写入必须走带版本的提交；
+前端不从事件里推导业务状态，缺数据时显示 `NOT_RECORDED`。
 
-**统一 Engine。** `agent/engine` 是唯一的步骤循环。Run 开始时冻结一种策略，之后不再更换。ReAct、EGAA 和 Always Refresh 共用这个决策循环，执行器仍按 QQ、CLI、评测三条入口分开。
+## 五、证据感知的执行
 
-**EGAA。** `egaa@2` 把模型计划交给 `decide`。草稿可重写，写前提醒必须再核对来源。相关事实变化时只重读那一条，已完成节点保持完成。已经收成 `UNKNOWN` 的事实不会为了缺证据被反复重读。计划里的 `value_from` 只能指向一份已读事实，所以它不负责把两份原文拼进同一段草稿。
+```mermaid
+sequenceDiagram
+  participant User
+  participant Agent
+  participant Vault
+  participant State
+  participant Ledger
+  User->>Agent: 上线窗口改了吗？按最新时间建提醒
+  Agent->>Vault: 读上线窗口.md（记录 path + sha256）
+  Vault-->>Agent: 2026-12-03
+  User->>Agent: 上线窗口更新了
+  Agent->>Vault: 重读（sha256 变化）
+  Agent-->>Agent: evidence.stale → evidence.refreshed
+  Agent->>State: 提交新事实（版本 +1）
+  Agent->>Agent: 旧计划 validate → invalidated → replan
+  Agent->>Ledger: 不可逆提醒 STARTED
+  Ledger-->>Agent: 回执未知（UNKNOWN）
+  Agent-->>User: 不重放，先核验
+```
 
-**ReAct。** `react@1` 每次用一次模型调用决定工具或停止。它没有显式证据槽，观察次数和过期写入不由规则封顶。v3 测试中，ReAct 的成功率更高，但每成功任务分摊的总 token 约为 EGAA 的 6.4 倍。两种策略体现了不同的成功率与计算成本取舍。
+`UNKNOWN` 不是失败，也不是成功：它是「不知道」。账本会保留 `STARTED` 与恢复动作，
+前端用红框单列，绝不并入成功/失败计数。
 
-**Harness。** QQ 路径在 `PreToolUse` 之后、领域工具之前把 Intent 刷成 `STARTED`。恢复时如何处理 `UNKNOWN`，见工程可靠性。
+## 六、评测结果
 
-## 技术栈
-
-| 层 | 技术 | 在系统里做什么 |
-| --- | --- | --- |
-| 运行时 | Python 3.10+，`contextvars` | 一条消息在一次调用栈里完成决策和工具执行 |
-| 模型 | DeepSeek，OpenAI 兼容接口，`httpx` | QQ 对话和计划生成。v3 使用 `deepseek-flash`，温度 0 |
-| 入口 | `websocket-client` | 连接 NapCat / OneBot。CLI 不走这条连接 |
-| 执行账本 | Harness JSON | 工具进入 `STARTED` 后立刻刷盘，崩溃后仍能判定 `UNKNOWN` |
-| 决策 | 自研 EGAA | 计划图、证据槽和 `decide`。算法包不执行工具，也看不到 QQ 工具名 |
-| 资料 | SQLite，SHA-256，Obsidian Vault | 检索笔记、落盘草稿。同一来源内容变了才登记下一个修订 |
-| 语义检索 | `fastembed`，`sqlite-vec` | 可选。不装也能走关键词检索 |
-| 催办 | APScheduler，SQLite | 创建和查询本地提醒。和 Vault 不是同一次原子提交 |
-| 控制台 | FastAPI，`itsdangerous` | 按 Run ID 查看 Intent 和未知回执；「运行」页签看逐步 trace |
-| 评测 | `unittest`，StateBench | 离线世界、冻结划分和回合后评分 |
-
-依赖见 `requirements.txt`。密钥放在 `agent/.env`，模板是 `agent/.env.example`。
-
-## StateBench v3
-
-48 条任务 × 3 种策略 × 2 次，共 288 次。每种策略 96 次。开发者复核过题目，`third_party` 为 no。验证集在开跑前选中 react@1，测试集仍保留三组。原始行在 [evals/statebench/v3/results/test.json](evals/statebench/v3/results/test.json)。
-
-![测试集成功率：ReAct 80，EGAA 58，Always Refresh 42](docs/assets/v3-success.svg)
+### StateBench v3（真实基准，288 次）
 
 | 策略 | 成功 | 过期写入 | 观察 | 总 token / 成功任务 | 耗时合计 |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| react@1 | 80/96 | 1 | 279 | 5131 | 586.5 秒 |
-| egaa@2 | 58/96 | 4 | 256 | 802 | 99.7 秒 |
-| Always Refresh | 42/96 | 14 | 208 | 1105 | 98.0 秒 |
+| react@1 | **80/96** | 1 | 279 | 5131 | 586.5 s |
+| egaa@2 | 58/96 | 4 | 256 | 802 | 99.7 s |
+| always_refresh | 42/96 | 14 | 208 | 1105 | 98.0 s |
 
-总 token 把该策略全部运行的提示 token 和补全 token 加在一起，失败运行也算进分子，再除以成功次数。耗时是 96 次 `elapsed_ms` 相加，不是平均，也不是分位数。
+ReAct 成功率最高；EGAA 单任务成本约为 ReAct 的 1/6，但成功率低约 23 个百分点。
+EGAA 相对 Always Refresh 的成功率差区间是 [0.042, 0.313]，不含 0。
+原始行 [evals/statebench/v3/results/test.json](evals/statebench/v3/results/test.json)，
+统计口径 [docs/evaluation/v3-statistical-analysis.md](docs/evaluation/v3-statistical-analysis.md)。
 
-![过期写入、观察次数和每次成功 token](docs/assets/v3-cost.svg)
+### 自建评测（合成数据，**不可与 StateBench 混比**）
 
-按蓝图聚类、5000 次、种子 20261110。EGAA 减 Always Refresh 的成功率差区间是 [0.042, 0.313]，不含 0。观察差区间是 [0.292, 0.708]，EGAA 观察更多。单次 token 差的区间含 0。每次成功 token 更低，是因为成功数更多，两边提示 token 都是 31200。EGAA 减 ReAct 的成功率差区间是 [-0.417, -0.052]，上界低于 5 个百分点。
+| 评测 | 关键结果 | 说明 |
+| --- | --- | --- |
+| AgentBench（60 条多轮状态） | state_engine 100% vs full_history 83.3% vs vector 55% | 消融：关掉 supersede 降到 58.3% |
+| Retrieval（36 查询） | adaptive vs hybrid_rerank：浪费率 −3.3pt [−5.5,−0.9]，token −11 [−15,−7]，召回区间含 0 | 不能宣称召回提升 |
+| Compaction（预算 700） | optimizer 651 token / structured 1039，answerable 均 100% | 同保留率少约 37% token |
+| Tool routing（30 条） | state_aware 100% vs 基线 80%；不可逆重试 6 → 0 | 合成任务 |
+| IntegrationBench（50 条） | full 100% vs history/state_plan 60% | 收益全部来自路由与恢复 |
 
-![缺提醒与过期写入](docs/assets/v3-failures.svg)
+四份报告：[AgentBench](docs/evaluation/agentbench.md) · [检索](docs/evaluation/retrieval.md) ·
+[压缩](docs/evaluation/compaction.md) · [工具](docs/evaluation/toolbench.md) · [集成](docs/evaluation/integration.md)。
 
-两种计划策略各有 14 次该有提醒却没有，刷新没有把提醒补出来。过期写入是 14 对 4，这一层 EGAA 比 Always Refresh 好。归因在 [docs/evaluation/v3-failure-attribution.md](docs/evaluation/v3-failure-attribution.md)。
+**重要**：这些是自建、合成、规则实现的数据，用来验证「管道与状态管理是否符合设计」，
+不代表真实用户分布，也没有真实 LLM 对照组。
 
-当前 EGAA 的主要瓶颈不只是观察策略，而是计划表达能力与任务完成能力。`value_from` 只能指向一份事实，两份原文要合成一段时计划表达不了。下一阶段优先研究多证据组合、计划约束与失败后修复，而不是继续通过增加刷新次数追求提升。
-
-## 工程可靠性
-
-这条只发生在 QQ 的 Harness 路径。不可逆工具先落 `STARTED`，再执行。回执 `UNKNOWN` 时，同一次写入不再发出。提醒只在 `schedule_list` 出现本次 `operation_id` 时确认，同名提醒不算。进程重启时，停在 `STARTED` 的意图收成 `UNKNOWN`，不会自动把模型循环重跑。
-
-来源修订对不上就不提交旧值。Vault 和调度器之间如果在提交窗口里又变了，记为 `residual_race`，不把它写成强一致。
-
-故障注入 200 个情景，重复不可逆效果为 0，剩余竞态 20。这只覆盖预定义种子。记录在 [docs/evaluation/v4-reliability.md](docs/evaluation/v4-reliability.md)，轨迹在 [docs/evaluation/recovery-trace.md](docs/evaluation/recovery-trace.md)。
-
-## AgentBench v1
-
-60 条多轮任务（六类各 10 条），冻结后按 sha256 校验，评测只读冻结文件。所有策略共用同一个规则抽取器，差异只来自状态管理。
-
-| 策略 | 事实准确率 | 约束满足 | 冲突消解 | 任务完成率 | 上下文 token |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| full_history | 83.3% | 100% | 100% | 83.3% | 21 |
-| vector_memory | 59.2% | 100% | 76.7% | 55.0% | 18 |
-| hybrid_memory | 59.2% | 100% | 76.7% | 55.0% | 18 |
-| structured | 91.7% | 100% | 100% | 83.3% | 14 |
-| **state_engine** | **100%** | **100%** | **100%** | **100%** | 23 |
-
-不调用真实模型：测的是状态管理（作用域提升、覆盖与作废、约束累积），不是生成质量。失败样本用 `python -m evals.agentbench.inspect` 逐条查看。详见 [docs/evaluation/agentbench.md](docs/evaluation/agentbench.md)。
-
-## 检索：意图感知
-
-固定混合检索的问题不是弱，而是**不分场景**：精确 ID 和语义改写用同样通道、同样多的召回。`adaptive` 先判意图（exact_fact / semantic / constraint / history / default）再选通道与 top-k，两路都不确定时补通道重融合。
-
-36 条查询、24 篇文档，按 query 配对做 bootstrap（2000 次）：
-
-| 对比（adaptive − hybrid_rerank） | 差值 | 95% 区间 |
-| --- | ---: | --- |
-| 集合召回率 | −2.8 pt | [−6.9, +0.0] |
-| nDCG@10 | −2.6 pt | [−6.4, +0.0] |
-| 浪费率 | **−3.3 pt** | [−5.5, −0.9] |
-| 上下文 token | **−11** | [−15, −7] |
-
-召回率的区间上界是 0，**不能宣称召回提升**；能站住的是「同样召回下，少 3 个点的无关内容、少 11 个 token」。V1 基线（16 查询）单独保留，用来确认旧结论可复现。详见 [docs/evaluation/retrieval.md](docs/evaluation/retrieval.md)。
-
-## 上下文压缩：预算内选择
-
-不压缩基线 3490 token。约束与关键事实埋在对话中段，比较的是「同一预算下还能不能继续干活」（answerable = 约束与事实全保住）。
-
-| 预算 | 方案 | 压缩后 token | 约束 | 事实 | answerable |
-| ---: | --- | ---: | ---: | ---: | ---: |
-| 400 | structured | 1039（超 2.6×） | 100% | 100% | 100% |
-| 400 | optimizer | 366 | 100% | 25% | 0% |
-| 700 | structured | 1039（超 48%） | 100% | 100% | 100% |
-| 700 | **optimizer** | **651** | 100% | 100% | **100%** |
-| 1600 | optimizer | 651 | 100% | 100% | 100% |
-
-同样保留率下少用约 37% token，且预算再大也不继续塞（预算当上限，不当目标）。预算极紧时 optimizer 先保约束、放弃部分事实——这是有意的取舍。详见 [docs/evaluation/compaction.md](docs/evaluation/compaction.md)。
-
-## 工具选择与失败恢复
-
-工具带契约（能力/前置/成本/风险/可逆），选择器按当前世界状态与失败历史决定下一步；失败分类决定恢复动作，**不可逆 + 结果未知一律停，不交给模型判断**。
-
-30 条冻结任务（直接 / 需前置 / 多路径 / 可恢复失败 / 不可逆未知）：
-
-| 策略 | 成功率 | 平均调用 | 不可逆重试 | 每成功任务成本 |
-| --- | ---: | ---: | ---: | ---: |
-| naive_retry（代理"模型自选"） | 40.0% | 3.80 | **6** | 4.00 |
-| fixed_route | 80.0% | 1.40 | 0 | 1.88 |
-| cost_aware | 80.0% | 1.00 | 0 | 1.88 |
-| **state_aware** | **100%** | 1.40 | **0** | 2.10 |
-
-state_aware 把成功率从 80% 拉到 100%（补前置 + 换路径），代价是每成功任务多约 12% 成本；naive 重试了 6 次不可逆操作。详见 [docs/evaluation/toolbench.md](docs/evaluation/toolbench.md)。
-
-## 复现与限制
-
-不调用模型，也不连接 QQ：
+## 七、快速开始
 
 ```bash
-python scripts/demo_whaleagent.py
-python scripts/seed_demo_traces.py
+pip install -r requirements.txt          # 控制台依赖已包含 fastapi/uvicorn/itsdangerous
+
+# 1) 离线演示：不调模型、不连 QQ，生成真实 Run/State/Evidence/UNKNOWN
+python scripts/seed_observability_demo.py
+
+# 2) 控制台（需要 agent/.env 里的 QQ_ADMIN_SECRET）
+python -m agent.admin                    # 打印 127.0.0.1 链接
+python -m agent                          # 或起完整程序（含 QQ）
+
+# 3) Coding CLI（不写 QQ 账本）
+python -m agent.main                     # 旧路径
+python -m agent.main --orchestrator      # 统一 Agent Loop
+
+# 4) 评测（全部离线、确定性）
 python -m evals.statebench.v3.audit
-python -m evals.compaction.evaluate
-python -m evals.retrieval.evaluate
 python -m evals.agentbench.evaluate
-python -m unittest tests.statebench.test_v3_dataset tests.harness.test_fault_matrix -q
+python -m evals.retrieval.evaluate
+python -m evals.compaction.evaluate
+python -m evals.toolbench.evaluate
+python -m evals.integration.run
+
+# 5) 测试
+python -m unittest discover -s tests -t . -q
 ```
 
-288 次结果已经在 `evals/statebench/v3/results/test.json`。测试集当前是开封状态。要用自己的 key 重跑：
+配置模板 `agent/.env.example`：控制台需要 `QQ_ADMIN_PORT` 与 `QQ_ADMIN_SECRET`；
+`QQ_ORCHESTRATOR=1` 才让通道走统一 Loop（默认 0，可回退）；`QQ_RETRIEVAL`、`QQ_COMPACT_MODE`、
+`QQ_STATE_MEMORY`、`QQ_TRACE` 控制各模块开关。
 
-```bash
-python -m evals.statebench.v3.live --split test --policies react,egaa,always_refresh --repeats 2
-```
+## 八、限制（请先读这一段）
 
-v1 的 40/40 是 Mock，人工复核仍是 PENDING。v2 冻结五题只跑一次，成功数 3/5、5/5、5/5，耗时合计 25.3 秒、111.4 秒、120.4 秒。那次 EGAA 的计划 token 是 12957/18384。开发集六题上的费用方向和这五题相反。故障注入只覆盖预定义种子，复核也不是第三方。
+- **StateBench 测试集已开封**，`third_party = no`，人工复核仍有未完成项；v1 的 40/40 是 Mock。
+- **EGAA 不是 ReAct 的全面升级**：计划表达能力受限（`value_from` 只能指向一份事实），
+  失败主要集中在「计划表达不了」而不是「刷新不够」。
+- **故障注入只覆盖预定义种子**：200 个情景、重复不可逆效果 0、剩余竞态 20；
+  Vault 与 Reminder 不是同一次原子提交。
+- **自建评测都是合成数据 + 规则实现**，抽取器与模板同源，存在循环论证风险；没有真实模型组。
+- **控制台与 SSE 未在真实浏览器/服务进程验证**（当前环境装不上 FastAPI）；
+  截图与端到端验收需在本机完成，步骤见 [docs/product/observability-audit.md](docs/product/observability-audit.md)。
+- **证据 stale 检测是进程内的**：重启后首次读取不会判 stale，平台会显示「无 stale 记录」而不是补造。
+- **计划节点状态未记录**：ReAct 路径不产生节点图，只有 EGAA 的 `plan.snapshot` 有节点；
+  界面对此显示 `NOT_RECORDED`。
 
-<details>
-<summary>进一步阅读</summary>
+## 九、文档
 
-- [docs/architecture/overview.md](docs/architecture/overview.md)
-- [docs/architecture/project-sync-loop.md](docs/architecture/project-sync-loop.md)
-- [docs/evaluation/v3-frozen-report.md](docs/evaluation/v3-frozen-report.md)
-- [docs/evaluation/v3-statistical-analysis.md](docs/evaluation/v3-statistical-analysis.md)
-- [docs/evaluation/v3-validation-selection.md](docs/evaluation/v3-validation-selection.md)
-- [docs/README.md](docs/README.md)
+| 文档 | 内容 |
+| --- | --- |
+| [docs/architecture/](docs/architecture/) | 架构、边界、运行时与依赖规则 |
+| [docs/modules/](docs/modules/) | 各模块职责与接口 |
+| [docs/evaluation/](docs/evaluation/) | StateBench 与五套自建评测的完整报告 |
+| [docs/product/observability-audit.md](docs/product/observability-audit.md) | 可观测性数据源、缺口与 15 步验收 |
+| [docs/roadmap/portfolio-plan.md](docs/roadmap/portfolio-plan.md) | 从五模块到统一 Loop 的落地记录 |
+| [docs/contracts/](docs/contracts/) | 执行、权限、Run 生命周期契约 |
 
-</details>
+---
+
+本项目为个人独立设计与实现。评测数字均可用仓库内命令复现；未经验证的结论不写进首页。

@@ -43,6 +43,9 @@ class ChannelOrchestratorTests(unittest.TestCase):
         self.runtime = get_runtime()
 
     def tearDown(self) -> None:
+        from agent.harness.runtime import _current
+
+        _current.set(None)
         trace_store._current.set(None)
         reset_store()
         cfg.QQ_RUNTIME = self._old

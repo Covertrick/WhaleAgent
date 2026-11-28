@@ -179,6 +179,9 @@ class EventMergeTests(unittest.TestCase):
         trace_store._current.set(None)
 
     def tearDown(self) -> None:
+        from agent.harness.runtime import _current
+
+        _current.set(None)
         trace_store._current.set(None)
         cfg.QQ_RUNTIME = self._old
         self._tmp.cleanup()
