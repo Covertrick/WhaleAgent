@@ -1,21 +1,66 @@
-"""TaskState 的版本化存储：CAS 提交 + 计划失效检查 + 事件流。"""
+"""TaskState 的版本化存储：CAS 提交 + 计划失效检查 + 事件流 + 磁盘持久化。
+
+持久化布局（``persist_dir`` 为空时退化为纯内存，测试默认如此）：
+
+    {persist_dir}/state/{task_id}.jsonl    每个版本一行快照
+    {persist_dir}/events/{run_id}.jsonl    每个 AgentEvent 一行
+
+内存只保留最近 ``MAX_HISTORY`` 个版本；更早的从磁盘按需读回。
+重建历史不依赖「模型重放」——只读已经落盘的事实。
+"""
 
 from __future__ import annotations
 
+import json
 import threading
-from dataclasses import replace
+from dataclasses import asdict, replace
+from pathlib import Path
 
 from agent.state.protocol import (
     AgentEvent,
     ConstraintSlot,
     ExecutionPlan,
     FactSlot,
+    SupersededRecord,
     TaskState,
     invalidate_plan,
     now_iso,
 )
 
 MAX_HISTORY = 50
+MAX_MEMORY_EVENTS = 2000
+
+
+def _safe(key: str) -> str:
+    cleaned = "".join(c if c.isalnum() or c in "-_." else "_" for c in str(key))
+    return cleaned[:160] or "unknown"
+
+
+def _state_to_dict(state: TaskState) -> dict:
+    return asdict(state)
+
+
+def _state_from_dict(raw: dict) -> TaskState:
+    return TaskState(
+        task_id=str(raw["task_id"]),
+        version=int(raw.get("version") or 1),
+        parent_version=int(raw.get("parent_version") or 0),
+        goal=str(raw.get("goal") or ""),
+        status=str(raw.get("status") or "active"),
+        facts=tuple(FactSlot(**item) for item in raw.get("facts") or []),
+        constraints=tuple(
+            ConstraintSlot(**item) for item in raw.get("constraints") or []
+        ),
+        superseded=tuple(
+            SupersededRecord(**item) for item in raw.get("superseded") or []
+        ),
+        pending_actions=tuple(raw.get("pending_actions") or ()),
+        completed_actions=tuple(raw.get("completed_actions") or ()),
+        confidence=float(raw.get("confidence") or 1.0),
+        updated_at=str(raw.get("updated_at") or ""),
+        updated_by=str(raw.get("updated_by") or "init"),
+        reason=str(raw.get("reason") or "created"),
+    )
 
 
 class StateConflict(RuntimeError):
@@ -31,18 +76,87 @@ class StateConflict(RuntimeError):
 
 
 class TaskStateStore:
-    """单进程内的状态仓库。多机一致性不在本层解决（见协议文档限制）。"""
+    """单进程状态仓库；跨重启只保证「已落盘的快照可读回」，不解决多机一致性。"""
 
-    def __init__(self) -> None:
+    def __init__(self, *, persist_dir: Path | str | None = None) -> None:
         self._lock = threading.RLock()
         self._states: dict[str, TaskState] = {}
         self._history: dict[str, list[TaskState]] = {}
         self._events: list[AgentEvent] = []
         self._seq = 0
+        self.persist_dir = Path(persist_dir) if persist_dir else None
+        if self.persist_dir is not None:
+            (self.persist_dir / "state").mkdir(parents=True, exist_ok=True)
+            (self.persist_dir / "events").mkdir(parents=True, exist_ok=True)
+
+    # —— 路径 ——
+    def _state_path(self, task_id: str) -> Path:
+        assert self.persist_dir is not None
+        return self.persist_dir / "state" / f"{_safe(task_id)}.jsonl"
+
+    def _event_path(self, run_id: str) -> Path:
+        assert self.persist_dir is not None
+        return self.persist_dir / "events" / f"{_safe(run_id)}.jsonl"
+
+    # —— 磁盘 ——
+    def _append_snapshot(self, state: TaskState) -> None:
+        if self.persist_dir is None:
+            return
+        try:
+            with self._state_path(state.task_id).open("a", encoding="utf-8") as handle:
+                handle.write(
+                    json.dumps(_state_to_dict(state), ensure_ascii=False) + "\n"
+                )
+                handle.flush()
+        except OSError:
+            pass
+
+    def _append_event(self, event: AgentEvent) -> None:
+        if self.persist_dir is None:
+            return
+        try:
+            with self._event_path(event.run_id).open("a", encoding="utf-8") as handle:
+                handle.write(json.dumps(asdict(event), ensure_ascii=False) + "\n")
+                handle.flush()
+        except OSError:
+            pass
+
+    def _read_snapshots(self, task_id: str) -> list[TaskState]:
+        if self.persist_dir is None:
+            return []
+        path = self._state_path(task_id)
+        if not path.is_file():
+            return []
+        states: list[TaskState] = []
+        try:
+            with path.open("r", encoding="utf-8") as handle:
+                for line in handle:
+                    line = line.strip()
+                    if not line:
+                        continue
+                    try:
+                        states.append(_state_from_dict(json.loads(line)))
+                    except (json.JSONDecodeError, KeyError, TypeError):
+                        continue
+        except OSError:
+            return []
+        states.sort(key=lambda item: item.version)
+        return states
+
+    def _ensure_loaded(self, task_id: str) -> None:
+        if task_id in self._states or self.persist_dir is None:
+            return
+        states = self._read_snapshots(task_id)
+        if not states:
+            return
+        self._history[task_id] = states[-MAX_HISTORY:]
+        self._states[task_id] = states[-1]
+        self._seq = max(self._seq, 0)
 
     # —— 读 ——
     def load(self, task_id: str) -> TaskState:
         with self._lock:
+            self._ensure_loaded(task_id)
             state = self._states.get(task_id)
             if state is None:
                 raise KeyError(f"未知 task_id: {task_id}")
@@ -50,15 +164,30 @@ class TaskStateStore:
 
     def exists(self, task_id: str) -> bool:
         with self._lock:
+            self._ensure_loaded(task_id)
             return task_id in self._states
+
+    def list_tasks(self) -> list[str]:
+        with self._lock:
+            tasks = set(self._states)
+            if self.persist_dir is not None:
+                folder = self.persist_dir / "state"
+                if folder.is_dir():
+                    tasks.update(path.stem for path in folder.glob("*.jsonl"))
+            return sorted(tasks)
 
     def history(self, task_id: str) -> list[TaskState]:
         with self._lock:
+            self._ensure_loaded(task_id)
             return list(self._history.get(task_id, ()))
 
     def at_version(self, task_id: str, version: int) -> TaskState | None:
         with self._lock:
+            self._ensure_loaded(task_id)
             for state in self._history.get(task_id, ()):
+                if state.version == version:
+                    return state
+            for state in self._read_snapshots(task_id):
                 if state.version == version:
                     return state
         return None
@@ -67,7 +196,27 @@ class TaskStateStore:
         with self._lock:
             if not run_id:
                 return list(self._events)
-            return [event for event in self._events if event.run_id == run_id]
+            memory = [event for event in self._events if event.run_id == run_id]
+            if memory or self.persist_dir is None:
+                return memory
+            path = self._event_path(run_id)
+            if not path.is_file():
+                return []
+            out: list[AgentEvent] = []
+            try:
+                with path.open("r", encoding="utf-8") as handle:
+                    for line in handle:
+                        line = line.strip()
+                        if not line:
+                            continue
+                        try:
+                            raw = json.loads(line)
+                        except json.JSONDecodeError:
+                            continue
+                        out.append(AgentEvent(**raw))
+            except OSError:
+                return []
+            return out
 
     # —— 写 ——
     def create(
@@ -81,7 +230,7 @@ class TaskStateStore:
         reason: str = "created",
     ) -> TaskState:
         with self._lock:
-            if task_id in self._states:
+            if self.exists(task_id):
                 raise ValueError(f"task 已存在: {task_id}")
             state = TaskState(
                 task_id=task_id,
@@ -96,12 +245,14 @@ class TaskStateStore:
             )
             self._states[task_id] = state
             self._history[task_id] = [state]
+            self._append_snapshot(state)
             self._emit("state.updated", state, {"reason": reason, "initial": True})
             return state
 
     def commit(self, state: TaskState, *, expected_version: int) -> TaskState:
         """CAS 提交：版本不匹配就拒绝，且不写入任何部分状态。"""
         with self._lock:
+            self._ensure_loaded(state.task_id)
             current = self._states.get(state.task_id)
             if current is None:
                 raise KeyError(f"未知 task_id: {state.task_id}")
@@ -123,6 +274,7 @@ class TaskStateStore:
             history.append(state)
             if len(history) > MAX_HISTORY:
                 del history[: len(history) - MAX_HISTORY]
+            self._append_snapshot(state)
             self._emit(
                 "state.updated",
                 state,
@@ -171,6 +323,7 @@ class TaskStateStore:
             payload=dict(payload),
         )
         self._events.append(event)
-        if len(self._events) > 2000:
-            del self._events[: len(self._events) - 2000]
+        if len(self._events) > MAX_MEMORY_EVENTS:
+            del self._events[: len(self._events) - MAX_MEMORY_EVENTS]
+        self._append_event(event)
         return event

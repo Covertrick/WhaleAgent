@@ -87,6 +87,7 @@ def _execute_orchestrated(run, spec: TurnSpec) -> str:
                 max_rounds=spec.max_rounds,
                 channel=spec.channel,
                 executor=HarnessExecutorAdapter(spec.handlers),
+                run=run,
             )
     except Exception as e:
         runtime.finish(run, status=RunStatus.FAILED, error=str(e))

@@ -11,7 +11,7 @@ _STATIC = Path(__file__).resolve().parent / "static"
 
 def start_admin_thread(port: int) -> None:
     import uvicorn
-    from fastapi import Cookie, Depends, FastAPI, HTTPException, Query, Response
+    from fastapi import Cookie, Depends, FastAPI, Header, HTTPException, Query, Response
     from fastapi.responses import (
         FileResponse,
         HTMLResponse,
@@ -167,6 +167,146 @@ def start_admin_thread(port: int) -> None:
             "error": run.error,
             "policy": f"{run.policy_name}@{run.policy_version}",
         }
+
+    # —— Run 查询层（R2）：只读，返回后端权威状态；不做前端推导 ——
+    def _state_store():
+        from agent.orchestrator import get_store
+
+        return get_store()
+
+    @app.get("/api/runs")
+    def api_runs(
+        limit: int = Query(50, ge=1, le=200),
+        _: dict = Depends(require_operator),
+    ):
+        from agent.state.query import list_runs
+
+        return {"runs": list_runs(limit=limit)}
+
+    @app.get("/api/runs/{run_id}")
+    def api_run(run_id: str, _: dict = Depends(require_operator)):
+        from agent.state.query import run_bundle
+
+        data = run_bundle(run_id, state_store=_state_store())
+        if data is None:
+            raise HTTPException(404, "run 不存在")
+        return data
+
+    @app.get("/api/runs/{run_id}/state")
+    def api_run_state(run_id: str, _: dict = Depends(require_operator)):
+        from agent.harness.store import HarnessStore
+        from agent.state.query import state_snapshot, task_id_for_session
+
+        run = HarnessStore().load(run_id)
+        if run is None:
+            raise HTTPException(404, "run 不存在")
+        snapshot = state_snapshot(task_id_for_session(run.session_key), _state_store())
+        if snapshot is None:
+            return {
+                "recorded": False,
+                "note": "该 Run 没有 TaskState 记录（旧路径或未启用状态机）",
+            }
+        return {"recorded": True, **snapshot}
+
+    @app.get("/api/runs/{run_id}/state/history")
+    def api_run_state_history(run_id: str, _: dict = Depends(require_operator)):
+        from agent.harness.store import HarnessStore
+        from agent.state.query import state_history, task_id_for_session
+
+        run = HarnessStore().load(run_id)
+        if run is None:
+            raise HTTPException(404, "run 不存在")
+        rows = state_history(task_id_for_session(run.session_key), _state_store())
+        return {"recorded": bool(rows), "history": rows}
+
+    @app.get("/api/runs/{run_id}/state/diff")
+    def api_run_state_diff(
+        run_id: str,
+        from_version: int = Query(..., alias="from", ge=1),
+        to_version: int = Query(..., alias="to", ge=1),
+        _: dict = Depends(require_operator),
+    ):
+        from agent.state.query import run_state_diff
+
+        data = run_state_diff(run_id, from_version, to_version, _state_store())
+        if data is None:
+            raise HTTPException(404, "run 不存在")
+        return data
+
+    @app.get("/api/runs/{run_id}/intents")
+    def api_run_intents(run_id: str, _: dict = Depends(require_operator)):
+        from agent.harness.store import HarnessStore
+        from agent.state.query import map_intents
+
+        run = HarnessStore().load(run_id)
+        if run is None:
+            raise HTTPException(404, "run 不存在")
+        return {"intents": map_intents(run)}
+
+    @app.get("/api/runs/{run_id}/plans")
+    def api_run_plans(run_id: str, _: dict = Depends(require_operator)):
+        from agent.state.query import run_plans
+
+        data = run_plans(run_id)
+        if data is None:
+            raise HTTPException(404, "run 不存在")
+        return data
+
+    @app.get("/api/runs/{run_id}/events")
+    def api_run_events(
+        run_id: str,
+        last_event_id: str | None = Header(None, alias="Last-Event-ID"),
+        after: int = Query(0, ge=0),
+        _: dict = Depends(require_operator),
+    ):
+        """SSE：先推一份合并快照，再按 seq 推新增状态事件；支持 Last-Event-ID 续传。"""
+        import json as _json
+        import time as _time
+
+        from agent.harness.store import HarnessStore
+        from agent.state.query import run_events, task_id_for_session
+
+        run = HarnessStore().load(run_id)
+        if run is None:
+            raise HTTPException(404, "run 不存在")
+        store = _state_store()
+        task_id = task_id_for_session(run.session_key)
+        start = after
+        if not start and last_event_id and last_event_id.isdigit():
+            start = int(last_event_id)
+
+        def _stream():
+            snapshot = run_events(run_id, store)
+            yield "event: snapshot\ndata: " + _json.dumps(
+                {"events": snapshot}, ensure_ascii=False
+            ) + "\n\n"
+            seen = start
+            idle = 0
+            while idle < 60:
+                fresh = [e for e in store.events(run_id=task_id) if e.seq > seen]
+                for event in fresh:
+                    seen = max(seen, event.seq)
+                    payload = {
+                        "type": event.type,
+                        "ts": event.ts,
+                        "state_version": event.state_version,
+                        "payload": event.payload,
+                    }
+                    yield f"id: {event.seq}\ndata: " + _json.dumps(
+                        payload, ensure_ascii=False
+                    ) + "\n\n"
+                if fresh:
+                    idle = 0
+                else:
+                    idle += 1
+                    _time.sleep(1)
+            yield "event: done\ndata: {}\n\n"
+
+        return StreamingResponse(
+            _stream(),
+            media_type="text/event-stream",
+            headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"},
+        )
 
     # —— 运行轨迹（Run Inspector）——
     @app.get("/api/traces")

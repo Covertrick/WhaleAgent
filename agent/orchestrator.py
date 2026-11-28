@@ -53,10 +53,19 @@ _STORE: TaskStateStore | None = None
 
 
 def get_store() -> TaskStateStore:
-    """进程内单例：QQ/Web 的会话任务状态要跨轮存活。"""
+    """进程内单例：QQ/Web 的会话任务状态要跨轮存活。
+
+    生产路径落到 ``harness/obs/``（state/*.jsonl 与 events/*.jsonl），
+    重启后按快照重建历史；读不到目录时退化为纯内存。
+    """
     global _STORE
     if _STORE is None:
-        _STORE = TaskStateStore()
+        try:
+            from agent.harness.store import harness_root
+
+            _STORE = TaskStateStore(persist_dir=harness_root() / "obs")
+        except Exception:
+            _STORE = TaskStateStore()
     return _STORE
 
 
@@ -67,6 +76,7 @@ def reset_store() -> None:
 
 
 def _current_run():
+    """仅供通道层显式传入；Orchestrator 不再从上下文里嗅探 Run。"""
     try:
         from agent.harness.runtime import current_run
 
@@ -282,14 +292,14 @@ class Orchestrator:
         trace_id: str | None = None,
         features: "Features | None" = None,
         specs_override: Any = None,
+        run: Any = None,
     ) -> TurnOutcome:
         features = features or Features()
         task = self._ensure_task(task_id, text)
-        active_run = _current_run()
-        if trace_id is None and active_run is not None:
+        if trace_id is None and run is not None:
             # 通道入口已经有 Harness Run：复用它的 id，别再开一条轨迹
-            trace_id = active_run.run_id
-            channel = active_run.channel or channel
+            trace_id = run.run_id
+            channel = run.channel or channel
         writer = trace_store.start_trace(
             trace_id=trace_id or f"trace_{uuid.uuid4().hex[:12]}",
             channel=channel,
