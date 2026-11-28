@@ -185,6 +185,43 @@ def plans_from_records(records: list[dict]) -> dict[str, Any]:
     }
 
 
+def evidence_from_records(records: list[dict]) -> dict[str, Any]:
+    """从 trace 的 evidence.* 事件重建证据板。没有记录就如实说没有。"""
+    reads: list[dict] = []
+    timeline: list[dict] = []
+    for record in records:
+        kind = record.get("type")
+        if kind == "evidence.read":
+            reads.append(
+                {
+                    "evidence_id": record.get("evidence_id"),
+                    "path": record.get("path"),
+                    "source_hash": record.get("source_hash"),
+                    "revision": record.get("revision"),
+                    "query": record.get("query"),
+                    "status": record.get("status") or "VALID",
+                    "ts": record.get("ts"),
+                }
+            )
+            timeline.append({"type": kind, "path": record.get("path"), "ts": record.get("ts")})
+        elif kind in ("evidence.stale", "evidence.refreshed"):
+            timeline.append(
+                {
+                    "type": kind,
+                    "path": record.get("path"),
+                    "old_hash": record.get("old_hash"),
+                    "new_hash": record.get("new_hash"),
+                    "ts": record.get("ts"),
+                }
+            )
+    return {
+        "recorded": bool(reads),
+        "items": reads,
+        "timeline": timeline,
+        "note": "" if reads else "该 Run 没有 evidence 事件（读取未经过 Vault 检索）",
+    }
+
+
 # —— 读取真实存储 ——
 def list_runs(limit: int = 50) -> list[dict]:
     from agent.harness.trace import list_traces
@@ -298,6 +335,15 @@ def run_plans(run_id: str) -> dict | None:
     if data is None:
         return None
     return plans_from_records(data["records"])
+
+
+def run_evidence(run_id: str) -> dict | None:
+    from agent.observability.trace_store import read_trace
+
+    data = read_trace(run_id)
+    if data is None:
+        return None
+    return evidence_from_records(data["records"])
 
 
 def run_events(run_id: str, store: TaskStateStore) -> list[dict]:

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import hashlib
 import json
 import sqlite3
 import threading
@@ -23,6 +24,8 @@ class VaultHit:
     chunk: str
     score: float
     tags: list[str]
+    source_hash: str = ""
+    revision: str = ""
 
 
 def _chunk_vid(path: str, chunk_ix: int) -> str:
@@ -61,7 +64,8 @@ class VaultIndex:
                     title TEXT,
                     tags TEXT,
                     mtime REAL,
-                    updated_at REAL
+                    updated_at REAL,
+                    content_sha256 TEXT NOT NULL DEFAULT ''
                 );
                 CREATE TABLE IF NOT EXISTS vault_chunks (
                     id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -74,6 +78,14 @@ class VaultIndex:
                 CREATE INDEX IF NOT EXISTS idx_vault_chunks_path ON vault_chunks(path);
                 """
             )
+            # 旧库迁移：补内容哈希列，不重建表
+            columns = {
+                row[1] for row in conn.execute("PRAGMA table_info(vault_files)")
+            }
+            if "content_sha256" not in columns:
+                conn.execute(
+                    "ALTER TABLE vault_files ADD COLUMN content_sha256 TEXT NOT NULL DEFAULT ''"
+                )
 
     def upsert_file(
         self,
@@ -83,9 +95,13 @@ class VaultIndex:
         tags: list[str],
         chunks: list[str],
         mtime: float,
+        content: str | None = None,
     ) -> int:
         rel_path = rel_path.replace("\\", "/")
         now = time.time()
+        # 来源指纹：优先用原文，其次用块拼接；两者都确定性可复现
+        raw = content if content is not None else "\n".join(chunks)
+        content_sha256 = hashlib.sha256(raw.encode("utf-8")).hexdigest()
         with self._lock, self._conn() as conn:
             old = conn.execute(
                 "SELECT chunk_ix FROM vault_chunks WHERE path=?", (rel_path,)
@@ -115,15 +131,23 @@ class VaultIndex:
                         print(f"[vault] vector upsert skip: {e}")
             conn.execute(
                 """
-                INSERT INTO vault_files(path, title, tags, mtime, updated_at)
-                VALUES (?,?,?,?,?)
+                INSERT INTO vault_files(path, title, tags, mtime, updated_at, content_sha256)
+                VALUES (?,?,?,?,?,?)
                 ON CONFLICT(path) DO UPDATE SET
                     title=excluded.title,
                     tags=excluded.tags,
                     mtime=excluded.mtime,
-                    updated_at=excluded.updated_at
+                    updated_at=excluded.updated_at,
+                    content_sha256=excluded.content_sha256
                 """,
-                (rel_path, title, json.dumps(tags, ensure_ascii=False), mtime, now),
+                (
+                    rel_path,
+                    title,
+                    json.dumps(tags, ensure_ascii=False),
+                    mtime,
+                    now,
+                    content_sha256,
+                ),
             )
             return len(chunks)
 
@@ -161,7 +185,8 @@ class VaultIndex:
                             chunk_ix = int(ix) if ix.isdigit() else 0
                         row = conn.execute(
                             """
-                            SELECT c.path, c.text, f.title, f.tags
+                            SELECT c.path, c.text, f.title, f.tags,
+                                   f.content_sha256, f.mtime
                             FROM vault_chunks c
                             LEFT JOIN vault_files f ON f.path = c.path
                             WHERE c.path=? AND c.chunk_ix=?
@@ -182,6 +207,8 @@ class VaultIndex:
                                 chunk=row["text"],
                                 score=float(score),
                                 tags=tags if isinstance(tags, list) else [],
+                                source_hash=str(row["content_sha256"] or ""),
+                                revision=str(row["mtime"] or ""),
                             )
                         )
             except Exception as e:
@@ -192,7 +219,8 @@ class VaultIndex:
             with self._lock, self._conn() as conn:
                 rows = conn.execute(
                     """
-                    SELECT c.path, c.text, c.embedding, f.title, f.tags
+                    SELECT c.path, c.text, c.embedding, f.title, f.tags,
+                           f.content_sha256, f.mtime
                     FROM vault_chunks c
                     LEFT JOIN vault_files f ON f.path = c.path
                     """
@@ -217,6 +245,8 @@ class VaultIndex:
                         chunk=row["text"],
                         score=score,
                         tags=tags if isinstance(tags, list) else [],
+                        source_hash=str(row["content_sha256"] or ""),
+                        revision=str(row["mtime"] or ""),
                     )
                 )
 
@@ -235,7 +265,7 @@ class VaultIndex:
     def list_files(self, *, limit: int = 100) -> list[dict]:
         with self._lock, self._conn() as conn:
             rows = conn.execute(
-                "SELECT path, title, tags, mtime, updated_at "
+                "SELECT path, title, tags, mtime, updated_at, content_sha256 "
                 "FROM vault_files ORDER BY updated_at DESC LIMIT ?",
                 (limit,),
             ).fetchall()
@@ -252,6 +282,7 @@ class VaultIndex:
                     "tags": tags,
                     "mtime": r["mtime"],
                     "updated_at": r["updated_at"],
+                    "source_hash": r["content_sha256"] or "",
                 }
             )
         return out

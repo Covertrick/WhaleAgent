@@ -7,9 +7,10 @@
 
 ## 0. 一句话结论
 
-> **R2 进度**：TaskState 持久化（`harness/obs/state/*.jsonl`）、状态事件落盘、
-> 查询层（`agent/state/query.py`）、八个只读 API + SSE 已完成；vault 内容哈希与
-> evidence 事件尚未开始，因此 Evidence Inspector 仍不可做。
+> **R2 已完成**：TaskState 持久化（`harness/obs/state/*.jsonl` + `events/*.jsonl`）、
+> 查询层（`agent/state/query.py`）、九个只读 API + SSE（含 `Last-Event-ID`）、
+> vault `content_sha256`、`evidence.read/stale/refreshed` 事件。
+> 前端（R3）尚未开始；FastAPI 路由仍未在真实进程验证。
 
 展示能力的地基是有的（Trace JSONL、Intent 账本、TaskState、Vault），但有三处硬缺口：
 

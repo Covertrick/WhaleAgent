@@ -243,6 +243,15 @@ def start_admin_thread(port: int) -> None:
             raise HTTPException(404, "run 不存在")
         return {"intents": map_intents(run)}
 
+    @app.get("/api/runs/{run_id}/evidence")
+    def api_run_evidence(run_id: str, _: dict = Depends(require_operator)):
+        from agent.state.query import run_evidence
+
+        data = run_evidence(run_id)
+        if data is None:
+            raise HTTPException(404, "run 不存在")
+        return data
+
     @app.get("/api/runs/{run_id}/plans")
     def api_run_plans(run_id: str, _: dict = Depends(require_operator)):
         from agent.state.query import run_plans

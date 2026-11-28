@@ -169,6 +169,12 @@ def search_vault(query: str, *, top_k: int = 5) -> str:
     hits = get_vault_index().search(query, top_k=top_k)
     if not hits:
         return "Vault 里没找到相关笔记（可先全库索引或检查监听是否在跑）"
+    try:
+        from agent.knowledge.evidence import record_read
+
+        record_read(hits, query=query)
+    except Exception:
+        pass
     lines = []
     for h in hits:
         tag = f" #{' #'.join(h.tags)}" if h.tags else ""
