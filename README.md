@@ -152,6 +152,9 @@ python -m agent                          # 或起完整程序（含 QQ）
 python -m agent.main                     # 旧路径
 python -m agent.main --orchestrator      # 统一 Agent Loop
 
+# 3b) 真实服务自检（需本机 FastAPI）：验证所有只读 API 与 SSE 续传
+python scripts/verify_live_control_center.py --base-url http://127.0.0.1:8787
+
 # 4) 评测（全部离线、确定性）
 python -m evals.statebench.v3.audit
 python -m evals.agentbench.evaluate

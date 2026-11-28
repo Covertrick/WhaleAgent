@@ -280,10 +280,10 @@ def start_admin_thread(port: int) -> None:
     ):
         """SSE：先推一份合并快照，再按 seq 推新增状态事件；支持 Last-Event-ID 续传。"""
         import json as _json
-        import time as _time
 
         from agent.harness.store import HarnessStore
-        from agent.state.query import run_events, task_id_for_session
+        from agent.state.query import task_id_for_session
+        from agent.state.stream import iter_event_stream
 
         run = HarnessStore().load(run_id)
         if run is None:
@@ -295,31 +295,25 @@ def start_admin_thread(port: int) -> None:
             start = int(last_event_id)
 
         def _stream():
-            snapshot = run_events(run_id, store)
-            yield "event: snapshot\ndata: " + _json.dumps(
-                {"events": snapshot}, ensure_ascii=False
-            ) + "\n\n"
-            seen = start
-            idle = 0
-            while idle < 60:
-                fresh = [e for e in store.events(run_id=task_id) if e.seq > seen]
-                for event in fresh:
-                    seen = max(seen, event.seq)
+            for item in iter_event_stream(
+                store, task_id=task_id, run_id=run_id, after=start
+            ):
+                if item["kind"] == "snapshot":
+                    yield "event: snapshot\ndata: " + _json.dumps(
+                        {"events": item["events"]}, ensure_ascii=False
+                    ) + "\n\n"
+                elif item["kind"] == "event":
                     payload = {
-                        "type": event.type,
-                        "ts": event.ts,
-                        "state_version": event.state_version,
-                        "payload": event.payload,
+                        "type": item["type"],
+                        "ts": item["ts"],
+                        "state_version": item["state_version"],
+                        "payload": item["payload"],
                     }
-                    yield f"id: {event.seq}\ndata: " + _json.dumps(
+                    yield f"id: {item['id']}\ndata: " + _json.dumps(
                         payload, ensure_ascii=False
                     ) + "\n\n"
-                if fresh:
-                    idle = 0
                 else:
-                    idle += 1
-                    _time.sleep(1)
-            yield "event: done\ndata: {}\n\n"
+                    yield "event: done\ndata: {}\n\n"
 
         return StreamingResponse(
             _stream(),

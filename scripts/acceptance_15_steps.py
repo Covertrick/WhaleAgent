@@ -1,4 +1,4 @@
-﻿"""15 步端到端验收：每一步都用真实路径产生数据并断言。
+"""15 步端到端验收：每一步都用真实路径产生数据并断言。
 
     python scripts/acceptance_15_steps.py
 
@@ -300,9 +300,14 @@ def _write_report(results, runs, task_id, state, diff, evidence, plan_run, unkno
         "1. 启动控制台：`python -m agent.admin`，打开 `/dash`。",
         "2. 在「状态」页选最终 Run，切 v2→v5 看 Diff，截图。",
         "3. 在「证据」「计划」「账本」页各截一张，确认 `STALE` 与 `UNKNOWN` 的呈现。",
-        "4. 用浏览器断开网络 5 秒再恢复，确认 SSE 按 `Last-Event-ID` 补齐。",
+        "4. 跑真实服务自检（会自动验证全部只读 API 与 SSE 续传）：",
         "",
-        "截图请放在 `docs/assets/control-center/`，README 的图片位由维护者补。",
+        "```bash",
+        "python -m agent.admin",
+        "python scripts/verify_live_control_center.py --base-url http://127.0.0.1:8787",
+        "```",
+        "",
+        "结果写入 `docs/product/e2e-live.md`；截图放 `docs/assets/control-center/`。",
         "",
     ]
     OUT.parent.mkdir(parents=True, exist_ok=True)
