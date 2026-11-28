@@ -3197,6 +3197,12 @@ createApp({
     }
     onMounted(() => {
       window.addEventListener('resize', onWindowResize);
+      // 深链：/dash?tab=state&run=run_xxx，便于截图与分享定位
+      const params = new URLSearchParams(location.search);
+      const wantedRun = params.get('run');
+      const wantedTab = params.get('tab');
+      if (wantedRun) selRunId.value = wantedRun;
+      if (wantedTab) tab.value = wantedTab;
       reloadAll();
     });
     onBeforeUnmount(() => {

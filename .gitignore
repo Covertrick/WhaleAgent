@@ -30,3 +30,7 @@ evals/statebench/v3/runs/
 .vscode/
 .DS_Store
 Thumbs.db
+
+# 本地验收临时产物
+.edge-profile/
+agent/.deps/
