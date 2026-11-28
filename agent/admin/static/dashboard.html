@@ -810,12 +810,17 @@
               </div>
 
               <div>
-                <p class="text-xs text-teal-300/80 mb-1">事实 facts（{{ (stateView.facts || []).length }}）</p>
-                <div v-if="!(stateView.facts || []).length" class="text-xs text-slate-500 flex flex-wrap items-center gap-1.5">
-                  <span class="nr">NOT_RECORDED</span><span>无事实条目</span>
+                <p class="text-xs text-teal-300/80 mb-1 flex flex-wrap items-center gap-1.5">
+                  <span>事实 facts（{{ countOf(stateView.facts) === null ? 0 : countOf(stateView.facts) }}）</span>
+                  <span v-if="countOf(stateView.facts) === null" class="nr">NOT_RECORDED</span>
+                </p>
+                <div v-if="!asList(stateView.facts).length" class="text-xs text-slate-500 flex flex-wrap items-center gap-1.5">
+                  <span class="nr">NOT_RECORDED</span>
+                  <span v-if="countOf(stateView.facts) > 0">后端只记录数量（{{ countOf(stateView.facts) }} 条），明细未记录</span>
+                  <span v-else>无事实条目</span>
                 </div>
                 <div v-else class="space-y-1.5">
-                  <div v-for="(f, fi) in stateView.facts" :key="'sf-'+fi" class="rounded-lg bg-black/20 p-2 space-y-1">
+                  <div v-for="(f, fi) in asList(stateView.facts)" :key="'sf-'+fi" class="rounded-lg bg-black/20 p-2 space-y-1">
                     <div class="flex flex-wrap items-center gap-1.5 text-xs">
                       <span v-if="missing(f.slot_id)" class="nr">NOT_RECORDED</span>
                       <span v-else class="tag tag-teal font-mono break-all">{{ f.slot_id }}</span>
@@ -837,12 +842,17 @@
               </div>
 
               <div>
-                <p class="text-xs text-teal-300/80 mb-1">约束 constraints（{{ (stateView.constraints || []).length }}）</p>
-                <div v-if="!(stateView.constraints || []).length" class="text-xs text-slate-500 flex flex-wrap items-center gap-1.5">
-                  <span class="nr">NOT_RECORDED</span><span>无约束条目</span>
+                <p class="text-xs text-teal-300/80 mb-1 flex flex-wrap items-center gap-1.5">
+                  <span>约束 constraints（{{ countOf(stateView.constraints) === null ? 0 : countOf(stateView.constraints) }}）</span>
+                  <span v-if="countOf(stateView.constraints) === null" class="nr">NOT_RECORDED</span>
+                </p>
+                <div v-if="!asList(stateView.constraints).length" class="text-xs text-slate-500 flex flex-wrap items-center gap-1.5">
+                  <span class="nr">NOT_RECORDED</span>
+                  <span v-if="countOf(stateView.constraints) > 0">后端只记录数量（{{ countOf(stateView.constraints) }} 条），明细未记录</span>
+                  <span v-else>无约束条目</span>
                 </div>
                 <div v-else class="space-y-1.5">
-                  <div v-for="(c, ci) in stateView.constraints" :key="'sc-'+ci"
+                  <div v-for="(c, ci) in asList(stateView.constraints)" :key="'sc-'+ci"
                        class="rounded-lg bg-black/20 p-2 flex flex-wrap items-center gap-1.5 text-xs">
                     <span v-if="missing(c.key)" class="nr">NOT_RECORDED</span>
                     <span v-else class="tag tag-slate font-mono break-all">{{ c.key }}</span>
@@ -857,12 +867,12 @@
               </div>
 
               <div>
-                <p class="text-xs text-teal-300/80 mb-1">已完成动作（{{ (stateView.completed_actions || []).length }}）</p>
-                <div v-if="!(stateView.completed_actions || []).length" class="text-xs text-slate-500 flex flex-wrap items-center gap-1.5">
+                <p class="text-xs text-teal-300/80 mb-1">已完成动作（{{ asList(stateView.completed_actions).length }}）</p>
+                <div v-if="!asList(stateView.completed_actions).length" class="text-xs text-slate-500 flex flex-wrap items-center gap-1.5">
                   <span class="nr">NOT_RECORDED</span><span>没有记录已完成动作</span>
                 </div>
                 <div v-else class="flex flex-wrap gap-1.5">
-                  <span v-for="(a, ai) in stateView.completed_actions" :key="'sa-'+ai"
+                  <span v-for="(a, ai) in asList(stateView.completed_actions)" :key="'sa-'+ai"
                         class="tag tag-slate font-mono break-all">{{ valText(a) }}</span>
                 </div>
               </div>
@@ -984,7 +994,7 @@
                   <span v-if="missing(e.revision)" class="nr">NOT_RECORDED</span>
                   <span v-else class="text-slate-300">{{ e.revision }}</span>
                   <span v-if="missing(e.status)" class="nr">NOT_RECORDED</span>
-                  <span v-else class="tag tag-slate">{{ e.status }}</span>
+                  <span v-else class="tag" :class="evidenceStatusCls(e.status)">{{ e.status }}</span>
                 </div>
                 <p v-if="!missing(e.query)" class="text-[11px] text-slate-500 break-all">query：{{ e.query }}</p>
                 <p v-if="!missing(e.ts)" class="text-[11px] text-slate-500">{{ fmtTime(e.ts) }}</p>
@@ -1057,8 +1067,8 @@
                 <span v-if="missing(n.id)" class="nr">NOT_RECORDED</span>
                 <span v-else class="tag tag-teal font-mono break-all">{{ n.id }}</span>
                 <span v-if="n.irreversible" class="tag tag-rose">不可逆</span>
-                <span class="text-[11px] text-slate-500">依赖 {{ (n.depends_on || []).length }}</span>
-                <span class="text-[11px] text-slate-500">需证据 {{ (n.requires_evidence || []).length }}</span>
+                <span class="text-[11px] text-slate-500">依赖 {{ asList(n.depends_on).length }}</span>
+                <span class="text-[11px] text-slate-500">需证据 {{ asList(n.requires_evidence).length }}</span>
                 <span class="ml-auto">
                   <span v-if="!nodeStatusRecorded(n) || missing(n.status)" class="nr">NOT_RECORDED</span>
                   <span v-else class="tag tag-sky">{{ n.status }}</span>
@@ -1068,10 +1078,10 @@
               <p v-else class="text-sm break-words">{{ n.action }}</p>
               <p class="text-[11px] text-slate-500 break-words">
                 依赖
-                <span v-if="!(n.depends_on || []).length">无</span>
-                <span v-else class="font-mono">{{ (n.depends_on || []).join(', ') }}</span>
-                <span v-if="(n.requires_evidence || []).length" class="ml-2">
-                  需证据 <span class="font-mono">{{ (n.requires_evidence || []).join(', ') }}</span>
+                <span v-if="!asList(n.depends_on).length">无</span>
+                <span v-else class="font-mono">{{ asList(n.depends_on).join(', ') }}</span>
+                <span v-if="asList(n.requires_evidence).length" class="ml-2">
+                  需证据 <span class="font-mono">{{ asList(n.requires_evidence).join(', ') }}</span>
                 </span>
               </p>
             </div>
@@ -1094,7 +1104,9 @@
                   <span v-if="!missing(ev.ts)" class="text-slate-500">{{ fmtTime(ev.ts) }}</span>
                 </div>
                 <p v-if="ev.type === 'plan.created'" class="text-xs text-slate-300 mt-1 break-words">
-                  依赖 {{ (ev.dependencies || []).length }} 个
+                  依赖
+                  <span v-if="countOf(ev.dependencies) === null" class="nr">NOT_RECORDED</span>
+                  <span v-else>{{ countOf(ev.dependencies) }} 个</span>
                   <span v-if="!missing(ev.task_state_version)" class="text-slate-500 font-mono"> · 状态版本 v{{ ev.task_state_version }}</span>
                   <span v-if="!missing(ev.cause)" class="text-slate-500"> · 触发 {{ ev.cause }}</span>
                 </p>
@@ -2106,6 +2118,13 @@ createApp({
       if (typeof v === 'string') return v;
       try { return JSON.stringify(v); } catch (_) { return String(v); }
     }
+    // 后端有些列表字段会被聚合成数量（如 state/history 的 facts、plan.created 的 dependencies）
+    function asList(v) { return Array.isArray(v) ? v : []; }
+    function countOf(v) {
+      if (Array.isArray(v)) return v.length;
+      if (typeof v === 'number' && isFinite(v)) return v;
+      return null;
+    }
     // 摘要用短哈希（默认前 12 位）
     function shortHash(h, n) {
       if (h === null || h === undefined || h === '') return '';
@@ -2304,6 +2323,13 @@ createApp({
       if (t === 'evidence.refreshed') return 'tl-item tl-item-refreshed';
       return 'tl-item';
     }
+    function evidenceStatusCls(s) {
+      const v = String(s || '').toUpperCase();
+      if (v === 'VALID') return 'tag-teal';
+      if (v === 'STALE') return 'tag-amber';
+      if (v === 'INVALID' || v === 'MISSING') return 'tag-rose';
+      return 'tag-slate';
+    }
 
     // —— 计划（Plan Inspector）——
     const planData = ref(null), planErr = ref(''), planLoading = ref(false);
@@ -2484,7 +2510,7 @@ createApp({
       // WhaleAgent Control Center：导航 + Inspector
       navGroups, inspectorNavItems, isInspectorTab, selRunId, selRun,
       runOptions, runOptionsLoading, runOptionsErr, loadRunOptions,
-      missing, valText, shortHash,
+      missing, valText, shortHash, asList, countOf, isInspectorTabId, loadInspectorForTab,
       // 状态（State Inspector）
       stateData, stateDataErr, stateDataLoading, stateHistory, stateHistoryErr,
       stateHistoryLoading, stateHistoryNote, stateSelVersion, stateView, versionOptions,
@@ -2493,7 +2519,7 @@ createApp({
       diffOpCls, diffRowCls, diffSign,
       // 证据（Evidence Inspector）
       evidenceData, evidenceErr, evidenceLoading, evidenceItems, evidenceTimeline,
-      loadEvidence, evidenceTypeText, evidenceTypeCls, evidenceTypeDot,
+      loadEvidence, evidenceTypeText, evidenceTypeCls, evidenceTypeDot, evidenceStatusCls,
       // 计划（Plan Inspector）
       planData, planErr, planLoading, planNodes, planTimeline,
       loadPlans, nodeStatusRecorded, planEventText,
