@@ -101,6 +101,7 @@ class TraceWriter:
         channel: str = "",
         text: str = "",
         policy: str = "",
+        start_seq: int = 0,
     ) -> None:
         self.trace_id = str(trace_id)
         self.run_id = str(run_id or "")
@@ -109,7 +110,7 @@ class TraceWriter:
         self.policy = str(policy or "")
         self.path = traces_dir() / f"{_safe(self.trace_id)}.jsonl"
         self._lock = threading.RLock()
-        self._seq = 0
+        self._seq = int(start_seq)
         self._depth = 0
         self._pending: list[dict] = []
         self._model_calls = 0
@@ -257,6 +258,13 @@ def _current_run_id() -> str:
         return ""
 
 
+def _max_seq(path: Path) -> int:
+    highest = 0
+    for record in _iter_records(path):
+        highest = max(highest, int(record.get("seq") or 0))
+    return highest
+
+
 def start_trace(
     *,
     trace_id: str | None = None,
@@ -267,13 +275,25 @@ def start_trace(
 ) -> TraceWriter:
     rid = str(run_id or _current_run_id())
     tid = str(trace_id or rid or f"trace_{uuid.uuid4().hex[:12]}")
+    path = traces_dir() / f"{_safe(tid)}.jsonl"
+    # 追加到已有轨迹时从最大 seq 继续，避免序号重复
     writer = TraceWriter(
-        tid, run_id=rid, channel=channel, text=text, policy=policy
+        tid,
+        run_id=rid,
+        channel=channel,
+        text=text,
+        policy=policy,
+        start_seq=_max_seq(path) if path.is_file() else 0,
     )
     # 不在这里 begin()：由调用方（engine）进入运行时再 begin，
     # 否则嵌套调用会把 depth 记多一层，run.finish 永远发不出来。
     _current.set(writer)
     return writer
+
+
+def detach() -> None:
+    """把当前 trace 从上下文里摘掉（用于「只追加事件、不开 run」的场景）。"""
+    _current.set(None)
 
 
 def ensure_trace(*, channel: str = "", text: str = "", policy: str = "") -> TraceWriter:

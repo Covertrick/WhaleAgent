@@ -178,9 +178,14 @@ def plans_from_records(records: list[dict]) -> dict[str, Any]:
         "timeline": timeline,
         "node_status_recorded": False,
         "note": (
-            "只有计划快照与创建/失效事件；节点级状态流转未记录"
-            if nodes
-            else "该 Run 没有计划事件（可能走的是旧路径或未启用计划）"
+            "有创建/失效事件，但没有节点图：ReAct 路径不产生 PlanNode，"
+            "只有 EGAA 的 plan.snapshot 才有节点"
+            if timeline and not nodes
+            else (
+                "只有计划快照与创建/失效事件；节点级状态流转未记录"
+                if nodes
+                else "该 Run 没有计划事件（可能走的是旧路径或未启用计划）"
+            )
         ),
     }
 

@@ -70,6 +70,16 @@ class StateEngineTests(unittest.TestCase):
         reasons = [x["reason"] for x in engine.state.superseded]
         self.assertIn("scope_refinement", reasons)
 
+    def test_production_overrides_default(self) -> None:
+        """default 是生产值的一种说法；出现 production 时它应被取代而不是并存。"""
+        engine = self._run(
+            ["数据库先用 SQLite。", "生产环境改成 PostgreSQL。", "本地测试还是需要 SQLite。"]
+        )
+        facts = engine.state.active_facts()
+        self.assertEqual(facts.get("database@production"), "PostgreSQL")
+        self.assertEqual(facts.get("database@test"), "SQLite")
+        self.assertNotIn("database@default", facts)
+
     def test_value_change_supersedes(self) -> None:
         engine = self._run(["数据库用 SQLite。", "数据库改成 PostgreSQL。"])
         facts = engine.state.active_facts()

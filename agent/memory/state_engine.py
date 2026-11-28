@@ -356,16 +356,34 @@ class TaskStateEngine:
         result.constraints.append(f"-{claim.key}={claim.value}")
 
     def _apply_fact(self, claim: Claim, turn: int, result: IngestResult) -> None:
-        # 1) 更具体的作用域出现时，default 事实应提升为生产，而不是判冲突
+        # 1) 更具体的作用域出现时，default 事实要让位，而不是并存
         if claim.scope != DEFAULT_SCOPE:
             for slot in list(self.state.facts.values()):
                 if (
                     slot.key == claim.key
                     and slot.scope == DEFAULT_SCOPE
                     and slot.status == "active"
-                    and slot.value != claim.value
                 ):
-                    self._rescale_default(slot, claim.scope, turn, result)
+                    if claim.scope in ("test", "staging") and slot.value != claim.value:
+                        # 测试/预发出现 → default 其实是生产值，提升为 production
+                        self._rescale_default(slot, claim.scope, turn, result)
+                    else:
+                        # 生产（或同值）出现 → default 被更具体的作用域取代
+                        slot.status = "superseded"
+                        self.state.superseded.append(
+                            {
+                                "kind": "fact",
+                                "key": slot.key,
+                                "value": slot.value,
+                                "scope": DEFAULT_SCOPE,
+                                "to_scope": claim.scope,
+                                "reason": "scope_refinement",
+                                "turn": turn,
+                            }
+                        )
+                        result.superseded.append(
+                            f"{slot.slot_id}:{slot.value}"
+                        )
 
         slot_id = f"{claim.key}@{claim.scope}"
         current = self.state.facts.get(slot_id)

@@ -359,7 +359,7 @@
       "ablate_supersede": {
         "fact_accuracy": 0.5833,
         "constraint_satisfaction": 1.0,
-        "memory_precision": 0.5833,
+        "memory_precision": 0.6,
         "conflict_resolution": 0.5333,
         "task_completion": 0.5,
         "context_tokens": 23,
@@ -7557,13 +7557,12 @@
       "category": "scope",
       "fact_accuracy": 0.5,
       "constraint_satisfaction": 1.0,
-      "memory_precision": 0.5,
+      "memory_precision": 1.0,
       "conflict_resolution": 1.0,
       "task_completion": 0.0,
-      "context_tokens": 21,
+      "context_tokens": 13,
       "stale_leaked": 0,
       "answer_facts": {
-        "cache@default": "Memcached",
         "cache@test": "Memcached"
       },
       "answer_constraints": []
@@ -7625,13 +7624,12 @@
       "category": "scope",
       "fact_accuracy": 0.5,
       "constraint_satisfaction": 1.0,
-      "memory_precision": 0.5,
+      "memory_precision": 1.0,
       "conflict_resolution": 1.0,
       "task_completion": 0.0,
-      "context_tokens": 19,
+      "context_tokens": 12,
       "stale_leaked": 0,
       "answer_facts": {
-        "queue@default": "Kafka",
         "queue@test": "Kafka"
       },
       "answer_constraints": []

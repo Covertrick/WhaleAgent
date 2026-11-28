@@ -167,6 +167,19 @@ class TaskStateStore:
             self._ensure_loaded(task_id)
             return task_id in self._states
 
+    def reset_task(self, task_id: str) -> None:
+        """测试/演示用：清掉内存与磁盘上的该任务（含事件文件）。"""
+        with self._lock:
+            self._states.pop(task_id, None)
+            self._history.pop(task_id, None)
+            self._events = [e for e in self._events if e.run_id != task_id]
+            if self.persist_dir is not None:
+                for path in (self._state_path(task_id), self._event_path(task_id)):
+                    try:
+                        path.unlink(missing_ok=True)
+                    except OSError:
+                        pass
+
     def list_tasks(self) -> list[str]:
         with self._lock:
             tasks = set(self._states)

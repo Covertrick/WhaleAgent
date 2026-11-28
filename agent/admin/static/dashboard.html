@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="theme-color" content="#0f1419" />
-  <title>Tiny QQ Agent · Console</title>
+  <title>WhaleAgent Control Center</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://unpkg.com/vue@3/dist/vue.global.prod.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"></script>
@@ -67,6 +67,43 @@
       background: #0c1016; border-radius: 8px; padding: 8px;
       font-size: 11px; line-height: 1.45;
     }
+    /* ===== WhaleAgent Control Center：导航 / NOT_RECORDED / Inspector ===== */
+    .nav-scroll { -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+    .nav-scroll::-webkit-scrollbar { display: none; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    /* 统一的「后端未记录」徽章：灰色虚线边框 + 等宽小字 */
+    .nr {
+      display: inline-flex; align-items: center;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 10px; letter-spacing: .04em; line-height: 1.2;
+      color: #94a3b8; background: rgba(148, 163, 184, .06);
+      border: 1px dashed #64748b; border-radius: 6px;
+      padding: 2px 6px; white-space: nowrap;
+    }
+    /* UNKNOWN 必须醒目：红色描边，绝不与成功/失败混淆 */
+    .badge-unknown {
+      display: inline-block;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11px; font-weight: 700; letter-spacing: .06em;
+      color: #fecdd3; background: rgba(244, 63, 94, .14);
+      border: 1px solid #fb7185; border-radius: 6px; padding: 2px 8px;
+    }
+    .diff-add { color: #6ee7b7; }
+    .diff-remove { color: #fda4af; }
+    .diff-change { color: #fcd34d; }
+    .diff-row { border-left: 2px solid #334155; border-radius: 8px; }
+    .diff-row-add { border-left-color: #10b981; }
+    .diff-row-remove { border-left-color: #f43f5e; }
+    .diff-row-change { border-left-color: #f59e0b; }
+    .tl { border-left: 1px solid #2a3542; margin-left: 4px; padding-left: 14px; }
+    .tl-item { position: relative; }
+    .tl-item::before {
+      content: ''; position: absolute; left: -19px; top: 6px;
+      width: 8px; height: 8px; border-radius: 999px;
+      background: #475569; border: 1px solid #0f1419;
+    }
+    .tl-item-stale::before { background: #f59e0b; }
+    .tl-item-refreshed::before { background: #14b8a6; }
   </style>
 </head>
 <body class="min-h-screen">
@@ -74,7 +111,7 @@
   <header class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3 sticky top-0 z-20 py-2 bg-[#0f1419]/95 backdrop-blur">
     <div class="min-w-0">
       <p class="text-[10px] tracking-widest text-teal-400/80 uppercase">Tiny QQ Agent</p>
-      <h1 class="text-xl sm:text-2xl font-semibold">控制台</h1>
+      <h1 class="text-xl sm:text-2xl font-semibold">WhaleAgent Control Center</h1>
       <p class="text-xs text-slate-400 mt-1 truncate" v-if="me">QQ {{ me.qq }} · 数据已同步数据库</p>
     </div>
     <button @click="reloadAll" class="tap px-4 py-2 rounded-xl bg-teal-600/90 text-sm w-full sm:w-auto">刷新</button>
@@ -85,22 +122,71 @@
   </div>
 
   <template v-if="me">
-    <section class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-      <div class="card p-3"><p class="text-xs text-slate-400">记忆</p><p class="text-2xl">{{ metrics?.memory?.total ?? '—' }}</p></div>
-      <div class="card p-3"><p class="text-xs text-slate-400">Vault</p><p class="text-2xl">{{ me.vault?.stats?.files ?? 0 }}</p></div>
-      <div class="card p-3"><p class="text-xs text-slate-400">嵌入</p><p class="text-2xl">{{ metrics?.embedding || '—' }}</p></div>
-    </section>
+    <div class="flex flex-col lg:flex-row gap-3 lg:gap-4 items-start">
+      <!-- 左侧导航：桌面固定，窄屏折叠为顶部横向滚动 -->
+      <aside class="w-full lg:w-56 shrink-0 lg:sticky lg:top-20 z-10">
+        <nav class="nav-scroll flex lg:flex-col gap-1 overflow-x-auto lg:overflow-visible pb-1 lg:pb-0">
+          <div v-for="g in navGroups" :key="g.key" class="flex lg:block gap-1 shrink-0">
+            <p class="hidden lg:block px-2 pt-2 pb-1 text-[10px] tracking-widest text-slate-500">{{ g.label }}</p>
+            <button v-for="it in g.items" :key="it.id" @click="tab=it.id"
+                    class="tap shrink-0 px-3 py-2 rounded-xl text-sm border whitespace-nowrap lg:w-full lg:text-left"
+                    :class="tab===it.id ? 'bg-teal-700/80 border-teal-500' : 'bg-black/20 border-slate-700'">
+              {{ it.label }}
+            </button>
+          </div>
+        </nav>
+      </aside>
 
-    <nav class="flex gap-2 overflow-x-auto pb-1">
-      <button v-for="t in tabs" :key="t.id" @click="tab=t.id"
-              class="tap shrink-0 px-4 py-2 rounded-xl text-sm border"
-              :class="tab===t.id ? 'bg-teal-700/80 border-teal-500' : 'bg-black/20 border-slate-700'">
-        {{ t.label }}
-      </button>
-    </nav>
+      <main class="flex-1 min-w-0 w-full space-y-3">
+        <!-- Inspector 公共 Run 选择器（数据源 /api/runs） -->
+        <div v-if="isInspectorTab" class="card p-3 space-y-2">
+          <div class="flex flex-col sm:flex-row gap-2 sm:items-center">
+            <label class="text-xs text-slate-400 shrink-0" for="inspector-run">当前 Run</label>
+            <select id="inspector-run" v-model="selRunId"
+                    class="flex-1 min-w-0 bg-black/30 border border-slate-600 rounded-xl px-3 py-2 text-sm">
+              <option value="">（未选择）</option>
+              <option v-for="r in runOptions" :key="r.run_id" :value="r.run_id">
+                {{ r.run_id }} · {{ statusText(r.status) }} · {{ (r.text || '').slice(0, 40) }}
+              </option>
+            </select>
+            <button @click="loadRunOptions" :disabled="runOptionsLoading"
+                    class="tap px-4 py-2 rounded-xl bg-slate-700 text-sm disabled:opacity-60">
+              {{ runOptionsLoading ? '加载中…' : '刷新列表' }}
+            </button>
+          </div>
+          <div v-if="runOptionsErr" class="text-xs text-rose-300 break-words flex flex-wrap items-center gap-2">
+            <span>拉取 Run 列表失败：{{ runOptionsErr }}</span>
+            <button @click="loadRunOptions" class="tap px-3 py-1 rounded-lg bg-slate-700 text-xs">重试</button>
+          </div>
+          <p v-else-if="selRun" class="text-[11px] text-slate-500 break-all">
+            {{ selRun.run_id }} · 状态 {{ statusText(selRun.status) }} · 更新 {{ fmtTime(selRun.updated_at) }}
+            <span class="ml-1">harness</span>
+            <span v-if="missing(selRun.harness_rev)" class="nr">NOT_RECORDED</span>
+            <span v-else class="font-mono">{{ selRun.harness_rev }}</span>
+          </p>
+        </div>
 
-    <!-- 待办 -->
-    <section v-show="tab==='sched'" class="space-y-3">
+        <!-- 概览（现有指标卡） -->
+        <section v-show="tab==='overview'" class="space-y-3">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div class="card p-3"><p class="text-xs text-slate-400">记忆</p><p class="text-2xl">{{ metrics?.memory?.total ?? '—' }}</p></div>
+            <div class="card p-3"><p class="text-xs text-slate-400">Vault</p><p class="text-2xl">{{ me.vault?.stats?.files ?? 0 }}</p></div>
+            <div class="card p-3"><p class="text-xs text-slate-400">嵌入</p><p class="text-2xl">{{ metrics?.embedding || '—' }}</p></div>
+          </div>
+          <div class="card p-3 space-y-2">
+            <p class="text-xs text-slate-400">Inspector 快速入口</p>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+              <button v-for="it in inspectorNavItems" :key="'quick-'+it.id" @click="tab=it.id"
+                      class="tap px-3 py-2 rounded-xl bg-black/20 border border-slate-700 text-sm text-left">
+                {{ it.label }}
+              </button>
+            </div>
+            <p class="text-[11px] text-slate-500">实时轨迹与 SSE 仍在「运行」「对话」两个页签，行为未变。</p>
+          </div>
+        </section>
+
+        <!-- 待办 -->
+        <section v-show="tab==='sched'" class="space-y-3">
       <div class="flex flex-col sm:flex-row gap-2">
         <button @click="openCreate('sched')" class="tap px-4 py-2 rounded-xl bg-teal-700/80 text-sm">＋ 新建待办</button>
       </div>
@@ -145,6 +231,27 @@
           </div>
         </div>
         <p v-if="!knowledge.length" class="text-xs text-slate-600 col-span-full text-center py-6">暂无记忆</p>
+      </div>
+    </section>
+
+    <!-- 知识（只读检索视图，复用 /api/knowledge 数据） -->
+    <section v-show="tab==='knowledge'" class="space-y-3">
+      <div class="flex flex-col sm:flex-row gap-2">
+        <input v-model="memQ" @keyup.enter="loadKnowledge" placeholder="搜索知识库…"
+               class="flex-1 bg-black/30 border border-slate-600 rounded-xl px-3 py-2" />
+        <button @click="loadKnowledge" class="tap px-4 py-2 rounded-xl bg-slate-700 text-sm">搜</button>
+        <span class="chip self-center">共 {{ knowledge.length }} 条</span>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+        <div v-for="k in knowledge" :key="'kb-'+k.id" class="card p-3">
+          <p class="text-sm break-words">{{ k.title || '(无标题)' }} <span class="chip">{{ k.kind }}</span></p>
+          <p class="text-xs text-slate-400 mt-1 line-clamp-3">{{ k.text }}</p>
+          <div class="flex flex-wrap gap-1.5 mt-3">
+            <button @click="previewMem(k)" class="tap text-xs px-2 py-1 rounded-lg bg-slate-700">预览</button>
+            <a :href="'/api/knowledge/'+k.id+'/download'" class="tap text-xs px-2 py-1 rounded-lg bg-slate-700 inline-flex items-center">下载</a>
+          </div>
+        </div>
+        <p v-if="!knowledge.length" class="text-xs text-slate-600 col-span-full text-center py-6">暂无知识条目</p>
       </div>
     </section>
 
@@ -590,6 +697,512 @@
         </div>
       </div>
     </section>
+
+    <!-- 状态（State Inspector） -->
+    <section v-show="tab==='state'" class="space-y-3">
+      <p v-if="!selRunId" class="card p-6 text-center text-sm text-slate-500">从上方选择一个 Run</p>
+      <template v-else>
+        <div v-if="stateDataErr" class="card p-4 text-sm text-rose-300 break-words space-y-2">
+          <p>状态快照加载失败：{{ stateDataErr }}</p>
+          <button @click="refreshStateAll" class="tap px-3 py-1 rounded-lg bg-slate-700 text-xs">重试</button>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-[220px_minmax(0,1fr)] gap-3 items-start">
+          <!-- 版本时间线 -->
+          <div class="card p-3 space-y-2 min-w-0">
+            <div class="flex items-center justify-between gap-2">
+              <p class="text-xs text-slate-400">版本时间线</p>
+              <button @click="refreshStateAll" :disabled="stateDataLoading || stateHistoryLoading"
+                      class="tap px-2 py-1 rounded-lg bg-slate-700 text-[11px] disabled:opacity-60">
+                {{ (stateDataLoading || stateHistoryLoading) ? '加载中…' : '刷新' }}
+              </button>
+            </div>
+            <div v-if="stateHistoryErr" class="text-xs text-rose-300 break-words space-y-1">
+              <p>{{ stateHistoryErr }}</p>
+              <button @click="loadStateHistory" class="tap px-2 py-1 rounded-lg bg-slate-700 text-[11px]">重试</button>
+            </div>
+            <p v-else-if="stateHistoryLoading && !stateHistory.length" class="text-xs text-slate-500">加载中…</p>
+            <div v-else-if="!stateHistory.length" class="text-xs text-slate-500 flex flex-wrap items-center gap-1.5">
+              <span class="nr">NOT_RECORDED</span><span>没有版本历史</span>
+            </div>
+            <div v-else class="space-y-1">
+              <button v-for="h in stateHistory" :key="'sver-'+h.version" @click="pickStateVersion(h.version)"
+                      class="tap w-full text-left px-2 py-1.5 rounded-lg border text-xs"
+                      :class="stateSelVersion !== null && String(stateSelVersion) === String(h.version)
+                        ? 'bg-teal-700/70 border-teal-500' : 'bg-black/20 border-slate-700'">
+                <span class="font-mono">v{{ h.version }}</span>
+                <span v-if="!missing(h.parent_version)" class="text-slate-500 font-mono"> ← v{{ h.parent_version }}</span>
+                <span class="block text-[10px] text-slate-500">{{ fmtTime(h.updated_at) }}</span>
+                <span class="block text-[10px] text-slate-500 break-words">{{ h.reason || '原因未记录' }}<span v-if="!missing(h.updated_by)"> · {{ h.updated_by }}</span></span>
+              </button>
+              <button @click="pickStateVersion(null)"
+                      class="tap w-full text-left px-2 py-1.5 rounded-lg border text-xs"
+                      :class="stateSelVersion === null ? 'bg-teal-700/70 border-teal-500' : 'bg-black/20 border-slate-700'">
+                当前快照<span v-if="stateData && !missing(stateData.version)" class="font-mono"> · v{{ stateData.version }}</span>
+              </button>
+            </div>
+            <p v-if="stateHistoryNote" class="text-[11px] text-amber-200/90 break-words flex flex-wrap items-center gap-1.5">
+              <span class="nr">NOT_RECORDED</span><span>{{ stateHistoryNote }}</span>
+            </p>
+          </div>
+
+          <!-- 当前 / 选中版本快照 -->
+          <div class="card p-3 space-y-3 min-w-0">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <h2 class="text-sm font-medium">状态快照</h2>
+              <span class="tag" :class="stateSelVersion === null ? 'tag-sky' : 'tag-violet'">
+                {{ stateSelVersion === null ? '当前' : '历史 v' + stateSelVersion }}
+              </span>
+              <span v-if="stateDataLoading" class="tag tag-slate">加载中…</span>
+              <span class="ml-auto text-[10px] text-slate-500 font-mono break-all">{{ selRunId }}</span>
+            </div>
+
+            <p v-if="stateData && stateData.recorded === false"
+               class="text-xs text-amber-200/90 break-words flex flex-wrap items-center gap-1.5">
+              <span class="nr">NOT_RECORDED</span><span>{{ stateData.note || '后端未记录该 Run 的状态快照。' }}</span>
+            </p>
+
+            <div v-if="!stateData" class="text-xs text-slate-500 flex flex-wrap items-center gap-1.5">
+              <span class="nr">NOT_RECORDED</span><span>还没有状态快照</span>
+            </div>
+
+            <template v-else>
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                <div class="rounded-xl bg-black/20 p-2">
+                  <p class="text-[11px] text-slate-500">版本</p>
+                  <p v-if="missing(stateView.version)" class="mt-0.5"><span class="nr">NOT_RECORDED</span></p>
+                  <p v-else class="text-sm font-mono">v{{ stateView.version }}</p>
+                </div>
+                <div class="rounded-xl bg-black/20 p-2">
+                  <p class="text-[11px] text-slate-500">状态</p>
+                  <p v-if="missing(stateView.status)" class="mt-0.5"><span class="nr">NOT_RECORDED</span></p>
+                  <p v-else class="text-sm">{{ stateView.status }}</p>
+                </div>
+                <div class="rounded-xl bg-black/20 p-2">
+                  <p class="text-[11px] text-slate-500">task_id</p>
+                  <p v-if="missing(stateView.task_id)" class="mt-0.5"><span class="nr">NOT_RECORDED</span></p>
+                  <p v-else class="text-sm font-mono break-all">{{ stateView.task_id }}</p>
+                </div>
+                <div class="rounded-xl bg-black/20 p-2">
+                  <p class="text-[11px] text-slate-500">更新人</p>
+                  <p v-if="missing(stateView.updated_by)" class="mt-0.5"><span class="nr">NOT_RECORDED</span></p>
+                  <p v-else class="text-sm break-all">{{ stateView.updated_by }}</p>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                <div class="rounded-xl bg-black/20 p-2">
+                  <p class="text-[11px] text-slate-500">更新时间</p>
+                  <p v-if="missing(stateView.updated_at)" class="mt-0.5"><span class="nr">NOT_RECORDED</span></p>
+                  <p v-else class="text-sm">{{ fmtTime(stateView.updated_at) }}</p>
+                </div>
+                <div class="rounded-xl bg-black/20 p-2">
+                  <p class="text-[11px] text-slate-500">记录原因</p>
+                  <p v-if="missing(stateView.reason)" class="mt-0.5"><span class="nr">NOT_RECORDED</span></p>
+                  <p v-else class="text-sm break-words">{{ stateView.reason }}</p>
+                </div>
+              </div>
+
+              <div class="rounded-xl bg-black/20 p-2">
+                <p class="text-[11px] text-slate-500">目标 goal</p>
+                <p v-if="missing(stateView.goal)" class="mt-0.5"><span class="nr">NOT_RECORDED</span></p>
+                <p v-else class="text-sm break-words whitespace-pre-wrap">{{ valText(stateView.goal) }}</p>
+              </div>
+
+              <div>
+                <p class="text-xs text-teal-300/80 mb-1">事实 facts（{{ (stateView.facts || []).length }}）</p>
+                <div v-if="!(stateView.facts || []).length" class="text-xs text-slate-500 flex flex-wrap items-center gap-1.5">
+                  <span class="nr">NOT_RECORDED</span><span>无事实条目</span>
+                </div>
+                <div v-else class="space-y-1.5">
+                  <div v-for="(f, fi) in stateView.facts" :key="'sf-'+fi" class="rounded-lg bg-black/20 p-2 space-y-1">
+                    <div class="flex flex-wrap items-center gap-1.5 text-xs">
+                      <span v-if="missing(f.slot_id)" class="nr">NOT_RECORDED</span>
+                      <span v-else class="tag tag-teal font-mono break-all">{{ f.slot_id }}</span>
+                      <span v-if="missing(f.status)" class="nr">NOT_RECORDED</span>
+                      <span v-else class="tag tag-slate">{{ f.status }}</span>
+                      <span class="text-[11px] text-slate-500">置信</span>
+                      <span v-if="missing(f.confidence)" class="nr">NOT_RECORDED</span>
+                      <span v-else class="text-[11px] text-slate-300">{{ f.confidence }}</span>
+                    </div>
+                    <p v-if="missing(f.value)" class="text-xs"><span class="nr">NOT_RECORDED</span></p>
+                    <p v-else class="text-sm break-words whitespace-pre-wrap">{{ valText(f.value) }}</p>
+                    <p class="text-[11px] text-slate-500 break-all">
+                      来源
+                      <span v-if="missing(f.provenance)" class="nr">NOT_RECORDED</span>
+                      <span v-else class="font-mono">{{ valText(f.provenance) }}</span>
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <div>
+                <p class="text-xs text-teal-300/80 mb-1">约束 constraints（{{ (stateView.constraints || []).length }}）</p>
+                <div v-if="!(stateView.constraints || []).length" class="text-xs text-slate-500 flex flex-wrap items-center gap-1.5">
+                  <span class="nr">NOT_RECORDED</span><span>无约束条目</span>
+                </div>
+                <div v-else class="space-y-1.5">
+                  <div v-for="(c, ci) in stateView.constraints" :key="'sc-'+ci"
+                       class="rounded-lg bg-black/20 p-2 flex flex-wrap items-center gap-1.5 text-xs">
+                    <span v-if="missing(c.key)" class="nr">NOT_RECORDED</span>
+                    <span v-else class="tag tag-slate font-mono break-all">{{ c.key }}</span>
+                    <span v-if="missing(c.value)" class="nr">NOT_RECORDED</span>
+                    <span v-else class="text-slate-200 break-words">{{ valText(c.value) }}</span>
+                    <span v-if="missing(c.polarity)" class="nr">NOT_RECORDED</span>
+                    <span v-else class="tag tag-violet">{{ c.polarity }}</span>
+                    <span v-if="missing(c.status)" class="nr">NOT_RECORDED</span>
+                    <span v-else class="tag tag-slate">{{ c.status }}</span>
+                  </div>
+                </div>
+              </div>
+
+              <div>
+                <p class="text-xs text-teal-300/80 mb-1">已完成动作（{{ (stateView.completed_actions || []).length }}）</p>
+                <div v-if="!(stateView.completed_actions || []).length" class="text-xs text-slate-500 flex flex-wrap items-center gap-1.5">
+                  <span class="nr">NOT_RECORDED</span><span>没有记录已完成动作</span>
+                </div>
+                <div v-else class="flex flex-wrap gap-1.5">
+                  <span v-for="(a, ai) in stateView.completed_actions" :key="'sa-'+ai"
+                        class="tag tag-slate font-mono break-all">{{ valText(a) }}</span>
+                </div>
+              </div>
+            </template>
+          </div>
+        </div>
+
+        <!-- Diff 面板 -->
+        <div class="card p-3 space-y-3">
+          <div class="flex flex-wrap items-center gap-1.5">
+            <h2 class="text-sm font-medium">状态 Diff</h2>
+            <span v-if="stateDiff && stateDiff.recorded === false" class="nr">NOT_RECORDED</span>
+            <span v-else-if="stateDiff" class="tag tag-slate">v{{ stateDiff.from_version }} → v{{ stateDiff.to_version }}</span>
+          </div>
+          <div class="flex flex-wrap items-end gap-2">
+            <label class="text-xs text-slate-400">从
+              <select v-model="diffFrom" class="ml-1 bg-black/30 border border-slate-600 rounded-lg px-2 py-1.5 text-sm">
+                <option value="">选择版本</option>
+                <option v-for="v in versionOptions" :key="'df-'+v" :value="v">v{{ v }}</option>
+              </select>
+            </label>
+            <label class="text-xs text-slate-400">到
+              <select v-model="diffTo" class="ml-1 bg-black/30 border border-slate-600 rounded-lg px-2 py-1.5 text-sm">
+                <option value="">选择版本</option>
+                <option v-for="v in versionOptions" :key="'dt-'+v" :value="v">v{{ v }}</option>
+              </select>
+            </label>
+            <button @click="loadStateDiff" :disabled="stateDiffLoading"
+                    class="tap px-4 py-2 rounded-xl bg-teal-700/80 text-sm disabled:opacity-60">
+              {{ stateDiffLoading ? '对比中…' : '对比' }}
+            </button>
+          </div>
+          <div v-if="stateDiffErr" class="text-xs text-rose-300 break-words flex flex-wrap items-center gap-2">
+            <span>Diff 加载失败：{{ stateDiffErr }}</span>
+            <button @click="loadStateDiff" class="tap px-3 py-1 rounded-lg bg-slate-700 text-xs">重试</button>
+          </div>
+          <p v-else-if="!stateDiff" class="text-xs text-slate-500">选择两个版本后点「对比」。</p>
+          <div v-else-if="stateDiff.recorded === false" class="text-xs text-slate-400 break-words flex flex-wrap items-center gap-1.5">
+            <span class="nr">NOT_RECORDED</span><span>{{ stateDiff.note || '后端未记录该区间的状态差异。' }}</span>
+          </div>
+          <template v-else>
+            <p class="text-[11px] text-slate-500">字段变更 {{ (stateDiff.changes || []).length }} 条</p>
+            <p v-if="!(stateDiff.changes || []).length" class="text-xs text-slate-500">这段时间没有字段变更。</p>
+            <div v-else class="space-y-1.5">
+              <div v-for="(c, ci) in stateDiff.changes" :key="'chg-'+ci"
+                   class="bg-black/20 p-2 diff-row" :class="diffRowCls(c.operation)">
+                <div class="flex flex-wrap items-center gap-1.5 text-xs">
+                  <span class="font-mono font-semibold" :class="diffOpCls(c.operation)">{{ diffSign(c.operation) }} {{ c.operation || 'UNKNOWN' }}</span>
+                  <span v-if="missing(c.field)" class="nr">NOT_RECORDED</span>
+                  <span v-else class="tag tag-slate font-mono break-all">{{ c.field }}</span>
+                  <span v-if="!missing(c.state_version)" class="text-slate-500 font-mono">v{{ c.state_version }}</span>
+                  <span v-if="!missing(c.updated_by)" class="text-slate-500">by {{ c.updated_by }}</span>
+                </div>
+                <p class="text-xs mt-1 break-words">
+                  <span class="text-slate-500">旧</span>
+                  <span v-if="missing(c.old_value)" class="nr">NOT_RECORDED</span>
+                  <span v-else class="diff-remove">{{ valText(c.old_value) }}</span>
+                  <span class="text-slate-500">→ 新</span>
+                  <span v-if="missing(c.new_value)" class="nr">NOT_RECORDED</span>
+                  <span v-else class="diff-add">{{ valText(c.new_value) }}</span>
+                </p>
+                <p v-if="!missing(c.reason)" class="text-[11px] text-slate-500 mt-1 break-words">原因：{{ c.reason }}</p>
+              </div>
+            </div>
+            <div v-if="(stateDiff.superseded || []).length" class="space-y-1">
+              <p class="text-[11px] text-slate-500">被取代的事实</p>
+              <div v-for="(s, si) in stateDiff.superseded" :key="'sup-'+si"
+                   class="rounded-lg bg-black/20 p-2 text-xs flex flex-wrap items-center gap-1.5">
+                <span v-if="missing(s.key)" class="nr">NOT_RECORDED</span>
+                <span v-else class="tag tag-slate font-mono break-all">{{ s.key }}</span>
+                <span v-if="missing(s.value)" class="nr">NOT_RECORDED</span>
+                <span v-else class="text-slate-300 break-words">{{ valText(s.value) }}</span>
+                <span v-if="!missing(s.scope)" class="tag tag-slate">{{ s.scope }}</span>
+                <span v-if="!missing(s.reason)" class="text-slate-500 break-words">原因：{{ s.reason }}</span>
+                <span v-if="!missing(s.at_version)" class="text-slate-500 font-mono">v{{ s.at_version }}</span>
+              </div>
+            </div>
+          </template>
+        </div>
+      </template>
+    </section>
+
+    <!-- 证据（Evidence Inspector） -->
+    <section v-show="tab==='evidence'" class="space-y-3">
+      <p v-if="!selRunId" class="card p-6 text-center text-sm text-slate-500">从上方选择一个 Run</p>
+      <template v-else>
+        <div class="flex items-center justify-between gap-2">
+          <h2 class="text-sm font-medium">证据</h2>
+          <button @click="loadEvidence" :disabled="evidenceLoading"
+                  class="tap px-4 py-2 rounded-xl bg-teal-700/80 text-sm disabled:opacity-60">
+            {{ evidenceLoading ? '加载中…' : '刷新' }}
+          </button>
+        </div>
+        <div v-if="evidenceErr" class="card p-4 text-sm text-rose-300 break-words space-y-2">
+          <p>证据加载失败：{{ evidenceErr }}</p>
+          <button @click="loadEvidence" class="tap px-3 py-1 rounded-lg bg-slate-700 text-xs">重试</button>
+        </div>
+        <template v-else-if="evidenceData">
+          <div v-if="evidenceData.recorded === false" class="card p-4 text-sm space-y-2">
+            <div class="flex flex-wrap items-center gap-1.5 text-amber-200/90">
+              <span class="nr">NOT_RECORDED</span><span>该 Run 没有记录证据</span>
+            </div>
+            <p class="text-xs text-slate-400 break-words">{{ evidenceData.note || '后端未记录证据条目。' }}</p>
+          </div>
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-3 items-start">
+            <div class="space-y-2 min-w-0">
+              <p class="text-xs text-teal-300/80">证据条目（{{ evidenceItems.length }}）</p>
+              <div v-if="!evidenceItems.length" class="card p-4 text-xs text-slate-500 flex flex-wrap items-center gap-1.5">
+                <span class="nr">NOT_RECORDED</span><span>无证据条目</span>
+              </div>
+              <div v-for="(e, ei) in evidenceItems" :key="e.evidence_id || ('evd-'+ei)" class="card p-3 space-y-1.5">
+                <p v-if="missing(e.path)" class="text-sm"><span class="nr">NOT_RECORDED</span></p>
+                <p v-else class="text-sm break-all">{{ e.path }}</p>
+                <div class="flex flex-wrap items-center gap-1.5 text-[11px]">
+                  <span class="text-slate-500">hash</span>
+                  <span v-if="missing(e.source_hash)" class="nr">NOT_RECORDED</span>
+                  <span v-else class="font-mono text-slate-300 break-all">{{ shortHash(e.source_hash) }}</span>
+                  <span class="text-slate-500">rev</span>
+                  <span v-if="missing(e.revision)" class="nr">NOT_RECORDED</span>
+                  <span v-else class="text-slate-300">{{ e.revision }}</span>
+                  <span v-if="missing(e.status)" class="nr">NOT_RECORDED</span>
+                  <span v-else class="tag tag-slate">{{ e.status }}</span>
+                </div>
+                <p v-if="!missing(e.query)" class="text-[11px] text-slate-500 break-all">query：{{ e.query }}</p>
+                <p v-if="!missing(e.ts)" class="text-[11px] text-slate-500">{{ fmtTime(e.ts) }}</p>
+              </div>
+            </div>
+            <div class="card p-3 min-w-0">
+              <p class="text-xs text-teal-300/80 mb-2">证据时间线（{{ evidenceTimeline.length }}）</p>
+              <div v-if="!evidenceTimeline.length" class="text-xs text-slate-500 flex flex-wrap items-center gap-1.5">
+                <span class="nr">NOT_RECORDED</span><span>无时间线记录</span>
+              </div>
+              <div v-else class="tl space-y-3">
+                <div v-for="(ev, ei) in evidenceTimeline" :key="'evt-'+ei" class="tl-item" :class="evidenceTypeDot(ev.type)">
+                  <div class="flex flex-wrap items-center gap-1.5 text-xs">
+                    <span class="tag" :class="evidenceTypeCls(ev.type)">{{ evidenceTypeText(ev.type) }}</span>
+                    <span v-if="!missing(ev.ts)" class="text-slate-500">{{ fmtTime(ev.ts) }}</span>
+                    <span v-else class="nr">NOT_RECORDED</span>
+                  </div>
+                  <p v-if="missing(ev.path)" class="text-xs mt-0.5"><span class="nr">NOT_RECORDED</span></p>
+                  <p v-else class="text-xs text-slate-300 break-all mt-0.5">{{ ev.path }}</p>
+                  <p v-if="!missing(ev.old_hash) || !missing(ev.new_hash)" class="text-[11px] font-mono text-slate-500 break-all">
+                    <span v-if="missing(ev.old_hash)" class="nr">NOT_RECORDED</span>
+                    <span v-else class="text-rose-300/80">{{ shortHash(ev.old_hash) }}</span>
+                    <span> → </span>
+                    <span v-if="missing(ev.new_hash)" class="nr">NOT_RECORDED</span>
+                    <span v-else class="text-teal-300/90">{{ shortHash(ev.new_hash) }}</span>
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </template>
+        <p v-else class="card p-6 text-center text-sm text-slate-500">
+          {{ evidenceLoading ? '加载中…' : '暂无证据数据' }}
+        </p>
+      </template>
+    </section>
+
+    <!-- 计划（Plan Inspector） -->
+    <section v-show="tab==='plan'" class="space-y-3">
+      <p v-if="!selRunId" class="card p-6 text-center text-sm text-slate-500">从上方选择一个 Run</p>
+      <template v-else>
+        <div class="flex flex-wrap items-center gap-2">
+          <h2 class="text-sm font-medium mr-auto">计划</h2>
+          <span v-if="planData && planData.node_status_recorded === false" class="nr">NOT_RECORDED</span>
+          <button @click="loadPlans" :disabled="planLoading"
+                  class="tap px-4 py-2 rounded-xl bg-teal-700/80 text-sm disabled:opacity-60">
+            {{ planLoading ? '加载中…' : '刷新' }}
+          </button>
+        </div>
+        <div v-if="planErr" class="card p-4 text-sm text-rose-300 break-words space-y-2">
+          <p>计划加载失败：{{ planErr }}</p>
+          <button @click="loadPlans" class="tap px-3 py-1 rounded-lg bg-slate-700 text-xs">重试</button>
+        </div>
+        <template v-else-if="planData">
+          <div v-if="planData.recorded === false" class="card p-4 text-sm space-y-2">
+            <div class="flex flex-wrap items-center gap-1.5 text-amber-200/90">
+              <span class="nr">NOT_RECORDED</span><span>该 Run 没有记录计划</span>
+            </div>
+            <p class="text-xs text-slate-400 break-words">{{ planData.note || '后端未记录计划节点。' }}</p>
+          </div>
+          <p v-else-if="planData.note" class="text-xs text-slate-400 break-words">{{ planData.note }}</p>
+
+          <div class="space-y-2">
+            <p class="text-xs text-teal-300/80">节点（{{ planNodes.length }}）</p>
+            <div v-if="!planNodes.length" class="card p-4 text-xs text-slate-500 flex flex-wrap items-center gap-1.5">
+              <span class="nr">NOT_RECORDED</span><span>无计划节点</span>
+            </div>
+            <div v-for="(n, ni) in planNodes" :key="n.id || ('node-'+ni)" class="card p-3 space-y-2">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span v-if="missing(n.id)" class="nr">NOT_RECORDED</span>
+                <span v-else class="tag tag-teal font-mono break-all">{{ n.id }}</span>
+                <span v-if="n.irreversible" class="tag tag-rose">不可逆</span>
+                <span class="text-[11px] text-slate-500">依赖 {{ (n.depends_on || []).length }}</span>
+                <span class="text-[11px] text-slate-500">需证据 {{ (n.requires_evidence || []).length }}</span>
+                <span class="ml-auto">
+                  <span v-if="!nodeStatusRecorded(n) || missing(n.status)" class="nr">NOT_RECORDED</span>
+                  <span v-else class="tag tag-sky">{{ n.status }}</span>
+                </span>
+              </div>
+              <p v-if="missing(n.action)" class="text-sm"><span class="nr">NOT_RECORDED</span></p>
+              <p v-else class="text-sm break-words">{{ n.action }}</p>
+              <p class="text-[11px] text-slate-500 break-words">
+                依赖
+                <span v-if="!(n.depends_on || []).length">无</span>
+                <span v-else class="font-mono">{{ (n.depends_on || []).join(', ') }}</span>
+                <span v-if="(n.requires_evidence || []).length" class="ml-2">
+                  需证据 <span class="font-mono">{{ (n.requires_evidence || []).join(', ') }}</span>
+                </span>
+              </p>
+            </div>
+          </div>
+
+          <div class="card p-3">
+            <p class="text-xs text-teal-300/80 mb-2">计划时间线（{{ planTimeline.length }}）</p>
+            <div v-if="!planTimeline.length" class="text-xs text-slate-500 flex flex-wrap items-center gap-1.5">
+              <span class="nr">NOT_RECORDED</span><span>无计划事件</span>
+            </div>
+            <div v-else class="tl space-y-3">
+              <div v-for="(ev, ei) in planTimeline" :key="'plt-'+ei"
+                   class="tl-item" :class="ev.type === 'plan.invalidated' ? 'tl-item-stale' : ''">
+                <div class="flex flex-wrap items-center gap-1.5 text-xs">
+                  <span class="tag" :class="ev.type === 'plan.invalidated' ? 'tag-amber' : 'tag-teal'">
+                    {{ planEventText(ev.type) }}
+                  </span>
+                  <span v-if="missing(ev.plan_id)" class="nr">NOT_RECORDED</span>
+                  <span v-else class="tag tag-slate font-mono break-all">{{ ev.plan_id }}</span>
+                  <span v-if="!missing(ev.ts)" class="text-slate-500">{{ fmtTime(ev.ts) }}</span>
+                </div>
+                <p v-if="ev.type === 'plan.created'" class="text-xs text-slate-300 mt-1 break-words">
+                  依赖 {{ (ev.dependencies || []).length }} 个
+                  <span v-if="!missing(ev.task_state_version)" class="text-slate-500 font-mono"> · 状态版本 v{{ ev.task_state_version }}</span>
+                  <span v-if="!missing(ev.cause)" class="text-slate-500"> · 触发 {{ ev.cause }}</span>
+                </p>
+                <p v-else-if="ev.type === 'plan.invalidated'" class="text-xs mt-1 break-words text-amber-300">
+                  原因：
+                  <span v-if="missing(ev.reason)" class="nr">NOT_RECORDED</span>
+                  <span v-else>{{ ev.reason }}</span>
+                  <span v-if="!missing(ev.from_version)" class="text-slate-500 font-mono">
+                    · v{{ ev.from_version }} → v{{ ev.to_version }}
+                  </span>
+                </p>
+              </div>
+            </div>
+          </div>
+        </template>
+        <p v-else class="card p-6 text-center text-sm text-slate-500">
+          {{ planLoading ? '加载中…' : '暂无计划数据' }}
+        </p>
+      </template>
+    </section>
+
+    <!-- 账本（Execution Ledger） -->
+    <section v-show="tab==='ledger'" class="space-y-3">
+      <p v-if="!selRunId" class="card p-6 text-center text-sm text-slate-500">从上方选择一个 Run</p>
+      <template v-else>
+        <div class="flex flex-wrap items-center gap-2">
+          <h2 class="text-sm font-medium mr-auto">执行账本</h2>
+          <button @click="loadIntents" :disabled="intentsLoading"
+                  class="tap px-4 py-2 rounded-xl bg-teal-700/80 text-sm disabled:opacity-60">
+            {{ intentsLoading ? '加载中…' : '刷新' }}
+          </button>
+        </div>
+        <div v-if="intentsErr" class="card p-4 text-sm text-rose-300 break-words space-y-2">
+          <p>账本加载失败：{{ intentsErr }}</p>
+          <button @click="loadIntents" class="tap px-3 py-1 rounded-lg bg-slate-700 text-xs">重试</button>
+        </div>
+        <template v-else-if="intentsData">
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+            <div class="card p-3"><p class="text-[11px] text-slate-500">总数</p><p class="text-2xl">{{ intentStats.total }}</p></div>
+            <div class="card p-3"><p class="text-[11px] text-slate-500">succeeded</p><p class="text-2xl text-teal-300">{{ intentStats.succeeded }}</p></div>
+            <div class="card p-3"><p class="text-[11px] text-slate-500">failed</p><p class="text-2xl text-rose-300">{{ intentStats.failed }}</p></div>
+            <div class="card p-3"><p class="text-[11px] text-slate-500">unknown</p><p class="text-2xl text-rose-200">{{ intentStats.unknown }}</p></div>
+          </div>
+          <p v-if="intentsData.note" class="text-xs text-slate-400 break-words">{{ intentsData.note }}</p>
+          <div v-if="!intentList.length" class="card p-4 text-xs text-slate-500 flex flex-wrap items-center gap-1.5">
+            <span class="nr">NOT_RECORDED</span><span>没有执行意图记录</span>
+          </div>
+          <div v-else class="card overflow-x-auto">
+            <table class="w-full text-sm min-w-[760px]">
+              <thead class="text-[11px] text-slate-500">
+                <tr class="text-left">
+                  <th class="px-3 py-2 font-normal">工具</th>
+                  <th class="px-3 py-2 font-normal">状态</th>
+                  <th class="px-3 py-2 font-normal">effect_class</th>
+                  <th class="px-3 py-2 font-normal">started_at</th>
+                  <th class="px-3 py-2 font-normal">result_digest</th>
+                  <th class="px-3 py-2 font-normal">回执</th>
+                  <th class="px-3 py-2 font-normal">残差竞态</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr v-for="(it, ii) in intentList" :key="it.intent_id || ('intent-'+ii)"
+                    class="border-t border-[#2a3542] align-top">
+                  <td class="px-3 py-2">
+                    <p v-if="missing(it.skill)" class="text-xs"><span class="nr">NOT_RECORDED</span></p>
+                    <p v-else class="text-xs text-slate-200 break-all">
+                      {{ it.skill }}<span v-if="!missing(it.version)" class="text-slate-500 font-mono"> v{{ it.version }}</span>
+                    </p>
+                    <p v-if="!missing(it.operation_id)" class="text-[10px] text-slate-500 font-mono break-all">{{ it.operation_id }}</p>
+                    <p v-if="!missing(it.error)" class="text-[10px] text-rose-300 break-words">{{ it.error }}</p>
+                  </td>
+                  <td class="px-3 py-2">
+                    <span v-if="missing(it.status)" class="nr">NOT_RECORDED</span>
+                    <span v-else-if="isUnknownStatus(it.status)" class="badge-unknown">UNKNOWN</span>
+                    <span v-else class="tag" :class="intentStatusCls(it.status)">{{ intentStatusText(it.status) }}</span>
+                  </td>
+                  <td class="px-3 py-2">
+                    <span v-if="missing(it.effect_class)" class="nr">NOT_RECORDED</span>
+                    <span v-else class="tag tag-slate font-mono">{{ it.effect_class }}</span>
+                  </td>
+                  <td class="px-3 py-2 text-xs text-slate-300 whitespace-nowrap">
+                    <span v-if="missing(it.started_at)" class="nr">NOT_RECORDED</span>
+                    <span v-else>{{ fmtTime(it.started_at) }}</span>
+                  </td>
+                  <td class="px-3 py-2 text-xs text-slate-300 font-mono break-all">
+                    <span v-if="missing(it.result_digest)" class="nr">NOT_RECORDED</span>
+                    <span v-else>{{ shortHash(it.result_digest, 16) }}</span>
+                  </td>
+                  <td class="px-3 py-2">
+                    <span v-if="it.receipt_recorded" class="tag tag-teal">已记录</span>
+                    <span v-else class="nr">NOT_RECORDED</span>
+                  </td>
+                  <td class="px-3 py-2">
+                    <span v-if="it.residual_race_recorded" class="tag tag-teal">已记录</span>
+                    <span v-else class="nr">NOT_RECORDED</span>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </template>
+        <p v-else class="card p-6 text-center text-sm text-slate-500">
+          {{ intentsLoading ? '加载中…' : '暂无账本数据' }}
+        </p>
+      </template>
+    </section>
+      </main>
+    </div>
   </template>
 
   <!-- 错误提示条 -->
@@ -656,7 +1269,7 @@ createApp({
     const me = ref(null), err = ref(''), metrics = ref(null);
     const schedules = ref([]), knowledge = ref([]);
     const vault = ref({ enabled: false, files: [], graph: { nodes: [], edges: [] } });
-    const memQ = ref(''), vaultQ = ref(''), tab = ref('sched');
+    const memQ = ref(''), vaultQ = ref(''), tab = ref('overview');
     const graphEl = ref(null);
     let chart = null;
     const tabs = [
@@ -665,7 +1278,28 @@ createApp({
       { id: 'vault', label: 'Vault' },
       { id: 'runs', label: '运行' },
       { id: 'chat', label: '对话' },
+      // —— WhaleAgent Control Center 新增页签 ——
+      { id: 'overview', label: '概览' },
+      { id: 'state', label: '状态' },
+      { id: 'evidence', label: '证据' },
+      { id: 'plan', label: '计划' },
+      { id: 'ledger', label: '账本' },
+      { id: 'knowledge', label: '知识' },
     ];
+    // 左侧导航分组：每个导航项对应一个 tab 值，未激活不高亮
+    const TAB_MAP = {};
+    tabs.forEach(t => { TAB_MAP[t.id] = t; });
+    const NAV_GROUPS = [
+      { key: 'observe', label: '观察', ids: ['overview', 'runs', 'state', 'evidence'] },
+      { key: 'talk', label: '对话', ids: ['chat'] },
+      { key: 'exec', label: '执行', ids: ['plan', 'ledger'] },
+      { key: 'data', label: '数据', ids: ['sched', 'knowledge', 'mem', 'vault'] },
+    ];
+    const navGroups = NAV_GROUPS.map(g => ({
+      key: g.key, label: g.label, items: g.ids.map(id => TAB_MAP[id]).filter(Boolean),
+    }));
+    const inspectorNavItems = ['state', 'evidence', 'plan', 'ledger']
+      .map(id => TAB_MAP[id]).filter(Boolean);
     const boardCols = [
       { key: 'pending', label: '进行中' },
       { key: 'done', label: '已完成' },
@@ -1447,6 +2081,341 @@ createApp({
       else showToast('运行列表里没找到这条轨迹（run ' + runId + '）');
     }
 
+    // ============ WhaleAgent Control Center：Inspector 数据层 ============
+    // Run 下拉数据全部来自后端 /api/runs；页面上的状态值一律原样展示，不在前端推导。
+    const selRunId = ref('');
+    const runOptions = ref([]);
+    const runOptionsLoading = ref(false), runOptionsErr = ref('');
+    const INSPECTOR_TABS = ['state', 'evidence', 'plan', 'ledger'];
+    function isInspectorTabId(id) { return INSPECTOR_TABS.indexOf(id) >= 0; }
+    const isInspectorTab = computed(() => isInspectorTabId(tab.value));
+    const selRun = computed(() => {
+      const id = selRunId.value;
+      if (!id) return null;
+      return runOptions.value.find(r => r && r.run_id === id) || null;
+    });
+    // 缺数据判定：null / undefined / 空串 / 空数组都算未记录（0 与 false 是有效值）
+    function missing(v) {
+      if (v === null || v === undefined) return true;
+      if (typeof v === 'string') return v.trim() === '';
+      if (Array.isArray(v)) return v.length === 0;
+      return false;
+    }
+    function valText(v) {
+      if (v === null || v === undefined) return '';
+      if (typeof v === 'string') return v;
+      try { return JSON.stringify(v); } catch (_) { return String(v); }
+    }
+    // 摘要用短哈希（默认前 12 位）
+    function shortHash(h, n) {
+      if (h === null || h === undefined || h === '') return '';
+      const s = String(h);
+      const len = (n === undefined || n === null) ? 12 : n;
+      return s.length > len ? s.slice(0, len) : s;
+    }
+    async function loadRunOptions() {
+      runOptionsLoading.value = true; runOptionsErr.value = '';
+      try {
+        const r = await fetch('/api/runs?limit=50', { credentials: 'same-origin' });
+        if (!r.ok) throw new Error(await errText(r));
+        const d = await r.json();
+        const list = Array.isArray(d && d.runs) ? d.runs : [];
+        runOptions.value = list.filter(x => x && x.run_id).map(x => ({
+          run_id: String(x.run_id),
+          status: x.status || '',
+          user_id: x.user_id || '',
+          text: x.text || '',
+          harness_rev: x.harness_rev || '',
+          updated_at: x.updated_at || '',
+        }));
+        if (selRunId.value && !runOptions.value.some(x => x.run_id === selRunId.value)) {
+          selRunId.value = '';
+        }
+      } catch (e) {
+        runOptionsErr.value = String((e && e.message) || e);
+        runOptions.value = [];
+      } finally {
+        runOptionsLoading.value = false;
+      }
+    }
+
+    // —— 状态（State Inspector）——
+    const stateData = ref(null), stateDataErr = ref(''), stateDataLoading = ref(false);
+    const stateHistory = ref([]), stateHistoryErr = ref(''), stateHistoryLoading = ref(false);
+    const stateHistoryNote = ref('');
+    const stateSelVersion = ref(null);
+    const stateDiff = ref(null), stateDiffErr = ref(''), stateDiffLoading = ref(false);
+    const diffFrom = ref(''), diffTo = ref('');
+
+    async function loadState() {
+      const rid = selRunId.value;
+      stateDataErr.value = ''; stateData.value = null;
+      if (!rid) return;
+      stateDataLoading.value = true;
+      try {
+        const r = await fetch('/api/runs/' + encodeURIComponent(rid) + '/state', { credentials: 'same-origin' });
+        if (!r.ok) throw new Error(await errText(r));
+        stateData.value = await r.json();
+      } catch (e) {
+        stateDataErr.value = String((e && e.message) || e);
+        stateData.value = null;
+      } finally {
+        stateDataLoading.value = false;
+      }
+    }
+    async function loadStateHistory() {
+      const rid = selRunId.value;
+      stateHistoryErr.value = ''; stateHistory.value = []; stateHistoryNote.value = '';
+      if (!rid) return;
+      stateHistoryLoading.value = true;
+      try {
+        const r = await fetch('/api/runs/' + encodeURIComponent(rid) + '/state/history', { credentials: 'same-origin' });
+        if (!r.ok) throw new Error(await errText(r));
+        const d = await r.json();
+        const hist = Array.isArray(d && d.history) ? d.history.slice() : [];
+        hist.sort((a, b) => (Number(a && a.version) || 0) - (Number(b && b.version) || 0));
+        stateHistory.value = hist;
+        if (d && d.recorded === false) {
+          stateHistoryNote.value = d.note || '后端未记录该 Run 的版本历史。';
+        }
+        const vs = hist.map(h => h && h.version).filter(v => !missing(v));
+        if (vs.length) {
+          diffFrom.value = String(vs[0]);
+          diffTo.value = String(vs[vs.length - 1]);
+        } else {
+          diffFrom.value = ''; diffTo.value = '';
+        }
+        if (stateSelVersion.value !== null && !vs.some(v => String(v) === String(stateSelVersion.value))) {
+          stateSelVersion.value = null;
+        }
+      } catch (e) {
+        stateHistoryErr.value = String((e && e.message) || e);
+        stateHistory.value = [];
+      } finally {
+        stateHistoryLoading.value = false;
+      }
+    }
+    async function refreshStateAll() {
+      await Promise.all([loadState(), loadStateHistory()]);
+    }
+    function pickStateVersion(v) {
+      stateSelVersion.value = (v === null || v === undefined) ? null : v;
+    }
+    const stateView = computed(() => {
+      if (stateSelVersion.value === null) return stateData.value || {};
+      const hit = stateHistory.value.find(h => h && String(h.version) === String(stateSelVersion.value));
+      return hit || stateData.value || {};
+    });
+    // Diff 版本下拉：历史版本 + 当前快照版本
+    const versionOptions = computed(() => {
+      const out = [];
+      const push = (v) => {
+        if (missing(v)) return;
+        const s = String(v);
+        if (out.indexOf(s) < 0) out.push(s);
+      };
+      stateHistory.value.forEach(h => push(h && h.version));
+      if (stateData.value) push(stateData.value.version);
+      return out;
+    });
+    async function loadStateDiff() {
+      const rid = selRunId.value;
+      stateDiffErr.value = ''; stateDiff.value = null;
+      if (!rid) { stateDiffErr.value = '请先选择一个 Run'; return; }
+      if (diffFrom.value === '' || diffTo.value === '') {
+        stateDiffErr.value = '请选择两个版本再对比';
+        return;
+      }
+      stateDiffLoading.value = true;
+      try {
+        const url = '/api/runs/' + encodeURIComponent(rid) + '/state/diff'
+          + '?from=' + encodeURIComponent(diffFrom.value) + '&to=' + encodeURIComponent(diffTo.value);
+        const r = await fetch(url, { credentials: 'same-origin' });
+        if (!r.ok) throw new Error(await errText(r));
+        stateDiff.value = await r.json();
+      } catch (e) {
+        stateDiffErr.value = String((e && e.message) || e);
+        stateDiff.value = null;
+      } finally {
+        stateDiffLoading.value = false;
+      }
+    }
+    function diffOpCls(op) {
+      const o = String(op || '').toUpperCase();
+      if (o === 'ADD') return 'diff-add';
+      if (o === 'REMOVE' || o === 'DELETE') return 'diff-remove';
+      if (o === 'CHANGE' || o === 'UPDATE') return 'diff-change';
+      return 'text-slate-300';
+    }
+    function diffRowCls(op) {
+      const o = String(op || '').toUpperCase();
+      if (o === 'ADD') return 'diff-row-add';
+      if (o === 'REMOVE' || o === 'DELETE') return 'diff-row-remove';
+      if (o === 'CHANGE' || o === 'UPDATE') return 'diff-row-change';
+      return '';
+    }
+    function diffSign(op) {
+      const o = String(op || '').toUpperCase();
+      if (o === 'ADD') return '+';
+      if (o === 'REMOVE' || o === 'DELETE') return '−';
+      if (o === 'CHANGE' || o === 'UPDATE') return '~';
+      return '·';
+    }
+
+    // —— 证据（Evidence Inspector）——
+    const evidenceData = ref(null), evidenceErr = ref(''), evidenceLoading = ref(false);
+    const evidenceItems = computed(() => {
+      const d = evidenceData.value;
+      return (d && Array.isArray(d.items)) ? d.items : [];
+    });
+    const evidenceTimeline = computed(() => {
+      const d = evidenceData.value;
+      return (d && Array.isArray(d.timeline)) ? d.timeline : [];
+    });
+    async function loadEvidence() {
+      const rid = selRunId.value;
+      evidenceErr.value = ''; evidenceData.value = null;
+      if (!rid) return;
+      evidenceLoading.value = true;
+      try {
+        const r = await fetch('/api/runs/' + encodeURIComponent(rid) + '/evidence', { credentials: 'same-origin' });
+        if (!r.ok) throw new Error(await errText(r));
+        evidenceData.value = await r.json();
+      } catch (e) {
+        evidenceErr.value = String((e && e.message) || e);
+        evidenceData.value = null;
+      } finally {
+        evidenceLoading.value = false;
+      }
+    }
+    function evidenceTypeText(t) {
+      if (t === 'evidence.read') return '读取';
+      if (t === 'evidence.stale') return '过期';
+      if (t === 'evidence.refreshed') return '刷新';
+      return t || '记录';
+    }
+    function evidenceTypeCls(t) {
+      if (t === 'evidence.stale') return 'tag-amber';
+      if (t === 'evidence.refreshed') return 'tag-teal';
+      return 'tag-slate';
+    }
+    function evidenceTypeDot(t) {
+      if (t === 'evidence.stale') return 'tl-item tl-item-stale';
+      if (t === 'evidence.refreshed') return 'tl-item tl-item-refreshed';
+      return 'tl-item';
+    }
+
+    // —— 计划（Plan Inspector）——
+    const planData = ref(null), planErr = ref(''), planLoading = ref(false);
+    const planNodes = computed(() => {
+      const d = planData.value;
+      return (d && Array.isArray(d.nodes)) ? d.nodes : [];
+    });
+    const planTimeline = computed(() => {
+      const d = planData.value;
+      return (d && Array.isArray(d.timeline)) ? d.timeline : [];
+    });
+    async function loadPlans() {
+      const rid = selRunId.value;
+      planErr.value = ''; planData.value = null;
+      if (!rid) return;
+      planLoading.value = true;
+      try {
+        const r = await fetch('/api/runs/' + encodeURIComponent(rid) + '/plans', { credentials: 'same-origin' });
+        if (!r.ok) throw new Error(await errText(r));
+        planData.value = await r.json();
+      } catch (e) {
+        planErr.value = String((e && e.message) || e);
+        planData.value = null;
+      } finally {
+        planLoading.value = false;
+      }
+    }
+    // node_status_recorded=false 时节点状态一律 NOT_RECORDED，绝不自己编 DONE/PENDING
+    function nodeStatusRecorded(n) {
+      const d = planData.value;
+      if (!d || d.node_status_recorded === false) return false;
+      if (n && n.status_recorded === false) return false;
+      return true;
+    }
+    function planEventText(t) {
+      if (t === 'plan.created') return '计划创建';
+      if (t === 'plan.invalidated') return '计划失效';
+      return t || '计划事件';
+    }
+
+    // —— 账本（Execution Ledger）——
+    const intentsData = ref(null), intentsErr = ref(''), intentsLoading = ref(false);
+    const intentList = computed(() => {
+      const d = intentsData.value;
+      return (d && Array.isArray(d.intents)) ? d.intents : [];
+    });
+    const intentStats = computed(() => {
+      const s = { total: 0, succeeded: 0, failed: 0, unknown: 0 };
+      for (const it of intentList.value) {
+        if (!it) continue;
+        s.total += 1;
+        const st = String(it.status || '').toLowerCase();
+        if (st === 'succeeded' || st === 'success') s.succeeded += 1;
+        else if (st === 'failed') s.failed += 1;
+        else if (st === 'unknown') s.unknown += 1;
+      }
+      return s;
+    });
+    async function loadIntents() {
+      const rid = selRunId.value;
+      intentsErr.value = ''; intentsData.value = null;
+      if (!rid) return;
+      intentsLoading.value = true;
+      try {
+        const r = await fetch('/api/runs/' + encodeURIComponent(rid) + '/intents', { credentials: 'same-origin' });
+        if (!r.ok) throw new Error(await errText(r));
+        intentsData.value = await r.json();
+      } catch (e) {
+        intentsErr.value = String((e && e.message) || e);
+        intentsData.value = null;
+      } finally {
+        intentsLoading.value = false;
+      }
+    }
+    function isUnknownStatus(s) { return String(s || '').toLowerCase() === 'unknown'; }
+    function intentStatusText(s) {
+      const v = String(s || '').toLowerCase();
+      if (v === 'succeeded' || v === 'success') return '成功';
+      if (v === 'failed') return '失败';
+      if (v === 'running') return '运行中';
+      if (v === 'started') return '已开始';
+      return s || '未知';
+    }
+    function intentStatusCls(s) {
+      const v = String(s || '').toLowerCase();
+      if (v === 'succeeded' || v === 'success') return 'tag-teal';
+      if (v === 'failed') return 'tag-rose';
+      if (v === 'running') return 'tag-sky';
+      return 'tag-slate';
+    }
+
+    // 选中 Run 变化：清空四个 Inspector 的旧数据，只加载当前页签
+    function loadInspectorForTab() {
+      if (!selRunId.value) return Promise.resolve();
+      const t = tab.value;
+      if (t === 'state') return refreshStateAll();
+      if (t === 'evidence') return loadEvidence();
+      if (t === 'plan') return loadPlans();
+      if (t === 'ledger') return loadIntents();
+      return Promise.resolve();
+    }
+    watch(selRunId, () => {
+      stateData.value = null; stateHistory.value = []; stateHistoryNote.value = '';
+      stateDiff.value = null; stateSelVersion.value = null;
+      stateDataErr.value = ''; stateHistoryErr.value = ''; stateDiffErr.value = '';
+      diffFrom.value = ''; diffTo.value = '';
+      evidenceData.value = null; evidenceErr.value = '';
+      planData.value = null; planErr.value = '';
+      intentsData.value = null; intentsErr.value = '';
+      loadInspectorForTab();
+    });
+
     watch(tab, (v) => {
       if (v === 'runs') {
         loadTraces();
@@ -1472,13 +2441,15 @@ createApp({
       }
       // 图谱页签从 display:none 变为可见后补一次 resize
       if (v === 'vault') nextTick(() => resizeGraph());
+      // Inspector 页签：选中 Run 后按当前页签拉数据（未选中时不发请求）
+      if (isInspectorTabId(v)) loadInspectorForTab();
     });
 
     async function reloadAll() {
       err.value = '';
       try {
         await loadMe();
-        await Promise.all([loadMetrics(), loadSchedules(), loadKnowledge(), loadVault()]);
+        await Promise.all([loadMetrics(), loadSchedules(), loadKnowledge(), loadVault(), loadRunOptions()]);
       } catch (e) {
         err.value = String(e.message || e); me.value = null;
       }
@@ -1510,6 +2481,25 @@ createApp({
       resetChat, toggleChatPane, onChatKeydown, openFullTrace, closeChatStream,
       openChatStream, finishChat, pollChat, chatFail, scrollChatEnd,
       chatStageText, chatDropPct,
+      // WhaleAgent Control Center：导航 + Inspector
+      navGroups, inspectorNavItems, isInspectorTab, selRunId, selRun,
+      runOptions, runOptionsLoading, runOptionsErr, loadRunOptions,
+      missing, valText, shortHash,
+      // 状态（State Inspector）
+      stateData, stateDataErr, stateDataLoading, stateHistory, stateHistoryErr,
+      stateHistoryLoading, stateHistoryNote, stateSelVersion, stateView, versionOptions,
+      stateDiff, stateDiffErr, stateDiffLoading, diffFrom, diffTo,
+      loadState, loadStateHistory, refreshStateAll, pickStateVersion, loadStateDiff,
+      diffOpCls, diffRowCls, diffSign,
+      // 证据（Evidence Inspector）
+      evidenceData, evidenceErr, evidenceLoading, evidenceItems, evidenceTimeline,
+      loadEvidence, evidenceTypeText, evidenceTypeCls, evidenceTypeDot,
+      // 计划（Plan Inspector）
+      planData, planErr, planLoading, planNodes, planTimeline,
+      loadPlans, nodeStatusRecorded, planEventText,
+      // 账本（Execution Ledger）
+      intentsData, intentsErr, intentsLoading, intentList, intentStats,
+      loadIntents, isUnknownStatus, intentStatusText, intentStatusCls,
     };
   },
 }).mount('#app');
