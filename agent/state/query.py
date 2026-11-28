@@ -351,6 +351,16 @@ def run_evidence(run_id: str) -> dict | None:
     return evidence_from_records(data["records"])
 
 
+def run_timeline(run_id: str, store: TaskStateStore) -> dict | None:
+    """回放用的合并时间线（trace + state），按时间排序，带 seq 与 state_version。"""
+    from agent.harness.store import HarnessStore
+
+    run = HarnessStore().load(run_id)
+    if run is None:
+        return None
+    return {"run_id": run_id, "events": run_events(run_id, store)}
+
+
 def run_events(run_id: str, store: TaskStateStore) -> list[dict]:
     """合并 trace 与 state 事件，按时间排序。未记录的一律不补。"""
     from agent.harness.store import HarnessStore

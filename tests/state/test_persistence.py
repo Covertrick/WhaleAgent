@@ -202,6 +202,11 @@ class EventMergeTests(unittest.TestCase):
         self.assertEqual(sources, {"trace", "state"})
         self.assertTrue(any(row["type"] == "state.updated" for row in rows))
 
+        timeline = query.run_timeline(run.run_id, store)
+        self.assertEqual(timeline["run_id"], run.run_id)
+        self.assertEqual(len(timeline["events"]), len(rows))
+        self.assertTrue(all("seq" in row for row in timeline["events"]))
+
     def test_bundle_without_state_is_marked(self) -> None:
         from agent.harness.runtime import get_runtime
 

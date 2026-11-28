@@ -60,6 +60,13 @@
       background: #0c1016; border-radius: 10px; padding: 10px;
       font-size: 12px; line-height: 1.45;
     }
+    /* 回放页签：当前事件 payload（高度上限 240px，超出滚动） */
+    .replay-pre {
+      white-space: pre-wrap; word-break: break-word;
+      max-height: 240px; overflow: auto;
+      background: #0c1016; border-radius: 10px; padding: 10px;
+      font-size: 12px; line-height: 1.45;
+    }
     /* 对话页签：右侧轨迹里的工具参数 / 结果预览（紧凑） */
     .chat-pre {
       white-space: pre-wrap; word-break: break-word;
@@ -166,8 +173,115 @@
           </p>
         </div>
 
-        <!-- 概览（现有指标卡） -->
+        <!-- 概览（当前 Run 面板 + 现有指标卡） -->
         <section v-show="tab==='overview'" class="space-y-3">
+          <!-- 当前 Run：四路请求并行，任一失败只影响自己那块 -->
+          <div class="card p-3 space-y-3">
+            <div class="flex flex-wrap items-center gap-2">
+              <h2 class="text-sm font-medium mr-auto">当前 Run</h2>
+              <span v-if="selRunId" class="text-[10px] text-slate-500 font-mono break-all">{{ selRunId }}</span>
+              <button @click="loadOverviewAll" :disabled="ovAnyLoading"
+                      class="tap px-3 py-1 rounded-lg bg-slate-700 text-xs disabled:opacity-60">
+                {{ ovAnyLoading ? '加载中…' : '刷新' }}
+              </button>
+            </div>
+
+            <p v-if="!selRunId" class="text-sm text-slate-500 text-center py-6">从上方选择一个 Run</p>
+
+            <template v-else>
+              <!-- 各路错误条：各自带重试，不互相连坐 -->
+              <div class="space-y-1.5">
+                <div v-if="ovRunErr" class="text-xs text-rose-300 break-words flex flex-wrap items-center gap-2">
+                  <span>Run 详情加载失败：{{ ovRunErr }}</span>
+                  <button @click="loadOverviewRun" class="tap px-2 py-1 rounded-lg bg-slate-700 text-[11px]">重试</button>
+                </div>
+                <div v-if="ovStateErr" class="text-xs text-rose-300 break-words flex flex-wrap items-center gap-2">
+                  <span>状态快照加载失败：{{ ovStateErr }}</span>
+                  <button @click="loadOverviewState" class="tap px-2 py-1 rounded-lg bg-slate-700 text-[11px]">重试</button>
+                </div>
+                <div v-if="ovEvidenceErr" class="text-xs text-rose-300 break-words flex flex-wrap items-center gap-2">
+                  <span>证据加载失败：{{ ovEvidenceErr }}</span>
+                  <button @click="loadOverviewEvidence" class="tap px-2 py-1 rounded-lg bg-slate-700 text-[11px]">重试</button>
+                </div>
+                <div v-if="ovPlansErr" class="text-xs text-rose-300 break-words flex flex-wrap items-center gap-2">
+                  <span>计划加载失败：{{ ovPlansErr }}</span>
+                  <button @click="loadOverviewPlans" class="tap px-2 py-1 rounded-lg bg-slate-700 text-[11px]">重试</button>
+                </div>
+              </div>
+
+              <!-- 6 个统计块 -->
+              <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2">
+                <div class="rounded-xl bg-black/20 p-2 min-w-0">
+                  <p class="text-[11px] text-slate-500">策略</p>
+                  <p class="mt-0.5">
+                    <span v-if="ovRunErr" class="text-sm text-slate-500">—</span>
+                    <span v-else-if="ovRunLoading && !ovRun" class="text-sm text-slate-500">加载中…</span>
+                    <span v-else-if="!ovRun || missing(ovRun.policy)" class="nr">NOT_RECORDED</span>
+                    <span v-else class="text-sm break-all">{{ ovRun.policy }}</span>
+                  </p>
+                </div>
+                <div class="rounded-xl bg-black/20 p-2 min-w-0">
+                  <p class="text-[11px] text-slate-500">状态版本</p>
+                  <p class="mt-0.5">
+                    <span v-if="ovStateErr" class="text-sm text-slate-500">—</span>
+                    <span v-else-if="ovStateLoading && !ovState" class="text-sm text-slate-500">加载中…</span>
+                    <span v-else-if="ovState && ovState.recorded !== false && !missing(ovState.version)"
+                          class="text-sm font-mono">v{{ ovState.version }}</span>
+                    <span v-else class="nr">NOT_RECORDED</span>
+                  </p>
+                </div>
+                <div class="rounded-xl bg-black/20 p-2 min-w-0">
+                  <p class="text-[11px] text-slate-500">有效事实数</p>
+                  <p class="text-2xl">{{ (ovStateErr || (ovStateLoading && !ovState)) ? '—' : ovActiveFactCount }}</p>
+                </div>
+                <div class="rounded-xl bg-black/20 p-2 min-w-0">
+                  <p class="text-[11px] text-slate-500">约束数</p>
+                  <p class="text-2xl">{{ (ovStateErr || (ovStateLoading && !ovState)) ? '—' : ovConstraintCount }}</p>
+                </div>
+                <div class="rounded-xl bg-black/20 p-2 min-w-0">
+                  <p class="text-[11px] text-slate-500">UNKNOWN 数</p>
+                  <p class="text-2xl" :class="ovUnknownCount > 0 ? 'text-rose-200' : ''">
+                    {{ (ovRunErr || (ovRunLoading && !ovRun)) ? '—' : ovUnknownCount }}
+                  </p>
+                </div>
+                <div class="rounded-xl bg-black/20 p-2 min-w-0">
+                  <p class="text-[11px] text-slate-500">证据读取数</p>
+                  <p class="text-2xl">{{ (ovEvidenceErr || (ovEvidenceLoading && !ovEvidence)) ? '—' : ovEvidenceReadCount }}</p>
+                </div>
+              </div>
+
+              <!-- 计划那一路的产出（本面板只做摘要，明细在「计划」页签） -->
+              <div class="flex flex-wrap items-center gap-1.5 text-[11px] text-slate-500">
+                <span>计划节点 {{ ovPlanNodes.length }}</span>
+                <span>·</span>
+                <span>计划时间线 {{ ovPlanTimeline.length }}</span>
+                <span v-if="ovPlans && ovPlans.recorded === false" class="inline-flex items-center gap-1">
+                  <span class="nr">NOT_RECORDED</span><span>计划未记录</span>
+                </span>
+                <span v-if="ovState && ovState.recorded === false" class="inline-flex items-center gap-1">
+                  <span class="nr">NOT_RECORDED</span><span>状态未记录</span>
+                </span>
+              </div>
+
+              <!-- 最近异常：failed / unknown 的前 3 条 intent -->
+              <div class="rounded-xl bg-black/20 p-2 space-y-1.5">
+                <p class="text-[11px] text-slate-500">最近异常（failed / unknown 前 3 条）</p>
+                <p v-if="ovRunErr" class="text-xs text-slate-500">—</p>
+                <div v-else-if="ovRecentAbnormal.length" class="space-y-1">
+                  <div v-for="(it, ii) in ovRecentAbnormal" :key="it.intent_id || ('ov-abn-'+ii)"
+                       class="flex flex-wrap items-center gap-1.5 text-xs">
+                    <span v-if="missing(it.skill)" class="nr">NOT_RECORDED</span>
+                    <span v-else class="tag tag-slate font-mono break-all">{{ it.skill }}</span>
+                    <span v-if="isUnknownStatus(it.status)" class="badge-unknown">UNKNOWN</span>
+                    <span v-else class="tag tag-rose">{{ intentStatusText(it.status) }}</span>
+                    <span class="text-slate-500">{{ fmtTime(it.started_at) }}</span>
+                  </div>
+                </div>
+                <p v-else class="text-xs text-slate-500">无</p>
+              </div>
+            </template>
+          </div>
+
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <div class="card p-3"><p class="text-xs text-slate-400">记忆</p><p class="text-2xl">{{ metrics?.memory?.total ?? '—' }}</p></div>
             <div class="card p-3"><p class="text-xs text-slate-400">Vault</p><p class="text-2xl">{{ me.vault?.stats?.files ?? 0 }}</p></div>
@@ -1213,6 +1327,90 @@
         </p>
       </template>
     </section>
+
+    <!-- 回放（Run Replay）：trace + state 合并事件，单步 / 自动播放 -->
+    <section v-show="tab==='replay'" class="space-y-3">
+      <p v-if="!selRunId" class="card p-6 text-center text-sm text-slate-500">从上方选择一个 Run</p>
+      <template v-else>
+        <div class="flex flex-wrap items-center gap-2">
+          <h2 class="text-sm font-medium mr-auto">回放</h2>
+          <span class="text-[10px] text-slate-500 font-mono break-all">{{ selRunId }}</span>
+          <button @click="loadTimeline" :disabled="replayLoading"
+                  class="tap px-3 py-1 rounded-lg bg-slate-700 text-xs disabled:opacity-60">
+            {{ replayLoading ? '加载中…' : '刷新' }}
+          </button>
+        </div>
+
+        <div v-if="replayErr" class="card p-4 text-sm text-rose-300 break-words space-y-2">
+          <p>时间线加载失败：{{ replayErr }}</p>
+          <button @click="loadTimeline" class="tap px-3 py-1 rounded-lg bg-slate-700 text-xs">重试</button>
+        </div>
+
+        <p v-else-if="replayLoading && !replayEvents.length"
+           class="card p-6 text-center text-sm text-slate-500">加载中…</p>
+
+        <div v-else-if="!replayEvents.length" class="card p-6 text-center text-sm space-y-2">
+          <span class="nr">NOT_RECORDED</span>
+          <p class="text-sm text-slate-500">该 Run 没有事件记录</p>
+        </div>
+
+        <template v-else>
+          <!-- 播放控件 -->
+          <div class="card p-3 space-y-2">
+            <div class="flex flex-wrap items-center gap-2">
+              <button @click="replayPrev" :disabled="replayIdx <= 0"
+                      class="tap px-3 py-2 rounded-xl bg-slate-700 text-sm disabled:opacity-50">上一步</button>
+              <button @click="replayToggle" class="tap px-3 py-2 rounded-xl text-sm min-w-[80px]"
+                      :class="replayPlaying ? 'bg-amber-700/80 text-amber-50' : 'bg-teal-700/80 text-teal-50'">
+                {{ replayPlaying ? '暂停' : '播放' }}
+              </button>
+              <button @click="replayNext" :disabled="replayIdx >= replayMax"
+                      class="tap px-3 py-2 rounded-xl bg-slate-700 text-sm disabled:opacity-50">下一步</button>
+              <span class="text-xs text-slate-400 font-mono ml-auto">{{ replayPos }} / {{ replayTotal }}</span>
+            </div>
+            <input type="range" min="0" :max="replayMax" step="1" v-model.number="replayIdx"
+                   @input="onReplaySeek" class="w-full accent-teal-500" aria-label="回放进度" />
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-[260px_minmax(0,1fr)] gap-3 items-start">
+            <!-- 事件列表：桌面在左，窄屏在下 -->
+            <div class="card p-2 space-y-1 order-2 lg:order-1 max-h-[60vh] overflow-y-auto min-w-0">
+              <p class="text-[11px] text-slate-500 px-1 pb-1">全部事件（{{ replayTotal }}）</p>
+              <button v-for="(ev, i) in replayEvents" :key="'replay-ev-'+i" @click="jumpReplay(i)"
+                      class="tap w-full text-left px-2 py-1.5 rounded-lg border text-xs"
+                      :class="Number(replayIdx) === i ? 'bg-teal-700/70 border-teal-500' : 'bg-black/20 border-slate-700'">
+                <span class="font-mono text-[10px] text-slate-500">seq {{ missing(ev.seq) ? '—' : ev.seq }}</span>
+                <span class="block text-slate-200 break-all">{{ ev.type || '未记录类型' }}</span>
+                <span class="block text-[10px] text-slate-500">{{ fmtTime(ev.ts) }}</span>
+              </button>
+            </div>
+
+            <!-- 当前事件 -->
+            <div class="card p-3 space-y-2 order-1 lg:order-2 min-w-0">
+              <template v-if="replayCur">
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <p class="text-lg sm:text-xl font-semibold break-all mr-1">{{ replayCur.type || '未记录类型' }}</p>
+                  <span class="tag" :class="replayCur.source === 'state' ? 'tag-violet' : 'tag-sky'">
+                    {{ replayCur.source || '未知来源' }}
+                  </span>
+                  <span class="text-[11px] text-slate-500">{{ fmtTime(replayCur.ts) }}</span>
+                  <span v-if="missing(replayCur.state_version)" class="nr">NOT_RECORDED</span>
+                  <span v-else class="tag tag-slate font-mono">v{{ replayCur.state_version }}</span>
+                </div>
+                <button type="button" @click="toggleReplayPayload"
+                        class="tap w-full text-left px-2 py-1.5 rounded-lg bg-black/20 border border-slate-700 text-xs">
+                  payload {{ replayPayloadOpen ? '收起 ▴' : '展开 ▾' }}
+                </button>
+                <pre v-if="replayPayloadOpen" class="replay-pre">{{ replayPayloadText }}</pre>
+              </template>
+              <p v-else class="text-xs text-slate-500 flex flex-wrap items-center gap-1.5">
+                <span class="nr">NOT_RECORDED</span><span>没有选中的事件</span>
+              </p>
+            </div>
+          </div>
+        </template>
+      </template>
+    </section>
       </main>
     </div>
   </template>
@@ -1292,6 +1490,7 @@ createApp({
       { id: 'chat', label: '对话' },
       // —— WhaleAgent Control Center 新增页签 ——
       { id: 'overview', label: '概览' },
+      { id: 'replay', label: '回放' },
       { id: 'state', label: '状态' },
       { id: 'evidence', label: '证据' },
       { id: 'plan', label: '计划' },
@@ -1302,7 +1501,7 @@ createApp({
     const TAB_MAP = {};
     tabs.forEach(t => { TAB_MAP[t.id] = t; });
     const NAV_GROUPS = [
-      { key: 'observe', label: '观察', ids: ['overview', 'runs', 'state', 'evidence'] },
+      { key: 'observe', label: '观察', ids: ['overview', 'runs', 'state', 'evidence', 'replay'] },
       { key: 'talk', label: '对话', ids: ['chat'] },
       { key: 'exec', label: '执行', ids: ['plan', 'ledger'] },
       { key: 'data', label: '数据', ids: ['sched', 'knowledge', 'mem', 'vault'] },
@@ -2098,7 +2297,7 @@ createApp({
     const selRunId = ref('');
     const runOptions = ref([]);
     const runOptionsLoading = ref(false), runOptionsErr = ref('');
-    const INSPECTOR_TABS = ['state', 'evidence', 'plan', 'ledger'];
+    const INSPECTOR_TABS = ['overview', 'state', 'evidence', 'plan', 'ledger', 'replay'];
     function isInspectorTabId(id) { return INSPECTOR_TABS.indexOf(id) >= 0; }
     const isInspectorTab = computed(() => isInspectorTabId(tab.value));
     const selRun = computed(() => {
@@ -2421,14 +2620,156 @@ createApp({
       return 'tag-slate';
     }
 
+    // —— 概览：当前 Run 面板（四路请求各自独立，失败互不连坐）——
+    const ovRun = ref(null), ovRunErr = ref(''), ovRunLoading = ref(false);
+    const ovState = ref(null), ovStateErr = ref(''), ovStateLoading = ref(false);
+    const ovEvidence = ref(null), ovEvidenceErr = ref(''), ovEvidenceLoading = ref(false);
+    const ovPlans = ref(null), ovPlansErr = ref(''), ovPlansLoading = ref(false);
+
+    // 单个请求一个 ref 三元组，失败只写自己的 err
+    async function loadOverviewInto(path, target, errRef, loadingRef) {
+      const rid = selRunId.value;
+      errRef.value = ''; target.value = null;
+      if (!rid) return;
+      loadingRef.value = true;
+      try {
+        const r = await fetch('/api/runs/' + encodeURIComponent(rid) + path, { credentials: 'same-origin' });
+        // 换 Run 后旧响应直接丢弃，避免把上一个 Run 的数据写进当前面板
+        if (rid !== selRunId.value) return;
+        if (!r.ok) throw new Error(await errText(r));
+        target.value = await r.json();
+      } catch (e) {
+        if (rid !== selRunId.value) return;
+        errRef.value = String((e && e.message) || e);
+        target.value = null;
+      } finally {
+        loadingRef.value = false;
+      }
+    }
+    function loadOverviewRun() { return loadOverviewInto('', ovRun, ovRunErr, ovRunLoading); }
+    function loadOverviewState() { return loadOverviewInto('/state', ovState, ovStateErr, ovStateLoading); }
+    function loadOverviewEvidence() { return loadOverviewInto('/evidence', ovEvidence, ovEvidenceErr, ovEvidenceLoading); }
+    function loadOverviewPlans() { return loadOverviewInto('/plans', ovPlans, ovPlansErr, ovPlansLoading); }
+    function loadOverviewAll() {
+      return Promise.all([
+        loadOverviewRun(), loadOverviewState(), loadOverviewEvidence(), loadOverviewPlans(),
+      ]);
+    }
+    const ovAnyLoading = computed(() => ovRunLoading.value || ovStateLoading.value
+      || ovEvidenceLoading.value || ovPlansLoading.value);
+    // 「有效事实」= 后端状态机里 active 的事实（status 缺省按 active 算）
+    const ovActiveFactCount = computed(() => asList(ovState.value && ovState.value.facts)
+      .filter(f => f && (missing(f.status) || String(f.status).toLowerCase() === 'active')).length);
+    const ovConstraintCount = computed(() => asList(ovState.value && ovState.value.constraints)
+      .filter(c => c && (missing(c.status) || String(c.status).toLowerCase() === 'active')).length);
+    const ovUnknownCount = computed(() => asList(ovRun.value && ovRun.value.intents)
+      .filter(it => it && isUnknownStatus(it.status)).length);
+    const ovEvidenceReadCount = computed(() => asList(ovEvidence.value && ovEvidence.value.items).length);
+    const ovPlanNodes = computed(() => asList(ovPlans.value && ovPlans.value.nodes));
+    const ovPlanTimeline = computed(() => asList(ovPlans.value && ovPlans.value.timeline));
+    const ovRecentAbnormal = computed(() => asList(ovRun.value && ovRun.value.intents)
+      .filter(it => {
+        if (!it) return false;
+        const s = String(it.status || '').toLowerCase();
+        return s === 'failed' || s === 'unknown';
+      })
+      .slice(0, 3));
+
+    // —— 回放（Run Replay）——
+    const REPLAY_TICK_MS = 700;
+    const replayEvents = ref([]);
+    const replayErr = ref(''), replayLoading = ref(false);
+    const replayIdx = ref(0), replayPlaying = ref(false), replayPayloadOpen = ref(false);
+    let replayTimer = null;
+
+    const replayTotal = computed(() => replayEvents.value.length);
+    const replayMax = computed(() => Math.max(0, replayEvents.value.length - 1));
+    // 进度显示用 1 基（第几个 / 共几个）；空列表显示 0 / 0
+    const replayPos = computed(() => (replayEvents.value.length ? replayIdx.value + 1 : 0));
+    const replayCur = computed(() => {
+      const list = replayEvents.value;
+      if (!list.length) return null;
+      const i = Math.min(Math.max(0, Number(replayIdx.value) || 0), list.length - 1);
+      return list[i] || null;
+    });
+    const replayPayloadText = computed(() => {
+      const ev = replayCur.value;
+      if (!ev) return '';
+      try { return JSON.stringify(ev.payload === undefined ? {} : ev.payload, null, 2); }
+      catch (_) { return String(ev.payload); }
+    });
+
+    // 定时器的唯一关闭口：暂停 / 到末尾 / 切页签 / 换 Run / 卸载 / 手动跳格 / 重新加载
+    function stopReplayTimer() {
+      if (replayTimer) { clearInterval(replayTimer); replayTimer = null; }
+      replayPlaying.value = false;
+    }
+    function setReplayIdx(v) {
+      let n = Number(v);
+      if (!isFinite(n)) n = 0;
+      n = Math.round(n);
+      if (n < 0) n = 0;
+      if (n > replayMax.value) n = replayMax.value;
+      replayIdx.value = n;
+      return n;
+    }
+    async function loadTimeline() {
+      const rid = selRunId.value;
+      stopReplayTimer();
+      replayErr.value = ''; replayEvents.value = []; replayIdx.value = 0; replayPayloadOpen.value = false;
+      if (!rid) return;
+      replayLoading.value = true;
+      try {
+        const r = await fetch('/api/runs/' + encodeURIComponent(rid) + '/timeline', { credentials: 'same-origin' });
+        if (rid !== selRunId.value) return;
+        if (!r.ok) throw new Error(await errText(r));
+        const d = await r.json();
+        if (rid !== selRunId.value) return;
+        const raw = (d && Array.isArray(d.events)) ? d.events : [];
+        replayEvents.value = raw.filter(e => e && typeof e === 'object');
+        replayIdx.value = 0;
+      } catch (e) {
+        if (rid !== selRunId.value) return;
+        replayErr.value = String((e && e.message) || e);
+        replayEvents.value = [];
+      } finally {
+        replayLoading.value = false;
+      }
+    }
+    function replayTick() {
+      if (!replayEvents.value.length) { stopReplayTimer(); return; }
+      if (replayIdx.value >= replayMax.value) { stopReplayTimer(); return; }
+      replayIdx.value = replayIdx.value + 1;
+      replayPayloadOpen.value = false;
+      // 走到最后一格：立即复位按钮，不用等下一次 tick
+      if (replayIdx.value >= replayMax.value) stopReplayTimer();
+    }
+    function replayToggle() {
+      if (replayPlaying.value) { stopReplayTimer(); return; }
+      if (!replayEvents.value.length) return;
+      // 已在末尾时从头开始，避免「点了播放却不动」
+      if (replayIdx.value >= replayMax.value) replayIdx.value = 0;
+      replayPayloadOpen.value = false;
+      replayPlaying.value = true;
+      replayTimer = setInterval(replayTick, REPLAY_TICK_MS);
+    }
+    function replayPrev() { stopReplayTimer(); setReplayIdx(replayIdx.value - 1); replayPayloadOpen.value = false; }
+    function replayNext() { stopReplayTimer(); setReplayIdx(replayIdx.value + 1); replayPayloadOpen.value = false; }
+    function jumpReplay(i) { stopReplayTimer(); setReplayIdx(i); replayPayloadOpen.value = false; }
+    // 拖动滑块：先停播，再让 v-model 写回下标（避免边界处继续 tick）
+    function onReplaySeek() { stopReplayTimer(); replayPayloadOpen.value = false; }
+    function toggleReplayPayload() { replayPayloadOpen.value = !replayPayloadOpen.value; }
+
     // 选中 Run 变化：清空四个 Inspector 的旧数据，只加载当前页签
     function loadInspectorForTab() {
       if (!selRunId.value) return Promise.resolve();
       const t = tab.value;
+      if (t === 'overview') return loadOverviewAll();
       if (t === 'state') return refreshStateAll();
       if (t === 'evidence') return loadEvidence();
       if (t === 'plan') return loadPlans();
       if (t === 'ledger') return loadIntents();
+      if (t === 'replay') return loadTimeline();
       return Promise.resolve();
     }
     watch(selRunId, () => {
@@ -2439,10 +2780,19 @@ createApp({
       evidenceData.value = null; evidenceErr.value = '';
       planData.value = null; planErr.value = '';
       intentsData.value = null; intentsErr.value = '';
+      // 概览 + 回放：换 Run 必须丢弃旧数据并停掉回放定时器
+      ovRun.value = null; ovRunErr.value = '';
+      ovState.value = null; ovStateErr.value = '';
+      ovEvidence.value = null; ovEvidenceErr.value = '';
+      ovPlans.value = null; ovPlansErr.value = '';
+      stopReplayTimer();
+      replayEvents.value = []; replayErr.value = ''; replayIdx.value = 0; replayPayloadOpen.value = false;
       loadInspectorForTab();
     });
 
     watch(tab, (v) => {
+      // 离开回放页签：必须清掉 700ms 定时器（进入时由下方 Inspector 分支重新加载）
+      if (v !== 'replay') stopReplayTimer();
       if (v === 'runs') {
         loadTraces();
         if (curTrace.value) refreshTrace();
@@ -2488,6 +2838,7 @@ createApp({
       window.removeEventListener('resize', onWindowResize);
       stopStream();
       closeChatStream();
+      stopReplayTimer();
     });
     return {
       me, err, metrics, schedules, knowledge, vault, memQ, vaultQ, tab, tabs, boardCols,
@@ -2526,6 +2877,17 @@ createApp({
       // 账本（Execution Ledger）
       intentsData, intentsErr, intentsLoading, intentList, intentStats,
       loadIntents, isUnknownStatus, intentStatusText, intentStatusCls,
+      // 概览：当前 Run 面板
+      ovRun, ovRunErr, ovRunLoading, ovState, ovStateErr, ovStateLoading,
+      ovEvidence, ovEvidenceErr, ovEvidenceLoading, ovPlans, ovPlansErr, ovPlansLoading,
+      ovAnyLoading, ovActiveFactCount, ovConstraintCount, ovUnknownCount, ovEvidenceReadCount,
+      ovPlanNodes, ovPlanTimeline, ovRecentAbnormal,
+      loadOverviewRun, loadOverviewState, loadOverviewEvidence, loadOverviewPlans, loadOverviewAll,
+      // 回放（Run Replay）
+      replayEvents, replayErr, replayLoading, replayIdx, replayPlaying, replayPayloadOpen,
+      replayTotal, replayMax, replayPos, replayCur, replayPayloadText,
+      loadTimeline, replayPrev, replayNext, replayToggle, jumpReplay, onReplaySeek,
+      toggleReplayPayload,
     };
   },
 }).mount('#app');

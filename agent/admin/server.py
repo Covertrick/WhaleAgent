@@ -261,6 +261,16 @@ def start_admin_thread(port: int) -> None:
             raise HTTPException(404, "run 不存在")
         return data
 
+    @app.get("/api/runs/{run_id}/timeline")
+    def api_run_timeline(run_id: str, _: dict = Depends(require_operator)):
+        """Run Replay 的数据源：合并后的有序事件，只读。"""
+        from agent.state.query import run_timeline
+
+        data = run_timeline(run_id, _state_store())
+        if data is None:
+            raise HTTPException(404, "run 不存在")
+        return data
+
     @app.get("/api/runs/{run_id}/events")
     def api_run_events(
         run_id: str,
