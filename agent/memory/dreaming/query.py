@@ -131,6 +131,19 @@ def dreams(db_path: Path | None = None, *, limit: int = 30) -> dict[str, Any]:
     return {"recorded": bool(items), "items": items}
 
 
+def versions_view(db_path: Path | None = None, *, owner_id: str = "global") -> dict[str, Any]:
+    path = _db(db_path)
+    if not path.is_file():
+        return {"recorded": False, "owner_id": owner_id}
+    from agent.memory.dreaming import versions
+
+    data = versions.describe(path, owner_id)
+    data["recorded"] = True
+    data["owner_id"] = owner_id
+    data["freeze"] = versions.freeze(path, owner_id)
+    return data
+
+
 def injected(db_path: Path | None = None) -> dict[str, Any]:
     path = _db(db_path)
     if not path.is_file():

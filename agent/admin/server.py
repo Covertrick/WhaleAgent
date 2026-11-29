@@ -365,6 +365,15 @@ def build_app(port: int = 8787):
 
         return memory_query.dreams(limit=limit)
 
+    @app.get("/api/memory/versions")
+    def api_memory_versions(
+        owner: str = Query("global"),
+        _: dict = Depends(require_operator),
+    ):
+        from agent.memory.dreaming import query as memory_query
+
+        return memory_query.versions_view(owner_id=owner)
+
     @app.get("/api/memory/injected")
     def api_memory_injected(_: dict = Depends(require_operator)):
         from agent.memory.dreaming import query as memory_query

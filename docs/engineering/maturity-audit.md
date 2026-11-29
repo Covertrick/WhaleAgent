@@ -1,4 +1,4 @@
-# Engineering Maturity v1.0 — S0 只读审计
+﻿# Engineering Maturity v1.0 — S0 只读审计
 
 > 基线：`origin/dev` @ `4fcdba5`，337 个测试通过。
 > 本轮未修改任何生产代码；下面每条都标了证据来源。凡「未复现」的推断单独标注，不当作已确认缺陷。
@@ -12,6 +12,7 @@
 > S4 已完成（见 [s4-metrics.md](s4-metrics.md)）——运行时指标全部标注来源，
 > 未埋点项如实标 `recorded=false`；窗口内 90/90 为脚本化步，模型延迟不代表真实 LLM。
 > S5 已完成（见 [s5-policy.md](s5-policy.md)）——策略注册表 + Runtime Contract +
+> S6 已完成（见 [s6-memory.md](s6-memory.md)）——冻结/候选/原子发布/回滚；只加一列 status，TaskState 隔离有断言。
 > `policy.frozen`；拆掉 egaa 对 harness 的两处直接依赖，改为引擎注入回调。
 
 ---

@@ -113,6 +113,7 @@ class RunRecord:
     updated_at: str = ""
     policy_name: str = ""
     policy_version: str = ""
+    memory_snapshot: dict[str, Any] = field(default_factory=dict)
     intents: list[IntentRecord] = field(default_factory=list)
 
     def to_dict(self) -> dict:

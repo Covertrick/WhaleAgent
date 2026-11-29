@@ -45,13 +45,36 @@ def drain_notices(channel: str, user_id: str, group_id: str | None) -> list[str]
 
 def open_turn(spec: TurnSpec) -> RunRecord:
     """只开 Run，不调模型。需要先把 run_id 返回给前端时用这个。"""
-    return get_runtime().start_run(
+    run = get_runtime().start_run(
         channel=spec.channel,
         user_id=spec.user_id,
         group_id=spec.group_id,
         text=spec.text,
         require_contract=spec.require_contract,
     )
+    _freeze_memory(run)
+    return run
+
+
+def _freeze_memory(run) -> None:
+    """Run 启动时冻结 Memory 版本（只读；没有 Dreaming 库就跳过）。"""
+    try:
+        from pathlib import Path
+
+        from agent.config import MEMORY_DIR
+        from agent.memory.dreaming import versions
+        from agent.memory.dreaming.transcripts import TranscriptStore
+
+        db = Path(MEMORY_DIR) / "dreaming.db"
+        if not db.is_file():
+            return
+        cursor = TranscriptStore(db).get_meta(f"cursor:{run.user_id}")
+        run.memory_snapshot = versions.freeze(
+            db, run.user_id, transcript_cursor=cursor
+        )
+        get_runtime().store.save(run)
+    except Exception:
+        return
 
 
 def _orchestrator_enabled() -> bool:

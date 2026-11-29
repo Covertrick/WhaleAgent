@@ -259,6 +259,7 @@ def run_bundle(run_id: str, *, state_store: TaskStateStore | None = None) -> dic
         "task_id": task_id,
         "state_recorded": has_state,
         "state_version": store.load(task_id).version if has_state else None,
+        "memory_snapshot": getattr(run, "memory_snapshot", {}) or {},
         "intents": map_intents(run),
         "decisions": trace.get("decisions") or [],
     }

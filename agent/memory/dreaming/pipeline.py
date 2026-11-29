@@ -49,34 +49,10 @@ class DreamingPipeline:
         return str(row[0]) if row else ""
 
     def _publish(self, *, owner_id: str, dream_id: str) -> str:
-        with session(self.db_path) as conn:
-            total = int(conn.execute("SELECT COUNT(*) FROM memory_versions").fetchone()[0])
-        version = f"memory_v{total + 1}"
-        rows = self.notes.list_notes(owner_id=owner_id, limit=10000)
-        with session(self.db_path) as conn:
-            for note in rows:
-                conn.execute(
-                    "INSERT OR REPLACE INTO note_snapshots"
-                    "(version,note_id,status,content,superseded_by) VALUES (?,?,?,?,?)",
-                    (
-                        version,
-                        note["note_id"],
-                        note["status"],
-                        note["content"],
-                        note["superseded_by"],
-                    ),
-                )
-            conn.execute(
-                "INSERT INTO memory_versions(version,owner_id,created_at,note_count,dream_id) "
-                "VALUES (?,?,?,?,?)",
-                (version, owner_id, _now(), len(rows), dream_id),
-            )
-            conn.execute(
-                "INSERT INTO memory_pointers(tenant_id,owner_id,current_version) "
-                "VALUES ('default',?,?) ON CONFLICT(tenant_id,owner_id) "
-                "DO UPDATE SET current_version=excluded.current_version",
-                (owner_id, version),
-            )
+        from agent.memory.dreaming import versions
+
+        version = versions.stage(self.db_path, owner_id, dream_id=dream_id)
+        versions.publish(self.db_path, owner_id, version)
         return version
 
     def rollback(self, *, owner_id: str, version: str) -> int:
