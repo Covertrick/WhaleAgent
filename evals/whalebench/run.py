@@ -1,4 +1,4 @@
-﻿"""WhaleBench Pilot runner：真实模型 + 模拟工具环境 + 独立判定。"""
+"""WhaleBench Pilot runner：真实模型 + 模拟工具环境 + 独立判定。"""
 
 from __future__ import annotations
 

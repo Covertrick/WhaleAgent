@@ -1,4 +1,4 @@
-﻿"""最小 Planner：把任务规格编译成带 value_from 的 PlanNode 图。
+"""最小 Planner：把任务规格编译成带 value_from 的 PlanNode 图。
 
 这是 Phase C 缺失的「计划对象」原型：运行时当前只有事实集合 + 步骤名，
 没有节点图，所以组合/依赖图/动作校验无处挂载。本模块先把这个对象造出来，

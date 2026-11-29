@@ -1,4 +1,4 @@
-﻿"""Dreaming Consolidate 对照样例：规则版 vs LLM 版。
+"""Dreaming Consolidate 对照样例：规则版 vs LLM 版。
 
 判定只检查「最终活跃记忆内容」的包含/排除，不看任何一方的中间结构。
 """

@@ -1,4 +1,4 @@
-﻿"""EGAA v3 原型：多证据组合、证据图、动作校验、有界回退。"""
+"""EGAA v3 原型：多证据组合、证据图、动作校验、有界回退。"""
 
 from __future__ import annotations
 

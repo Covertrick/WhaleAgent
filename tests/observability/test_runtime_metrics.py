@@ -1,4 +1,4 @@
-﻿"""Runtime Metrics：分位数、比率、未采集指标不得伪装成 0。"""
+"""Runtime Metrics：分位数、比率、未采集指标不得伪装成 0。"""
 
 from __future__ import annotations
 

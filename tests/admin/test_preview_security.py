@@ -1,4 +1,4 @@
-﻿"""Preview 安全边界：只允许回环、错误不回显、响应头、只读。"""
+"""Preview 安全边界：只允许回环、错误不回显、响应头、只读。"""
 
 from __future__ import annotations
 

@@ -1,4 +1,4 @@
-﻿"""WhaleBench Pilot 评测入口。
+"""WhaleBench Pilot 评测入口。
 
     python -m evals.whalebench.evaluate --model deepseek-flash --limit 20
 """

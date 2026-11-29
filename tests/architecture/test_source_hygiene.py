@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parents[2]
 class SourceHygieneTests(unittest.TestCase):
     def test_no_bom(self) -> None:
         bad = []
-        for root in ("agent", "tests", "scripts"):
+        for root in ("agent", "tests", "scripts", "evals"):
             for path in ROOT.glob(f"{root}/**/*.py"):
                 if path.read_bytes().startswith(b"\xef\xbb\xbf"):
                     bad.append(str(path.relative_to(ROOT)))

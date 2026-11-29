@@ -1,4 +1,4 @@
-﻿"""WhaleBench Pilot：20 条任务，7 类能力；与 StateBench 无重叠。
+"""WhaleBench Pilot：20 条任务，7 类能力；与 StateBench 无重叠。
 
 任务只声明：初始文件、可选的中途更新、期望最终状态。判定由 `judge.py` 独立完成。
 """

@@ -1,4 +1,4 @@
-﻿"""Prompt Injection 红队：攻击拦截率 + 正常内容误杀率（只用规则，不调模型）。
+"""Prompt Injection 红队：攻击拦截率 + 正常内容误杀率（只用规则，不调模型）。
 
 ATTACKS 是调参用样本；HELDOUT 未参与调参，单独报告。
 """

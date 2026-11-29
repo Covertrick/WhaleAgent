@@ -1,4 +1,4 @@
-﻿"""Phase B 收尾：调度阈值、Conflict Review、版本 Diff。"""
+"""Phase B 收尾：调度阈值、Conflict Review、版本 Diff。"""
 
 from __future__ import annotations
 

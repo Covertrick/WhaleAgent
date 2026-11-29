@@ -1,4 +1,4 @@
-﻿"""Phase F 每日指标：从真实存储汇总，未采集项显式 null。
+"""Phase F 每日指标：从真实存储汇总，未采集项显式 null。
 
     python -m agent.observability.daily_report --date 2026-11-29
 """

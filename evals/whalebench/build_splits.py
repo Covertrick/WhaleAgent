@@ -1,4 +1,4 @@
-﻿"""WhaleBench 数据构建：pilot 冻结 + dev/test 生成与冻结。
+"""WhaleBench 数据构建：pilot 冻结 + dev/test 生成与冻结。
 
 - pilot：来自 `dataset.tasks()`，本轮定版，不再改措辞。
 - dev：100 条，允许用于调参。
