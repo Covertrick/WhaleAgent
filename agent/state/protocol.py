@@ -171,6 +171,8 @@ class ExecutionPlan:
     steps: tuple[str, ...] = ()
     status: str = "active"
     invalidated_by: str = ""
+    # 只读的计划节点图（Phase C 原型）：默认空，不影响执行
+    nodes: tuple[dict, ...] = ()
 
     def __post_init__(self) -> None:
         if self.status not in PLAN_STATUS:

@@ -13,10 +13,11 @@
 
 from __future__ import annotations
 
+import os
 import time
 import uuid
 from contextlib import contextmanager
-from dataclasses import dataclass
+from dataclasses import asdict, dataclass, replace
 from typing import Any, Callable, Iterator
 
 from agent.compaction.tokens import count_text
@@ -266,7 +267,7 @@ class Orchestrator:
         )
 
     # —— 计划：版本 + 失效 ——
-    def _make_plan(self, task: TaskState, *, cause: str) -> ExecutionPlan:
+    def _make_plan(self, task: TaskState, *, cause: str, text: str = "") -> ExecutionPlan:
         """计划依赖当前仍有效的事实。粒度是「全部有效事实」——没有真实 Planner
         之前无法知道每一步具体依赖哪条，宁可粗也不能漏。"""
         plan = ExecutionPlan(
@@ -275,6 +276,18 @@ class Orchestrator:
             dependencies=tuple(sorted(task.active_facts().keys())),
             steps=tuple(task.pending_actions) or ("respond",),
         )
+        if os.getenv("QQ_PLAN_NODES", "").strip().lower() in ("1", "on", "true", "yes"):
+            from agent.algorithms.planner_v3 import compile_task
+            from agent.algorithms.spec_from_task import spec_from_task
+
+            spec = spec_from_task(text or task.goal or "", task.active_facts().keys())
+            if spec is not None:
+                nodes = compile_task(spec)
+                payload = tuple(asdict(node) for node in nodes)
+                plan = replace(plan, nodes=payload)
+                trace_store.emit(
+                    "plan.snapshot", nodes=list(payload), rounds=0, source="spec_from_task"
+                )
         self._plans[task.task_id] = plan
         trace_store.emit(
             "plan.created",
@@ -285,13 +298,37 @@ class Orchestrator:
         )
         return plan
 
-    def _ensure_plan(self, task_id: str, task: TaskState) -> tuple[ExecutionPlan, bool]:
+    def _ensure_plan(self, task_id: str, task: TaskState, text: str = "") -> tuple[ExecutionPlan, bool]:
         """有旧计划就先校验；失效则写事件并重建。"""
         current = self._plans.get(task_id)
         if current is None:
-            return self._make_plan(task, cause="initial"), False
+            return self._make_plan(task, cause="initial", text=text), False
         checked = self.store.validate_plan(current, task_id)
         if checked.status == "active":
+            if not checked.nodes:
+                import os as _os
+
+                if _os.getenv("QQ_PLAN_NODES", "").strip().lower() in (
+                    "1",
+                    "on",
+                    "true",
+                    "yes",
+                ):
+                    from agent.algorithms.planner_v3 import compile_task
+                    from agent.algorithms.spec_from_task import spec_from_task
+
+                    spec = spec_from_task(
+                        text or task.goal or "", task.active_facts().keys()
+                    )
+                    if spec is not None:
+                        payload = tuple(asdict(node) for node in compile_task(spec))
+                        checked = replace(checked, nodes=payload)
+                        trace_store.emit(
+                            "plan.snapshot",
+                            nodes=list(payload),
+                            rounds=0,
+                            source="spec_from_task",
+                        )
             self._plans[task_id] = checked
             return checked, False
         trace_store.emit(
@@ -320,7 +357,7 @@ class Orchestrator:
                 mode="react",
             )
             return current, True
-        return self._make_plan(task, cause="replan"), True
+        return self._make_plan(task, cause="replan", text=text), True
 
     # —— 主循环 ——
     def run_turn(
@@ -399,7 +436,7 @@ class Orchestrator:
 
             with self._stage("plan") as info:
                 if features.plan and not self._plan_disabled.get(task_id):
-                    plan, invalidated = self._ensure_plan(task_id, task)
+                    plan, invalidated = self._ensure_plan(task_id, task, text)
                     info["plan_id"] = plan.plan_id
                     info["plan_state_version"] = plan.task_state_version
                     info["dependencies"] = len(plan.dependencies)
@@ -474,7 +511,7 @@ class Orchestrator:
                     )
                 # 执行期可能改过事实；收口前再校验一次计划
                 if features.plan and not self._plan_disabled.get(task_id):
-                    plan, invalidated_after = self._ensure_plan(task_id, task)
+                    plan, invalidated_after = self._ensure_plan(task_id, task, text)
                     info["plan_id"] = plan.plan_id
                     info["plan_invalidated_after_engine"] = invalidated_after
                 elif self._plan_disabled.get(task_id):

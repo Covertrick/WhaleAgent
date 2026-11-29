@@ -1,4 +1,4 @@
-# 最小 Planner（Phase C 缺失的计划对象）
+﻿# 最小 Planner（Phase C 缺失的计划对象）
 
 > 上一轮结论：组合/证据图/动作校验无法接入运行时，因为运行时只有「事实集合 + 步骤名」。
 > 本轮把这个缺失对象补上：`TaskSpec → PlanNode 图`，并复用 v3 原型做执行前校验。
@@ -28,7 +28,16 @@
 5. 缺证据时 `ok=False`；
 6. 证据图：`by_node["write"] == ["start","end"]`，`by_fact["start"] == ["read_0","write"]`。
 
-## 3. 与运行时的距离
+## 3. 运行时接入（本轮新增，只读）
+
+`QQ_PLAN_NODES=1` 时，Orchestrator 的 plan 阶段会把 `spec_from_task(text, facts)` 的结果编译成 PlanNode 图，
+附加到 `ExecutionPlan.nodes` 并写 `plan.snapshot`。**执行路径完全不变**：节点只用于观测/后续实验。
+
+- 事实 key 会去掉 `@scope` 后缀再匹配文本；至少两个事实才生成；
+- 默认关闭，关闭时 `plan.snapshot` 不产生；
+- 3 条测试：flag on 有快照且 3 个节点、flag off 无快照、执行结果不受影响。
+
+## 4. 与运行时的距离
 
 **仍未接入 Orchestrator。** 原因：
 
