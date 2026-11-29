@@ -72,12 +72,18 @@ class HybridTests(unittest.TestCase):
         self.assertIn("llm_ops", out["manifest"])
 
     def test_invalid_llm_output_does_not_break_pipeline(self) -> None:
+        import os
+
         def model(messages, tools=None, **kwargs):
             return {"role": "assistant", "content": "not json"}
 
-        out = DreamingPipeline(self.db).run(
-            owner_id="u1", consolidate="llm", consolidate_model=model
-        )
+        os.environ["QQ_MEMORY_CONSOLIDATE_DEMAND"] = "0"
+        try:
+            out = DreamingPipeline(self.db).run(
+                owner_id="u1", consolidate="llm", consolidate_model=model
+            )
+        finally:
+            os.environ.pop("QQ_MEMORY_CONSOLIDATE_DEMAND", None)
         self.assertEqual(out["status"], "published")
         self.assertEqual(out["manifest"].get("llm_status"), "invalid")
 

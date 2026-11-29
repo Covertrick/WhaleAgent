@@ -63,6 +63,35 @@ def _prompt_payload(notes: list[dict], events: list[dict]) -> str:
     return PROMPT + "\n" + json.dumps(payload, ensure_ascii=False)
 
 
+def _note_key(content: str) -> str:
+    head = str(content or "").split("=", 1)[0].strip()
+    return head if "=" in str(content or "") else ""
+
+
+def conflict_candidates(notes: list[dict], events: list[dict]) -> list[str]:
+    """只在「可能合并/纠正」时返回非空：同内容重复、同 key 不同值。"""
+    reasons: list[str] = []
+    seen: dict[str, str] = {}
+    for note in notes:
+        content = str(note.get("content") or "")
+        if content in seen:
+            reasons.append(f"duplicate:{content[:40]}")
+        seen[content] = note["note_id"]
+    by_key: dict[str, set[str]] = {}
+    for note in notes:
+        key = _note_key(note.get("content") or "")
+        if key:
+            by_key.setdefault(key, set()).add(str(note.get("content")))
+    from agent.memory.state_engine import extract_claims
+
+    for event in events:
+        for claim in extract_claims(str(event.get("content") or ""), 0, last_key=""):
+            values = by_key.get(claim.key)
+            if values and f"{claim.key}={claim.value}" not in values:
+                reasons.append(f"correction:{claim.key}")
+    return reasons
+
+
 def consolidate(
     db_path: Path | str,
     owner_id: str,
@@ -70,6 +99,7 @@ def consolidate(
     model_step=None,
     max_ops: int = 20,
     budget_events: int = 50,
+    demand_only: bool = True,
 ) -> dict[str, Any]:
     notes = NoteStore(db_path)
     tr = TranscriptStore(db_path)
@@ -84,6 +114,14 @@ def consolidate(
         return {"status": "noop", "reason": "no_notes", "applied": []}
     if not events:
         return {"status": "noop", "reason": "no_new_events", "applied": []}
+    candidates = conflict_candidates(active, events)
+    if demand_only and not candidates:
+        return {
+            "status": "skipped",
+            "reason": "no_candidates",
+            "applied": [],
+            "candidates": 0,
+        }
 
     if model_step is None:
         from agent.core.model_step import model_step as _default
@@ -164,6 +202,7 @@ def consolidate(
         "status": "applied" if ok_ops else "no_change",
         "notes": len(active),
         "events": len(events),
+        "candidates": len(candidates),
         "applied": applied,
         "ok_ops": ok_ops,
     }

@@ -283,8 +283,14 @@ class DreamingPipeline:
             # hybrid：规则负责「创建」，LLM 只负责在既有记忆里合并/纠正
             from agent.memory.dreaming.consolidate_llm import consolidate as llm_consolidate
 
+            import os
+
+            demand = os.getenv("QQ_MEMORY_CONSOLIDATE_DEMAND", "1").strip() != "0"
             llm_result = llm_consolidate(
-                self.db_path, owner_id, model_step=consolidate_model
+                self.db_path,
+                owner_id,
+                model_step=consolidate_model,
+                demand_only=demand,
             )
             manifest["llm_status"] = llm_result.get("status")
             manifest["llm_ops"] = int(llm_result.get("ok_ops") or 0)

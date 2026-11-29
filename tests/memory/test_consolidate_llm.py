@@ -13,7 +13,9 @@ from agent.memory.dreaming.transcripts import TranscriptStore
 from agent.state.store import TaskStateStore
 
 
-def _event(tr: TranscriptStore, owner: str, text: str, ref: str) -> str:
+def _event(
+    tr: TranscriptStore, owner: str, text: str, ref: str, *, ts: str = "2026-03-01T00:00:00+00:00"
+) -> str:
     return tr.append(
         owner_id=owner,
         event_type="user_message",
@@ -21,7 +23,7 @@ def _event(tr: TranscriptStore, owner: str, text: str, ref: str) -> str:
         source_kind="test",
         source_ref=ref,
         role="user",
-        ts="2026-03-01T00:00:00+00:00",
+        ts=ts,
     )
 
 
@@ -115,6 +117,39 @@ class ConsolidateTests(unittest.TestCase):
 
         result = consolidate(self.db, self.owner, model_step=step)
         self.assertEqual(result["status"], "invalid")
+
+    def test_skips_without_candidates(self) -> None:
+        calls = {"n": 0}
+
+        def step(messages, tools=None, **kwargs):
+            calls["n"] += 1
+            return {"role": "assistant", "content": "{}"}
+
+        db2 = Path(self._tmp.name) / "skip.db"
+        tr2 = TranscriptStore(db2)
+        notes2 = NoteStore(db2)
+        e1 = _event(tr2, self.owner, "数据库用 MySQL。", "s1", ts="2026-05-01T00:00:00+00:00")
+        note = notes2.add(owner_id=self.owner, content="database=MySQL", source_event_ids=[e1])
+        notes2.promote(note)
+        tr2.set_meta(f"cursor:{self.owner}", "2026-05-01T00:00:00+00:00")
+        _event(tr2, self.owner, "今天天气不错。", "s2", ts="2026-05-02T00:00:00+00:00")
+        result = consolidate(db2, self.owner, model_step=step)
+        self.assertEqual(result["status"], "skipped")
+        self.assertEqual(result["reason"], "no_candidates")
+        self.assertEqual(calls["n"], 0)
+
+    def test_runs_when_duplicate_candidates(self) -> None:
+        calls = {"n": 0}
+
+        def step(messages, tools=None, **kwargs):
+            calls["n"] += 1
+            return {"role": "assistant", "content": json.dumps({"ops": []})}
+
+        _note(self.notes, self.owner, "database=MySQL", self.e1)
+        _event(self.tr, self.owner, "确认一下。", "a4")
+        result = consolidate(self.db, self.owner, model_step=step)
+        self.assertEqual(calls["n"], 1)
+        self.assertIn(result["status"], ("no_change", "applied"))
 
     def test_does_not_touch_task_state(self) -> None:
         store = TaskStateStore()
