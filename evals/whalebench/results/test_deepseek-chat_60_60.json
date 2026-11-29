@@ -1,0 +1,609 @@
+{
+  "model": "deepseek-chat",
+  "tasks": 60,
+  "passed": 60,
+  "success_rate": 1.0,
+  "generated_at": "2026-11-30T00:16:09",
+  "results": [
+    {
+      "id": "test_ctx_60",
+      "category": "compaction",
+      "ok": true,
+      "failures": [],
+      "rounds": 3,
+      "tokens": 2059,
+      "elapsed_ms": 2555,
+      "error": ""
+    },
+    {
+      "id": "test_rec_61",
+      "category": "recovery",
+      "ok": true,
+      "failures": [],
+      "rounds": 4,
+      "tokens": 2948,
+      "elapsed_ms": 2377,
+      "error": ""
+    },
+    {
+      "id": "test_cmp_62",
+      "category": "composite",
+      "ok": true,
+      "failures": [],
+      "rounds": 4,
+      "tokens": 3021,
+      "elapsed_ms": 2366,
+      "error": ""
+    },
+    {
+      "id": "test_mem_63",
+      "category": "memory",
+      "ok": true,
+      "failures": [],
+      "rounds": 3,
+      "tokens": 2069,
+      "elapsed_ms": 3182,
+      "error": ""
+    },
+    {
+      "id": "test_multi_64",
+      "category": "multi_step",
+      "ok": true,
+      "failures": [],
+      "rounds": 3,
+      "tokens": 2199,
+      "elapsed_ms": 2758,
+      "error": ""
+    },
+    {
+      "id": "test_dyn_65",
+      "category": "dynamic_state",
+      "ok": true,
+      "failures": [],
+      "rounds": 4,
+      "tokens": 2957,
+      "elapsed_ms": 3626,
+      "error": ""
+    },
+    {
+      "id": "test_tool_66",
+      "category": "tool_selection",
+      "ok": true,
+      "failures": [],
+      "rounds": 4,
+      "tokens": 2881,
+      "elapsed_ms": 2562,
+      "error": ""
+    },
+    {
+      "id": "test_ctx_67",
+      "category": "compaction",
+      "ok": true,
+      "failures": [],
+      "rounds": 3,
+      "tokens": 2060,
+      "elapsed_ms": 2976,
+      "error": ""
+    },
+    {
+      "id": "test_rec_68",
+      "category": "recovery",
+      "ok": true,
+      "failures": [],
+      "rounds": 4,
+      "tokens": 2949,
+      "elapsed_ms": 3320,
+      "error": ""
+    },
+    {
+      "id": "test_cmp_69",
+      "category": "composite",
+      "ok": true,
+      "failures": [],
+      "rounds": 4,
+      "tokens": 3021,
+      "elapsed_ms": 3115,
+      "error": ""
+    },
+    {
+      "id": "test_mem_70",
+      "category": "memory",
+      "ok": true,
+      "failures": [],
+      "rounds": 3,
+      "tokens": 2071,
+      "elapsed_ms": 1888,
+      "error": ""
+    },
+    {
+      "id": "test_multi_71",
+      "category": "multi_step",
+      "ok": true,
+      "failures": [],
+      "rounds": 3,
+      "tokens": 2191,
+      "elapsed_ms": 1680,
+      "error": ""
+    },
+    {
+      "id": "test_dyn_72",
+      "category": "dynamic_state",
+      "ok": true,
+      "failures": [],
+      "rounds": 4,
+      "tokens": 2977,
+      "elapsed_ms": 2905,
+      "error": ""
+    },
+    {
+      "id": "test_tool_73",
+      "category": "tool_selection",
+      "ok": true,
+      "failures": [],
+      "rounds": 4,
+      "tokens": 2881,
+      "elapsed_ms": 2654,
+      "error": ""
+    },
+    {
+      "id": "test_ctx_74",
+      "category": "compaction",
+      "ok": true,
+      "failures": [],
+      "rounds": 3,
+      "tokens": 2060,
+      "elapsed_ms": 2365,
+      "error": ""
+    },
+    {
+      "id": "test_rec_75",
+      "category": "recovery",
+      "ok": true,
+      "failures": [],
+      "rounds": 4,
+      "tokens": 2941,
+      "elapsed_ms": 2820,
+      "error": ""
+    },
+    {
+      "id": "test_cmp_76",
+      "category": "composite",
+      "ok": true,
+      "failures": [],
+      "rounds": 4,
+      "tokens": 3021,
+      "elapsed_ms": 2196,
+      "error": ""
+    },
+    {
+      "id": "test_mem_77",
+      "category": "memory",
+      "ok": true,
+      "failures": [],
+      "rounds": 3,
+      "tokens": 2069,
+      "elapsed_ms": 1370,
+      "error": ""
+    },
+    {
+      "id": "test_multi_78",
+      "category": "multi_step",
+      "ok": true,
+      "failures": [],
+      "rounds": 3,
+      "tokens": 2216,
+      "elapsed_ms": 2183,
+      "error": ""
+    },
+    {
+      "id": "test_dyn_79",
+      "category": "dynamic_state",
+      "ok": true,
+      "failures": [],
+      "rounds": 5,
+      "tokens": 3870,
+      "elapsed_ms": 4343,
+      "error": ""
+    },
+    {
+      "id": "test_tool_80",
+      "category": "tool_selection",
+      "ok": true,
+      "failures": [],
+      "rounds": 4,
+      "tokens": 2865,
+      "elapsed_ms": 2992,
+      "error": ""
+    },
+    {
+      "id": "test_ctx_81",
+      "category": "compaction",
+      "ok": true,
+      "failures": [],
+      "rounds": 3,
+      "tokens": 2060,
+      "elapsed_ms": 1877,
+      "error": ""
+    },
+    {
+      "id": "test_rec_82",
+      "category": "recovery",
+      "ok": true,
+      "failures": [],
+      "rounds": 4,
+      "tokens": 2939,
+      "elapsed_ms": 2460,
+      "error": ""
+    },
+    {
+      "id": "test_cmp_83",
+      "category": "composite",
+      "ok": true,
+      "failures": [],
+      "rounds": 4,
+      "tokens": 3021,
+      "elapsed_ms": 2750,
+      "error": ""
+    },
+    {
+      "id": "test_mem_84",
+      "category": "memory",
+      "ok": true,
+      "failures": [],
+      "rounds": 3,
+      "tokens": 2072,
+      "elapsed_ms": 1910,
+      "error": ""
+    },
+    {
+      "id": "test_multi_85",
+      "category": "multi_step",
+      "ok": true,
+      "failures": [],
+      "rounds": 3,
+      "tokens": 2191,
+      "elapsed_ms": 2001,
+      "error": ""
+    },
+    {
+      "id": "test_dyn_86",
+      "category": "dynamic_state",
+      "ok": true,
+      "failures": [],
+      "rounds": 4,
+      "tokens": 2981,
+      "elapsed_ms": 3552,
+      "error": ""
+    },
+    {
+      "id": "test_tool_87",
+      "category": "tool_selection",
+      "ok": true,
+      "failures": [],
+      "rounds": 4,
+      "tokens": 2882,
+      "elapsed_ms": 2902,
+      "error": ""
+    },
+    {
+      "id": "test_ctx_88",
+      "category": "compaction",
+      "ok": true,
+      "failures": [],
+      "rounds": 3,
+      "tokens": 2060,
+      "elapsed_ms": 1476,
+      "error": ""
+    },
+    {
+      "id": "test_rec_89",
+      "category": "recovery",
+      "ok": true,
+      "failures": [],
+      "rounds": 4,
+      "tokens": 2946,
+      "elapsed_ms": 2398,
+      "error": ""
+    },
+    {
+      "id": "test_cmp_90",
+      "category": "composite",
+      "ok": true,
+      "failures": [],
+      "rounds": 4,
+      "tokens": 3021,
+      "elapsed_ms": 2053,
+      "error": ""
+    },
+    {
+      "id": "test_mem_91",
+      "category": "memory",
+      "ok": true,
+      "failures": [],
+      "rounds": 3,
+      "tokens": 2076,
+      "elapsed_ms": 1584,
+      "error": ""
+    },
+    {
+      "id": "test_multi_92",
+      "category": "multi_step",
+      "ok": true,
+      "failures": [],
+      "rounds": 3,
+      "tokens": 2204,
+      "elapsed_ms": 1696,
+      "error": ""
+    },
+    {
+      "id": "test_dyn_93",
+      "category": "dynamic_state",
+      "ok": true,
+      "failures": [],
+      "rounds": 4,
+      "tokens": 2952,
+      "elapsed_ms": 2762,
+      "error": ""
+    },
+    {
+      "id": "test_tool_94",
+      "category": "tool_selection",
+      "ok": true,
+      "failures": [],
+      "rounds": 4,
+      "tokens": 2881,
+      "elapsed_ms": 3853,
+      "error": ""
+    },
+    {
+      "id": "test_ctx_95",
+      "category": "compaction",
+      "ok": true,
+      "failures": [],
+      "rounds": 3,
+      "tokens": 2060,
+      "elapsed_ms": 2645,
+      "error": ""
+    },
+    {
+      "id": "test_rec_96",
+      "category": "recovery",
+      "ok": true,
+      "failures": [],
+      "rounds": 4,
+      "tokens": 2926,
+      "elapsed_ms": 2732,
+      "error": ""
+    },
+    {
+      "id": "test_cmp_97",
+      "category": "composite",
+      "ok": true,
+      "failures": [],
+      "rounds": 4,
+      "tokens": 3021,
+      "elapsed_ms": 3711,
+      "error": ""
+    },
+    {
+      "id": "test_mem_98",
+      "category": "memory",
+      "ok": true,
+      "failures": [],
+      "rounds": 3,
+      "tokens": 2088,
+      "elapsed_ms": 1917,
+      "error": ""
+    },
+    {
+      "id": "test_multi_99",
+      "category": "multi_step",
+      "ok": true,
+      "failures": [],
+      "rounds": 3,
+      "tokens": 2213,
+      "elapsed_ms": 1972,
+      "error": ""
+    },
+    {
+      "id": "test_dyn_100",
+      "category": "dynamic_state",
+      "ok": true,
+      "failures": [],
+      "rounds": 4,
+      "tokens": 2979,
+      "elapsed_ms": 3731,
+      "error": ""
+    },
+    {
+      "id": "test_tool_101",
+      "category": "tool_selection",
+      "ok": true,
+      "failures": [],
+      "rounds": 4,
+      "tokens": 2880,
+      "elapsed_ms": 2500,
+      "error": ""
+    },
+    {
+      "id": "test_ctx_102",
+      "category": "compaction",
+      "ok": true,
+      "failures": [],
+      "rounds": 3,
+      "tokens": 2060,
+      "elapsed_ms": 1944,
+      "error": ""
+    },
+    {
+      "id": "test_rec_103",
+      "category": "recovery",
+      "ok": true,
+      "failures": [],
+      "rounds": 4,
+      "tokens": 2938,
+      "elapsed_ms": 2712,
+      "error": ""
+    },
+    {
+      "id": "test_cmp_104",
+      "category": "composite",
+      "ok": true,
+      "failures": [],
+      "rounds": 4,
+      "tokens": 3021,
+      "elapsed_ms": 3183,
+      "error": ""
+    },
+    {
+      "id": "test_mem_105",
+      "category": "memory",
+      "ok": true,
+      "failures": [],
+      "rounds": 3,
+      "tokens": 2088,
+      "elapsed_ms": 2231,
+      "error": ""
+    },
+    {
+      "id": "test_multi_106",
+      "category": "multi_step",
+      "ok": true,
+      "failures": [],
+      "rounds": 3,
+      "tokens": 2189,
+      "elapsed_ms": 2478,
+      "error": ""
+    },
+    {
+      "id": "test_dyn_107",
+      "category": "dynamic_state",
+      "ok": true,
+      "failures": [],
+      "rounds": 4,
+      "tokens": 2991,
+      "elapsed_ms": 2794,
+      "error": ""
+    },
+    {
+      "id": "test_tool_108",
+      "category": "tool_selection",
+      "ok": true,
+      "failures": [],
+      "rounds": 4,
+      "tokens": 2881,
+      "elapsed_ms": 2057,
+      "error": ""
+    },
+    {
+      "id": "test_ctx_109",
+      "category": "compaction",
+      "ok": true,
+      "failures": [],
+      "rounds": 3,
+      "tokens": 2060,
+      "elapsed_ms": 1484,
+      "error": ""
+    },
+    {
+      "id": "test_rec_110",
+      "category": "recovery",
+      "ok": true,
+      "failures": [],
+      "rounds": 4,
+      "tokens": 2942,
+      "elapsed_ms": 2065,
+      "error": ""
+    },
+    {
+      "id": "test_cmp_111",
+      "category": "composite",
+      "ok": true,
+      "failures": [],
+      "rounds": 4,
+      "tokens": 3021,
+      "elapsed_ms": 3412,
+      "error": ""
+    },
+    {
+      "id": "test_mem_112",
+      "category": "memory",
+      "ok": true,
+      "failures": [],
+      "rounds": 3,
+      "tokens": 2069,
+      "elapsed_ms": 2886,
+      "error": ""
+    },
+    {
+      "id": "test_multi_113",
+      "category": "multi_step",
+      "ok": true,
+      "failures": [],
+      "rounds": 3,
+      "tokens": 2199,
+      "elapsed_ms": 2466,
+      "error": ""
+    },
+    {
+      "id": "test_dyn_114",
+      "category": "dynamic_state",
+      "ok": true,
+      "failures": [],
+      "rounds": 4,
+      "tokens": 2976,
+      "elapsed_ms": 4525,
+      "error": ""
+    },
+    {
+      "id": "test_tool_115",
+      "category": "tool_selection",
+      "ok": true,
+      "failures": [],
+      "rounds": 4,
+      "tokens": 2881,
+      "elapsed_ms": 3096,
+      "error": ""
+    },
+    {
+      "id": "test_ctx_116",
+      "category": "compaction",
+      "ok": true,
+      "failures": [],
+      "rounds": 3,
+      "tokens": 2060,
+      "elapsed_ms": 2114,
+      "error": ""
+    },
+    {
+      "id": "test_rec_117",
+      "category": "recovery",
+      "ok": true,
+      "failures": [],
+      "rounds": 4,
+      "tokens": 2937,
+      "elapsed_ms": 2849,
+      "error": ""
+    },
+    {
+      "id": "test_cmp_118",
+      "category": "composite",
+      "ok": true,
+      "failures": [],
+      "rounds": 4,
+      "tokens": 3021,
+      "elapsed_ms": 2427,
+      "error": ""
+    },
+    {
+      "id": "test_mem_119",
+      "category": "memory",
+      "ok": true,
+      "failures": [],
+      "rounds": 3,
+      "tokens": 2063,
+      "elapsed_ms": 2521,
+      "error": ""
+    }
+  ]
+}

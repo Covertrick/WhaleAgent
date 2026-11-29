@@ -45,3 +45,6 @@ test-results/
 .edge-cdp.err
 .edge-cdp.out
 .probe*.png
+
+# Playwright 浏览器（沙箱内无法安装，避免误提交）
+.pw-browsers/
