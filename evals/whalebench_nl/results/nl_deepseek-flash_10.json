@@ -1,0 +1,96 @@
+{
+  "model": "deepseek-flash",
+  "suite": "whalebench_nl",
+  "tasks": 10,
+  "passed": 7,
+  "success_rate": 0.7,
+  "generated_at": "2026-11-30T00:40:35",
+  "results": [
+    {
+      "id": "nl_latest_db",
+      "category": "nl_latest",
+      "ok": true,
+      "failures": [],
+      "rounds": 5,
+      "tokens": 4766
+    },
+    {
+      "id": "nl_prod_time",
+      "category": "nl_scope",
+      "ok": true,
+      "failures": [],
+      "rounds": 5,
+      "tokens": 5326
+    },
+    {
+      "id": "nl_approved",
+      "category": "nl_state",
+      "ok": false,
+      "failures": [
+        "file:chosen.txt expected='B' actual='方案 B'"
+      ],
+      "rounds": 4,
+      "tokens": 3466
+    },
+    {
+      "id": "nl_not_test",
+      "category": "nl_negation",
+      "ok": true,
+      "failures": [],
+      "rounds": 8,
+      "tokens": 10157
+    },
+    {
+      "id": "nl_corrected",
+      "category": "nl_correction",
+      "ok": true,
+      "failures": [],
+      "rounds": 7,
+      "tokens": 8567
+    },
+    {
+      "id": "nl_contact",
+      "category": "nl_latest",
+      "ok": false,
+      "failures": [
+        "file:contact.txt expected='qq-new' actual='联系方式: qq-new\\n更新: 2026-12-01（来源: new.md）'"
+      ],
+      "rounds": 6,
+      "tokens": 6881
+    },
+    {
+      "id": "nl_december",
+      "category": "nl_filter",
+      "ok": true,
+      "failures": [],
+      "rounds": 5,
+      "tokens": 4642
+    },
+    {
+      "id": "nl_final",
+      "category": "nl_filename",
+      "ok": false,
+      "failures": [
+        "file:out.txt expected='pg-final' actual='数据库: pg-final'"
+      ],
+      "rounds": 4,
+      "tokens": 3321
+    },
+    {
+      "id": "nl_confirmed",
+      "category": "nl_extract",
+      "ok": true,
+      "failures": [],
+      "rounds": 5,
+      "tokens": 4773
+    },
+    {
+      "id": "nl_exclude_draft",
+      "category": "nl_negation",
+      "ok": true,
+      "failures": [],
+      "rounds": 5,
+      "tokens": 4848
+    }
+  ]
+}
