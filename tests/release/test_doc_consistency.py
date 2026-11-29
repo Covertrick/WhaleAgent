@@ -31,14 +31,15 @@ class BenchNumbersTests(unittest.TestCase):
         self.assertEqual((passed, tasks), (100, 100))
         self.assertIn("100/100", _read("evaluation/whalebench-splits.md"))
 
-    def test_chat_120_total(self) -> None:
+    def test_chat_180_total(self) -> None:
         a = _summary("test_deepseek-chat_60.json")
         b = _summary("test_deepseek-chat_60_60.json")
-        self.assertEqual(a, (58, 60))
-        self.assertEqual(b, (60, 60))
+        c = _summary("test_deepseek-chat_60_120.json")
+        self.assertEqual((a, b, c), ((58, 60), (60, 60), (56, 60)))
         text = _read("evaluation/whalebench-splits.md")
-        self.assertIn("118/120", text)
+        self.assertIn("174/180", text)
         self.assertIn("58/60", text)
+        self.assertIn("56/60", text)
 
     def test_hard_numbers(self) -> None:
         self.assertEqual(_summary("hard_deepseek-flash_40.json"), (40, 40))
@@ -51,7 +52,7 @@ class BenchNumbersTests(unittest.TestCase):
 class OtherNumbersTests(unittest.TestCase):
     def test_paired_doc_numbers(self) -> None:
         text = _read("evaluation/paired-stats.md")
-        for needle in ("120", "98.3%", "1.67 pp", "0.500"):
+        for needle in ("180", "96.7%", "3.33 pp", "0.031"):
             self.assertIn(needle, text)
 
     def test_injection_heldout(self) -> None:

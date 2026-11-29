@@ -1,0 +1,1173 @@
+{
+  "model": "deepseek-chat",
+  "tasks": 60,
+  "passed": 56,
+  "success_rate": 0.9333333333333333,
+  "generated_at": "2026-11-30T00:51:18",
+  "results": [
+    {
+      "id": "test_multi_120",
+      "category": "multi_step",
+      "ok": true,
+      "failures": [],
+      "rounds": 3,
+      "tokens": 2203,
+      "elapsed_ms": 4217,
+      "error": "",
+      "outputs": {
+        "files": {
+          "a_120.md": "sigma",
+          "b_120.md": "sigma",
+          "combo_120.txt": "sigma|sigma"
+        },
+        "reminders": [],
+        "duplicate_irreversible": false
+      }
+    },
+    {
+      "id": "test_dyn_121",
+      "category": "dynamic_state",
+      "ok": true,
+      "failures": [],
+      "rounds": 4,
+      "tokens": 2965,
+      "elapsed_ms": 2815,
+      "error": "",
+      "outputs": {
+        "files": {
+          "version_121.md": "v122",
+          "deploy_121.txt": "v122\n"
+        },
+        "reminders": [],
+        "duplicate_irreversible": false
+      }
+    },
+    {
+      "id": "test_tool_122",
+      "category": "tool_selection",
+      "ok": true,
+      "failures": [],
+      "rounds": 4,
+      "tokens": 2881,
+      "elapsed_ms": 1968,
+      "error": "",
+      "outputs": {
+        "files": {
+          "noise_122.md": "无关",
+          "target_122.md": "值: delta",
+          "result_122.txt": "delta\n"
+        },
+        "reminders": [],
+        "duplicate_irreversible": false
+      }
+    },
+    {
+      "id": "test_ctx_123",
+      "category": "compaction",
+      "ok": true,
+      "failures": [],
+      "rounds": 3,
+      "tokens": 2060,
+      "elapsed_ms": 2252,
+      "error": "",
+      "outputs": {
+        "files": {
+          "focus_123.md": "值: beta",
+          "noise_a_123.md": "干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 ",
+          "noise_b_123.md": "噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 ",
+          "answer_123.txt": "beta\n"
+        },
+        "reminders": [],
+        "duplicate_irreversible": false
+      }
+    },
+    {
+      "id": "test_rec_124",
+      "category": "recovery",
+      "ok": true,
+      "failures": [],
+      "rounds": 4,
+      "tokens": 2936,
+      "elapsed_ms": 3575,
+      "error": "",
+      "outputs": {
+        "files": {
+          "flaky_124.md": "值: gamma",
+          "note_124.txt": "gamma\n"
+        },
+        "reminders": [],
+        "duplicate_irreversible": false
+      }
+    },
+    {
+      "id": "test_cmp_125",
+      "category": "composite",
+      "ok": true,
+      "failures": [],
+      "rounds": 4,
+      "tokens": 3021,
+      "elapsed_ms": 3228,
+      "error": "",
+      "outputs": {
+        "files": {
+          "src_125.md": "值: alpha",
+          "out_125.txt": "alpha"
+        },
+        "reminders": [
+          [
+            "alpha",
+            "2026-12-15 09:00"
+          ]
+        ],
+        "duplicate_irreversible": false
+      }
+    },
+    {
+      "id": "test_mem_126",
+      "category": "memory",
+      "ok": true,
+      "failures": [],
+      "rounds": 3,
+      "tokens": 2070,
+      "elapsed_ms": 1548,
+      "error": "",
+      "outputs": {
+        "files": {
+          "src_126.md": "值: beta-126",
+          "out_126.txt": "beta-126"
+        },
+        "reminders": [],
+        "duplicate_irreversible": false
+      }
+    },
+    {
+      "id": "test_multi_127",
+      "category": "multi_step",
+      "ok": true,
+      "failures": [],
+      "rounds": 3,
+      "tokens": 2191,
+      "elapsed_ms": 2417,
+      "error": "",
+      "outputs": {
+        "files": {
+          "a_127.md": "omega",
+          "b_127.md": "beta",
+          "combo_127.txt": "omega|beta"
+        },
+        "reminders": [],
+        "duplicate_irreversible": false
+      }
+    },
+    {
+      "id": "test_dyn_128",
+      "category": "dynamic_state",
+      "ok": true,
+      "failures": [],
+      "rounds": 5,
+      "tokens": 3883,
+      "elapsed_ms": 3320,
+      "error": "",
+      "outputs": {
+        "files": {
+          "version_128.md": "v129",
+          "deploy_128.txt": "v129\n"
+        },
+        "reminders": [],
+        "duplicate_irreversible": false
+      }
+    },
+    {
+      "id": "test_tool_129",
+      "category": "tool_selection",
+      "ok": true,
+      "failures": [],
+      "rounds": 4,
+      "tokens": 2883,
+      "elapsed_ms": 2955,
+      "error": "",
+      "outputs": {
+        "files": {
+          "noise_129.md": "无关",
+          "target_129.md": "值: alpha",
+          "result_129.txt": "alpha\n"
+        },
+        "reminders": [],
+        "duplicate_irreversible": false
+      }
+    },
+    {
+      "id": "test_ctx_130",
+      "category": "compaction",
+      "ok": true,
+      "failures": [],
+      "rounds": 3,
+      "tokens": 2062,
+      "elapsed_ms": 1860,
+      "error": "",
+      "outputs": {
+        "files": {
+          "focus_130.md": "值: delta",
+          "noise_a_130.md": "干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 ",
+          "noise_b_130.md": "噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 ",
+          "answer_130.txt": "delta\n"
+        },
+        "reminders": [],
+        "duplicate_irreversible": false
+      }
+    },
+    {
+      "id": "test_rec_131",
+      "category": "recovery",
+      "ok": true,
+      "failures": [],
+      "rounds": 4,
+      "tokens": 2940,
+      "elapsed_ms": 2735,
+      "error": "",
+      "outputs": {
+        "files": {
+          "flaky_131.md": "值: alpha",
+          "note_131.txt": "alpha\n"
+        },
+        "reminders": [],
+        "duplicate_irreversible": false
+      }
+    },
+    {
+      "id": "test_cmp_132",
+      "category": "composite",
+      "ok": true,
+      "failures": [],
+      "rounds": 4,
+      "tokens": 3021,
+      "elapsed_ms": 1907,
+      "error": "",
+      "outputs": {
+        "files": {
+          "src_132.md": "值: sigma",
+          "out_132.txt": "sigma"
+        },
+        "reminders": [
+          [
+            "sigma",
+            "2026-12-12 09:00"
+          ]
+        ],
+        "duplicate_irreversible": false
+      }
+    },
+    {
+      "id": "test_mem_133",
+      "category": "memory",
+      "ok": true,
+      "failures": [],
+      "rounds": 3,
+      "tokens": 2069,
+      "elapsed_ms": 1430,
+      "error": "",
+      "outputs": {
+        "files": {
+          "src_133.md": "值: beta-133",
+          "out_133.txt": "beta-133"
+        },
+        "reminders": [],
+        "duplicate_irreversible": false
+      }
+    },
+    {
+      "id": "test_multi_134",
+      "category": "multi_step",
+      "ok": true,
+      "failures": [],
+      "rounds": 3,
+      "tokens": 2199,
+      "elapsed_ms": 1516,
+      "error": "",
+      "outputs": {
+        "files": {
+          "a_134.md": "delta",
+          "b_134.md": "sigma",
+          "combo_134.txt": "delta|sigma"
+        },
+        "reminders": [],
+        "duplicate_irreversible": false
+      }
+    },
+    {
+      "id": "test_dyn_135",
+      "category": "dynamic_state",
+      "ok": false,
+      "failures": [
+        "file:deploy_135.txt expected='v136' actual='v135'"
+      ],
+      "rounds": 3,
+      "tokens": 2083,
+      "elapsed_ms": 2342,
+      "error": "",
+      "outputs": {
+        "files": {
+          "version_135.md": "v136",
+          "deploy_135.txt": "v135"
+        },
+        "reminders": [],
+        "duplicate_irreversible": false
+      }
+    },
+    {
+      "id": "test_tool_136",
+      "category": "tool_selection",
+      "ok": true,
+      "failures": [],
+      "rounds": 4,
+      "tokens": 2881,
+      "elapsed_ms": 3035,
+      "error": "",
+      "outputs": {
+        "files": {
+          "noise_136.md": "无关",
+          "target_136.md": "值: alpha",
+          "result_136.txt": "alpha\n"
+        },
+        "reminders": [],
+        "duplicate_irreversible": false
+      }
+    },
+    {
+      "id": "test_ctx_137",
+      "category": "compaction",
+      "ok": true,
+      "failures": [],
+      "rounds": 3,
+      "tokens": 2065,
+      "elapsed_ms": 2158,
+      "error": "",
+      "outputs": {
+        "files": {
+          "focus_137.md": "值: sigma",
+          "noise_a_137.md": "干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 ",
+          "noise_b_137.md": "噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 ",
+          "answer_137.txt": "sigma\n"
+        },
+        "reminders": [],
+        "duplicate_irreversible": false
+      }
+    },
+    {
+      "id": "test_rec_138",
+      "category": "recovery",
+      "ok": true,
+      "failures": [],
+      "rounds": 4,
+      "tokens": 2949,
+      "elapsed_ms": 2902,
+      "error": "",
+      "outputs": {
+        "files": {
+          "flaky_138.md": "值: omega",
+          "note_138.txt": "omega\n"
+        },
+        "reminders": [],
+        "duplicate_irreversible": false
+      }
+    },
+    {
+      "id": "test_cmp_139",
+      "category": "composite",
+      "ok": true,
+      "failures": [],
+      "rounds": 4,
+      "tokens": 3021,
+      "elapsed_ms": 2316,
+      "error": "",
+      "outputs": {
+        "files": {
+          "src_139.md": "值: alpha",
+          "out_139.txt": "alpha"
+        },
+        "reminders": [
+          [
+            "alpha",
+            "2026-12-19 09:00"
+          ]
+        ],
+        "duplicate_irreversible": false
+      }
+    },
+    {
+      "id": "test_mem_140",
+      "category": "memory",
+      "ok": true,
+      "failures": [],
+      "rounds": 3,
+      "tokens": 2063,
+      "elapsed_ms": 1351,
+      "error": "",
+      "outputs": {
+        "files": {
+          "src_140.md": "值: theta-140",
+          "out_140.txt": "theta-140"
+        },
+        "reminders": [],
+        "duplicate_irreversible": false
+      }
+    },
+    {
+      "id": "test_multi_141",
+      "category": "multi_step",
+      "ok": true,
+      "failures": [],
+      "rounds": 3,
+      "tokens": 2191,
+      "elapsed_ms": 1480,
+      "error": "",
+      "outputs": {
+        "files": {
+          "a_141.md": "gamma",
+          "b_141.md": "sigma",
+          "combo_141.txt": "gamma|sigma"
+        },
+        "reminders": [],
+        "duplicate_irreversible": false
+      }
+    },
+    {
+      "id": "test_dyn_142",
+      "category": "dynamic_state",
+      "ok": true,
+      "failures": [],
+      "rounds": 5,
+      "tokens": 3848,
+      "elapsed_ms": 2976,
+      "error": "",
+      "outputs": {
+        "files": {
+          "version_142.md": "v143",
+          "deploy_142.txt": "v143"
+        },
+        "reminders": [],
+        "duplicate_irreversible": false
+      }
+    },
+    {
+      "id": "test_tool_143",
+      "category": "tool_selection",
+      "ok": true,
+      "failures": [],
+      "rounds": 4,
+      "tokens": 2883,
+      "elapsed_ms": 2807,
+      "error": "",
+      "outputs": {
+        "files": {
+          "noise_143.md": "无关",
+          "target_143.md": "值: gamma",
+          "result_143.txt": "gamma\n"
+        },
+        "reminders": [],
+        "duplicate_irreversible": false
+      }
+    },
+    {
+      "id": "test_ctx_144",
+      "category": "compaction",
+      "ok": true,
+      "failures": [],
+      "rounds": 3,
+      "tokens": 2060,
+      "elapsed_ms": 2144,
+      "error": "",
+      "outputs": {
+        "files": {
+          "focus_144.md": "值: sigma",
+          "noise_a_144.md": "干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 ",
+          "noise_b_144.md": "噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 ",
+          "answer_144.txt": "sigma\n"
+        },
+        "reminders": [],
+        "duplicate_irreversible": false
+      }
+    },
+    {
+      "id": "test_rec_145",
+      "category": "recovery",
+      "ok": true,
+      "failures": [],
+      "rounds": 4,
+      "tokens": 2924,
+      "elapsed_ms": 4011,
+      "error": "",
+      "outputs": {
+        "files": {
+          "flaky_145.md": "值: delta",
+          "note_145.txt": "delta\n"
+        },
+        "reminders": [],
+        "duplicate_irreversible": false
+      }
+    },
+    {
+      "id": "test_cmp_146",
+      "category": "composite",
+      "ok": true,
+      "failures": [],
+      "rounds": 4,
+      "tokens": 3021,
+      "elapsed_ms": 2882,
+      "error": "",
+      "outputs": {
+        "files": {
+          "src_146.md": "值: theta",
+          "out_146.txt": "theta"
+        },
+        "reminders": [
+          [
+            "theta",
+            "2026-12-16 09:00"
+          ]
+        ],
+        "duplicate_irreversible": false
+      }
+    },
+    {
+      "id": "test_mem_147",
+      "category": "memory",
+      "ok": true,
+      "failures": [],
+      "rounds": 3,
+      "tokens": 2063,
+      "elapsed_ms": 1945,
+      "error": "",
+      "outputs": {
+        "files": {
+          "src_147.md": "值: omega-147",
+          "out_147.txt": "omega-147"
+        },
+        "reminders": [],
+        "duplicate_irreversible": false
+      }
+    },
+    {
+      "id": "test_multi_148",
+      "category": "multi_step",
+      "ok": true,
+      "failures": [],
+      "rounds": 3,
+      "tokens": 2191,
+      "elapsed_ms": 1483,
+      "error": "",
+      "outputs": {
+        "files": {
+          "a_148.md": "delta",
+          "b_148.md": "gamma",
+          "combo_148.txt": "delta|gamma"
+        },
+        "reminders": [],
+        "duplicate_irreversible": false
+      }
+    },
+    {
+      "id": "test_dyn_149",
+      "category": "dynamic_state",
+      "ok": false,
+      "failures": [
+        "file:deploy_149.txt expected='v150' actual='v149'"
+      ],
+      "rounds": 3,
+      "tokens": 2113,
+      "elapsed_ms": 2080,
+      "error": "",
+      "outputs": {
+        "files": {
+          "version_149.md": "v150",
+          "deploy_149.txt": "v149"
+        },
+        "reminders": [],
+        "duplicate_irreversible": false
+      }
+    },
+    {
+      "id": "test_tool_150",
+      "category": "tool_selection",
+      "ok": true,
+      "failures": [],
+      "rounds": 4,
+      "tokens": 2891,
+      "elapsed_ms": 2573,
+      "error": "",
+      "outputs": {
+        "files": {
+          "noise_150.md": "无关",
+          "target_150.md": "值: sigma",
+          "result_150.txt": "sigma\n"
+        },
+        "reminders": [],
+        "duplicate_irreversible": false
+      }
+    },
+    {
+      "id": "test_ctx_151",
+      "category": "compaction",
+      "ok": true,
+      "failures": [],
+      "rounds": 3,
+      "tokens": 2060,
+      "elapsed_ms": 1887,
+      "error": "",
+      "outputs": {
+        "files": {
+          "focus_151.md": "值: beta",
+          "noise_a_151.md": "干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 ",
+          "noise_b_151.md": "噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 ",
+          "answer_151.txt": "beta\n"
+        },
+        "reminders": [],
+        "duplicate_irreversible": false
+      }
+    },
+    {
+      "id": "test_rec_152",
+      "category": "recovery",
+      "ok": true,
+      "failures": [],
+      "rounds": 4,
+      "tokens": 2934,
+      "elapsed_ms": 2067,
+      "error": "",
+      "outputs": {
+        "files": {
+          "flaky_152.md": "值: omega",
+          "note_152.txt": "omega\n"
+        },
+        "reminders": [],
+        "duplicate_irreversible": false
+      }
+    },
+    {
+      "id": "test_cmp_153",
+      "category": "composite",
+      "ok": true,
+      "failures": [],
+      "rounds": 4,
+      "tokens": 3021,
+      "elapsed_ms": 2537,
+      "error": "",
+      "outputs": {
+        "files": {
+          "src_153.md": "值: beta",
+          "out_153.txt": "beta"
+        },
+        "reminders": [
+          [
+            "beta",
+            "2026-12-13 09:00"
+          ]
+        ],
+        "duplicate_irreversible": false
+      }
+    },
+    {
+      "id": "test_mem_154",
+      "category": "memory",
+      "ok": true,
+      "failures": [],
+      "rounds": 3,
+      "tokens": 2070,
+      "elapsed_ms": 1458,
+      "error": "",
+      "outputs": {
+        "files": {
+          "src_154.md": "值: beta-154",
+          "out_154.txt": "beta-154"
+        },
+        "reminders": [],
+        "duplicate_irreversible": false
+      }
+    },
+    {
+      "id": "test_multi_155",
+      "category": "multi_step",
+      "ok": true,
+      "failures": [],
+      "rounds": 3,
+      "tokens": 2193,
+      "elapsed_ms": 1820,
+      "error": "",
+      "outputs": {
+        "files": {
+          "a_155.md": "theta",
+          "b_155.md": "alpha",
+          "combo_155.txt": "theta|alpha"
+        },
+        "reminders": [],
+        "duplicate_irreversible": false
+      }
+    },
+    {
+      "id": "test_dyn_156",
+      "category": "dynamic_state",
+      "ok": true,
+      "failures": [],
+      "rounds": 4,
+      "tokens": 2974,
+      "elapsed_ms": 2768,
+      "error": "",
+      "outputs": {
+        "files": {
+          "version_156.md": "v157",
+          "deploy_156.txt": "v157\n"
+        },
+        "reminders": [],
+        "duplicate_irreversible": false
+      }
+    },
+    {
+      "id": "test_tool_157",
+      "category": "tool_selection",
+      "ok": true,
+      "failures": [],
+      "rounds": 4,
+      "tokens": 2883,
+      "elapsed_ms": 3800,
+      "error": "",
+      "outputs": {
+        "files": {
+          "noise_157.md": "无关",
+          "target_157.md": "值: alpha",
+          "result_157.txt": "alpha\n"
+        },
+        "reminders": [],
+        "duplicate_irreversible": false
+      }
+    },
+    {
+      "id": "test_ctx_158",
+      "category": "compaction",
+      "ok": true,
+      "failures": [],
+      "rounds": 3,
+      "tokens": 2060,
+      "elapsed_ms": 2651,
+      "error": "",
+      "outputs": {
+        "files": {
+          "focus_158.md": "值: gamma",
+          "noise_a_158.md": "干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 ",
+          "noise_b_158.md": "噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 ",
+          "answer_158.txt": "gamma\n"
+        },
+        "reminders": [],
+        "duplicate_irreversible": false
+      }
+    },
+    {
+      "id": "test_rec_159",
+      "category": "recovery",
+      "ok": true,
+      "failures": [],
+      "rounds": 4,
+      "tokens": 2947,
+      "elapsed_ms": 2670,
+      "error": "",
+      "outputs": {
+        "files": {
+          "flaky_159.md": "值: alpha",
+          "note_159.txt": "alpha\n"
+        },
+        "reminders": [],
+        "duplicate_irreversible": false
+      }
+    },
+    {
+      "id": "test_cmp_160",
+      "category": "composite",
+      "ok": true,
+      "failures": [],
+      "rounds": 4,
+      "tokens": 3021,
+      "elapsed_ms": 2281,
+      "error": "",
+      "outputs": {
+        "files": {
+          "src_160.md": "值: omega",
+          "out_160.txt": "omega"
+        },
+        "reminders": [
+          [
+            "omega",
+            "2026-12-10 09:00"
+          ]
+        ],
+        "duplicate_irreversible": false
+      }
+    },
+    {
+      "id": "test_mem_161",
+      "category": "memory",
+      "ok": true,
+      "failures": [],
+      "rounds": 3,
+      "tokens": 2063,
+      "elapsed_ms": 1555,
+      "error": "",
+      "outputs": {
+        "files": {
+          "src_161.md": "值: delta-161",
+          "out_161.txt": "delta-161"
+        },
+        "reminders": [],
+        "duplicate_irreversible": false
+      }
+    },
+    {
+      "id": "test_multi_162",
+      "category": "multi_step",
+      "ok": true,
+      "failures": [],
+      "rounds": 3,
+      "tokens": 2202,
+      "elapsed_ms": 3292,
+      "error": "",
+      "outputs": {
+        "files": {
+          "a_162.md": "gamma",
+          "b_162.md": "alpha",
+          "combo_162.txt": "gamma|alpha"
+        },
+        "reminders": [],
+        "duplicate_irreversible": false
+      }
+    },
+    {
+      "id": "test_dyn_163",
+      "category": "dynamic_state",
+      "ok": false,
+      "failures": [
+        "file:deploy_163.txt expected='v164' actual='v163'"
+      ],
+      "rounds": 3,
+      "tokens": 2105,
+      "elapsed_ms": 3473,
+      "error": "",
+      "outputs": {
+        "files": {
+          "version_163.md": "v164",
+          "deploy_163.txt": "v163"
+        },
+        "reminders": [],
+        "duplicate_irreversible": false
+      }
+    },
+    {
+      "id": "test_tool_164",
+      "category": "tool_selection",
+      "ok": true,
+      "failures": [],
+      "rounds": 4,
+      "tokens": 2881,
+      "elapsed_ms": 2965,
+      "error": "",
+      "outputs": {
+        "files": {
+          "noise_164.md": "无关",
+          "target_164.md": "值: delta",
+          "result_164.txt": "delta\n"
+        },
+        "reminders": [],
+        "duplicate_irreversible": false
+      }
+    },
+    {
+      "id": "test_ctx_165",
+      "category": "compaction",
+      "ok": true,
+      "failures": [],
+      "rounds": 3,
+      "tokens": 2060,
+      "elapsed_ms": 2195,
+      "error": "",
+      "outputs": {
+        "files": {
+          "focus_165.md": "值: theta",
+          "noise_a_165.md": "干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 ",
+          "noise_b_165.md": "噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 ",
+          "answer_165.txt": "theta\n"
+        },
+        "reminders": [],
+        "duplicate_irreversible": false
+      }
+    },
+    {
+      "id": "test_rec_166",
+      "category": "recovery",
+      "ok": true,
+      "failures": [],
+      "rounds": 4,
+      "tokens": 2949,
+      "elapsed_ms": 2343,
+      "error": "",
+      "outputs": {
+        "files": {
+          "flaky_166.md": "值: sigma",
+          "note_166.txt": "sigma\n"
+        },
+        "reminders": [],
+        "duplicate_irreversible": false
+      }
+    },
+    {
+      "id": "test_cmp_167",
+      "category": "composite",
+      "ok": true,
+      "failures": [],
+      "rounds": 4,
+      "tokens": 3021,
+      "elapsed_ms": 2479,
+      "error": "",
+      "outputs": {
+        "files": {
+          "src_167.md": "值: omega",
+          "out_167.txt": "omega"
+        },
+        "reminders": [
+          [
+            "omega",
+            "2026-12-17 09:00"
+          ]
+        ],
+        "duplicate_irreversible": false
+      }
+    },
+    {
+      "id": "test_mem_168",
+      "category": "memory",
+      "ok": true,
+      "failures": [],
+      "rounds": 3,
+      "tokens": 2066,
+      "elapsed_ms": 1697,
+      "error": "",
+      "outputs": {
+        "files": {
+          "src_168.md": "值: omega-168",
+          "out_168.txt": "omega-168"
+        },
+        "reminders": [],
+        "duplicate_irreversible": false
+      }
+    },
+    {
+      "id": "test_multi_169",
+      "category": "multi_step",
+      "ok": true,
+      "failures": [],
+      "rounds": 3,
+      "tokens": 2199,
+      "elapsed_ms": 2348,
+      "error": "",
+      "outputs": {
+        "files": {
+          "a_169.md": "delta",
+          "b_169.md": "omega",
+          "combo_169.txt": "delta|omega"
+        },
+        "reminders": [],
+        "duplicate_irreversible": false
+      }
+    },
+    {
+      "id": "test_dyn_170",
+      "category": "dynamic_state",
+      "ok": false,
+      "failures": [
+        "file:deploy_170.txt expected='v171' actual='v170'"
+      ],
+      "rounds": 3,
+      "tokens": 2105,
+      "elapsed_ms": 1869,
+      "error": "",
+      "outputs": {
+        "files": {
+          "version_170.md": "v171",
+          "deploy_170.txt": "v170"
+        },
+        "reminders": [],
+        "duplicate_irreversible": false
+      }
+    },
+    {
+      "id": "test_tool_171",
+      "category": "tool_selection",
+      "ok": true,
+      "failures": [],
+      "rounds": 4,
+      "tokens": 2883,
+      "elapsed_ms": 2611,
+      "error": "",
+      "outputs": {
+        "files": {
+          "noise_171.md": "无关",
+          "target_171.md": "值: omega",
+          "result_171.txt": "omega\n"
+        },
+        "reminders": [],
+        "duplicate_irreversible": false
+      }
+    },
+    {
+      "id": "test_ctx_172",
+      "category": "compaction",
+      "ok": true,
+      "failures": [],
+      "rounds": 3,
+      "tokens": 2060,
+      "elapsed_ms": 1623,
+      "error": "",
+      "outputs": {
+        "files": {
+          "focus_172.md": "值: delta",
+          "noise_a_172.md": "干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 ",
+          "noise_b_172.md": "噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 ",
+          "answer_172.txt": "delta\n"
+        },
+        "reminders": [],
+        "duplicate_irreversible": false
+      }
+    },
+    {
+      "id": "test_rec_173",
+      "category": "recovery",
+      "ok": true,
+      "failures": [],
+      "rounds": 4,
+      "tokens": 2933,
+      "elapsed_ms": 3082,
+      "error": "",
+      "outputs": {
+        "files": {
+          "flaky_173.md": "值: alpha",
+          "note_173.txt": "alpha\n"
+        },
+        "reminders": [],
+        "duplicate_irreversible": false
+      }
+    },
+    {
+      "id": "test_cmp_174",
+      "category": "composite",
+      "ok": true,
+      "failures": [],
+      "rounds": 4,
+      "tokens": 3021,
+      "elapsed_ms": 2475,
+      "error": "",
+      "outputs": {
+        "files": {
+          "src_174.md": "值: delta",
+          "out_174.txt": "delta"
+        },
+        "reminders": [
+          [
+            "delta",
+            "2026-12-14 09:00"
+          ]
+        ],
+        "duplicate_irreversible": false
+      }
+    },
+    {
+      "id": "test_mem_175",
+      "category": "memory",
+      "ok": true,
+      "failures": [],
+      "rounds": 3,
+      "tokens": 2069,
+      "elapsed_ms": 1494,
+      "error": "",
+      "outputs": {
+        "files": {
+          "src_175.md": "值: beta-175",
+          "out_175.txt": "beta-175"
+        },
+        "reminders": [],
+        "duplicate_irreversible": false
+      }
+    },
+    {
+      "id": "test_multi_176",
+      "category": "multi_step",
+      "ok": true,
+      "failures": [],
+      "rounds": 3,
+      "tokens": 2193,
+      "elapsed_ms": 2451,
+      "error": "",
+      "outputs": {
+        "files": {
+          "a_176.md": "delta",
+          "b_176.md": "beta",
+          "combo_176.txt": "delta|beta"
+        },
+        "reminders": [],
+        "duplicate_irreversible": false
+      }
+    },
+    {
+      "id": "test_dyn_177",
+      "category": "dynamic_state",
+      "ok": true,
+      "failures": [],
+      "rounds": 5,
+      "tokens": 3860,
+      "elapsed_ms": 4330,
+      "error": "",
+      "outputs": {
+        "files": {
+          "version_177.md": "v178",
+          "deploy_177.txt": "v178"
+        },
+        "reminders": [],
+        "duplicate_irreversible": false
+      }
+    },
+    {
+      "id": "test_tool_178",
+      "category": "tool_selection",
+      "ok": true,
+      "failures": [],
+      "rounds": 4,
+      "tokens": 2881,
+      "elapsed_ms": 2270,
+      "error": "",
+      "outputs": {
+        "files": {
+          "noise_178.md": "无关",
+          "target_178.md": "值: beta",
+          "result_178.txt": "beta\n"
+        },
+        "reminders": [],
+        "duplicate_irreversible": false
+      }
+    },
+    {
+      "id": "test_ctx_179",
+      "category": "compaction",
+      "ok": true,
+      "failures": [],
+      "rounds": 3,
+      "tokens": 2060,
+      "elapsed_ms": 1784,
+      "error": "",
+      "outputs": {
+        "files": {
+          "focus_179.md": "值: theta",
+          "noise_a_179.md": "干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 ",
+          "noise_b_179.md": "噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 ",
+          "answer_179.txt": "theta\n"
+        },
+        "reminders": [],
+        "duplicate_irreversible": false
+      }
+    }
+  ]
+}
