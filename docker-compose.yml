@@ -1,0 +1,43 @@
+services:
+  whaleagent:
+    build: .
+    image: whaleagent:local
+    env_file:
+      - agent/.env
+    environment:
+      QQ_ADMIN_PORT: "8787"
+      QQ_ADMIN_BIND: "0.0.0.0"
+      QQ_ADMIN_TUNNEL: "off"
+    ports:
+      - "8787:8787"
+    volumes:
+      - ./agent/.runtime:/app/agent/.runtime
+    restart: unless-stopped
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8787/health', timeout=3)"
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+
+  # 只跑控制台（不连 QQ）：
+  # docker compose run --rm --service-ports console
+  console:
+    build: .
+    image: whaleagent:local
+    env_file:
+      - agent/.env
+    environment:
+      QQ_ADMIN_PORT: "8787"
+      QQ_ADMIN_BIND: "0.0.0.0"
+      QQ_ADMIN_TUNNEL: "off"
+    command: ["python", "-m", "agent.admin"]
+    ports:
+      - "8788:8787"
+    volumes:
+      - ./agent/.runtime:/app/agent/.runtime
+    profiles: ["console"]

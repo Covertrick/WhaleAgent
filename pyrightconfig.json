@@ -1,0 +1,9 @@
+{
+  "include": ["agent"],
+  "exclude": ["agent/.runtime", "agent/.deps", "**/__pycache__"],
+  "typeCheckingMode": "basic",
+  "pythonVersion": "3.12",
+  "reportMissingImports": "none",
+  "reportMissingTypeStubs": false,
+  "reportPrivateImportUsage": false
+}

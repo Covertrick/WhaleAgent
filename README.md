@@ -170,6 +170,16 @@ python -m evals.integration.run
 python -m agent.memory.dreaming.backfill      # 回填 transcript / 旧笔记
 python scripts/dreaming_acceptance.py         # 五个验收实验（纠错/合并/隔离/注入/发布失败）
 
+# 5b) 运维：自检 / 备份 / 恢复
+python -m agent.ops.doctor                    # 12 项启动前检查，失败退出码 1
+python -m agent.ops.backup create             # 备份到 agent/.runtime/backups/
+python -m agent.ops.backup verify <dir>       # 逐文件 sha256 校验
+python -m agent.ops.backup restore <dir> --force   # 恢复前自动安全备份
+
+# 5c) 容器
+docker compose up whaleagent                  # 需 agent/.env（QQ_ADMIN_SECRET）
+docker compose --profile console up console   # 只跑控制台
+
 # 6) 测试
 python -m unittest discover -s tests -t . -q
 ```

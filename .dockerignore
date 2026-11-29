@@ -1,0 +1,10 @@
+.git
+.gitignore
+.github
+.edge-profile
+agent/.runtime
+agent/.deps
+**/__pycache__
+**/*.pyc
+docs/assets
+*.log
