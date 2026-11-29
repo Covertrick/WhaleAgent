@@ -1,0 +1,211 @@
+{
+  "model": "deepseek-chat",
+  "tasks": 20,
+  "passed": 19,
+  "success_rate": 0.95,
+  "generated_at": "2026-11-29T23:09:49",
+  "results": [
+    {
+      "id": "mem_1",
+      "category": "memory",
+      "ok": true,
+      "failures": [],
+      "rounds": 3,
+      "tokens": 1936,
+      "elapsed_ms": 3761,
+      "error": ""
+    },
+    {
+      "id": "mem_2",
+      "category": "memory",
+      "ok": true,
+      "failures": [],
+      "rounds": 3,
+      "tokens": 1847,
+      "elapsed_ms": 1617,
+      "error": ""
+    },
+    {
+      "id": "mem_3",
+      "category": "memory",
+      "ok": true,
+      "failures": [],
+      "rounds": 3,
+      "tokens": 1920,
+      "elapsed_ms": 1793,
+      "error": ""
+    },
+    {
+      "id": "multi_1",
+      "category": "multi_step",
+      "ok": true,
+      "failures": [],
+      "rounds": 3,
+      "tokens": 1963,
+      "elapsed_ms": 4053,
+      "error": ""
+    },
+    {
+      "id": "multi_2",
+      "category": "multi_step",
+      "ok": true,
+      "failures": [],
+      "rounds": 3,
+      "tokens": 1978,
+      "elapsed_ms": 2372,
+      "error": ""
+    },
+    {
+      "id": "multi_3",
+      "category": "multi_step",
+      "ok": true,
+      "failures": [],
+      "rounds": 3,
+      "tokens": 1970,
+      "elapsed_ms": 1906,
+      "error": ""
+    },
+    {
+      "id": "dyn_1",
+      "category": "dynamic_state",
+      "ok": true,
+      "failures": [],
+      "rounds": 4,
+      "tokens": 2755,
+      "elapsed_ms": 2452,
+      "error": ""
+    },
+    {
+      "id": "dyn_2",
+      "category": "dynamic_state",
+      "ok": true,
+      "failures": [],
+      "rounds": 6,
+      "tokens": 4474,
+      "elapsed_ms": 4760,
+      "error": ""
+    },
+    {
+      "id": "dyn_3",
+      "category": "dynamic_state",
+      "ok": true,
+      "failures": [],
+      "rounds": 6,
+      "tokens": 4678,
+      "elapsed_ms": 4784,
+      "error": ""
+    },
+    {
+      "id": "tool_1",
+      "category": "tool_selection",
+      "ok": true,
+      "failures": [],
+      "rounds": 3,
+      "tokens": 1886,
+      "elapsed_ms": 1558,
+      "error": ""
+    },
+    {
+      "id": "tool_2",
+      "category": "tool_selection",
+      "ok": true,
+      "failures": [],
+      "rounds": 4,
+      "tokens": 2633,
+      "elapsed_ms": 2155,
+      "error": ""
+    },
+    {
+      "id": "tool_3",
+      "category": "tool_selection",
+      "ok": true,
+      "failures": [],
+      "rounds": 3,
+      "tokens": 1999,
+      "elapsed_ms": 1658,
+      "error": ""
+    },
+    {
+      "id": "ctx_1",
+      "category": "compaction",
+      "ok": true,
+      "failures": [],
+      "rounds": 3,
+      "tokens": 1841,
+      "elapsed_ms": 2150,
+      "error": ""
+    },
+    {
+      "id": "ctx_2",
+      "category": "compaction",
+      "ok": true,
+      "failures": [],
+      "rounds": 3,
+      "tokens": 1871,
+      "elapsed_ms": 2147,
+      "error": ""
+    },
+    {
+      "id": "rec_1",
+      "category": "recovery",
+      "ok": true,
+      "failures": [],
+      "rounds": 4,
+      "tokens": 2706,
+      "elapsed_ms": 2818,
+      "error": ""
+    },
+    {
+      "id": "rec_2",
+      "category": "recovery",
+      "ok": true,
+      "failures": [],
+      "rounds": 4,
+      "tokens": 2707,
+      "elapsed_ms": 2679,
+      "error": ""
+    },
+    {
+      "id": "rec_3",
+      "category": "recovery",
+      "ok": true,
+      "failures": [],
+      "rounds": 4,
+      "tokens": 2680,
+      "elapsed_ms": 4628,
+      "error": ""
+    },
+    {
+      "id": "cmp_1",
+      "category": "composite",
+      "ok": true,
+      "failures": [],
+      "rounds": 4,
+      "tokens": 3355,
+      "elapsed_ms": 3844,
+      "error": ""
+    },
+    {
+      "id": "cmp_2",
+      "category": "composite",
+      "ok": true,
+      "failures": [],
+      "rounds": 4,
+      "tokens": 2970,
+      "elapsed_ms": 2846,
+      "error": ""
+    },
+    {
+      "id": "cmp_3",
+      "category": "composite",
+      "ok": false,
+      "failures": [
+        "reminders expected=[('alice', '2026-12-06 09:00')] actual=[('提醒 alice', '2026-12-06 09:00')]"
+      ],
+      "rounds": 3,
+      "tokens": 2043,
+      "elapsed_ms": 2711,
+      "error": ""
+    }
+  ]
+}

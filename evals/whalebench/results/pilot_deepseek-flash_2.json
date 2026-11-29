@@ -1,0 +1,29 @@
+{
+  "model": "deepseek-flash",
+  "tasks": 2,
+  "passed": 2,
+  "success_rate": 1.0,
+  "generated_at": "2026-11-29T23:04:42",
+  "results": [
+    {
+      "id": "mem_1",
+      "category": "memory",
+      "ok": true,
+      "failures": [],
+      "rounds": 5,
+      "tokens": 4337,
+      "elapsed_ms": 5467,
+      "error": ""
+    },
+    {
+      "id": "mem_2",
+      "category": "memory",
+      "ok": true,
+      "failures": [],
+      "rounds": 4,
+      "tokens": 2953,
+      "elapsed_ms": 2884,
+      "error": ""
+    }
+  ]
+}

@@ -1,0 +1,209 @@
+{
+  "model": "deepseek-flash",
+  "tasks": 20,
+  "passed": 20,
+  "success_rate": 1.0,
+  "generated_at": "2026-11-29T23:08:41",
+  "results": [
+    {
+      "id": "mem_1",
+      "category": "memory",
+      "ok": true,
+      "failures": [],
+      "rounds": 4,
+      "tokens": 3597,
+      "elapsed_ms": 5102,
+      "error": ""
+    },
+    {
+      "id": "mem_2",
+      "category": "memory",
+      "ok": true,
+      "failures": [],
+      "rounds": 3,
+      "tokens": 2063,
+      "elapsed_ms": 2128,
+      "error": ""
+    },
+    {
+      "id": "mem_3",
+      "category": "memory",
+      "ok": true,
+      "failures": [],
+      "rounds": 4,
+      "tokens": 3126,
+      "elapsed_ms": 3331,
+      "error": ""
+    },
+    {
+      "id": "multi_1",
+      "category": "multi_step",
+      "ok": true,
+      "failures": [],
+      "rounds": 3,
+      "tokens": 2204,
+      "elapsed_ms": 2130,
+      "error": ""
+    },
+    {
+      "id": "multi_2",
+      "category": "multi_step",
+      "ok": true,
+      "failures": [],
+      "rounds": 3,
+      "tokens": 2067,
+      "elapsed_ms": 2041,
+      "error": ""
+    },
+    {
+      "id": "multi_3",
+      "category": "multi_step",
+      "ok": true,
+      "failures": [],
+      "rounds": 4,
+      "tokens": 3116,
+      "elapsed_ms": 2445,
+      "error": ""
+    },
+    {
+      "id": "dyn_1",
+      "category": "dynamic_state",
+      "ok": true,
+      "failures": [],
+      "rounds": 6,
+      "tokens": 5473,
+      "elapsed_ms": 5008,
+      "error": ""
+    },
+    {
+      "id": "dyn_2",
+      "category": "dynamic_state",
+      "ok": true,
+      "failures": [],
+      "rounds": 4,
+      "tokens": 3073,
+      "elapsed_ms": 3154,
+      "error": ""
+    },
+    {
+      "id": "dyn_3",
+      "category": "dynamic_state",
+      "ok": true,
+      "failures": [],
+      "rounds": 6,
+      "tokens": 5228,
+      "elapsed_ms": 4322,
+      "error": ""
+    },
+    {
+      "id": "tool_1",
+      "category": "tool_selection",
+      "ok": true,
+      "failures": [],
+      "rounds": 3,
+      "tokens": 2186,
+      "elapsed_ms": 2034,
+      "error": ""
+    },
+    {
+      "id": "tool_2",
+      "category": "tool_selection",
+      "ok": true,
+      "failures": [],
+      "rounds": 4,
+      "tokens": 2768,
+      "elapsed_ms": 2237,
+      "error": ""
+    },
+    {
+      "id": "tool_3",
+      "category": "tool_selection",
+      "ok": true,
+      "failures": [],
+      "rounds": 4,
+      "tokens": 3938,
+      "elapsed_ms": 4334,
+      "error": ""
+    },
+    {
+      "id": "ctx_1",
+      "category": "compaction",
+      "ok": true,
+      "failures": [],
+      "rounds": 3,
+      "tokens": 2434,
+      "elapsed_ms": 3287,
+      "error": ""
+    },
+    {
+      "id": "ctx_2",
+      "category": "compaction",
+      "ok": true,
+      "failures": [],
+      "rounds": 4,
+      "tokens": 3040,
+      "elapsed_ms": 3598,
+      "error": ""
+    },
+    {
+      "id": "rec_1",
+      "category": "recovery",
+      "ok": true,
+      "failures": [],
+      "rounds": 4,
+      "tokens": 3072,
+      "elapsed_ms": 3137,
+      "error": ""
+    },
+    {
+      "id": "rec_2",
+      "category": "recovery",
+      "ok": true,
+      "failures": [],
+      "rounds": 4,
+      "tokens": 2830,
+      "elapsed_ms": 3442,
+      "error": ""
+    },
+    {
+      "id": "rec_3",
+      "category": "recovery",
+      "ok": true,
+      "failures": [],
+      "rounds": 5,
+      "tokens": 4318,
+      "elapsed_ms": 4698,
+      "error": ""
+    },
+    {
+      "id": "cmp_1",
+      "category": "composite",
+      "ok": true,
+      "failures": [],
+      "rounds": 5,
+      "tokens": 5563,
+      "elapsed_ms": 6147,
+      "error": ""
+    },
+    {
+      "id": "cmp_2",
+      "category": "composite",
+      "ok": true,
+      "failures": [],
+      "rounds": 4,
+      "tokens": 3774,
+      "elapsed_ms": 4294,
+      "error": ""
+    },
+    {
+      "id": "cmp_3",
+      "category": "composite",
+      "ok": true,
+      "failures": [],
+      "rounds": 3,
+      "tokens": 2528,
+      "elapsed_ms": 3298,
+      "error": ""
+    }
+  ]
+}
