@@ -1,4 +1,4 @@
-"""Runtime Metrics：分位数、比率、未采集指标不得伪装成 0。"""
+﻿"""Runtime Metrics：分位数、比率、未采集指标不得伪装成 0。"""
 
 from __future__ import annotations
 
@@ -96,6 +96,33 @@ class MetricsTests(unittest.TestCase):
         m = compute_metrics(traces)["metrics"]
         self.assertEqual(m["scripted_model_steps"]["value"], 1)
         self.assertEqual(m["scripted_model_steps"]["samples"], 1)
+
+    def test_production_rate_excludes_demo_and_fault(self) -> None:
+        traces = [
+            {"run_id": "p1", "status": "succeeded", "kind": "production", "records": []},
+            {"run_id": "p2", "status": "failed", "kind": "production", "records": []},
+            {"run_id": "d1", "status": "succeeded", "kind": "demo", "records": []},
+            {"run_id": "f1", "status": "failed", "kind": "fault_injection", "records": []},
+        ]
+        result = compute_metrics(traces)
+        m = result["metrics"]
+        self.assertAlmostEqual(m["production_run_success_rate"]["value"], 0.5)
+        self.assertEqual(m["production_run_success_rate"]["denominator"], 2)
+        self.assertAlmostEqual(m["run_success_rate"]["value"], 0.5)
+        self.assertEqual(m["run_success_rate"]["window_kind"], "mixed")
+        self.assertEqual(result["window"]["kinds"]["production"], 2)
+        self.assertEqual(result["window"]["kinds"]["demo"], 1)
+        self.assertIn("demo", m["production_run_success_rate"]["kinds_excluded"])
+        self.assertIn("fault_injection", m["production_run_success_rate"]["kinds_excluded"])
+
+    def test_classify_run(self) -> None:
+        from agent.observability.runtime_metrics import classify_run
+
+        self.assertEqual(classify_run(channel="qq"), "production")
+        self.assertEqual(classify_run(channel="demo"), "demo")
+        self.assertEqual(classify_run(channel="test"), "fault_injection")
+        self.assertEqual(classify_run(user_id="demo"), "demo")
+        self.assertEqual(classify_run(channel="mystery"), "unknown")
 
 
 if __name__ == "__main__":

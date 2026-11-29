@@ -3432,8 +3432,9 @@ createApp({
       return (pct.slice(-2) === '.0' ? pct.slice(0, -2) : pct) + '%';
     }
     const RT_RATIO_BLOCKS = [
-      { key: 'run_success_rate', label: '成功率', cls: 'text-teal-300' },
-      { key: 'tool_success_rate', label: '工具成功率', cls: 'text-teal-300' },
+      { key: 'production_run_success_rate', label: '生产成功率', cls: 'text-teal-300' },
+      { key: 'run_success_rate', label: '成功率（混合）', cls: 'text-slate-300' },
+      { key: 'tool_success_rate', label: '工具成功率（混合）', cls: 'text-teal-300' },
       { key: 'unknown_intent_rate', label: 'UNKNOWN 率', cls: 'text-rose-200' },
       { key: 'recovery_coverage', label: '恢复覆盖', cls: 'text-sky-300' },
       { key: 'stale_plan_rate', label: 'stale plan 率', cls: 'text-amber-300' },
