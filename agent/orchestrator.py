@@ -171,6 +171,10 @@ class Orchestrator:
         # 每个任务一份：不可逆结果未知后的工具封禁要跨轮、跨重启存活
         self._blocked: dict[str, set[str]] = {}
         self._blocked_path: str = ""
+        # 有界 ReAct 回退：连续失效达到阈值后停用计划，不再重规划
+        self._plan_failures: dict[str, int] = {}
+        self._plan_disabled: dict[str, bool] = {}
+        self.plan_fallback_after = 2
 
     def _blocked_for(self, task_id: str) -> set[str]:
         cached = self._blocked.get(task_id)
@@ -297,6 +301,25 @@ class Orchestrator:
             from_version=current.task_state_version,
             to_version=task.version,
         )
+        failures = self._plan_failures.get(task_id, 0) + 1
+        self._plan_failures[task_id] = failures
+        from agent.algorithms.v3 import should_fallback
+
+        fallback, why = should_fallback(
+            failures,
+            max_attempts=self.plan_fallback_after,
+            last_error=str(checked.invalidated_by or ""),
+        )
+        if fallback:
+            self._plan_disabled[task_id] = True
+            trace_store.emit(
+                "plan.fallback",
+                reason=why,
+                failures=failures,
+                from_plan=current.plan_id,
+                mode="react",
+            )
+            return current, True
         return self._make_plan(task, cause="replan"), True
 
     # —— 主循环 ——
@@ -375,12 +398,14 @@ class Orchestrator:
                 info["system_tokens"] = context_tokens
 
             with self._stage("plan") as info:
-                if features.plan:
+                if features.plan and not self._plan_disabled.get(task_id):
                     plan, invalidated = self._ensure_plan(task_id, task)
                     info["plan_id"] = plan.plan_id
                     info["plan_state_version"] = plan.task_state_version
                     info["dependencies"] = len(plan.dependencies)
                     info["invalidated_previous"] = invalidated
+                elif self._plan_disabled.get(task_id):
+                    info["plan_fallback"] = True
                 else:
                     info["disabled"] = True
 
@@ -448,10 +473,12 @@ class Orchestrator:
                         expected_version=task.version,
                     )
                 # 执行期可能改过事实；收口前再校验一次计划
-                if features.plan:
+                if features.plan and not self._plan_disabled.get(task_id):
                     plan, invalidated_after = self._ensure_plan(task_id, task)
                     info["plan_id"] = plan.plan_id
                     info["plan_invalidated_after_engine"] = invalidated_after
+                elif self._plan_disabled.get(task_id):
+                    info["plan_fallback"] = True
                 else:
                     info["plan_disabled"] = True
         finally:
