@@ -65,6 +65,25 @@ class Handler(BaseHTTPRequestHandler):
     def log_message(self, fmt: str, *args) -> None:  # 安静
         return
 
+    def _read_only(self) -> None:
+        # 必须先把请求体读完再回 501，否则 Windows 上客户端会收到 RST
+        length = int(self.headers.get("Content-Length") or 0)
+        if length > 0:
+            self.rfile.read(min(length, 65536))
+        _json(self, {"error": "read-only"}, status=501)
+
+    def do_POST(self) -> None:  # noqa: N802
+        self._read_only()
+
+    def do_PUT(self) -> None:  # noqa: N802
+        self._read_only()
+
+    def do_DELETE(self) -> None:  # noqa: N802
+        self._read_only()
+
+    def do_PATCH(self) -> None:  # noqa: N802
+        self._read_only()
+
     def do_GET(self) -> None:  # noqa: N802
         parsed = urlparse(self.path)
         path = parsed.path
