@@ -52,7 +52,9 @@ class TranscriptStore:
         related_task_id: str = "",
     ) -> str:
         event_id = _event_id(source_kind, source_ref)
-        text = (content or "")[:MAX_CONTENT]
+        from agent.memory.dreaming.redact import redact
+
+        text = redact((content or "")[:MAX_CONTENT])
         payload_hash = hashlib.sha256(text.encode("utf-8")).hexdigest()[:16]
         with self._lock, self._conn() as conn:
             conn.execute(

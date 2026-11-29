@@ -44,6 +44,9 @@ class NoteStore:
         note_id: str = "",
     ) -> str:
         """没有来源的笔记只能是 CANDIDATE + source_incomplete。"""
+        from agent.memory.dreaming.redact import redact
+
+        content = redact(content)
         sources = [str(item) for item in source_event_ids if item]
         note_id = note_id or f"note_{uuid.uuid4().hex[:12]}"
         final_status = status or ("CANDIDATE" if sources else "CANDIDATE")
