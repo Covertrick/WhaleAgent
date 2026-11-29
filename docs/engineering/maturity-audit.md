@@ -7,6 +7,8 @@
 > `/dash` 与 preview 安全头、固定错误文案、鉴权矩阵测试、`build_app()` 工厂均已落地。
 > S2 已完成（见 [s2-reliability.md](s2-reliability.md)）——P0-1/P0-2/P1-1/P1-2 修复，
 > 故障注入 9 条用例通过；SSE 断连与网络超时留 S3。
+> S3 已完成（见 [s3-events.md](s3-events.md)）——统一只读视图 + 完整性审计 +
+> SSE 断连断言；40 条历史 Run 审计 0 error。
 
 ---
 

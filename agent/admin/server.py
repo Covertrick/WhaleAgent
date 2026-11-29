@@ -271,6 +271,16 @@ def build_app(port: int = 8787):
             raise HTTPException(404, "run 不存在")
         return data
 
+    @app.get("/api/runs/{run_id}/integrity")
+    def api_run_integrity(run_id: str, _: dict = Depends(require_operator)):
+        """事件完整性：重复/缺号、版本回退、悬空引用、收尾后事件。"""
+        from agent.observability.integrity import audit_run
+
+        data = audit_run(run_id, state_store=_state_store())
+        if data is None:
+            raise HTTPException(404, "run 不存在")
+        return data
+
     @app.get("/api/runs/{run_id}/events")
     def api_run_events(
         run_id: str,

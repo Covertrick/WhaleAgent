@@ -67,6 +67,20 @@ class PreviewServerTests(unittest.TestCase):
             lines = [response.readline().decode("utf-8").strip() for _ in range(4)]
         self.assertTrue(any(line.startswith("event: snapshot") for line in lines), lines)
 
+    def test_sse_disconnect_keeps_server_alive(self) -> None:
+        _, runs = self._get("/api/runs?limit=5")
+        items = runs.get("runs") or []
+        if not items:
+            self.skipTest("没有 Run 可测")
+        run_id = items[0]["run_id"]
+        url = f"http://127.0.0.1:{self.port}/api/runs/{run_id}/events?after=0"
+        response = urllib.request.urlopen(url, timeout=10)
+        response.readline()  # 读到快照后立刻断开
+        response.close()
+        status, payload = self._get("/health")
+        self.assertEqual(status, 200)
+        self.assertTrue(payload["ok"])
+
 
 if __name__ == "__main__":
     unittest.main()

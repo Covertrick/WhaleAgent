@@ -181,6 +181,13 @@ class Handler(BaseHTTPRequestHandler):
             if data is None:
                 return _fail(self, 404, "run 不存在")
             return _json(self, data)
+        if sub == "integrity":
+            from agent.observability.integrity import audit_run
+
+            data = audit_run(run_id, state_store=store)
+            if data is None:
+                return _fail(self, 404, "run 不存在")
+            return _json(self, data)
         if sub == "events":
             return self._sse(run_id, query, store)
         return _fail(self, 404, "unknown endpoint")
