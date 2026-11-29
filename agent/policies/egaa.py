@@ -318,7 +318,9 @@ class EGAAPolicy(StepPolicy):
         return outcome
 
     def _finish_write(self, pending: dict, content: str) -> None:
-        status = _observed_status(content, pending["tool"])
+        status = _observed_status(
+            content, pending["tool"], getattr(self, "ledger_status", None)
+        )
         node = _node(self.nodes, (pending["node_id"],))
         if status == "CONFIRMED":
             self.receipts.append(
@@ -379,19 +381,18 @@ class EGAAPolicy(StepPolicy):
 
     def _reconcile_reminder(self, content: str) -> None:
         """只接受本 Run 的 operation id。同名提醒不能证明就是这次写入。"""
-        from agent.harness.runtime import current_run
-
-        run = current_run()
-        if run is None or not self.unverified:
+        ledger_intents = getattr(self, "ledger_intents", None)
+        intents = ledger_intents() if ledger_intents else []
+        if not intents or not self.unverified:
             return
         matched: list[str] = []
         for node_id in list(self.unverified):
             if self._fact(node_id) != "schedule.reminder":
                 continue
             intent_id = ""
-            for intent in run.intents:
-                if intent.skill == "schedule_reminder" and intent.status == "unknown":
-                    intent_id = intent.intent_id
+            for intent in intents:
+                if intent.get("skill") == "schedule_reminder" and intent.get("status") == "unknown":
+                    intent_id = str(intent.get("intent_id") or "")
                     break
             if not intent_id or intent_id not in (content or ""):
                 continue
@@ -431,19 +432,16 @@ def _node(nodes: list[PlanNode], targets: tuple[str, ...]) -> PlanNode | None:
     return None
 
 
-def _observed_status(content: str, tool: str) -> str:
+def _observed_status(content: str, tool: str, ledger_status=None) -> str:
     status = effect_status(content)
-    from agent.harness.runtime import current_run
-
-    run = current_run()
-    if run is None:
+    if ledger_status is None:
         return status
-    for intent in reversed(run.intents):
-        if intent.skill != tool:
-            continue
-        if intent.status == "unknown":
-            return "UNVERIFIED"
-        if intent.status == "failed":
-            return "FAILED"
-        break
+    try:
+        ledger = str(ledger_status(tool) or "")
+    except Exception:
+        return status
+    if ledger == "unknown":
+        return "UNVERIFIED"
+    if ledger == "failed":
+        return "FAILED"
     return status

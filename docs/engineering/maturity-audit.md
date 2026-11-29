@@ -11,6 +11,8 @@
 > SSE 断连断言；40 条历史 Run 审计 0 error。
 > S4 已完成（见 [s4-metrics.md](s4-metrics.md)）——运行时指标全部标注来源，
 > 未埋点项如实标 `recorded=false`；窗口内 90/90 为脚本化步，模型延迟不代表真实 LLM。
+> S5 已完成（见 [s5-policy.md](s5-policy.md)）——策略注册表 + Runtime Contract +
+> `policy.frozen`；拆掉 egaa 对 harness 的两处直接依赖，改为引擎注入回调。
 
 ---
 

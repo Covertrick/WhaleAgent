@@ -109,6 +109,10 @@ class Handler(BaseHTTPRequestHandler):
 
             limit = int((query.get("limit") or ["50"])[0])
             return _json(self, collect(limit=limit))
+        if parts == ["policies"]:
+            from agent.policies import registry
+
+            return _json(self, {"policies": registry.known()})
         if parts == ["memory", "overview"]:
             from agent.memory.dreaming import query as mq
 

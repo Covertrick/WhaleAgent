@@ -381,6 +381,13 @@ def build_app(port: int = 8787):
 
         return collect(limit=limit)
 
+    @app.get("/api/policies")
+    def api_policies(_: dict = Depends(require_operator)):
+        """已注册策略及其版本（冻结用的白名单）。"""
+        from agent.policies import registry
+
+        return {"policies": registry.known()}
+
     # —— 运行轨迹（Run Inspector）——
     @app.get("/api/traces")
     def trace_list(

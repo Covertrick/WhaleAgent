@@ -85,6 +85,35 @@ class BoundaryTests(unittest.TestCase):
                 bad.append(hit)
         self.assertEqual(bad, [])
 
+    def test_policies_do_not_touch_execution_layers(self) -> None:
+        """策略只做决策：不得碰账本、状态、Vault、通道、控制台。
+
+        ``agent.tools`` 只允许导入**声明式常量**（工具 schema），
+        不允许导入执行机构（runtime_specs / routing_executor / registry / blocked）。
+        """
+        forbidden = (
+            "agent.harness",
+            "agent.state",
+            "agent.vault",
+            "agent.channel",
+            "agent.admin",
+        )
+        execution = (
+            "agent.tools.runtime_specs",
+            "agent.tools.routing_executor",
+            "agent.tools.registry",
+            "agent.tools.blocked",
+        )
+        bad = [
+            hit
+            for hit in scan_tree(ROOT / "agent" / "policies")
+            if any(
+                hit.module == module or hit.module.startswith(module + ".")
+                for module in forbidden + execution
+            )
+        ]
+        self.assertEqual(bad, [])
+
     def test_harness_does_not_import_channel_or_onebot(self) -> None:
         # harness/evolve/whitelist.py 把 "onebot" 当作禁止出现在自修改文本里的词，不是 import。
         bad = [hit for hit in scan_tree(ROOT / "agent" / "harness") if is_channel_or_onebot(hit.module)]

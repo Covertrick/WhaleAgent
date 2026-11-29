@@ -57,6 +57,48 @@ _TERMINAL_STATUS = {
 }
 
 
+def _inject_ledger_status(policy: StepPolicy) -> None:
+    """把「账本状态」以只读回调交给策略，避免策略直接 import harness。"""
+
+    if getattr(policy, "ledger_status", None) is not None:
+        return
+
+    def _status(tool: str) -> str:
+        try:
+            from agent.harness.runtime import current_run
+
+            run = current_run()
+        except Exception:
+            return ""
+        if run is None:
+            return ""
+        for intent in reversed(getattr(run, "intents", []) or []):
+            if intent.skill == tool:
+                return str(intent.status or "")
+        return ""
+
+    def _intents() -> list[dict]:
+        try:
+            from agent.harness.runtime import current_run
+
+            run = current_run()
+        except Exception:
+            return []
+        if run is None:
+            return []
+        return [
+            {
+                "intent_id": intent.intent_id,
+                "skill": intent.skill,
+                "status": intent.status,
+            }
+            for intent in run.intents
+        ]
+
+    policy.ledger_status = _status
+    policy.ledger_intents = _intents
+
+
 def _status_for(termination: str) -> str:
     return _TERMINAL_STATUS.get(str(termination or ""), "incomplete")
 
@@ -151,6 +193,7 @@ def run_engine(
     if not hasattr(policy, "pool_handlers"):
         policy.pool_handlers = {}
 
+    _inject_ledger_status(policy)
     writer = trace_store.current_trace()
     trace_channel = channel or _run_channel()
     if writer is None and trace_store.enabled() and trace_channel:
@@ -163,6 +206,14 @@ def run_engine(
         )
     if writer is not None:
         writer.begin()
+        from agent.policies.contract import PolicyContractError, contract_for
+
+        try:
+            contract = contract_for(policy)
+        except PolicyContractError as exc:
+            trace_store.emit("policy.invalid", error=str(exc))
+        else:
+            trace_store.emit("policy.frozen", **contract)
         plan = _plan_snapshot(policy)
         if plan is not None:
             trace_store.emit("plan.snapshot", nodes=plan, rounds=0)
