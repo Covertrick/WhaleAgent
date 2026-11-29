@@ -1,4 +1,4 @@
-# Phase E：WhaleAgent Studio（导航重组 + 三个新页）
+﻿# Phase E：WhaleAgent Studio（导航重组 + 三个新页）
 
 > 目标：把「一堆并列页签」整理成 6 个一级入口；Run 相关的 State/Evidence/Plan/Ledger/Trace/Replay
 > 归到 Runs 之下；新增 Playground / Evaluations / System。**不删任何现有页面。**
@@ -24,7 +24,7 @@
 
 | 接口 | 返回 | 说明 |
 | --- | --- | --- |
-| `GET /api/evaluations` | `{recorded, items:[{name,path,model,tasks,passed,success_rate,generated_at,mtime}]}` | 扫描 `evals/**/results*.json`，**真实结果**，不汇总造假 |
+| `GET /api/evaluations` | `{recorded, items:[{name,kind,path,model,tasks,passed,success_rate,generated_at,mtime}], by_kind}` | 扫描 `evals/**/results*.json`，真实结果；kind 按目录归类（whalebench/statebench/planning/memory/security） |
 | `GET /api/system/doctor` | `{recorded, checks:[{name,ok,detail,severity}], errors, warnings}` | 复用 `agent.ops.doctor.run_checks()` |
 | `GET /api/playground/compare?tasks=a,b` | `{recorded, kind:"offline_simulation", note, tasks, rows}` | 跑 EGAA v3 离线对照（4 策略），**纯计算、无外部副作用** |
 

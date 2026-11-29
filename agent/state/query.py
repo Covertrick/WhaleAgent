@@ -151,7 +151,10 @@ def plans_from_records(records: list[dict]) -> dict[str, Any]:
     nodes: list[dict] = []
     if snapshots:
         for node in snapshots[0].get("nodes") or []:
-            nodes.append({**node, "status_recorded": False})
+            item = dict(node)
+            if "depends_on" not in item and item.get("depends_on_nodes"):
+                item["depends_on"] = list(item["depends_on_nodes"])
+            nodes.append({**item, "status_recorded": False})
     timeline = [
         {
             "type": "plan.created",

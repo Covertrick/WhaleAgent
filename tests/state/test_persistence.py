@@ -165,6 +165,24 @@ class PlanViewTests(unittest.TestCase):
         self.assertFalse(view["nodes"][0]["status_recorded"])
         self.assertEqual(len(view["timeline"]), 2)
 
+    def test_depends_on_alias_from_nodes(self) -> None:
+        records = [
+            {
+                "type": "plan.snapshot",
+                "nodes": [
+                    {"id": "read_0", "action": "read_fact"},
+                    {
+                        "id": "write",
+                        "action": "write_fact",
+                        "depends_on_nodes": ["read_0"],
+                    },
+                ],
+            }
+        ]
+        view = query.plans_from_records(records)
+        write = next(n for n in view["nodes"] if n["id"] == "write")
+        self.assertEqual(write["depends_on"], ["read_0"])
+
     def test_no_plan_events(self) -> None:
         view = query.plans_from_records([])
         self.assertEqual(view["nodes"], [])

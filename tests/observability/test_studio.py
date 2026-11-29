@@ -14,6 +14,8 @@ class EvaluationIndexTests(unittest.TestCase):
         paths = [item["path"] for item in data["items"]]
         self.assertTrue(any("whalebench" in path for path in paths))
         self.assertTrue(all(item["name"] for item in data["items"]))
+        self.assertTrue(all(item.get("kind") for item in data["items"]))
+        self.assertIn("whalebench", data["by_kind"])
 
 
 class DoctorTests(unittest.TestCase):

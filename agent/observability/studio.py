@@ -10,6 +10,22 @@ from typing import Any
 ROOT = Path(__file__).resolve().parents[2]
 
 
+KIND_BY_PATH = (
+    ("whalebench", "whalebench"),
+    ("statebench", "statebench"),
+    ("egaa_v3", "planning"),
+    ("dreaming_llm", "memory"),
+    ("injection", "security"),
+)
+
+
+def _kind(path: str) -> str:
+    for needle, kind in KIND_BY_PATH:
+        if needle in path:
+            return kind
+    return "other"
+
+
 def list_evaluations() -> dict[str, Any]:
     """扫描真实评测结果 JSON，不编造汇总。"""
     items: list[dict[str, Any]] = []
@@ -32,10 +48,19 @@ def list_evaluations() -> dict[str, Any]:
                 "success_rate": data.get("success_rate"),
                 "generated_at": data.get("generated_at") or "",
                 "mtime": int(path.stat().st_mtime),
+                "kind": _kind(str(path)),
             }
         )
     items.sort(key=lambda item: item["mtime"], reverse=True)
-    return {"recorded": bool(items), "items": items}
+    kinds: dict[str, dict[str, int]] = {}
+    for item in items:
+        bucket = kinds.setdefault(item["kind"], {"files": 0, "tasks": 0, "passed": 0})
+        bucket["files"] += 1
+        if isinstance(item.get("tasks"), int):
+            bucket["tasks"] += item["tasks"]
+        if isinstance(item.get("passed"), int):
+            bucket["passed"] += item["passed"]
+    return {"recorded": bool(items), "items": items, "by_kind": kinds}
 
 
 def system_doctor() -> dict[str, Any]:

@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8" />
@@ -2404,6 +2404,13 @@
         </button>
       </div>
 
+      <div v-if="evByKind.length" class="card p-3 flex flex-wrap items-center gap-2 text-[11px] text-slate-400">
+        <span class="text-slate-500">按类型：</span>
+        <span v-for="k in evByKind" :key="'evk-' + k.kind" class="tag tag-slate mono">
+          {{ k.kind }} · {{ fmtNum(k.passed) }}/{{ fmtNum(k.tasks) }}
+        </span>
+      </div>
+
       <div v-if="evErr" class="card p-3 text-xs text-rose-300 break-words flex flex-wrap items-center gap-2">
         <span>评测加载失败：{{ evErr }}</span>
         <button @click="loadEvaluations" class="tap px-3 py-1 rounded-lg bg-slate-700 text-xs">重试</button>
@@ -2421,6 +2428,7 @@
           <thead class="text-[11px] text-slate-500">
             <tr class="text-left">
               <th class="px-3 py-2 font-normal">name</th>
+              <th class="px-3 py-2 font-normal">kind</th>
               <th class="px-3 py-2 font-normal">model</th>
               <th class="px-3 py-2 font-normal">passed / tasks</th>
               <th class="px-3 py-2 font-normal">success_rate</th>
@@ -2434,6 +2442,10 @@
               <td class="px-3 py-2 text-xs">
                 <span v-if="missing(it.name)" class="nr">NOT_RECORDED</span>
                 <span v-else class="text-slate-200 break-all">{{ it.name }}</span>
+              </td>
+              <td class="px-3 py-2 text-xs">
+                <span v-if="missing(it.kind)" class="nr">NOT_RECORDED</span>
+                <span v-else class="tag tag-slate mono">{{ it.kind }}</span>
               </td>
               <td class="px-3 py-2 text-xs">
                 <span v-if="missing(it.model)" class="nr">NOT_RECORDED</span>
@@ -4381,6 +4393,11 @@ createApp({
       return (d && Array.isArray(d.items)) ? d.items.filter(x => x && typeof x === 'object') : [];
     });
     const evRecorded = computed(() => !!(evData.value && evData.value.recorded !== false));
+    const evByKind = computed(() => {
+      const raw = (evData.value && evData.value.by_kind) || null;
+      if (!raw || typeof raw !== 'object') return [];
+      return Object.keys(raw).map(k => ({ kind: k, ...raw[k] }));
+    });
     // tasks 可能是数字，也可能是任务 id 数组：统一显示总数
     function evTotal(it) {
       const t = it && it.tasks;
@@ -4642,7 +4659,7 @@ createApp({
       PG_TASK_IDS, pgSelected, pgData, pgErr, pgLoading, pgRows, pgRecorded, pgKind, pgNote,
       loadPlayground,
       // 评测（Evaluations）：只读结果索引
-      evData, evErr, evLoading, evItems, evRecorded, evTotal, evPct, loadEvaluations,
+      evData, evErr, evLoading, evItems, evRecorded, evByKind, evTotal, evPct, loadEvaluations,
       // 系统（System）：doctor 自检
       sysData, sysErr, sysLoading, sysChecks, sysRecorded, sysGeneratedAt,
       sysErrors, sysWarnings, sysOkCount, sysFailCount, sysWarnCount,
