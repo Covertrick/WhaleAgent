@@ -147,6 +147,7 @@ class TaskResult:
     tokens: int = 0
     elapsed_ms: int = 0
     error: str = ""
+    outputs: dict = field(default_factory=dict)
 
 
 def _calls(message: dict) -> list[dict]:
@@ -246,5 +247,10 @@ def run_task(task: Task, *, model_step=None, judge_mode: str = "strict") -> Task
         rounds=rounds,
         tokens=tokens,
         elapsed_ms=int((time.time() - started) * 1000),
+        outputs={
+            "files": dict(env.files),
+            "reminders": [list(item) for item in env.reminders],
+            "duplicate_irreversible": bool(env.duplicate),
+        },
         error=error,
     )

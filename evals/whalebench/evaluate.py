@@ -53,6 +53,7 @@ def main() -> int:
                 "tokens": result.tokens,
                 "elapsed_ms": result.elapsed_ms,
                 "error": result.error,
+                "outputs": result.outputs,
             }
         )
 
