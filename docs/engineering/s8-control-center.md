@@ -50,19 +50,21 @@
 | `e2e/control-center.spec.ts` | 7 条：加载无 pageerror、状态/证据/账本渲染、指标、策略、记忆版本、概览无 5xx |
 | `e2e/screenshots.mjs` | 真浏览器截图到 `docs/assets/control-center/`（7 张） |
 
-**为什么没跑（两次实测）**：
+**为什么没跑（三次实测）**：
 
 1. **Playwright 直接启动浏览器**：`npm install @playwright/test` 成功（registry PONG，58s 装完），
    但 `chromium.launch({ channel: "msedge" })` 报 `browserType.launch: spawn EPERM`——
    沙箱禁止 Node 以管道 stdio 派生 Edge 进程。
-2. **改为独立启动 Edge + CDP**：`Start-Process msedge --remote-debugging-port=9222` 后，
-   `9222` 无监听、profile 下没有 `DevToolsActivePort`，`Get-CimInstance` 也被拒绝；
-   说明 Edge 实例根本没起来。
-3. 更早的对照：`msedge --headless --dump-dom "data:text/html,<h1>hi</h1>"` 返回空，
-   说明即使进程起来，渲染层也被拦截。
+2. **独立启动 Edge + CDP（`Start-Process`，stdout/stderr 重定向到文件）**：
+   `9222` 能返回 `/json/version`（`Edg/158`），但 Playwright `connectOverCDP` 先后报
+   `ECONNRESET`；加 `--remote-allow-origins=*` 后 Edge 直接崩溃：
+   `FATAL:mojo\public\cpp\platform\platform_channel.cc:187 Check failed: ... 拒绝访问 (0x5)`。
+3. 更早的对照：`msedge --headless --dump-dom "data:text/html,<h1>hi</h1>"` 返回空。
 
-所以：**没有执行任何浏览器端到端，也没有生成任何截图**。这两项是 S8 的未完成项。
-`e2e/probe.mjs` 保留为诊断脚本（记录 `CC_CHANNEL` 与 `spawn EPERM` 的复现路径）。
+结论：**沙箱禁止 Chromium 的跨进程 mojo 通道**，下载官方 Chromium 也一样。
+因此 **Playwright 0 条执行、截图 0 张**，这是 S8 的未完成项，不是代码问题。
+
+`e2e/probe.mjs`（Edge channel）与 `e2e/cdp_probe.mjs`（connectOverCDP）保留为诊断脚本。
 
 ## 4. 在你自己机器上复现（三条命令）
 

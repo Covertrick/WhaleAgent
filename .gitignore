@@ -40,3 +40,8 @@ e2e/node_modules/
 test-results/
 
 .npm-cache/
+
+.edge-cdp/
+.edge-cdp.err
+.edge-cdp.out
+.probe*.png
