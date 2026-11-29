@@ -374,6 +374,28 @@ def build_app(port: int = 8787):
 
         return memory_query.versions_view(owner_id=owner)
 
+    @app.get("/api/evaluations")
+    def api_evaluations(_: dict = Depends(require_operator)):
+        from agent.observability import studio
+
+        return studio.list_evaluations()
+
+    @app.get("/api/system/doctor")
+    def api_system_doctor(_: dict = Depends(require_operator)):
+        from agent.observability import studio
+
+        return studio.system_doctor()
+
+    @app.get("/api/playground/compare")
+    def api_playground_compare(
+        tasks: str = Query("", description="逗号分隔的任务 id"),
+        _: dict = Depends(require_operator),
+    ):
+        from agent.observability import studio
+
+        ids = [item.strip() for item in tasks.split(",") if item.strip()]
+        return studio.playground_compare(task_ids=ids or None)
+
     @app.get("/api/memory/representations")
     def api_memory_representations(
         owner: str = Query(""),

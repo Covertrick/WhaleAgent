@@ -151,19 +151,33 @@
     <div class="flex flex-col lg:flex-row gap-3 lg:gap-4 items-start">
       <!-- 左侧导航：桌面固定，窄屏折叠为顶部横向滚动 -->
       <aside class="w-full lg:w-56 shrink-0 lg:sticky lg:top-20 z-10">
+        <!-- 一级导航：只列 6 个 section；选中后由顶部二级页签切换具体 tab -->
         <nav class="nav-scroll flex lg:flex-col gap-1 overflow-x-auto lg:overflow-visible pb-1 lg:pb-0">
-          <div v-for="g in navGroups" :key="g.key" class="flex lg:block gap-1 shrink-0">
-            <p class="hidden lg:block px-2 pt-2 pb-1 text-[10px] tracking-widest text-slate-500">{{ g.label }}</p>
-            <button v-for="it in g.items" :key="it.id" @click="tab=it.id"
-                    class="tap shrink-0 px-3 py-2 rounded-xl text-sm border whitespace-nowrap lg:w-full lg:text-left"
-                    :class="tab===it.id ? 'bg-teal-700/80 border-teal-500' : 'bg-black/20 border-slate-700'">
-              {{ it.label }}
-            </button>
-          </div>
+          <button v-for="s in SECTIONS" :key="'sec-btn-' + s.key" @click="pickSection(s.key)"
+                  class="tap shrink-0 px-3 py-2 rounded-xl text-sm border whitespace-nowrap text-left lg:w-full"
+                  :class="activeSection === s.key ? 'bg-teal-700/80 border-teal-500' : 'bg-black/20 border-slate-700'">
+            <span class="block leading-tight">{{ s.label }}</span>
+            <span class="block text-[10px] leading-tight"
+                  :class="activeSection === s.key ? 'text-teal-200/80' : 'text-slate-500'">{{ s.zh }}</span>
+          </button>
         </nav>
       </aside>
 
       <main class="flex-1 min-w-0 w-full space-y-3">
+        <!-- 二级页签：当前 tab 反查所属一级（深链 ?tab=state 也会自动落到 Runs） -->
+        <div class="card p-2">
+          <div class="flex flex-wrap items-center gap-1.5">
+            <span class="text-[10px] tracking-widest text-slate-500 px-1 shrink-0">
+              {{ activeSectionInfo.label }} · {{ activeSectionInfo.zh }}
+            </span>
+            <button v-for="it in activeSectionTabs" :key="'subtab-' + it.id" @click="tab = it.id"
+                    class="tap px-3 py-1.5 rounded-lg text-xs border whitespace-nowrap"
+                    :class="tab === it.id ? 'bg-teal-700/80 border-teal-500' : 'bg-black/20 border-slate-700'">
+              {{ it.label }}
+            </button>
+          </div>
+        </div>
+
         <!-- Inspector 公共 Run 选择器（数据源 /api/runs） -->
         <div v-if="isInspectorTab" class="card p-3 space-y-2">
           <div class="flex flex-col sm:flex-row gap-2 sm:items-center">
@@ -2298,6 +2312,231 @@
         </div>
       </div>
     </section>
+
+    <!-- 试炼场（Playground）：固定 12 个任务 id 的离线策略对照 -->
+    <section v-show="tab==='playground'" class="space-y-3">
+      <div class="flex flex-wrap items-center gap-2">
+        <h2 class="text-sm font-medium mr-auto">试炼场 · 策略对照</h2>
+        <button @click="loadPlayground" :disabled="pgLoading"
+                class="tap px-4 py-2 rounded-xl bg-teal-700/80 text-sm disabled:opacity-60">
+          {{ pgLoading ? '对照中…' : '运行对照' }}
+        </button>
+      </div>
+
+      <!-- 必显的黄色提示条：kind + 后端 note；加载前用离线模拟兜底文案 -->
+      <div class="card p-3 space-y-1 border-amber-500/60 bg-amber-900/25">
+        <p class="text-xs text-amber-100 flex flex-wrap items-center gap-1.5">
+          <span class="tag tag-amber">离线模拟</span>
+          <span class="mono break-all">kind={{ pgKind || 'offline_simulation' }}</span>
+          <span v-if="pgData && pgRecorded === false" class="nr">NOT_RECORDED</span>
+        </p>
+        <p class="text-xs text-amber-200/90 break-words">
+          {{ pgNote || '离线模拟：只读取已录制的确定性结果，不产生外部副作用，也不是真实模型调用。' }}
+        </p>
+      </div>
+
+      <!-- 任务多选：固定 12 个 id，默认 m1–m4 -->
+      <div class="card p-3 space-y-2">
+        <div class="flex flex-wrap items-center gap-2">
+          <p class="text-xs text-slate-400 mr-auto">任务（多选）</p>
+          <span class="text-[11px] text-slate-500">已选 {{ pgSelected.length }} / {{ PG_TASK_IDS.length }}</span>
+        </div>
+        <div class="grid grid-cols-3 sm:grid-cols-4 lg:grid-cols-6 gap-1.5">
+          <label v-for="tid in PG_TASK_IDS" :key="'pg-task-' + tid"
+                 class="tap inline-flex items-center gap-2 px-2 py-1.5 rounded-lg border text-xs cursor-pointer"
+                 :class="pgSelected.includes(tid) ? 'bg-teal-700/60 border-teal-500' : 'bg-black/20 border-slate-700'">
+            <input type="checkbox" :value="tid" v-model="pgSelected" class="accent-teal-500" />
+            <span class="mono">{{ tid }}</span>
+          </label>
+        </div>
+      </div>
+
+      <div v-if="pgErr" class="card p-3 text-xs text-rose-300 break-words flex flex-wrap items-center gap-2">
+        <span>对照加载失败：{{ pgErr }}</span>
+        <button @click="loadPlayground" class="tap px-3 py-1 rounded-lg bg-slate-700 text-xs">重试</button>
+      </div>
+
+      <p v-else-if="pgLoading && !pgData" class="card p-6 text-center text-sm text-slate-500">加载中…</p>
+
+      <div v-else-if="!pgData || pgRecorded === false || !pgRows.length"
+           class="card p-6 text-sm text-slate-500 flex flex-wrap items-center justify-center gap-1.5">
+        <span class="nr">NOT_RECORDED</span>
+        <span>{{ pgData ? '后端没有记录这组任务的对照结果' : '选好任务后点「运行对照」' }}</span>
+      </div>
+
+      <div v-else class="card overflow-x-auto">
+        <table class="w-full text-sm min-w-[640px]">
+          <thead class="text-[11px] text-slate-500">
+            <tr class="text-left">
+              <th class="px-3 py-2 font-normal">policy</th>
+              <th class="px-3 py-2 font-normal">passed / total</th>
+              <th class="px-3 py-2 font-normal">stale</th>
+              <th class="px-3 py-2 font-normal">repairs</th>
+              <th class="px-3 py-2 font-normal">steps</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr v-for="(r, ri) in pgRows" :key="'pg-row-' + ri + '-' + (r.policy || '')"
+                class="border-t border-[#2a3542] align-top">
+              <td class="px-3 py-2 text-xs">
+                <span v-if="missing(r.policy)" class="nr">NOT_RECORDED</span>
+                <span v-else class="mono text-slate-200 break-all">{{ r.policy }}</span>
+              </td>
+              <td class="px-3 py-2 text-xs text-slate-200 whitespace-nowrap">
+                {{ fmtNum(r.passed) }} / {{ fmtNum(r.total) }}
+              </td>
+              <td class="px-3 py-2 text-xs text-slate-300">{{ fmtNum(r.stale) }}</td>
+              <td class="px-3 py-2 text-xs text-slate-300">{{ fmtNum(r.repairs) }}</td>
+              <td class="px-3 py-2 text-xs text-slate-300">{{ fmtNum(r.steps) }}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 评测（Evaluations）：只读扫描真实评测结果 JSON -->
+    <section v-show="tab==='evaluations'" class="space-y-3">
+      <div class="flex flex-wrap items-center gap-2">
+        <h2 class="text-sm font-medium mr-auto">评测结果</h2>
+        <button @click="loadEvaluations" :disabled="evLoading"
+                class="tap px-3 py-1 rounded-lg bg-slate-700 text-xs disabled:opacity-60">
+          {{ evLoading ? '加载中…' : '刷新' }}
+        </button>
+      </div>
+
+      <div v-if="evErr" class="card p-3 text-xs text-rose-300 break-words flex flex-wrap items-center gap-2">
+        <span>评测加载失败：{{ evErr }}</span>
+        <button @click="loadEvaluations" class="tap px-3 py-1 rounded-lg bg-slate-700 text-xs">重试</button>
+      </div>
+
+      <p v-else-if="evLoading && !evData" class="card p-6 text-center text-sm text-slate-500">加载中…</p>
+
+      <div v-else-if="!evData || evRecorded === false || !evItems.length"
+           class="card p-6 text-sm text-slate-500 flex flex-wrap items-center justify-center gap-1.5">
+        <span class="nr">NOT_RECORDED</span><span>后端还没有评测结果</span>
+      </div>
+
+      <div v-else class="card overflow-x-auto">
+        <table class="w-full text-sm min-w-[860px]">
+          <thead class="text-[11px] text-slate-500">
+            <tr class="text-left">
+              <th class="px-3 py-2 font-normal">name</th>
+              <th class="px-3 py-2 font-normal">model</th>
+              <th class="px-3 py-2 font-normal">passed / tasks</th>
+              <th class="px-3 py-2 font-normal">success_rate</th>
+              <th class="px-3 py-2 font-normal">generated_at</th>
+              <th class="px-3 py-2 font-normal">path</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr v-for="(it, ei) in evItems" :key="'ev-row-' + ei + '-' + (it.name || '')"
+                class="border-t border-[#2a3542] align-top">
+              <td class="px-3 py-2 text-xs">
+                <span v-if="missing(it.name)" class="nr">NOT_RECORDED</span>
+                <span v-else class="text-slate-200 break-all">{{ it.name }}</span>
+              </td>
+              <td class="px-3 py-2 text-xs">
+                <span v-if="missing(it.model)" class="nr">NOT_RECORDED</span>
+                <span v-else class="text-slate-300 break-all">{{ it.model }}</span>
+              </td>
+              <td class="px-3 py-2 text-xs text-slate-200 whitespace-nowrap">
+                {{ fmtNum(it.passed) }} / {{ evTotal(it) === null ? '—' : fmtNum(evTotal(it)) }}
+              </td>
+              <td class="px-3 py-2 text-xs">
+                <span v-if="evPct(it.success_rate) === ''" class="nr">NOT_RECORDED</span>
+                <span v-else class="text-slate-200">{{ evPct(it.success_rate) }}</span>
+              </td>
+              <td class="px-3 py-2 text-xs text-slate-300 whitespace-nowrap">
+                <span v-if="missing(it.generated_at)" class="nr">NOT_RECORDED</span>
+                <span v-else>{{ fmtTime(it.generated_at) }}</span>
+              </td>
+              <td class="px-3 py-2 text-[10px] text-slate-500 mono break-all max-w-[320px]">
+                {{ it.path || '—' }}
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 系统（System）：/api/system/doctor 自检，errors / warnings / OK -->
+    <section v-show="tab==='system'" class="space-y-3">
+      <div class="flex flex-wrap items-center gap-2">
+        <h2 class="text-sm font-medium mr-auto">系统自检</h2>
+        <span v-if="sysGeneratedAt" class="text-[10px] text-slate-500 break-all">生成于 {{ fmtTime(sysGeneratedAt) }}</span>
+        <button @click="loadSystemDoctor" :disabled="sysLoading"
+                class="tap px-3 py-1 rounded-lg bg-slate-700 text-xs disabled:opacity-60">
+          {{ sysLoading ? '加载中…' : '刷新' }}
+        </button>
+      </div>
+
+      <div class="grid grid-cols-3 gap-2">
+        <div class="card p-3">
+          <p class="text-[11px] text-slate-500">errors</p>
+          <p class="mt-0.5">
+            <span v-if="sysLoading && !sysData" class="text-sm text-slate-500">加载中…</span>
+            <span v-else-if="!sysRecorded" class="nr">NOT_RECORDED</span>
+            <span v-else class="text-2xl text-rose-300">{{ fmtNum(sysErrors) }}</span>
+          </p>
+        </div>
+        <div class="card p-3">
+          <p class="text-[11px] text-slate-500">warnings</p>
+          <p class="mt-0.5">
+            <span v-if="sysLoading && !sysData" class="text-sm text-slate-500">加载中…</span>
+            <span v-else-if="!sysRecorded" class="nr">NOT_RECORDED</span>
+            <span v-else class="text-2xl text-amber-300">{{ fmtNum(sysWarnings) }}</span>
+          </p>
+        </div>
+        <div class="card p-3">
+          <p class="text-[11px] text-slate-500">ok</p>
+          <p class="mt-0.5">
+            <span v-if="sysLoading && !sysData" class="text-sm text-slate-500">加载中…</span>
+            <span v-else-if="!sysRecorded" class="nr">NOT_RECORDED</span>
+            <span v-else class="text-2xl text-teal-300">{{ fmtNum(sysOkCount) }}</span>
+          </p>
+        </div>
+      </div>
+
+      <div v-if="sysErr" class="card p-3 text-xs text-rose-300 break-words flex flex-wrap items-center gap-2">
+        <span>自检加载失败：{{ sysErr }}</span>
+        <button @click="loadSystemDoctor" class="tap px-3 py-1 rounded-lg bg-slate-700 text-xs">重试</button>
+      </div>
+
+      <p v-else-if="sysLoading && !sysData" class="card p-6 text-center text-sm text-slate-500">加载中…</p>
+
+      <div v-else-if="!sysData || !sysRecorded || !sysChecks.length"
+           class="card p-6 text-sm text-slate-500 flex flex-wrap items-center justify-center gap-1.5">
+        <span class="nr">NOT_RECORDED</span><span>后端还没有自检结果</span>
+      </div>
+
+      <div v-else class="card overflow-x-auto">
+        <table class="w-full text-sm min-w-[640px]">
+          <thead class="text-[11px] text-slate-500">
+            <tr class="text-left">
+              <th class="px-3 py-2 font-normal">check</th>
+              <th class="px-3 py-2 font-normal">状态</th>
+              <th class="px-3 py-2 font-normal">detail</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr v-for="(c, ci) in sysChecks" :key="'sys-check-' + ci + '-' + (c.name || '')"
+                class="border-t border-[#2a3542] align-top">
+              <td class="px-3 py-2 text-xs">
+                <span v-if="missing(c.name)" class="nr">NOT_RECORDED</span>
+                <span v-else class="mono text-slate-200 break-all">{{ c.name }}</span>
+              </td>
+              <td class="px-3 py-2 whitespace-nowrap">
+                <span class="tag" :class="sysCheckCls(c)">{{ sysCheckStatus(c) }}</span>
+              </td>
+              <td class="px-3 py-2 text-xs">
+                <span v-if="missing(c.detail)" class="nr">NOT_RECORDED</span>
+                <span v-else class="text-slate-300 break-words">{{ c.detail }}</span>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
       </main>
     </div>
   </template>
@@ -2371,7 +2610,7 @@ createApp({
     let chart = null;
     const tabs = [
       { id: 'sched', label: '待办' },
-      { id: 'mem', label: '记忆' },
+      { id: 'mem', label: '记忆库' },
       { id: 'vault', label: 'Vault' },
       { id: 'runs', label: '运行' },
       { id: 'chat', label: '对话' },
@@ -2392,6 +2631,10 @@ createApp({
       { id: 'memwiki', label: 'Wiki' },
       // —— 对照：记忆版本 Diff + DISPUTED 冲突复核（只读）——
       { id: 'memconf', label: 'Diff / 冲突' },
+      // —— Studio：试炼场 / 评测 / 系统自检 ——
+      { id: 'playground', label: '试炼场' },
+      { id: 'evaluations', label: '评测' },
+      { id: 'system', label: '系统' },
     ];
     // 左侧导航分组：每个导航项对应一个 tab 值，未激活不高亮
     const TAB_MAP = {};
@@ -2408,6 +2651,31 @@ createApp({
     }));
     const inspectorNavItems = ['state', 'evidence', 'plan', 'ledger']
       .map(id => TAB_MAP[id]).filter(Boolean);
+    // —— 一级导航（6 组）+ 每组二级页签：tab 仍是唯一真相，SECTIONS 只做分组——
+    // 旧 NAV_GROUPS / navGroups 保留（不再渲染），现有页签变量一个不删。
+    const SECTIONS = [
+      { key: 'chat', label: 'Chat', zh: '对话', ids: ['chat'] },
+      { key: 'runs', label: 'Runs', zh: '运行', ids: ['overview', 'runs', 'state', 'evidence', 'plan', 'ledger', 'replay'] },
+      { key: 'memory', label: 'Memory', zh: '记忆', ids: ['memory', 'memver', 'memwiki', 'memconf'] },
+      { key: 'playground', label: 'Playground', zh: '试炼场', ids: ['playground'] },
+      { key: 'evaluations', label: 'Evaluations', zh: '评测', ids: ['evaluations'] },
+      { key: 'system', label: 'System', zh: '系统', ids: ['system', 'metrics', 'policies', 'sched', 'knowledge', 'mem', 'vault'] },
+    ].map(s => ({
+      key: s.key, label: s.label, zh: s.zh,
+      items: s.ids.map(id => TAB_MAP[id]).filter(Boolean),
+    }));
+    // tab → 一级 section 的反查表：深链与刷新都靠它把一级选中到正确分组
+    const TAB_SECTION = {};
+    SECTIONS.forEach(s => s.items.forEach(it => { TAB_SECTION[it.id] = s.key; }));
+    const activeSection = computed(() => TAB_SECTION[tab.value] || SECTIONS[0].key);
+    const activeSectionInfo = computed(() => SECTIONS.find(s => s.key === activeSection.value) || SECTIONS[0]);
+    const activeSectionTabs = computed(() => activeSectionInfo.value.items);
+    function pickSection(key) {
+      const s = SECTIONS.find(x => x.key === key);
+      if (!s || !s.items.length) return;
+      if (s.key === activeSection.value) return;
+      tab.value = s.items[0].id;
+    }
     const boardCols = [
       { key: 'pending', label: '进行中' },
       { key: 'done', label: '已完成' },
@@ -4071,6 +4339,128 @@ createApp({
       return Promise.all([loadMcVersions(), loadMcConflicts()]);
     }
 
+    // ============ 试炼场（Playground）：固定 12 个任务 id 的离线策略对照 ============
+    // 任务 id 固定来自数据集，不从接口返回值里取；结果只读，全页无写操作。
+    const PG_TASK_IDS = ['s1', 's2', 's3', 's4', 'm1', 'm2', 'm3', 'm4', 'c1', 'c2', 'i1', 'i2'];
+    const pgSelected = ref(['m1', 'm2', 'm3', 'm4']);
+    const pgData = ref(null), pgErr = ref(''), pgLoading = ref(false);
+    const pgRows = computed(() => {
+      const d = pgData.value;
+      return (d && Array.isArray(d.rows)) ? d.rows.filter(r => r && typeof r === 'object') : [];
+    });
+    const pgRecorded = computed(() => !!(pgData.value && pgData.value.recorded !== false));
+    const pgKind = computed(() => (pgData.value && pgData.value.kind) || '');
+    const pgNote = computed(() => (pgData.value && pgData.value.note) || '');
+    async function loadPlayground() {
+      if (pgLoading.value) return;
+      if (!pgSelected.value.length) {
+        pgErr.value = '请至少选择一个任务';
+        pgData.value = null;
+        return;
+      }
+      pgLoading.value = true;
+      pgErr.value = '';
+      pgData.value = null;
+      try {
+        const d = await api('/api/playground/compare?tasks='
+          + encodeURIComponent(pgSelected.value.join(',')));
+        if (!d || typeof d !== 'object' || Array.isArray(d)) throw new Error('后端返回了非对象结果');
+        pgData.value = d;
+      } catch (e) {
+        pgErr.value = String((e && e.message) || e);
+        pgData.value = null;
+      } finally {
+        pgLoading.value = false;
+      }
+    }
+
+    // ============ 评测（Evaluations）：只读扫描真实评测结果 JSON ============
+    const evData = ref(null), evErr = ref(''), evLoading = ref(false);
+    const evItems = computed(() => {
+      const d = evData.value;
+      return (d && Array.isArray(d.items)) ? d.items.filter(x => x && typeof x === 'object') : [];
+    });
+    const evRecorded = computed(() => !!(evData.value && evData.value.recorded !== false));
+    // tasks 可能是数字，也可能是任务 id 数组：统一显示总数
+    function evTotal(it) {
+      const t = it && it.tasks;
+      if (Array.isArray(t)) return t.length;
+      if (t === null || t === undefined || t === '') return null;
+      const n = Number(t);
+      return isFinite(n) ? n : null;
+    }
+    // 后端 success_rate 是 0–1 的比例；兼容已是百分数的旧结果文件
+    function evPct(v) {
+      if (v === null || v === undefined || v === '') return '';
+      const n = Number(v);
+      if (!isFinite(n)) return '';
+      const pct = (n <= 1 ? n * 100 : n).toFixed(1);
+      return (pct.slice(-2) === '.0' ? pct.slice(0, -2) : pct) + '%';
+    }
+    async function loadEvaluations() {
+      if (evLoading.value) return;
+      evLoading.value = true;
+      evErr.value = '';
+      try {
+        const d = await api('/api/evaluations');
+        evData.value = (d && typeof d === 'object' && !Array.isArray(d)) ? d : null;
+      } catch (e) {
+        evErr.value = String((e && e.message) || e);
+        evData.value = null;
+      } finally {
+        evLoading.value = false;
+      }
+    }
+
+    // ============ 系统（System）：/api/system/doctor 自检 ============
+    const sysData = ref(null), sysErr = ref(''), sysLoading = ref(false);
+    const sysChecks = computed(() => {
+      const d = sysData.value;
+      return (d && Array.isArray(d.checks)) ? d.checks.filter(c => c && typeof c === 'object') : [];
+    });
+    // 空 checks 也按 NOT_RECORDED 处理，避免用 0 冒充「没有问题」
+    const sysRecorded = computed(() => !!(sysData.value && sysData.value.recorded !== false
+      && sysChecks.value.length));
+    const sysGeneratedAt = computed(() => (sysData.value && sysData.value.generated_at) || '');
+    function sysCheckStatus(c) {
+      if (c && c.ok === true) return 'OK';
+      const sev = String((c && c.severity) || '').toLowerCase();
+      if (sev === 'error' || sev === 'critical' || sev === 'fail' || sev === 'fatal') return 'FAIL';
+      return 'WARN';
+    }
+    function sysCheckCls(c) {
+      const s = sysCheckStatus(c);
+      if (s === 'OK') return 'tag-teal';
+      if (s === 'FAIL') return 'tag-rose';
+      return 'tag-amber';
+    }
+    const sysFailCount = computed(() => sysChecks.value.filter(c => sysCheckStatus(c) === 'FAIL').length);
+    const sysWarnCount = computed(() => sysChecks.value.filter(c => sysCheckStatus(c) === 'WARN').length);
+    const sysOkCount = computed(() => sysChecks.value.filter(c => sysCheckStatus(c) === 'OK').length);
+    // 优先用后端的 errors / warnings；字段缺失时按 checks 现算，不臆造数字
+    const sysErrors = computed(() => {
+      const v = sysData.value && sysData.value.errors;
+      return (v === null || v === undefined) ? sysFailCount.value : v;
+    });
+    const sysWarnings = computed(() => {
+      const v = sysData.value && sysData.value.warnings;
+      return (v === null || v === undefined) ? sysWarnCount.value : v;
+    });
+    async function loadSystemDoctor() {
+      if (sysLoading.value) return;
+      sysLoading.value = true;
+      sysErr.value = '';
+      try {
+        const d = await api('/api/system/doctor');
+        sysData.value = (d && typeof d === 'object' && !Array.isArray(d)) ? d : null;
+      } catch (e) {
+        sysErr.value = String((e && e.message) || e);
+        sysData.value = null;
+      } finally {
+        sysLoading.value = false;
+      }
+    }
+
     // 选中 Run 变化：清空四个 Inspector 的旧数据，只加载当前页签
     function loadInspectorForTab() {
       if (!selRunId.value) return Promise.resolve();
@@ -4138,6 +4528,10 @@ createApp({
       if (v === 'memwiki') loadWikiAll();
       // 对照：进入时并行拉版本列表 + 冲突列表（diff 由「对比」按钮触发）
       if (v === 'memconf') loadMcAll();
+      // Studio：试炼场 / 评测 / 系统自检，三路各自独立、互不连坐
+      if (v === 'playground') loadPlayground();
+      if (v === 'evaluations') loadEvaluations();
+      if (v === 'system') loadSystemDoctor();
       // Inspector 页签：选中 Run 后按当前页签拉数据（未选中时不发请求）
       if (isInspectorTabId(v)) loadInspectorForTab();
     });
@@ -4158,7 +4552,8 @@ createApp({
       const wantedRun = params.get('run');
       const wantedTab = params.get('tab');
       if (wantedRun) selRunId.value = wantedRun;
-      if (wantedTab) tab.value = wantedTab;
+      // 只接受已知 tab；一级由 tab→section 映射自动选中，刷新后不会落错组
+      if (wantedTab && TAB_SECTION[wantedTab]) tab.value = wantedTab;
       reloadAll();
     });
     onBeforeUnmount(() => {
@@ -4187,6 +4582,8 @@ createApp({
       chatStageText, chatDropPct,
       // WhaleAgent Control Center：导航 + Inspector
       navGroups, inspectorNavItems, isInspectorTab, selRunId, selRun,
+      // 6 组一级导航 + 二级页签（tab→section 映射）
+      SECTIONS, TAB_SECTION, activeSection, activeSectionInfo, activeSectionTabs, pickSection,
       runOptions, runOptionsLoading, runOptionsErr, loadRunOptions,
       missing, valText, shortHash, asList, countOf, isInspectorTabId, loadInspectorForTab,
       // 状态（State Inspector）
@@ -4241,6 +4638,15 @@ createApp({
       mcDiff, mcDiffErr, mcDiffLoading, mcDiffAdded, mcDiffRemoved, mcDiffChanged,
       mcConflict, mcConflictErr, mcConflictLoading, mcConflictItems, mcSources, mcClip,
       loadMcVersions, loadMcDiff, loadMcConflicts, loadMcAll,
+      // 试炼场（Playground）：离线策略对照
+      PG_TASK_IDS, pgSelected, pgData, pgErr, pgLoading, pgRows, pgRecorded, pgKind, pgNote,
+      loadPlayground,
+      // 评测（Evaluations）：只读结果索引
+      evData, evErr, evLoading, evItems, evRecorded, evTotal, evPct, loadEvaluations,
+      // 系统（System）：doctor 自检
+      sysData, sysErr, sysLoading, sysChecks, sysRecorded, sysGeneratedAt,
+      sysErrors, sysWarnings, sysOkCount, sysFailCount, sysWarnCount,
+      sysCheckStatus, sysCheckCls, loadSystemDoctor,
     };
   },
 }).mount('#app');

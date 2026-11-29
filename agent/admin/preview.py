@@ -104,6 +104,20 @@ class Handler(BaseHTTPRequestHandler):
         if parts == ["runs"]:
             limit = int((query.get("limit") or ["50"])[0])
             return _json(self, {"runs": q.list_runs(limit=limit)})
+        if parts == ["evaluations"]:
+            from agent.observability import studio
+
+            return _json(self, studio.list_evaluations())
+        if parts == ["system", "doctor"]:
+            from agent.observability import studio
+
+            return _json(self, studio.system_doctor())
+        if parts == ["playground", "compare"]:
+            from agent.observability import studio
+
+            raw = (query.get("tasks") or [""])[0]
+            ids = [item.strip() for item in raw.split(",") if item.strip()]
+            return _json(self, studio.playground_compare(task_ids=ids or None))
         if parts == ["metrics", "runtime"]:
             from agent.observability.runtime_metrics import collect
 
