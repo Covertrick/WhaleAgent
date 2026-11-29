@@ -148,6 +148,25 @@ def rollback(db_path: Path | str, owner_id: str, version: str) -> int:
     return len(rows)
 
 
+def record_injection(
+    db_path: Path | str,
+    run_id: str,
+    owner_id: str,
+    *,
+    version_id: str = "",
+    token_count: int = 0,
+) -> None:
+    """每个 Run 实际注入的版本与 token 数；没有注入也要留记录。"""
+    ensure_schema(db_path)
+    with session(db_path) as conn:
+        conn.execute(
+            "INSERT INTO injected_runs(run_id,owner_id,version_id,token_count,created_at) "
+            "VALUES (?,?,?,?,?) ON CONFLICT(run_id) DO UPDATE SET "
+            "version_id=excluded.version_id, token_count=excluded.token_count",
+            (str(run_id), str(owner_id), str(version_id), int(token_count), _now()),
+        )
+
+
 def describe(db_path: Path | str, owner_id: str) -> dict[str, Any]:
     ensure_schema(db_path)
     with session(db_path) as conn:

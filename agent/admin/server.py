@@ -374,6 +374,39 @@ def build_app(port: int = 8787):
 
         return memory_query.versions_view(owner_id=owner)
 
+    @app.get("/api/memory/representations")
+    def api_memory_representations(
+        owner: str = Query(""),
+        _: dict = Depends(require_operator),
+    ):
+        from agent.memory.dreaming import query as memory_query
+
+        return memory_query.representations_view(owner_id=owner)
+
+    @app.get("/api/memory/runs/{run_id}")
+    def api_memory_run(run_id: str, _: dict = Depends(require_operator)):
+        from agent.memory.dreaming import query as memory_query
+
+        return memory_query.run_injection(run_id=run_id)
+
+    @app.post("/api/memory/notes/{note_id}/delete")
+    def api_memory_note_delete(note_id: str, _: dict = Depends(require_operator)):
+        """删除一条笔记：归档 + 标记受影响 Wiki 页并重建。"""
+        from agent.config import MEMORY_DIR
+        from agent.memory.dreaming import representations
+        from agent.memory.dreaming.notes import NoteStore
+
+        db = MEMORY_DIR / "dreaming.db"
+        if not db.is_file():
+            raise HTTPException(404, "dreaming.db 不存在")
+        store = NoteStore(db)
+        note = store.get(note_id)
+        if note is None:
+            raise HTTPException(404, "note 不存在")
+        store.mark(note_id, "ARCHIVED")
+        result = representations.delete_propagation(db, note_id)
+        return {"archived": note_id, **result}
+
     @app.get("/api/memory/injected")
     def api_memory_injected(_: dict = Depends(require_operator)):
         from agent.memory.dreaming import query as memory_query

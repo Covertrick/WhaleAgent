@@ -131,6 +131,11 @@ class Handler(BaseHTTPRequestHandler):
             if parts[1] == "versions":
                 owner = (query.get("owner") or [""])[0]
                 return _json(self, mq.versions_view(owner_id=owner))
+            if parts[1] == "representations":
+                owner = (query.get("owner") or [""])[0]
+                return _json(self, mq.representations_view(owner_id=owner))
+            if parts[1] == "runs" and len(parts) > 2:
+                return _json(self, mq.run_injection(run_id=parts[2]))
             return _fail(self, 404, "unknown memory endpoint")
 
         if parts[0] != "runs" or len(parts) < 2:

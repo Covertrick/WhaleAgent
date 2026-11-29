@@ -114,6 +114,34 @@ CREATE TABLE IF NOT EXISTS dreams (
   error TEXT NOT NULL DEFAULT ''
 );
 
+CREATE TABLE IF NOT EXISTS representations (
+  rep_id TEXT PRIMARY KEY,
+  tenant_id TEXT NOT NULL DEFAULT 'default',
+  owner_id TEXT NOT NULL,
+  kind TEXT NOT NULL DEFAULT 'project',
+  title TEXT NOT NULL DEFAULT '',
+  path TEXT NOT NULL,
+  content TEXT NOT NULL DEFAULT '',
+  version INTEGER NOT NULL DEFAULT 1,
+  stale INTEGER NOT NULL DEFAULT 0,
+  updated_at TEXT NOT NULL DEFAULT '',
+  UNIQUE(tenant_id, owner_id, path)
+);
+
+CREATE TABLE IF NOT EXISTS representation_sources (
+  rep_id TEXT NOT NULL,
+  note_id TEXT NOT NULL,
+  PRIMARY KEY(rep_id, note_id)
+);
+
+CREATE TABLE IF NOT EXISTS injected_runs (
+  run_id TEXT PRIMARY KEY,
+  owner_id TEXT NOT NULL,
+  version_id TEXT NOT NULL DEFAULT '',
+  token_count INTEGER NOT NULL DEFAULT 0,
+  created_at TEXT NOT NULL DEFAULT ''
+);
+
 CREATE TABLE IF NOT EXISTS dream_changes (
   dream_id TEXT NOT NULL,
   entity_kind TEXT NOT NULL DEFAULT 'note',

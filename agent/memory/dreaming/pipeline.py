@@ -153,7 +153,9 @@ class DreamingPipeline:
         changes: list[dict] = []
         last_key = ""
         for event in events:
-            text = str(event.get("content") or "").strip()
+            from agent.memory.dreaming.sanitize import sanitize
+
+            text = sanitize(str(event.get("content") or "").strip())
             if not text or event.get("role") not in (None, "", "user"):
                 continue
             if event.get("event_type") not in ("user_message", "message"):

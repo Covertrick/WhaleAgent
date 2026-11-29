@@ -73,6 +73,14 @@ def _freeze_memory(run) -> None:
             db, run.user_id, transcript_cursor=cursor
         )
         get_runtime().store.save(run)
+        latest = versions.freeze(db, run.user_id)
+        versions.record_injection(
+            db,
+            run.run_id,
+            run.user_id,
+            version_id=str(latest.get("injected_context_version") or ""),
+            token_count=0,
+        )
     except Exception:
         return
 

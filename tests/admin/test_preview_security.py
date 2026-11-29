@@ -1,4 +1,4 @@
-"""Preview 安全边界：只允许回环、错误不回显、响应头、只读。"""
+﻿"""Preview 安全边界：只允许回环、错误不回显、响应头、只读。"""
 
 from __future__ import annotations
 
@@ -62,11 +62,11 @@ class PreviewSecurityTests(unittest.TestCase):
         self.assertNotIn("RuntimeError", body)
 
     def test_post_is_not_allowed(self) -> None:
-        request = urllib.request.Request(
-            f"http://127.0.0.1:{self.port}/api/runs", data=b"{}", method="POST"
-        )
         last: Exception | None = None
-        for _ in range(2):  # Windows 上偶发连接中止，重试一次
+        for _ in range(3):  # Windows 上偶发连接中止，重试
+            request = urllib.request.Request(
+                f"http://127.0.0.1:{self.port}/api/runs", data=b"{}", method="POST"
+            )
             try:
                 urllib.request.urlopen(request, timeout=10)
             except urllib.error.HTTPError as exc:

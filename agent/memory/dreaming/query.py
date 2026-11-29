@@ -151,6 +151,43 @@ def versions_view(db_path: Path | None = None, *, owner_id: str = "") -> dict[st
     return data
 
 
+def representations_view(
+    db_path: Path | None = None, *, owner_id: str = ""
+) -> dict[str, Any]:
+    path = _db(db_path)
+    if not path.is_file():
+        return {"recorded": False, "owner_id": owner_id, "pages": [], "health": {}}
+    from agent.memory.dreaming import representations
+
+    owner = str(owner_id or "").strip()
+    if not owner:
+        with session(path) as conn:
+            row = conn.execute(
+                "SELECT owner_id FROM representations ORDER BY updated_at DESC LIMIT 1"
+            ).fetchone()
+        owner = str(row[0]) if row else "global"
+    pages = representations.list_pages(path, owner)
+    return {
+        "recorded": bool(pages),
+        "owner_id": owner,
+        "pages": pages,
+        "health": representations.health(path, owner),
+    }
+
+
+def run_injection(db_path: Path | None = None, run_id: str = "") -> dict[str, Any]:
+    path = _db(db_path)
+    if not path.is_file():
+        return {"recorded": False}
+    with session(path) as conn:
+        row = conn.execute(
+            "SELECT * FROM injected_runs WHERE run_id=?", (str(run_id),)
+        ).fetchone()
+    if not row:
+        return {"recorded": False}
+    return {"recorded": True, **dict(row)}
+
+
 def injected(db_path: Path | None = None) -> dict[str, Any]:
     path = _db(db_path)
     if not path.is_file():
