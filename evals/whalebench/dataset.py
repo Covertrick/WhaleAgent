@@ -18,6 +18,7 @@ class Task:
     expected_reminders: tuple[tuple[str, str], ...] = ()
     updates: tuple[dict, ...] = ()
     fail_once: tuple[str, ...] = ()
+    empty_once: tuple[str, ...] = ()
     max_rounds: int = 6
 
 

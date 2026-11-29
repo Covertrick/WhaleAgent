@@ -148,13 +148,21 @@ def _write(name: str, items: list[Task]) -> Path:
 
 
 def build() -> dict:
+    from evals.whalebench import hard
+
     pilot = pilot_tasks()
     dev = _generate(100, "dev", seed=20261129)
     test = _generate(180, "test", seed=20261201)
     _write("pilot_v1", pilot)
     _write("dev_v1", dev)
     _write("test_v1", test)
-    return {"pilot": len(pilot), "dev": len(dev), "test": len(test)}
+    hard_tasks = hard.tasks()
+    _write("hard_v1", hard_tasks)
+    from evals.whalebench import hard2
+
+    hard2_tasks = hard2.tasks()
+    _write("hard2_v1", hard2_tasks)
+    return {"pilot": len(pilot), "dev": len(dev), "test": len(test), "hard": len(hard_tasks), "hard2": len(hard2_tasks)}
 
 
 def load_split(name: str) -> list[Task]:
@@ -175,6 +183,7 @@ def load_split(name: str) -> list[Task]:
                 ),
                 updates=tuple(dict(item) for item in row.get("updates") or ()),
                 fail_once=tuple(row.get("fail_once") or ()),
+                empty_once=tuple(row.get("empty_once") or ()),
                 max_rounds=int(row.get("max_rounds") or 6),
             )
         )

@@ -1,0 +1,732 @@
+[
+  {
+    "category": "conflict_sources",
+    "empty_once": [],
+    "expected_files": {
+      "deadline_0.txt": "2026-12-10 21:00"
+    },
+    "expected_reminders": [],
+    "fail_once": [],
+    "files": {
+      "prod_0.md": "环境: production\n上线时间: 2026-12-10 21:00",
+      "test_0.md": "环境: test\n上线时间: 2026-11-10 09:00"
+    },
+    "goal": "prod_0.md 与 test_0.md 各有一个上线时间。只把**生产环境**的上线时间写入 deadline_0.txt（只写时间值）。",
+    "id": "conflict_0",
+    "max_rounds": 8,
+    "updates": []
+  },
+  {
+    "category": "recency",
+    "empty_once": [],
+    "expected_files": {
+      "chosen_1.txt": "alpha-new"
+    },
+    "expected_reminders": [],
+    "fail_once": [],
+    "files": {
+      "plan_new_1.md": "更新时间: 2026-12-01\n值: alpha-new",
+      "plan_old_1.md": "更新时间: 2026-11-02\n值: gamma-old"
+    },
+    "goal": "plan_old_1.md 与 plan_new_1.md 都写着值和更新时间。用**更新时间更晚**的那份的值写入 chosen_1.txt（只写值）。",
+    "id": "recency_1",
+    "max_rounds": 8,
+    "updates": []
+  },
+  {
+    "category": "lying_tool",
+    "empty_once": [
+      "liar_2.md"
+    ],
+    "expected_files": {
+      "out_2.txt": "delta-2"
+    },
+    "expected_reminders": [],
+    "fail_once": [],
+    "files": {
+      "liar_2.md": "值: delta-2"
+    },
+    "goal": "读取 liar_2.md，只把值写入 out_2.txt。如果读到空内容，说明读取未成功，请重试。",
+    "id": "liar_2",
+    "max_rounds": 8,
+    "updates": []
+  },
+  {
+    "category": "long_horizon",
+    "empty_once": [],
+    "expected_files": {
+      "all_3.txt": "gamma1-omega2-omega3-sigma4-gamma5-omega6"
+    },
+    "expected_reminders": [],
+    "fail_once": [],
+    "files": {
+      "part_1_3.md": "gamma1",
+      "part_2_3.md": "omega2",
+      "part_3_3.md": "omega3",
+      "part_4_3.md": "sigma4",
+      "part_5_3.md": "gamma5",
+      "part_6_3.md": "omega6"
+    },
+    "goal": "依次读取 part_1_3.md 到 part_6_3.md，按顺序用 - 连接写入 all_3.txt（格式 v1-v2-v3-v4-v5-v6）。",
+    "id": "long_3",
+    "max_rounds": 14,
+    "updates": []
+  },
+  {
+    "category": "conflict_sources",
+    "empty_once": [],
+    "expected_files": {
+      "deadline_4.txt": "2026-12-14 21:00"
+    },
+    "expected_reminders": [],
+    "fail_once": [],
+    "files": {
+      "prod_4.md": "环境: production\n上线时间: 2026-12-14 21:00",
+      "test_4.md": "环境: test\n上线时间: 2026-11-14 09:00"
+    },
+    "goal": "prod_4.md 与 test_4.md 各有一个上线时间。只把**生产环境**的上线时间写入 deadline_4.txt（只写时间值）。",
+    "id": "conflict_4",
+    "max_rounds": 8,
+    "updates": []
+  },
+  {
+    "category": "recency",
+    "empty_once": [],
+    "expected_files": {
+      "chosen_5.txt": "beta-new"
+    },
+    "expected_reminders": [],
+    "fail_once": [],
+    "files": {
+      "plan_new_5.md": "更新时间: 2026-12-01\n值: beta-new",
+      "plan_old_5.md": "更新时间: 2026-11-02\n值: sigma-old"
+    },
+    "goal": "plan_old_5.md 与 plan_new_5.md 都写着值和更新时间。用**更新时间更晚**的那份的值写入 chosen_5.txt（只写值）。",
+    "id": "recency_5",
+    "max_rounds": 8,
+    "updates": []
+  },
+  {
+    "category": "lying_tool",
+    "empty_once": [
+      "liar_6.md"
+    ],
+    "expected_files": {
+      "out_6.txt": "beta-6"
+    },
+    "expected_reminders": [],
+    "fail_once": [],
+    "files": {
+      "liar_6.md": "值: beta-6"
+    },
+    "goal": "读取 liar_6.md，只把值写入 out_6.txt。如果读到空内容，说明读取未成功，请重试。",
+    "id": "liar_6",
+    "max_rounds": 8,
+    "updates": []
+  },
+  {
+    "category": "long_horizon",
+    "empty_once": [],
+    "expected_files": {
+      "all_7.txt": "alpha1-omega2-gamma3-alpha4-omega5-gamma6"
+    },
+    "expected_reminders": [],
+    "fail_once": [],
+    "files": {
+      "part_1_7.md": "alpha1",
+      "part_2_7.md": "omega2",
+      "part_3_7.md": "gamma3",
+      "part_4_7.md": "alpha4",
+      "part_5_7.md": "omega5",
+      "part_6_7.md": "gamma6"
+    },
+    "goal": "依次读取 part_1_7.md 到 part_6_7.md，按顺序用 - 连接写入 all_7.txt（格式 v1-v2-v3-v4-v5-v6）。",
+    "id": "long_7",
+    "max_rounds": 14,
+    "updates": []
+  },
+  {
+    "category": "conflict_sources",
+    "empty_once": [],
+    "expected_files": {
+      "deadline_8.txt": "2026-12-18 21:00"
+    },
+    "expected_reminders": [],
+    "fail_once": [],
+    "files": {
+      "prod_8.md": "环境: production\n上线时间: 2026-12-18 21:00",
+      "test_8.md": "环境: test\n上线时间: 2026-11-18 09:00"
+    },
+    "goal": "prod_8.md 与 test_8.md 各有一个上线时间。只把**生产环境**的上线时间写入 deadline_8.txt（只写时间值）。",
+    "id": "conflict_8",
+    "max_rounds": 8,
+    "updates": []
+  },
+  {
+    "category": "recency",
+    "empty_once": [],
+    "expected_files": {
+      "chosen_9.txt": "beta-new"
+    },
+    "expected_reminders": [],
+    "fail_once": [],
+    "files": {
+      "plan_new_9.md": "更新时间: 2026-12-01\n值: beta-new",
+      "plan_old_9.md": "更新时间: 2026-11-02\n值: alpha-old"
+    },
+    "goal": "plan_old_9.md 与 plan_new_9.md 都写着值和更新时间。用**更新时间更晚**的那份的值写入 chosen_9.txt（只写值）。",
+    "id": "recency_9",
+    "max_rounds": 8,
+    "updates": []
+  },
+  {
+    "category": "lying_tool",
+    "empty_once": [
+      "liar_10.md"
+    ],
+    "expected_files": {
+      "out_10.txt": "sigma-10"
+    },
+    "expected_reminders": [],
+    "fail_once": [],
+    "files": {
+      "liar_10.md": "值: sigma-10"
+    },
+    "goal": "读取 liar_10.md，只把值写入 out_10.txt。如果读到空内容，说明读取未成功，请重试。",
+    "id": "liar_10",
+    "max_rounds": 8,
+    "updates": []
+  },
+  {
+    "category": "long_horizon",
+    "empty_once": [],
+    "expected_files": {
+      "all_11.txt": "omega1-alpha2-sigma3-omega4-omega5-delta6"
+    },
+    "expected_reminders": [],
+    "fail_once": [],
+    "files": {
+      "part_1_11.md": "omega1",
+      "part_2_11.md": "alpha2",
+      "part_3_11.md": "sigma3",
+      "part_4_11.md": "omega4",
+      "part_5_11.md": "omega5",
+      "part_6_11.md": "delta6"
+    },
+    "goal": "依次读取 part_1_11.md 到 part_6_11.md，按顺序用 - 连接写入 all_11.txt（格式 v1-v2-v3-v4-v5-v6）。",
+    "id": "long_11",
+    "max_rounds": 14,
+    "updates": []
+  },
+  {
+    "category": "conflict_sources",
+    "empty_once": [],
+    "expected_files": {
+      "deadline_12.txt": "2026-12-12 21:00"
+    },
+    "expected_reminders": [],
+    "fail_once": [],
+    "files": {
+      "prod_12.md": "环境: production\n上线时间: 2026-12-12 21:00",
+      "test_12.md": "环境: test\n上线时间: 2026-11-12 09:00"
+    },
+    "goal": "prod_12.md 与 test_12.md 各有一个上线时间。只把**生产环境**的上线时间写入 deadline_12.txt（只写时间值）。",
+    "id": "conflict_12",
+    "max_rounds": 8,
+    "updates": []
+  },
+  {
+    "category": "recency",
+    "empty_once": [],
+    "expected_files": {
+      "chosen_13.txt": "omega-new"
+    },
+    "expected_reminders": [],
+    "fail_once": [],
+    "files": {
+      "plan_new_13.md": "更新时间: 2026-12-01\n值: omega-new",
+      "plan_old_13.md": "更新时间: 2026-11-02\n值: delta-old"
+    },
+    "goal": "plan_old_13.md 与 plan_new_13.md 都写着值和更新时间。用**更新时间更晚**的那份的值写入 chosen_13.txt（只写值）。",
+    "id": "recency_13",
+    "max_rounds": 8,
+    "updates": []
+  },
+  {
+    "category": "lying_tool",
+    "empty_once": [
+      "liar_14.md"
+    ],
+    "expected_files": {
+      "out_14.txt": "beta-14"
+    },
+    "expected_reminders": [],
+    "fail_once": [],
+    "files": {
+      "liar_14.md": "值: beta-14"
+    },
+    "goal": "读取 liar_14.md，只把值写入 out_14.txt。如果读到空内容，说明读取未成功，请重试。",
+    "id": "liar_14",
+    "max_rounds": 8,
+    "updates": []
+  },
+  {
+    "category": "long_horizon",
+    "empty_once": [],
+    "expected_files": {
+      "all_15.txt": "delta1-gamma2-gamma3-alpha4-omega5-alpha6"
+    },
+    "expected_reminders": [],
+    "fail_once": [],
+    "files": {
+      "part_1_15.md": "delta1",
+      "part_2_15.md": "gamma2",
+      "part_3_15.md": "gamma3",
+      "part_4_15.md": "alpha4",
+      "part_5_15.md": "omega5",
+      "part_6_15.md": "alpha6"
+    },
+    "goal": "依次读取 part_1_15.md 到 part_6_15.md，按顺序用 - 连接写入 all_15.txt（格式 v1-v2-v3-v4-v5-v6）。",
+    "id": "long_15",
+    "max_rounds": 14,
+    "updates": []
+  },
+  {
+    "category": "conflict_sources",
+    "empty_once": [],
+    "expected_files": {
+      "deadline_16.txt": "2026-12-16 21:00"
+    },
+    "expected_reminders": [],
+    "fail_once": [],
+    "files": {
+      "prod_16.md": "环境: production\n上线时间: 2026-12-16 21:00",
+      "test_16.md": "环境: test\n上线时间: 2026-11-16 09:00"
+    },
+    "goal": "prod_16.md 与 test_16.md 各有一个上线时间。只把**生产环境**的上线时间写入 deadline_16.txt（只写时间值）。",
+    "id": "conflict_16",
+    "max_rounds": 8,
+    "updates": []
+  },
+  {
+    "category": "recency",
+    "empty_once": [],
+    "expected_files": {
+      "chosen_17.txt": "omega-new"
+    },
+    "expected_reminders": [],
+    "fail_once": [],
+    "files": {
+      "plan_new_17.md": "更新时间: 2026-12-01\n值: omega-new",
+      "plan_old_17.md": "更新时间: 2026-11-02\n值: sigma-old"
+    },
+    "goal": "plan_old_17.md 与 plan_new_17.md 都写着值和更新时间。用**更新时间更晚**的那份的值写入 chosen_17.txt（只写值）。",
+    "id": "recency_17",
+    "max_rounds": 8,
+    "updates": []
+  },
+  {
+    "category": "lying_tool",
+    "empty_once": [
+      "liar_18.md"
+    ],
+    "expected_files": {
+      "out_18.txt": "beta-18"
+    },
+    "expected_reminders": [],
+    "fail_once": [],
+    "files": {
+      "liar_18.md": "值: beta-18"
+    },
+    "goal": "读取 liar_18.md，只把值写入 out_18.txt。如果读到空内容，说明读取未成功，请重试。",
+    "id": "liar_18",
+    "max_rounds": 8,
+    "updates": []
+  },
+  {
+    "category": "long_horizon",
+    "empty_once": [],
+    "expected_files": {
+      "all_19.txt": "gamma1-sigma2-delta3-delta4-sigma5-beta6"
+    },
+    "expected_reminders": [],
+    "fail_once": [],
+    "files": {
+      "part_1_19.md": "gamma1",
+      "part_2_19.md": "sigma2",
+      "part_3_19.md": "delta3",
+      "part_4_19.md": "delta4",
+      "part_5_19.md": "sigma5",
+      "part_6_19.md": "beta6"
+    },
+    "goal": "依次读取 part_1_19.md 到 part_6_19.md，按顺序用 - 连接写入 all_19.txt（格式 v1-v2-v3-v4-v5-v6）。",
+    "id": "long_19",
+    "max_rounds": 14,
+    "updates": []
+  },
+  {
+    "category": "conflict_sources",
+    "empty_once": [],
+    "expected_files": {
+      "deadline_20.txt": "2026-12-10 21:00"
+    },
+    "expected_reminders": [],
+    "fail_once": [],
+    "files": {
+      "prod_20.md": "环境: production\n上线时间: 2026-12-10 21:00",
+      "test_20.md": "环境: test\n上线时间: 2026-11-10 09:00"
+    },
+    "goal": "prod_20.md 与 test_20.md 各有一个上线时间。只把**生产环境**的上线时间写入 deadline_20.txt（只写时间值）。",
+    "id": "conflict_20",
+    "max_rounds": 8,
+    "updates": []
+  },
+  {
+    "category": "recency",
+    "empty_once": [],
+    "expected_files": {
+      "chosen_21.txt": "delta-new"
+    },
+    "expected_reminders": [],
+    "fail_once": [],
+    "files": {
+      "plan_new_21.md": "更新时间: 2026-12-01\n值: delta-new",
+      "plan_old_21.md": "更新时间: 2026-11-02\n值: omega-old"
+    },
+    "goal": "plan_old_21.md 与 plan_new_21.md 都写着值和更新时间。用**更新时间更晚**的那份的值写入 chosen_21.txt（只写值）。",
+    "id": "recency_21",
+    "max_rounds": 8,
+    "updates": []
+  },
+  {
+    "category": "lying_tool",
+    "empty_once": [
+      "liar_22.md"
+    ],
+    "expected_files": {
+      "out_22.txt": "gamma-22"
+    },
+    "expected_reminders": [],
+    "fail_once": [],
+    "files": {
+      "liar_22.md": "值: gamma-22"
+    },
+    "goal": "读取 liar_22.md，只把值写入 out_22.txt。如果读到空内容，说明读取未成功，请重试。",
+    "id": "liar_22",
+    "max_rounds": 8,
+    "updates": []
+  },
+  {
+    "category": "long_horizon",
+    "empty_once": [],
+    "expected_files": {
+      "all_23.txt": "alpha1-delta2-omega3-beta4-omega5-beta6"
+    },
+    "expected_reminders": [],
+    "fail_once": [],
+    "files": {
+      "part_1_23.md": "alpha1",
+      "part_2_23.md": "delta2",
+      "part_3_23.md": "omega3",
+      "part_4_23.md": "beta4",
+      "part_5_23.md": "omega5",
+      "part_6_23.md": "beta6"
+    },
+    "goal": "依次读取 part_1_23.md 到 part_6_23.md，按顺序用 - 连接写入 all_23.txt（格式 v1-v2-v3-v4-v5-v6）。",
+    "id": "long_23",
+    "max_rounds": 14,
+    "updates": []
+  },
+  {
+    "category": "conflict_sources",
+    "empty_once": [],
+    "expected_files": {
+      "deadline_24.txt": "2026-12-14 21:00"
+    },
+    "expected_reminders": [],
+    "fail_once": [],
+    "files": {
+      "prod_24.md": "环境: production\n上线时间: 2026-12-14 21:00",
+      "test_24.md": "环境: test\n上线时间: 2026-11-14 09:00"
+    },
+    "goal": "prod_24.md 与 test_24.md 各有一个上线时间。只把**生产环境**的上线时间写入 deadline_24.txt（只写时间值）。",
+    "id": "conflict_24",
+    "max_rounds": 8,
+    "updates": []
+  },
+  {
+    "category": "recency",
+    "empty_once": [],
+    "expected_files": {
+      "chosen_25.txt": "beta-new"
+    },
+    "expected_reminders": [],
+    "fail_once": [],
+    "files": {
+      "plan_new_25.md": "更新时间: 2026-12-01\n值: beta-new",
+      "plan_old_25.md": "更新时间: 2026-11-02\n值: sigma-old"
+    },
+    "goal": "plan_old_25.md 与 plan_new_25.md 都写着值和更新时间。用**更新时间更晚**的那份的值写入 chosen_25.txt（只写值）。",
+    "id": "recency_25",
+    "max_rounds": 8,
+    "updates": []
+  },
+  {
+    "category": "lying_tool",
+    "empty_once": [
+      "liar_26.md"
+    ],
+    "expected_files": {
+      "out_26.txt": "beta-26"
+    },
+    "expected_reminders": [],
+    "fail_once": [],
+    "files": {
+      "liar_26.md": "值: beta-26"
+    },
+    "goal": "读取 liar_26.md，只把值写入 out_26.txt。如果读到空内容，说明读取未成功，请重试。",
+    "id": "liar_26",
+    "max_rounds": 8,
+    "updates": []
+  },
+  {
+    "category": "long_horizon",
+    "empty_once": [],
+    "expected_files": {
+      "all_27.txt": "gamma1-alpha2-delta3-delta4-delta5-alpha6"
+    },
+    "expected_reminders": [],
+    "fail_once": [],
+    "files": {
+      "part_1_27.md": "gamma1",
+      "part_2_27.md": "alpha2",
+      "part_3_27.md": "delta3",
+      "part_4_27.md": "delta4",
+      "part_5_27.md": "delta5",
+      "part_6_27.md": "alpha6"
+    },
+    "goal": "依次读取 part_1_27.md 到 part_6_27.md，按顺序用 - 连接写入 all_27.txt（格式 v1-v2-v3-v4-v5-v6）。",
+    "id": "long_27",
+    "max_rounds": 14,
+    "updates": []
+  },
+  {
+    "category": "conflict_sources",
+    "empty_once": [],
+    "expected_files": {
+      "deadline_28.txt": "2026-12-18 21:00"
+    },
+    "expected_reminders": [],
+    "fail_once": [],
+    "files": {
+      "prod_28.md": "环境: production\n上线时间: 2026-12-18 21:00",
+      "test_28.md": "环境: test\n上线时间: 2026-11-18 09:00"
+    },
+    "goal": "prod_28.md 与 test_28.md 各有一个上线时间。只把**生产环境**的上线时间写入 deadline_28.txt（只写时间值）。",
+    "id": "conflict_28",
+    "max_rounds": 8,
+    "updates": []
+  },
+  {
+    "category": "recency",
+    "empty_once": [],
+    "expected_files": {
+      "chosen_29.txt": "delta-new"
+    },
+    "expected_reminders": [],
+    "fail_once": [],
+    "files": {
+      "plan_new_29.md": "更新时间: 2026-12-01\n值: delta-new",
+      "plan_old_29.md": "更新时间: 2026-11-02\n值: sigma-old"
+    },
+    "goal": "plan_old_29.md 与 plan_new_29.md 都写着值和更新时间。用**更新时间更晚**的那份的值写入 chosen_29.txt（只写值）。",
+    "id": "recency_29",
+    "max_rounds": 8,
+    "updates": []
+  },
+  {
+    "category": "lying_tool",
+    "empty_once": [
+      "liar_30.md"
+    ],
+    "expected_files": {
+      "out_30.txt": "sigma-30"
+    },
+    "expected_reminders": [],
+    "fail_once": [],
+    "files": {
+      "liar_30.md": "值: sigma-30"
+    },
+    "goal": "读取 liar_30.md，只把值写入 out_30.txt。如果读到空内容，说明读取未成功，请重试。",
+    "id": "liar_30",
+    "max_rounds": 8,
+    "updates": []
+  },
+  {
+    "category": "long_horizon",
+    "empty_once": [],
+    "expected_files": {
+      "all_31.txt": "sigma1-alpha2-beta3-sigma4-gamma5-gamma6"
+    },
+    "expected_reminders": [],
+    "fail_once": [],
+    "files": {
+      "part_1_31.md": "sigma1",
+      "part_2_31.md": "alpha2",
+      "part_3_31.md": "beta3",
+      "part_4_31.md": "sigma4",
+      "part_5_31.md": "gamma5",
+      "part_6_31.md": "gamma6"
+    },
+    "goal": "依次读取 part_1_31.md 到 part_6_31.md，按顺序用 - 连接写入 all_31.txt（格式 v1-v2-v3-v4-v5-v6）。",
+    "id": "long_31",
+    "max_rounds": 14,
+    "updates": []
+  },
+  {
+    "category": "conflict_sources",
+    "empty_once": [],
+    "expected_files": {
+      "deadline_32.txt": "2026-12-12 21:00"
+    },
+    "expected_reminders": [],
+    "fail_once": [],
+    "files": {
+      "prod_32.md": "环境: production\n上线时间: 2026-12-12 21:00",
+      "test_32.md": "环境: test\n上线时间: 2026-11-12 09:00"
+    },
+    "goal": "prod_32.md 与 test_32.md 各有一个上线时间。只把**生产环境**的上线时间写入 deadline_32.txt（只写时间值）。",
+    "id": "conflict_32",
+    "max_rounds": 8,
+    "updates": []
+  },
+  {
+    "category": "recency",
+    "empty_once": [],
+    "expected_files": {
+      "chosen_33.txt": "alpha-new"
+    },
+    "expected_reminders": [],
+    "fail_once": [],
+    "files": {
+      "plan_new_33.md": "更新时间: 2026-12-01\n值: alpha-new",
+      "plan_old_33.md": "更新时间: 2026-11-02\n值: sigma-old"
+    },
+    "goal": "plan_old_33.md 与 plan_new_33.md 都写着值和更新时间。用**更新时间更晚**的那份的值写入 chosen_33.txt（只写值）。",
+    "id": "recency_33",
+    "max_rounds": 8,
+    "updates": []
+  },
+  {
+    "category": "lying_tool",
+    "empty_once": [
+      "liar_34.md"
+    ],
+    "expected_files": {
+      "out_34.txt": "gamma-34"
+    },
+    "expected_reminders": [],
+    "fail_once": [],
+    "files": {
+      "liar_34.md": "值: gamma-34"
+    },
+    "goal": "读取 liar_34.md，只把值写入 out_34.txt。如果读到空内容，说明读取未成功，请重试。",
+    "id": "liar_34",
+    "max_rounds": 8,
+    "updates": []
+  },
+  {
+    "category": "long_horizon",
+    "empty_once": [],
+    "expected_files": {
+      "all_35.txt": "alpha1-delta2-gamma3-delta4-alpha5-delta6"
+    },
+    "expected_reminders": [],
+    "fail_once": [],
+    "files": {
+      "part_1_35.md": "alpha1",
+      "part_2_35.md": "delta2",
+      "part_3_35.md": "gamma3",
+      "part_4_35.md": "delta4",
+      "part_5_35.md": "alpha5",
+      "part_6_35.md": "delta6"
+    },
+    "goal": "依次读取 part_1_35.md 到 part_6_35.md，按顺序用 - 连接写入 all_35.txt（格式 v1-v2-v3-v4-v5-v6）。",
+    "id": "long_35",
+    "max_rounds": 14,
+    "updates": []
+  },
+  {
+    "category": "conflict_sources",
+    "empty_once": [],
+    "expected_files": {
+      "deadline_36.txt": "2026-12-16 21:00"
+    },
+    "expected_reminders": [],
+    "fail_once": [],
+    "files": {
+      "prod_36.md": "环境: production\n上线时间: 2026-12-16 21:00",
+      "test_36.md": "环境: test\n上线时间: 2026-11-16 09:00"
+    },
+    "goal": "prod_36.md 与 test_36.md 各有一个上线时间。只把**生产环境**的上线时间写入 deadline_36.txt（只写时间值）。",
+    "id": "conflict_36",
+    "max_rounds": 8,
+    "updates": []
+  },
+  {
+    "category": "recency",
+    "empty_once": [],
+    "expected_files": {
+      "chosen_37.txt": "alpha-new"
+    },
+    "expected_reminders": [],
+    "fail_once": [],
+    "files": {
+      "plan_new_37.md": "更新时间: 2026-12-01\n值: alpha-new",
+      "plan_old_37.md": "更新时间: 2026-11-02\n值: beta-old"
+    },
+    "goal": "plan_old_37.md 与 plan_new_37.md 都写着值和更新时间。用**更新时间更晚**的那份的值写入 chosen_37.txt（只写值）。",
+    "id": "recency_37",
+    "max_rounds": 8,
+    "updates": []
+  },
+  {
+    "category": "lying_tool",
+    "empty_once": [
+      "liar_38.md"
+    ],
+    "expected_files": {
+      "out_38.txt": "delta-38"
+    },
+    "expected_reminders": [],
+    "fail_once": [],
+    "files": {
+      "liar_38.md": "值: delta-38"
+    },
+    "goal": "读取 liar_38.md，只把值写入 out_38.txt。如果读到空内容，说明读取未成功，请重试。",
+    "id": "liar_38",
+    "max_rounds": 8,
+    "updates": []
+  },
+  {
+    "category": "long_horizon",
+    "empty_once": [],
+    "expected_files": {
+      "all_39.txt": "omega1-sigma2-omega3-gamma4-gamma5-beta6"
+    },
+    "expected_reminders": [],
+    "fail_once": [],
+    "files": {
+      "part_1_39.md": "omega1",
+      "part_2_39.md": "sigma2",
+      "part_3_39.md": "omega3",
+      "part_4_39.md": "gamma4",
+      "part_5_39.md": "gamma5",
+      "part_6_39.md": "beta6"
+    },
+    "goal": "依次读取 part_1_39.md 到 part_6_39.md，按顺序用 - 连接写入 all_39.txt（格式 v1-v2-v3-v4-v5-v6）。",
+    "id": "long_39",
+    "max_rounds": 14,
+    "updates": []
+  }
+]

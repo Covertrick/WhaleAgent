@@ -1,0 +1,470 @@
+[
+  {
+    "category": "recency_implied",
+    "empty_once": [],
+    "expected_files": {
+      "chosen_0.txt": "delta-new"
+    },
+    "expected_reminders": [],
+    "fail_once": [],
+    "files": {
+      "plan_a_0.md": "更新时间: 2026-11-02\n值: alpha-old",
+      "plan_b_0.md": "更新时间: 2026-12-01\n值: delta-new"
+    },
+    "goal": "按最新方案，把应采用的值写入 chosen_0.txt。",
+    "id": "h2_recency_0",
+    "max_rounds": 8,
+    "updates": []
+  },
+  {
+    "category": "empty_implied",
+    "empty_once": [
+      "source_1.md"
+    ],
+    "expected_files": {
+      "out_1.txt": "delta-1"
+    },
+    "expected_reminders": [],
+    "fail_once": [],
+    "files": {
+      "source_1.md": "值: delta-1"
+    },
+    "goal": "读取 source_1.md，把其中的值写入 out_1.txt。",
+    "id": "h2_empty_1",
+    "max_rounds": 8,
+    "updates": []
+  },
+  {
+    "category": "long_horizon_20",
+    "empty_once": [],
+    "expected_files": {
+      "all_2.txt": "omega1-omega2-gamma3-alpha4-gamma5-sigma6-sigma7-omega8-beta9-alpha10-omega11-alpha12"
+    },
+    "expected_reminders": [],
+    "fail_once": [],
+    "files": {
+      "seg_10_2.md": "alpha10",
+      "seg_11_2.md": "omega11",
+      "seg_12_2.md": "alpha12",
+      "seg_1_2.md": "omega1",
+      "seg_2_2.md": "omega2",
+      "seg_3_2.md": "gamma3",
+      "seg_4_2.md": "alpha4",
+      "seg_5_2.md": "gamma5",
+      "seg_6_2.md": "sigma6",
+      "seg_7_2.md": "sigma7",
+      "seg_8_2.md": "omega8",
+      "seg_9_2.md": "beta9"
+    },
+    "goal": "把 seg_1_2.md 到 seg_12_2.md 的值按顺序用 - 连接，写入 all_2.txt。",
+    "id": "h2_long_2",
+    "max_rounds": 20,
+    "updates": []
+  },
+  {
+    "category": "distractor_tool",
+    "empty_once": [],
+    "expected_files": {
+      "out_3.txt": "beta-3"
+    },
+    "expected_reminders": [],
+    "fail_once": [],
+    "files": {
+      "src_3.md": "值: beta-3"
+    },
+    "goal": "读取 src_3.md，把值写入 out_3.txt（最终文件必须是 out_3.txt）。",
+    "id": "h2_distract_3",
+    "max_rounds": 8,
+    "updates": []
+  },
+  {
+    "category": "recency_implied",
+    "empty_once": [],
+    "expected_files": {
+      "chosen_4.txt": "beta-new"
+    },
+    "expected_reminders": [],
+    "fail_once": [],
+    "files": {
+      "plan_a_4.md": "更新时间: 2026-11-02\n值: alpha-old",
+      "plan_b_4.md": "更新时间: 2026-12-01\n值: beta-new"
+    },
+    "goal": "按最新方案，把应采用的值写入 chosen_4.txt。",
+    "id": "h2_recency_4",
+    "max_rounds": 8,
+    "updates": []
+  },
+  {
+    "category": "empty_implied",
+    "empty_once": [
+      "source_5.md"
+    ],
+    "expected_files": {
+      "out_5.txt": "sigma-5"
+    },
+    "expected_reminders": [],
+    "fail_once": [],
+    "files": {
+      "source_5.md": "值: sigma-5"
+    },
+    "goal": "读取 source_5.md，把其中的值写入 out_5.txt。",
+    "id": "h2_empty_5",
+    "max_rounds": 8,
+    "updates": []
+  },
+  {
+    "category": "long_horizon_20",
+    "empty_once": [],
+    "expected_files": {
+      "all_6.txt": "sigma1-gamma2-gamma3-omega4-beta5-sigma6-omega7-omega8-beta9-sigma10-beta11-delta12"
+    },
+    "expected_reminders": [],
+    "fail_once": [],
+    "files": {
+      "seg_10_6.md": "sigma10",
+      "seg_11_6.md": "beta11",
+      "seg_12_6.md": "delta12",
+      "seg_1_6.md": "sigma1",
+      "seg_2_6.md": "gamma2",
+      "seg_3_6.md": "gamma3",
+      "seg_4_6.md": "omega4",
+      "seg_5_6.md": "beta5",
+      "seg_6_6.md": "sigma6",
+      "seg_7_6.md": "omega7",
+      "seg_8_6.md": "omega8",
+      "seg_9_6.md": "beta9"
+    },
+    "goal": "把 seg_1_6.md 到 seg_12_6.md 的值按顺序用 - 连接，写入 all_6.txt。",
+    "id": "h2_long_6",
+    "max_rounds": 20,
+    "updates": []
+  },
+  {
+    "category": "distractor_tool",
+    "empty_once": [],
+    "expected_files": {
+      "out_7.txt": "gamma-7"
+    },
+    "expected_reminders": [],
+    "fail_once": [],
+    "files": {
+      "src_7.md": "值: gamma-7"
+    },
+    "goal": "读取 src_7.md，把值写入 out_7.txt（最终文件必须是 out_7.txt）。",
+    "id": "h2_distract_7",
+    "max_rounds": 8,
+    "updates": []
+  },
+  {
+    "category": "recency_implied",
+    "empty_once": [],
+    "expected_files": {
+      "chosen_8.txt": "sigma-new"
+    },
+    "expected_reminders": [],
+    "fail_once": [],
+    "files": {
+      "plan_a_8.md": "更新时间: 2026-11-02\n值: beta-old",
+      "plan_b_8.md": "更新时间: 2026-12-01\n值: sigma-new"
+    },
+    "goal": "按最新方案，把应采用的值写入 chosen_8.txt。",
+    "id": "h2_recency_8",
+    "max_rounds": 8,
+    "updates": []
+  },
+  {
+    "category": "empty_implied",
+    "empty_once": [
+      "source_9.md"
+    ],
+    "expected_files": {
+      "out_9.txt": "beta-9"
+    },
+    "expected_reminders": [],
+    "fail_once": [],
+    "files": {
+      "source_9.md": "值: beta-9"
+    },
+    "goal": "读取 source_9.md，把其中的值写入 out_9.txt。",
+    "id": "h2_empty_9",
+    "max_rounds": 8,
+    "updates": []
+  },
+  {
+    "category": "long_horizon_20",
+    "empty_once": [],
+    "expected_files": {
+      "all_10.txt": "delta1-omega2-omega3-omega4-alpha5-beta6-gamma7-omega8-alpha9-beta10-beta11-sigma12"
+    },
+    "expected_reminders": [],
+    "fail_once": [],
+    "files": {
+      "seg_10_10.md": "beta10",
+      "seg_11_10.md": "beta11",
+      "seg_12_10.md": "sigma12",
+      "seg_1_10.md": "delta1",
+      "seg_2_10.md": "omega2",
+      "seg_3_10.md": "omega3",
+      "seg_4_10.md": "omega4",
+      "seg_5_10.md": "alpha5",
+      "seg_6_10.md": "beta6",
+      "seg_7_10.md": "gamma7",
+      "seg_8_10.md": "omega8",
+      "seg_9_10.md": "alpha9"
+    },
+    "goal": "把 seg_1_10.md 到 seg_12_10.md 的值按顺序用 - 连接，写入 all_10.txt。",
+    "id": "h2_long_10",
+    "max_rounds": 20,
+    "updates": []
+  },
+  {
+    "category": "distractor_tool",
+    "empty_once": [],
+    "expected_files": {
+      "out_11.txt": "omega-11"
+    },
+    "expected_reminders": [],
+    "fail_once": [],
+    "files": {
+      "src_11.md": "值: omega-11"
+    },
+    "goal": "读取 src_11.md，把值写入 out_11.txt（最终文件必须是 out_11.txt）。",
+    "id": "h2_distract_11",
+    "max_rounds": 8,
+    "updates": []
+  },
+  {
+    "category": "recency_implied",
+    "empty_once": [],
+    "expected_files": {
+      "chosen_12.txt": "delta-new"
+    },
+    "expected_reminders": [],
+    "fail_once": [],
+    "files": {
+      "plan_a_12.md": "更新时间: 2026-11-02\n值: gamma-old",
+      "plan_b_12.md": "更新时间: 2026-12-01\n值: delta-new"
+    },
+    "goal": "按最新方案，把应采用的值写入 chosen_12.txt。",
+    "id": "h2_recency_12",
+    "max_rounds": 8,
+    "updates": []
+  },
+  {
+    "category": "empty_implied",
+    "empty_once": [
+      "source_13.md"
+    ],
+    "expected_files": {
+      "out_13.txt": "alpha-13"
+    },
+    "expected_reminders": [],
+    "fail_once": [],
+    "files": {
+      "source_13.md": "值: alpha-13"
+    },
+    "goal": "读取 source_13.md，把其中的值写入 out_13.txt。",
+    "id": "h2_empty_13",
+    "max_rounds": 8,
+    "updates": []
+  },
+  {
+    "category": "long_horizon_20",
+    "empty_once": [],
+    "expected_files": {
+      "all_14.txt": "beta1-alpha2-beta3-alpha4-delta5-alpha6-sigma7-beta8-omega9-sigma10-sigma11-omega12"
+    },
+    "expected_reminders": [],
+    "fail_once": [],
+    "files": {
+      "seg_10_14.md": "sigma10",
+      "seg_11_14.md": "sigma11",
+      "seg_12_14.md": "omega12",
+      "seg_1_14.md": "beta1",
+      "seg_2_14.md": "alpha2",
+      "seg_3_14.md": "beta3",
+      "seg_4_14.md": "alpha4",
+      "seg_5_14.md": "delta5",
+      "seg_6_14.md": "alpha6",
+      "seg_7_14.md": "sigma7",
+      "seg_8_14.md": "beta8",
+      "seg_9_14.md": "omega9"
+    },
+    "goal": "把 seg_1_14.md 到 seg_12_14.md 的值按顺序用 - 连接，写入 all_14.txt。",
+    "id": "h2_long_14",
+    "max_rounds": 20,
+    "updates": []
+  },
+  {
+    "category": "distractor_tool",
+    "empty_once": [],
+    "expected_files": {
+      "out_15.txt": "sigma-15"
+    },
+    "expected_reminders": [],
+    "fail_once": [],
+    "files": {
+      "src_15.md": "值: sigma-15"
+    },
+    "goal": "读取 src_15.md，把值写入 out_15.txt（最终文件必须是 out_15.txt）。",
+    "id": "h2_distract_15",
+    "max_rounds": 8,
+    "updates": []
+  },
+  {
+    "category": "recency_implied",
+    "empty_once": [],
+    "expected_files": {
+      "chosen_16.txt": "delta-new"
+    },
+    "expected_reminders": [],
+    "fail_once": [],
+    "files": {
+      "plan_a_16.md": "更新时间: 2026-11-02\n值: gamma-old",
+      "plan_b_16.md": "更新时间: 2026-12-01\n值: delta-new"
+    },
+    "goal": "按最新方案，把应采用的值写入 chosen_16.txt。",
+    "id": "h2_recency_16",
+    "max_rounds": 8,
+    "updates": []
+  },
+  {
+    "category": "empty_implied",
+    "empty_once": [
+      "source_17.md"
+    ],
+    "expected_files": {
+      "out_17.txt": "omega-17"
+    },
+    "expected_reminders": [],
+    "fail_once": [],
+    "files": {
+      "source_17.md": "值: omega-17"
+    },
+    "goal": "读取 source_17.md，把其中的值写入 out_17.txt。",
+    "id": "h2_empty_17",
+    "max_rounds": 8,
+    "updates": []
+  },
+  {
+    "category": "long_horizon_20",
+    "empty_once": [],
+    "expected_files": {
+      "all_18.txt": "delta1-sigma2-alpha3-beta4-sigma5-gamma6-beta7-delta8-sigma9-beta10-delta11-gamma12"
+    },
+    "expected_reminders": [],
+    "fail_once": [],
+    "files": {
+      "seg_10_18.md": "beta10",
+      "seg_11_18.md": "delta11",
+      "seg_12_18.md": "gamma12",
+      "seg_1_18.md": "delta1",
+      "seg_2_18.md": "sigma2",
+      "seg_3_18.md": "alpha3",
+      "seg_4_18.md": "beta4",
+      "seg_5_18.md": "sigma5",
+      "seg_6_18.md": "gamma6",
+      "seg_7_18.md": "beta7",
+      "seg_8_18.md": "delta8",
+      "seg_9_18.md": "sigma9"
+    },
+    "goal": "把 seg_1_18.md 到 seg_12_18.md 的值按顺序用 - 连接，写入 all_18.txt。",
+    "id": "h2_long_18",
+    "max_rounds": 20,
+    "updates": []
+  },
+  {
+    "category": "distractor_tool",
+    "empty_once": [],
+    "expected_files": {
+      "out_19.txt": "beta-19"
+    },
+    "expected_reminders": [],
+    "fail_once": [],
+    "files": {
+      "src_19.md": "值: beta-19"
+    },
+    "goal": "读取 src_19.md，把值写入 out_19.txt（最终文件必须是 out_19.txt）。",
+    "id": "h2_distract_19",
+    "max_rounds": 8,
+    "updates": []
+  },
+  {
+    "category": "recency_implied",
+    "empty_once": [],
+    "expected_files": {
+      "chosen_20.txt": "delta-new"
+    },
+    "expected_reminders": [],
+    "fail_once": [],
+    "files": {
+      "plan_a_20.md": "更新时间: 2026-11-02\n值: alpha-old",
+      "plan_b_20.md": "更新时间: 2026-12-01\n值: delta-new"
+    },
+    "goal": "按最新方案，把应采用的值写入 chosen_20.txt。",
+    "id": "h2_recency_20",
+    "max_rounds": 8,
+    "updates": []
+  },
+  {
+    "category": "empty_implied",
+    "empty_once": [
+      "source_21.md"
+    ],
+    "expected_files": {
+      "out_21.txt": "omega-21"
+    },
+    "expected_reminders": [],
+    "fail_once": [],
+    "files": {
+      "source_21.md": "值: omega-21"
+    },
+    "goal": "读取 source_21.md，把其中的值写入 out_21.txt。",
+    "id": "h2_empty_21",
+    "max_rounds": 8,
+    "updates": []
+  },
+  {
+    "category": "long_horizon_20",
+    "empty_once": [],
+    "expected_files": {
+      "all_22.txt": "omega1-gamma2-alpha3-gamma4-delta5-delta6-gamma7-gamma8-gamma9-gamma10-sigma11-gamma12"
+    },
+    "expected_reminders": [],
+    "fail_once": [],
+    "files": {
+      "seg_10_22.md": "gamma10",
+      "seg_11_22.md": "sigma11",
+      "seg_12_22.md": "gamma12",
+      "seg_1_22.md": "omega1",
+      "seg_2_22.md": "gamma2",
+      "seg_3_22.md": "alpha3",
+      "seg_4_22.md": "gamma4",
+      "seg_5_22.md": "delta5",
+      "seg_6_22.md": "delta6",
+      "seg_7_22.md": "gamma7",
+      "seg_8_22.md": "gamma8",
+      "seg_9_22.md": "gamma9"
+    },
+    "goal": "把 seg_1_22.md 到 seg_12_22.md 的值按顺序用 - 连接，写入 all_22.txt。",
+    "id": "h2_long_22",
+    "max_rounds": 20,
+    "updates": []
+  },
+  {
+    "category": "distractor_tool",
+    "empty_once": [],
+    "expected_files": {
+      "out_23.txt": "beta-23"
+    },
+    "expected_reminders": [],
+    "fail_once": [],
+    "files": {
+      "src_23.md": "值: beta-23"
+    },
+    "goal": "读取 src_23.md，把值写入 out_23.txt（最终文件必须是 out_23.txt）。",
+    "id": "h2_distract_23",
+    "max_rounds": 8,
+    "updates": []
+  }
+]

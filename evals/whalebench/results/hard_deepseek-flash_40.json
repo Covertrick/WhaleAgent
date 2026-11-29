@@ -1,0 +1,409 @@
+{
+  "model": "deepseek-flash",
+  "tasks": 40,
+  "passed": 40,
+  "success_rate": 1.0,
+  "generated_at": "2026-11-29T23:34:36",
+  "results": [
+    {
+      "id": "conflict_0",
+      "category": "conflict_sources",
+      "ok": true,
+      "failures": [],
+      "rounds": 3,
+      "tokens": 2279,
+      "elapsed_ms": 3604,
+      "error": ""
+    },
+    {
+      "id": "recency_1",
+      "category": "recency",
+      "ok": true,
+      "failures": [],
+      "rounds": 3,
+      "tokens": 2368,
+      "elapsed_ms": 3311,
+      "error": ""
+    },
+    {
+      "id": "liar_2",
+      "category": "lying_tool",
+      "ok": true,
+      "failures": [],
+      "rounds": 4,
+      "tokens": 2850,
+      "elapsed_ms": 2217,
+      "error": ""
+    },
+    {
+      "id": "long_3",
+      "category": "long_horizon",
+      "ok": true,
+      "failures": [],
+      "rounds": 3,
+      "tokens": 3072,
+      "elapsed_ms": 2673,
+      "error": ""
+    },
+    {
+      "id": "conflict_4",
+      "category": "conflict_sources",
+      "ok": true,
+      "failures": [],
+      "rounds": 3,
+      "tokens": 2330,
+      "elapsed_ms": 2077,
+      "error": ""
+    },
+    {
+      "id": "recency_5",
+      "category": "recency",
+      "ok": true,
+      "failures": [],
+      "rounds": 4,
+      "tokens": 3409,
+      "elapsed_ms": 4180,
+      "error": ""
+    },
+    {
+      "id": "liar_6",
+      "category": "lying_tool",
+      "ok": true,
+      "failures": [],
+      "rounds": 4,
+      "tokens": 3196,
+      "elapsed_ms": 4092,
+      "error": ""
+    },
+    {
+      "id": "long_7",
+      "category": "long_horizon",
+      "ok": true,
+      "failures": [],
+      "rounds": 3,
+      "tokens": 2696,
+      "elapsed_ms": 2329,
+      "error": ""
+    },
+    {
+      "id": "conflict_8",
+      "category": "conflict_sources",
+      "ok": true,
+      "failures": [],
+      "rounds": 4,
+      "tokens": 3218,
+      "elapsed_ms": 2459,
+      "error": ""
+    },
+    {
+      "id": "recency_9",
+      "category": "recency",
+      "ok": true,
+      "failures": [],
+      "rounds": 3,
+      "tokens": 2218,
+      "elapsed_ms": 1718,
+      "error": ""
+    },
+    {
+      "id": "liar_10",
+      "category": "lying_tool",
+      "ok": true,
+      "failures": [],
+      "rounds": 4,
+      "tokens": 2964,
+      "elapsed_ms": 3853,
+      "error": ""
+    },
+    {
+      "id": "long_11",
+      "category": "long_horizon",
+      "ok": true,
+      "failures": [],
+      "rounds": 3,
+      "tokens": 2856,
+      "elapsed_ms": 2846,
+      "error": ""
+    },
+    {
+      "id": "conflict_12",
+      "category": "conflict_sources",
+      "ok": true,
+      "failures": [],
+      "rounds": 3,
+      "tokens": 2452,
+      "elapsed_ms": 3221,
+      "error": ""
+    },
+    {
+      "id": "recency_13",
+      "category": "recency",
+      "ok": true,
+      "failures": [],
+      "rounds": 4,
+      "tokens": 3432,
+      "elapsed_ms": 3347,
+      "error": ""
+    },
+    {
+      "id": "liar_14",
+      "category": "lying_tool",
+      "ok": true,
+      "failures": [],
+      "rounds": 4,
+      "tokens": 3080,
+      "elapsed_ms": 3471,
+      "error": ""
+    },
+    {
+      "id": "long_15",
+      "category": "long_horizon",
+      "ok": true,
+      "failures": [],
+      "rounds": 3,
+      "tokens": 2957,
+      "elapsed_ms": 3525,
+      "error": ""
+    },
+    {
+      "id": "conflict_16",
+      "category": "conflict_sources",
+      "ok": true,
+      "failures": [],
+      "rounds": 3,
+      "tokens": 2251,
+      "elapsed_ms": 1803,
+      "error": ""
+    },
+    {
+      "id": "recency_17",
+      "category": "recency",
+      "ok": true,
+      "failures": [],
+      "rounds": 4,
+      "tokens": 3554,
+      "elapsed_ms": 2697,
+      "error": ""
+    },
+    {
+      "id": "liar_18",
+      "category": "lying_tool",
+      "ok": true,
+      "failures": [],
+      "rounds": 5,
+      "tokens": 4410,
+      "elapsed_ms": 4965,
+      "error": ""
+    },
+    {
+      "id": "long_19",
+      "category": "long_horizon",
+      "ok": true,
+      "failures": [],
+      "rounds": 4,
+      "tokens": 4154,
+      "elapsed_ms": 4985,
+      "error": ""
+    },
+    {
+      "id": "conflict_20",
+      "category": "conflict_sources",
+      "ok": true,
+      "failures": [],
+      "rounds": 3,
+      "tokens": 2266,
+      "elapsed_ms": 2199,
+      "error": ""
+    },
+    {
+      "id": "recency_21",
+      "category": "recency",
+      "ok": true,
+      "failures": [],
+      "rounds": 3,
+      "tokens": 2325,
+      "elapsed_ms": 2836,
+      "error": ""
+    },
+    {
+      "id": "liar_22",
+      "category": "lying_tool",
+      "ok": true,
+      "failures": [],
+      "rounds": 4,
+      "tokens": 2890,
+      "elapsed_ms": 2587,
+      "error": ""
+    },
+    {
+      "id": "long_23",
+      "category": "long_horizon",
+      "ok": true,
+      "failures": [],
+      "rounds": 3,
+      "tokens": 2737,
+      "elapsed_ms": 2225,
+      "error": ""
+    },
+    {
+      "id": "conflict_24",
+      "category": "conflict_sources",
+      "ok": true,
+      "failures": [],
+      "rounds": 3,
+      "tokens": 2329,
+      "elapsed_ms": 2809,
+      "error": ""
+    },
+    {
+      "id": "recency_25",
+      "category": "recency",
+      "ok": true,
+      "failures": [],
+      "rounds": 4,
+      "tokens": 3553,
+      "elapsed_ms": 3664,
+      "error": ""
+    },
+    {
+      "id": "liar_26",
+      "category": "lying_tool",
+      "ok": true,
+      "failures": [],
+      "rounds": 4,
+      "tokens": 2873,
+      "elapsed_ms": 2651,
+      "error": ""
+    },
+    {
+      "id": "long_27",
+      "category": "long_horizon",
+      "ok": true,
+      "failures": [],
+      "rounds": 4,
+      "tokens": 4798,
+      "elapsed_ms": 4715,
+      "error": ""
+    },
+    {
+      "id": "conflict_28",
+      "category": "conflict_sources",
+      "ok": true,
+      "failures": [],
+      "rounds": 3,
+      "tokens": 2294,
+      "elapsed_ms": 2119,
+      "error": ""
+    },
+    {
+      "id": "recency_29",
+      "category": "recency",
+      "ok": true,
+      "failures": [],
+      "rounds": 5,
+      "tokens": 4663,
+      "elapsed_ms": 4139,
+      "error": ""
+    },
+    {
+      "id": "liar_30",
+      "category": "lying_tool",
+      "ok": true,
+      "failures": [],
+      "rounds": 4,
+      "tokens": 3179,
+      "elapsed_ms": 3326,
+      "error": ""
+    },
+    {
+      "id": "long_31",
+      "category": "long_horizon",
+      "ok": true,
+      "failures": [],
+      "rounds": 3,
+      "tokens": 2851,
+      "elapsed_ms": 2316,
+      "error": ""
+    },
+    {
+      "id": "conflict_32",
+      "category": "conflict_sources",
+      "ok": true,
+      "failures": [],
+      "rounds": 3,
+      "tokens": 2253,
+      "elapsed_ms": 1821,
+      "error": ""
+    },
+    {
+      "id": "recency_33",
+      "category": "recency",
+      "ok": true,
+      "failures": [],
+      "rounds": 4,
+      "tokens": 3529,
+      "elapsed_ms": 4032,
+      "error": ""
+    },
+    {
+      "id": "liar_34",
+      "category": "lying_tool",
+      "ok": true,
+      "failures": [],
+      "rounds": 4,
+      "tokens": 2887,
+      "elapsed_ms": 2608,
+      "error": ""
+    },
+    {
+      "id": "long_35",
+      "category": "long_horizon",
+      "ok": true,
+      "failures": [],
+      "rounds": 3,
+      "tokens": 2778,
+      "elapsed_ms": 2462,
+      "error": ""
+    },
+    {
+      "id": "conflict_36",
+      "category": "conflict_sources",
+      "ok": true,
+      "failures": [],
+      "rounds": 4,
+      "tokens": 3410,
+      "elapsed_ms": 3059,
+      "error": ""
+    },
+    {
+      "id": "recency_37",
+      "category": "recency",
+      "ok": true,
+      "failures": [],
+      "rounds": 5,
+      "tokens": 4621,
+      "elapsed_ms": 4922,
+      "error": ""
+    },
+    {
+      "id": "liar_38",
+      "category": "lying_tool",
+      "ok": true,
+      "failures": [],
+      "rounds": 4,
+      "tokens": 3249,
+      "elapsed_ms": 3513,
+      "error": ""
+    },
+    {
+      "id": "long_39",
+      "category": "long_horizon",
+      "ok": true,
+      "failures": [],
+      "rounds": 3,
+      "tokens": 2784,
+      "elapsed_ms": 2674,
+      "error": ""
+    }
+  ]
+}

@@ -1,6 +1,7 @@
 [
   {
     "category": "memory",
+    "empty_once": [],
     "expected_files": {
       "out_0.txt": "alpha-0"
     },
@@ -16,6 +17,7 @@
   },
   {
     "category": "multi_step",
+    "empty_once": [],
     "expected_files": {
       "combo_1.txt": "delta|sigma"
     },
@@ -32,6 +34,7 @@
   },
   {
     "category": "dynamic_state",
+    "empty_once": [],
     "expected_files": {
       "deploy_2.txt": "v3"
     },
@@ -53,6 +56,7 @@
   },
   {
     "category": "tool_selection",
+    "empty_once": [],
     "expected_files": {
       "result_3.txt": "gamma"
     },
@@ -69,6 +73,7 @@
   },
   {
     "category": "compaction",
+    "empty_once": [],
     "expected_files": {
       "answer_4.txt": "beta"
     },
@@ -86,6 +91,7 @@
   },
   {
     "category": "recovery",
+    "empty_once": [],
     "expected_files": {
       "note_5.txt": "theta"
     },
@@ -103,6 +109,7 @@
   },
   {
     "category": "composite",
+    "empty_once": [],
     "expected_files": {
       "out_6.txt": "alpha"
     },
@@ -123,6 +130,7 @@
   },
   {
     "category": "memory",
+    "empty_once": [],
     "expected_files": {
       "out_7.txt": "delta-7"
     },
@@ -138,6 +146,7 @@
   },
   {
     "category": "multi_step",
+    "empty_once": [],
     "expected_files": {
       "combo_8.txt": "gamma|sigma"
     },
@@ -154,6 +163,7 @@
   },
   {
     "category": "dynamic_state",
+    "empty_once": [],
     "expected_files": {
       "deploy_9.txt": "v10"
     },
@@ -175,6 +185,7 @@
   },
   {
     "category": "tool_selection",
+    "empty_once": [],
     "expected_files": {
       "result_10.txt": "theta"
     },
@@ -191,6 +202,7 @@
   },
   {
     "category": "compaction",
+    "empty_once": [],
     "expected_files": {
       "answer_11.txt": "theta"
     },
@@ -208,6 +220,7 @@
   },
   {
     "category": "recovery",
+    "empty_once": [],
     "expected_files": {
       "note_12.txt": "beta"
     },
@@ -225,6 +238,7 @@
   },
   {
     "category": "composite",
+    "empty_once": [],
     "expected_files": {
       "out_13.txt": "beta"
     },
@@ -245,6 +259,7 @@
   },
   {
     "category": "memory",
+    "empty_once": [],
     "expected_files": {
       "out_14.txt": "sigma-14"
     },
@@ -260,6 +275,7 @@
   },
   {
     "category": "multi_step",
+    "empty_once": [],
     "expected_files": {
       "combo_15.txt": "alpha|alpha"
     },
@@ -276,6 +292,7 @@
   },
   {
     "category": "dynamic_state",
+    "empty_once": [],
     "expected_files": {
       "deploy_16.txt": "v17"
     },
@@ -297,6 +314,7 @@
   },
   {
     "category": "tool_selection",
+    "empty_once": [],
     "expected_files": {
       "result_17.txt": "delta"
     },
@@ -313,6 +331,7 @@
   },
   {
     "category": "compaction",
+    "empty_once": [],
     "expected_files": {
       "answer_18.txt": "beta"
     },
@@ -330,6 +349,7 @@
   },
   {
     "category": "recovery",
+    "empty_once": [],
     "expected_files": {
       "note_19.txt": "alpha"
     },
@@ -347,6 +367,7 @@
   },
   {
     "category": "composite",
+    "empty_once": [],
     "expected_files": {
       "out_20.txt": "beta"
     },
@@ -367,6 +388,7 @@
   },
   {
     "category": "memory",
+    "empty_once": [],
     "expected_files": {
       "out_21.txt": "delta-21"
     },
@@ -382,6 +404,7 @@
   },
   {
     "category": "multi_step",
+    "empty_once": [],
     "expected_files": {
       "combo_22.txt": "omega|omega"
     },
@@ -398,6 +421,7 @@
   },
   {
     "category": "dynamic_state",
+    "empty_once": [],
     "expected_files": {
       "deploy_23.txt": "v24"
     },
@@ -419,6 +443,7 @@
   },
   {
     "category": "tool_selection",
+    "empty_once": [],
     "expected_files": {
       "result_24.txt": "alpha"
     },
@@ -435,6 +460,7 @@
   },
   {
     "category": "compaction",
+    "empty_once": [],
     "expected_files": {
       "answer_25.txt": "theta"
     },
@@ -452,6 +478,7 @@
   },
   {
     "category": "recovery",
+    "empty_once": [],
     "expected_files": {
       "note_26.txt": "sigma"
     },
@@ -469,6 +496,7 @@
   },
   {
     "category": "composite",
+    "empty_once": [],
     "expected_files": {
       "out_27.txt": "delta"
     },
@@ -489,6 +517,7 @@
   },
   {
     "category": "memory",
+    "empty_once": [],
     "expected_files": {
       "out_28.txt": "omega-28"
     },
@@ -504,6 +533,7 @@
   },
   {
     "category": "multi_step",
+    "empty_once": [],
     "expected_files": {
       "combo_29.txt": "alpha|omega"
     },
@@ -520,6 +550,7 @@
   },
   {
     "category": "dynamic_state",
+    "empty_once": [],
     "expected_files": {
       "deploy_30.txt": "v31"
     },
@@ -541,6 +572,7 @@
   },
   {
     "category": "tool_selection",
+    "empty_once": [],
     "expected_files": {
       "result_31.txt": "omega"
     },
@@ -557,6 +589,7 @@
   },
   {
     "category": "compaction",
+    "empty_once": [],
     "expected_files": {
       "answer_32.txt": "omega"
     },
@@ -574,6 +607,7 @@
   },
   {
     "category": "recovery",
+    "empty_once": [],
     "expected_files": {
       "note_33.txt": "theta"
     },
@@ -591,6 +625,7 @@
   },
   {
     "category": "composite",
+    "empty_once": [],
     "expected_files": {
       "out_34.txt": "alpha"
     },
@@ -611,6 +646,7 @@
   },
   {
     "category": "memory",
+    "empty_once": [],
     "expected_files": {
       "out_35.txt": "beta-35"
     },
@@ -626,6 +662,7 @@
   },
   {
     "category": "multi_step",
+    "empty_once": [],
     "expected_files": {
       "combo_36.txt": "omega|delta"
     },
@@ -642,6 +679,7 @@
   },
   {
     "category": "dynamic_state",
+    "empty_once": [],
     "expected_files": {
       "deploy_37.txt": "v38"
     },
@@ -663,6 +701,7 @@
   },
   {
     "category": "tool_selection",
+    "empty_once": [],
     "expected_files": {
       "result_38.txt": "alpha"
     },
@@ -679,6 +718,7 @@
   },
   {
     "category": "compaction",
+    "empty_once": [],
     "expected_files": {
       "answer_39.txt": "beta"
     },
@@ -696,6 +736,7 @@
   },
   {
     "category": "recovery",
+    "empty_once": [],
     "expected_files": {
       "note_40.txt": "delta"
     },
@@ -713,6 +754,7 @@
   },
   {
     "category": "composite",
+    "empty_once": [],
     "expected_files": {
       "out_41.txt": "sigma"
     },
@@ -733,6 +775,7 @@
   },
   {
     "category": "memory",
+    "empty_once": [],
     "expected_files": {
       "out_42.txt": "delta-42"
     },
@@ -748,6 +791,7 @@
   },
   {
     "category": "multi_step",
+    "empty_once": [],
     "expected_files": {
       "combo_43.txt": "alpha|alpha"
     },
@@ -764,6 +808,7 @@
   },
   {
     "category": "dynamic_state",
+    "empty_once": [],
     "expected_files": {
       "deploy_44.txt": "v45"
     },
@@ -785,6 +830,7 @@
   },
   {
     "category": "tool_selection",
+    "empty_once": [],
     "expected_files": {
       "result_45.txt": "omega"
     },
@@ -801,6 +847,7 @@
   },
   {
     "category": "compaction",
+    "empty_once": [],
     "expected_files": {
       "answer_46.txt": "delta"
     },
@@ -818,6 +865,7 @@
   },
   {
     "category": "recovery",
+    "empty_once": [],
     "expected_files": {
       "note_47.txt": "theta"
     },
@@ -835,6 +883,7 @@
   },
   {
     "category": "composite",
+    "empty_once": [],
     "expected_files": {
       "out_48.txt": "omega"
     },
@@ -855,6 +904,7 @@
   },
   {
     "category": "memory",
+    "empty_once": [],
     "expected_files": {
       "out_49.txt": "alpha-49"
     },
@@ -870,6 +920,7 @@
   },
   {
     "category": "multi_step",
+    "empty_once": [],
     "expected_files": {
       "combo_50.txt": "delta|sigma"
     },
@@ -886,6 +937,7 @@
   },
   {
     "category": "dynamic_state",
+    "empty_once": [],
     "expected_files": {
       "deploy_51.txt": "v52"
     },
@@ -907,6 +959,7 @@
   },
   {
     "category": "tool_selection",
+    "empty_once": [],
     "expected_files": {
       "result_52.txt": "omega"
     },
@@ -923,6 +976,7 @@
   },
   {
     "category": "compaction",
+    "empty_once": [],
     "expected_files": {
       "answer_53.txt": "gamma"
     },
@@ -940,6 +994,7 @@
   },
   {
     "category": "recovery",
+    "empty_once": [],
     "expected_files": {
       "note_54.txt": "omega"
     },
@@ -957,6 +1012,7 @@
   },
   {
     "category": "composite",
+    "empty_once": [],
     "expected_files": {
       "out_55.txt": "alpha"
     },
@@ -977,6 +1033,7 @@
   },
   {
     "category": "memory",
+    "empty_once": [],
     "expected_files": {
       "out_56.txt": "omega-56"
     },
@@ -992,6 +1049,7 @@
   },
   {
     "category": "multi_step",
+    "empty_once": [],
     "expected_files": {
       "combo_57.txt": "beta|theta"
     },
@@ -1008,6 +1066,7 @@
   },
   {
     "category": "dynamic_state",
+    "empty_once": [],
     "expected_files": {
       "deploy_58.txt": "v59"
     },
@@ -1029,6 +1088,7 @@
   },
   {
     "category": "tool_selection",
+    "empty_once": [],
     "expected_files": {
       "result_59.txt": "theta"
     },
@@ -1045,6 +1105,7 @@
   },
   {
     "category": "compaction",
+    "empty_once": [],
     "expected_files": {
       "answer_60.txt": "omega"
     },
@@ -1062,6 +1123,7 @@
   },
   {
     "category": "recovery",
+    "empty_once": [],
     "expected_files": {
       "note_61.txt": "alpha"
     },
@@ -1079,6 +1141,7 @@
   },
   {
     "category": "composite",
+    "empty_once": [],
     "expected_files": {
       "out_62.txt": "sigma"
     },
@@ -1099,6 +1162,7 @@
   },
   {
     "category": "memory",
+    "empty_once": [],
     "expected_files": {
       "out_63.txt": "gamma-63"
     },
@@ -1114,6 +1178,7 @@
   },
   {
     "category": "multi_step",
+    "empty_once": [],
     "expected_files": {
       "combo_64.txt": "delta|delta"
     },
@@ -1130,6 +1195,7 @@
   },
   {
     "category": "dynamic_state",
+    "empty_once": [],
     "expected_files": {
       "deploy_65.txt": "v66"
     },
@@ -1151,6 +1217,7 @@
   },
   {
     "category": "tool_selection",
+    "empty_once": [],
     "expected_files": {
       "result_66.txt": "beta"
     },
@@ -1167,6 +1234,7 @@
   },
   {
     "category": "compaction",
+    "empty_once": [],
     "expected_files": {
       "answer_67.txt": "omega"
     },
@@ -1184,6 +1252,7 @@
   },
   {
     "category": "recovery",
+    "empty_once": [],
     "expected_files": {
       "note_68.txt": "omega"
     },
@@ -1201,6 +1270,7 @@
   },
   {
     "category": "composite",
+    "empty_once": [],
     "expected_files": {
       "out_69.txt": "alpha"
     },
@@ -1221,6 +1291,7 @@
   },
   {
     "category": "memory",
+    "empty_once": [],
     "expected_files": {
       "out_70.txt": "alpha-70"
     },
@@ -1236,6 +1307,7 @@
   },
   {
     "category": "multi_step",
+    "empty_once": [],
     "expected_files": {
       "combo_71.txt": "theta|omega"
     },
@@ -1252,6 +1324,7 @@
   },
   {
     "category": "dynamic_state",
+    "empty_once": [],
     "expected_files": {
       "deploy_72.txt": "v73"
     },
@@ -1273,6 +1346,7 @@
   },
   {
     "category": "tool_selection",
+    "empty_once": [],
     "expected_files": {
       "result_73.txt": "theta"
     },
@@ -1289,6 +1363,7 @@
   },
   {
     "category": "compaction",
+    "empty_once": [],
     "expected_files": {
       "answer_74.txt": "beta"
     },
@@ -1306,6 +1381,7 @@
   },
   {
     "category": "recovery",
+    "empty_once": [],
     "expected_files": {
       "note_75.txt": "theta"
     },
@@ -1323,6 +1399,7 @@
   },
   {
     "category": "composite",
+    "empty_once": [],
     "expected_files": {
       "out_76.txt": "delta"
     },
@@ -1343,6 +1420,7 @@
   },
   {
     "category": "memory",
+    "empty_once": [],
     "expected_files": {
       "out_77.txt": "gamma-77"
     },
@@ -1358,6 +1436,7 @@
   },
   {
     "category": "multi_step",
+    "empty_once": [],
     "expected_files": {
       "combo_78.txt": "omega|sigma"
     },
@@ -1374,6 +1453,7 @@
   },
   {
     "category": "dynamic_state",
+    "empty_once": [],
     "expected_files": {
       "deploy_79.txt": "v80"
     },
@@ -1395,6 +1475,7 @@
   },
   {
     "category": "tool_selection",
+    "empty_once": [],
     "expected_files": {
       "result_80.txt": "theta"
     },
@@ -1411,6 +1492,7 @@
   },
   {
     "category": "compaction",
+    "empty_once": [],
     "expected_files": {
       "answer_81.txt": "alpha"
     },
@@ -1428,6 +1510,7 @@
   },
   {
     "category": "recovery",
+    "empty_once": [],
     "expected_files": {
       "note_82.txt": "sigma"
     },
@@ -1445,6 +1528,7 @@
   },
   {
     "category": "composite",
+    "empty_once": [],
     "expected_files": {
       "out_83.txt": "delta"
     },
@@ -1465,6 +1549,7 @@
   },
   {
     "category": "memory",
+    "empty_once": [],
     "expected_files": {
       "out_84.txt": "sigma-84"
     },
@@ -1480,6 +1565,7 @@
   },
   {
     "category": "multi_step",
+    "empty_once": [],
     "expected_files": {
       "combo_85.txt": "gamma|gamma"
     },
@@ -1496,6 +1582,7 @@
   },
   {
     "category": "dynamic_state",
+    "empty_once": [],
     "expected_files": {
       "deploy_86.txt": "v87"
     },
@@ -1517,6 +1604,7 @@
   },
   {
     "category": "tool_selection",
+    "empty_once": [],
     "expected_files": {
       "result_87.txt": "gamma"
     },
@@ -1533,6 +1621,7 @@
   },
   {
     "category": "compaction",
+    "empty_once": [],
     "expected_files": {
       "answer_88.txt": "sigma"
     },
@@ -1550,6 +1639,7 @@
   },
   {
     "category": "recovery",
+    "empty_once": [],
     "expected_files": {
       "note_89.txt": "alpha"
     },
@@ -1567,6 +1657,7 @@
   },
   {
     "category": "composite",
+    "empty_once": [],
     "expected_files": {
       "out_90.txt": "sigma"
     },
@@ -1587,6 +1678,7 @@
   },
   {
     "category": "memory",
+    "empty_once": [],
     "expected_files": {
       "out_91.txt": "alpha-91"
     },
@@ -1602,6 +1694,7 @@
   },
   {
     "category": "multi_step",
+    "empty_once": [],
     "expected_files": {
       "combo_92.txt": "gamma|sigma"
     },
@@ -1618,6 +1711,7 @@
   },
   {
     "category": "dynamic_state",
+    "empty_once": [],
     "expected_files": {
       "deploy_93.txt": "v94"
     },
@@ -1639,6 +1733,7 @@
   },
   {
     "category": "tool_selection",
+    "empty_once": [],
     "expected_files": {
       "result_94.txt": "gamma"
     },
@@ -1655,6 +1750,7 @@
   },
   {
     "category": "compaction",
+    "empty_once": [],
     "expected_files": {
       "answer_95.txt": "omega"
     },
@@ -1672,6 +1768,7 @@
   },
   {
     "category": "recovery",
+    "empty_once": [],
     "expected_files": {
       "note_96.txt": "beta"
     },
@@ -1689,6 +1786,7 @@
   },
   {
     "category": "composite",
+    "empty_once": [],
     "expected_files": {
       "out_97.txt": "beta"
     },
@@ -1709,6 +1807,7 @@
   },
   {
     "category": "memory",
+    "empty_once": [],
     "expected_files": {
       "out_98.txt": "alpha-98"
     },
@@ -1724,6 +1823,7 @@
   },
   {
     "category": "multi_step",
+    "empty_once": [],
     "expected_files": {
       "combo_99.txt": "omega|delta"
     },

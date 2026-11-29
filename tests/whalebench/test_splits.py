@@ -13,18 +13,31 @@ class SplitTests(unittest.TestCase):
     def test_total_is_300(self) -> None:
         counts = {
             name: len(load_split(name))
-            for name in ("pilot_v1", "dev_v1", "test_v1")
+            for name in ("pilot_v1", "dev_v1", "test_v1", "hard_v1", "hard2_v1")
         }
-        self.assertEqual(counts, {"pilot_v1": 20, "dev_v1": 100, "test_v1": 180})
-        self.assertEqual(sum(counts.values()), 300)
+        self.assertEqual(
+            counts,
+            {
+                "pilot_v1": 20,
+                "dev_v1": 100,
+                "test_v1": 180,
+                "hard_v1": 40,
+                "hard2_v1": 24,
+            },
+        )
+        self.assertEqual(sum(counts.values()), 364)
 
     def test_ids_are_disjoint(self) -> None:
-        sets = [ {t.id for t in load_split(n)} for n in ("pilot_v1", "dev_v1", "test_v1")]
-        self.assertEqual(len(sets[0] | sets[1] | sets[2]), 300)
+        sets = [
+            {t.id for t in load_split(n)}
+            for n in ("pilot_v1", "dev_v1", "test_v1", "hard_v1", "hard2_v1")
+        ]
+        union = set().union(*sets)
+        self.assertEqual(len(union), 364)
 
     def test_frozen_hashes_match(self) -> None:
         report = verify_frozen()
-        self.assertEqual(report, {"dev_v1": "ok", "pilot_v1": "ok", "test_v1": "ok"})
+        self.assertEqual(report, {"dev_v1": "ok", "pilot_v1": "ok", "test_v1": "ok", "hard_v1": "ok", "hard2_v1": "ok"})
 
     def test_test_split_has_manifest(self) -> None:
         self.assertTrue((FROZEN / "test_v1.sha256").is_file())

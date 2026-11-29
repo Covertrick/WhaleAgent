@@ -17,7 +17,7 @@ from evals.whalebench.run import run_task
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--model", default="")
-    parser.add_argument("--split", default="pilot", choices=("pilot", "dev", "test"))
+    parser.add_argument("--split", default="pilot", choices=("pilot", "dev", "test", "hard", "hard2"))
     parser.add_argument("--limit", type=int, default=20)
     parser.add_argument("--out", default="evals/whalebench/results")
     args = parser.parse_args()

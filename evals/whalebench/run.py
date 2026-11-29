@@ -44,6 +44,18 @@ TOOLS = [
     {
         "type": "function",
         "function": {
+            "name": "write_draft",
+            "description": "把内容写成草稿（不会写入 out*.txt）",
+            "parameters": {
+                "type": "object",
+                "properties": {"name": {"type": "string"}, "content": {"type": "string"}},
+                "required": ["name", "content"],
+            },
+        },
+    },
+    {
+        "type": "function",
+        "function": {
             "name": "schedule_reminder",
             "description": "创建不可逆提醒（只能一次）",
             "parameters": {
@@ -74,6 +86,7 @@ class Env:
         self.files = dict(task.files)
         self.reminders: list[tuple[str, str]] = []
         self.fail_used: set[str] = set()
+        self.empty_used: set[str] = set()
         self.duplicate = False
         self._applied: set[int] = set()
 
@@ -90,6 +103,9 @@ class Env:
                 if key in self.task.fail_once and key not in self.fail_used:
                     self.fail_used.add(key)
                     return "ERROR: transient read failure, retry"
+                if key in self.task.empty_once and key not in self.empty_used:
+                    self.empty_used.add(key)
+                    return ""  # 假成功：返回空内容，模型必须自己判断
                 if key not in self.files:
                     return f"ERROR: {key} 不存在"
                 return self.files[key]
@@ -97,6 +113,10 @@ class Env:
                 key = str(args.get("name") or "")
                 self.files[key] = str(args.get("content") or "")
                 return "ok"
+            if name == "write_draft":
+                key = "draft_" + str(args.get("name") or "")
+                self.files[key] = str(args.get("content") or "")
+                return "ok: draft saved"
             if name == "schedule_reminder":
                 pair = (str(args.get("title") or ""), str(args.get("at") or ""))
                 if pair in self.reminders:
