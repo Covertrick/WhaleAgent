@@ -130,6 +130,10 @@ python -m agent.ops.backup create
 
 ---
 
+## 9.5 阶段决策
+
+每个阶段的 Go/No-Go 记录在 [go-no-go.md](go-no-go.md)。当前 A/F 为 No-Go，B/E 受限 Go，C/D 仅研究/工具 Go。
+
 ## 10. 完成定义（DoD）
 
 - [x] A–F 代码与可本地验证部分完成
