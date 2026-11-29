@@ -14,6 +14,7 @@ from evals.whalebench_nl.tasks import tasks
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--model", default="")
+    parser.add_argument("--judge", default="strict", choices=("strict", "normalized", "lenient"))
     args = parser.parse_args()
     if args.model:
         import agent.config as config
@@ -21,7 +22,7 @@ def main() -> int:
         config.MODEL_NAME = args.model
     results = []
     for task in tasks():
-        result = run_task(task)
+        result = run_task(task, judge_mode=args.judge)
         print(
             f"[{'PASS' if result.ok else 'FAIL'}] {task.id:<16} rounds={result.rounds} "
             f"tokens={result.tokens} {result.failures}"
@@ -40,6 +41,7 @@ def main() -> int:
     summary = {
         "model": args.model or "(config default)",
         "suite": "whalebench_nl",
+        "judge": args.judge,
         "tasks": len(results),
         "passed": passed,
         "success_rate": passed / len(results) if results else 0.0,
@@ -48,7 +50,8 @@ def main() -> int:
     }
     out = Path(__file__).resolve().parents[2] / "evals" / "whalebench_nl" / "results"
     out.mkdir(parents=True, exist_ok=True)
-    name = f"nl_{args.model or 'default'}_{len(results)}.json"
+    suffix = "_" + args.judge if args.judge != "strict" else ""
+    name = f"nl_{args.model or 'default'}_{len(results)}{suffix}.json"
     (out / name).write_text(json.dumps(summary, ensure_ascii=False, indent=2), encoding="utf-8")
     print(f"\n{passed}/{len(results)} -> {out / name}")
     return 0

@@ -1,0 +1,99 @@
+{
+  "model": "deepseek-flash",
+  "suite": "whalebench_nl",
+  "judge": "normalized",
+  "tasks": 10,
+  "passed": 6,
+  "success_rate": 0.6,
+  "generated_at": "2026-11-30T00:43:44",
+  "results": [
+    {
+      "id": "nl_latest_db",
+      "category": "nl_latest",
+      "ok": false,
+      "failures": [
+        "file:answer.txt expected='pg-new' actual='数据库地址: pg-new\\n'"
+      ],
+      "rounds": 6,
+      "tokens": 6157
+    },
+    {
+      "id": "nl_prod_time",
+      "category": "nl_scope",
+      "ok": true,
+      "failures": [],
+      "rounds": 5,
+      "tokens": 5051
+    },
+    {
+      "id": "nl_approved",
+      "category": "nl_state",
+      "ok": false,
+      "failures": [
+        "file:chosen.txt expected='B' actual='方案 B\\n'"
+      ],
+      "rounds": 4,
+      "tokens": 3509
+    },
+    {
+      "id": "nl_not_test",
+      "category": "nl_negation",
+      "ok": true,
+      "failures": [],
+      "rounds": 6,
+      "tokens": 6176
+    },
+    {
+      "id": "nl_corrected",
+      "category": "nl_correction",
+      "ok": true,
+      "failures": [],
+      "rounds": 8,
+      "tokens": 9056
+    },
+    {
+      "id": "nl_contact",
+      "category": "nl_latest",
+      "ok": false,
+      "failures": [
+        "file:contact.txt expected='qq-new' actual='负责人最新联系方式: qq-new\\n（来源: new.md，更新日期 2026-12-01；旧记录 old.md 为 qq-old，2026-10-01）\\n'"
+      ],
+      "rounds": 6,
+      "tokens": 6239
+    },
+    {
+      "id": "nl_december",
+      "category": "nl_filter",
+      "ok": false,
+      "failures": [
+        "file:dec.txt expected='2026-12-15' actual='12月上线时间: 2026-12-15（来源: dec.md）\\n'"
+      ],
+      "rounds": 8,
+      "tokens": 10463
+    },
+    {
+      "id": "nl_final",
+      "category": "nl_filename",
+      "ok": true,
+      "failures": [],
+      "rounds": 4,
+      "tokens": 3465
+    },
+    {
+      "id": "nl_confirmed",
+      "category": "nl_extract",
+      "ok": true,
+      "failures": [],
+      "rounds": 5,
+      "tokens": 4610
+    },
+    {
+      "id": "nl_exclude_draft",
+      "category": "nl_negation",
+      "ok": true,
+      "failures": [],
+      "rounds": 5,
+      "tokens": 4977
+    }
+  ]
+}

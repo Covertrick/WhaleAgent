@@ -1,0 +1,91 @@
+{
+  "model": "deepseek-flash",
+  "suite": "whalebench_nl",
+  "judge": "lenient",
+  "tasks": 10,
+  "passed": 10,
+  "success_rate": 1.0,
+  "generated_at": "2026-11-30T00:44:55",
+  "results": [
+    {
+      "id": "nl_latest_db",
+      "category": "nl_latest",
+      "ok": true,
+      "failures": [],
+      "rounds": 6,
+      "tokens": 6020
+    },
+    {
+      "id": "nl_prod_time",
+      "category": "nl_scope",
+      "ok": true,
+      "failures": [],
+      "rounds": 7,
+      "tokens": 7868
+    },
+    {
+      "id": "nl_approved",
+      "category": "nl_state",
+      "ok": true,
+      "failures": [],
+      "rounds": 4,
+      "tokens": 3736
+    },
+    {
+      "id": "nl_not_test",
+      "category": "nl_negation",
+      "ok": true,
+      "failures": [],
+      "rounds": 7,
+      "tokens": 7753
+    },
+    {
+      "id": "nl_corrected",
+      "category": "nl_correction",
+      "ok": true,
+      "failures": [],
+      "rounds": 8,
+      "tokens": 9053
+    },
+    {
+      "id": "nl_contact",
+      "category": "nl_latest",
+      "ok": true,
+      "failures": [],
+      "rounds": 5,
+      "tokens": 4798
+    },
+    {
+      "id": "nl_december",
+      "category": "nl_filter",
+      "ok": true,
+      "failures": [],
+      "rounds": 8,
+      "tokens": 10117
+    },
+    {
+      "id": "nl_final",
+      "category": "nl_filename",
+      "ok": true,
+      "failures": [],
+      "rounds": 4,
+      "tokens": 3555
+    },
+    {
+      "id": "nl_confirmed",
+      "category": "nl_extract",
+      "ok": true,
+      "failures": [],
+      "rounds": 5,
+      "tokens": 4457
+    },
+    {
+      "id": "nl_exclude_draft",
+      "category": "nl_negation",
+      "ok": true,
+      "failures": [],
+      "rounds": 6,
+      "tokens": 6795
+    }
+  ]
+}

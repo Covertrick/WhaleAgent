@@ -158,7 +158,7 @@ def _merged_usage(message: dict) -> dict:
     return message.get("usage") or {}
 
 
-def run_task(task: Task, *, model_step=None) -> TaskResult:
+def run_task(task: Task, *, model_step=None, judge_mode: str = "strict") -> TaskResult:
     if model_step is None:
         from agent.core.model_step import model_step as _default
 
@@ -228,7 +228,16 @@ def run_task(task: Task, *, model_step=None) -> TaskResult:
         "reminders": env.reminders,
         "duplicate_irreversible": env.duplicate,
     }
-    verdict = judge(task, state)
+    if judge_mode == "lenient":
+        from evals.whalebench_nl.normalize import judge_lenient
+
+        verdict = judge_lenient(task, state)
+    elif judge_mode == "normalized":
+        from evals.whalebench_nl.normalize import judge_normalized
+
+        verdict = judge_normalized(task, state)
+    else:
+        verdict = judge(task, state)
     return TaskResult(
         id=task.id,
         category=task.category,
