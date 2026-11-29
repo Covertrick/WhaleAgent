@@ -135,9 +135,18 @@ class Handler(BaseHTTPRequestHandler):
             from agent.memory.dreaming import query as mq
 
             if parts[1] == "notes":
-                return _json(self, mq.notes(status=(query.get("status") or [""])[0]))
+                return _json(
+                    self,
+                    mq.notes(
+                        status=(query.get("status") or [""])[0],
+                        cursor=(query.get("cursor") or [""])[0],
+                    ),
+                )
             if parts[1] == "transcripts":
-                return _json(self, mq.transcripts())
+                return _json(
+                    self,
+                    mq.transcripts(before_ts=(query.get("before") or [""])[0]),
+                )
             if parts[1] == "dreams":
                 return _json(self, mq.dreams())
             if parts[1] == "injected":

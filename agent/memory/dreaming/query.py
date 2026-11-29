@@ -56,11 +56,17 @@ def overview(db_path: Path | None = None) -> dict[str, Any]:
     }
 
 
-def notes(db_path: Path | None = None, *, status: str = "", limit: int = 100) -> dict[str, Any]:
+def notes(
+    db_path: Path | None = None,
+    *,
+    status: str = "",
+    limit: int = 100,
+    cursor: str = "",
+) -> dict[str, Any]:
     path = _db(db_path)
     if not path.is_file():
         return {"recorded": False, "items": []}
-    rows = NoteStore(path).list_notes(status=status, limit=limit)
+    rows = NoteStore(path).list_notes(status=status, limit=limit, cursor=cursor)
     items = [
         {
             "note_id": row["note_id"],
@@ -81,11 +87,13 @@ def notes(db_path: Path | None = None, *, status: str = "", limit: int = 100) ->
     return {"recorded": True, "items": items}
 
 
-def transcripts(db_path: Path | None = None, *, limit: int = 50) -> dict[str, Any]:
+def transcripts(
+    db_path: Path | None = None, *, limit: int = 50, before_ts: str = ""
+) -> dict[str, Any]:
     path = _db(db_path)
     if not path.is_file():
         return {"recorded": False, "items": []}
-    rows = list(TranscriptStore(path).iter_events(limit=limit))
+    rows = list(TranscriptStore(path).iter_events(limit=limit, before_ts=before_ts))
     items = [
         {
             "event_id": row["event_id"],

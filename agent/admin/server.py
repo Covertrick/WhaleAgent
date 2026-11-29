@@ -341,20 +341,22 @@ def build_app(port: int = 8787):
     def api_memory_notes(
         status: str = Query("", max_length=20),
         limit: int = Query(100, ge=1, le=500),
+        cursor: str = Query("", max_length=64),
         _: dict = Depends(require_operator),
     ):
         from agent.memory.dreaming import query as memory_query
 
-        return memory_query.notes(status=status, limit=limit)
+        return memory_query.notes(status=status, limit=limit, cursor=cursor)
 
     @app.get("/api/memory/transcripts")
     def api_memory_transcripts(
         limit: int = Query(50, ge=1, le=500),
+        before: str = Query("", max_length=64),
         _: dict = Depends(require_operator),
     ):
         from agent.memory.dreaming import query as memory_query
 
-        return memory_query.transcripts(limit=limit)
+        return memory_query.transcripts(limit=limit, before_ts=before)
 
     @app.get("/api/memory/dreams")
     def api_memory_dreams(

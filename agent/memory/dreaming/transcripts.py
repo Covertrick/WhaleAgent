@@ -101,7 +101,13 @@ class TranscriptStore:
         return int(row[0] or 0)
 
     def iter_events(
-        self, *, owner_id: str = "", tenant_id: str = "default", limit: int = 100, after_ts: str = ""
+        self,
+        *,
+        owner_id: str = "",
+        tenant_id: str = "default",
+        limit: int = 100,
+        after_ts: str = "",
+        before_ts: str = "",
     ) -> Iterable[dict]:
         sql = (
             "SELECT * FROM transcript_events WHERE tenant_id=?"
@@ -113,7 +119,11 @@ class TranscriptStore:
         if after_ts:
             sql += " AND ts>?"
             params.append(after_ts)
-        sql += " ORDER BY ts ASC, seq ASC LIMIT ?"
+        if before_ts:
+            sql += " AND ts<?"
+            params.append(before_ts)
+        order = "DESC" if before_ts else "ASC"
+        sql += f" ORDER BY ts {order}, seq {order} LIMIT ?"
         params.append(int(limit))
         with self._conn() as conn:
             for row in conn.execute(sql, params).fetchall():

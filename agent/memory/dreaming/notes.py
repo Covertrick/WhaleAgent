@@ -140,7 +140,13 @@ class NoteStore:
         return note
 
     def list_notes(
-        self, *, owner_id: str = "", status: str = "", limit: int = 100, tenant_id: str = "default"
+        self,
+        *,
+        owner_id: str = "",
+        status: str = "",
+        limit: int = 100,
+        tenant_id: str = "default",
+        cursor: str = "",
     ) -> list[dict]:
         sql = "SELECT * FROM notes WHERE tenant_id=?"
         params: list[Any] = [tenant_id]
@@ -150,6 +156,9 @@ class NoteStore:
         if status:
             sql += " AND status=?"
             params.append(status)
+        if cursor:
+            sql += " AND updated_at < ?"
+            params.append(str(cursor))
         sql += " ORDER BY updated_at DESC LIMIT ?"
         params.append(int(limit))
         with self._conn() as conn:

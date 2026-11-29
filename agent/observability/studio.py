@@ -60,7 +60,8 @@ def list_evaluations() -> dict[str, Any]:
             bucket["tasks"] += item["tasks"]
         if isinstance(item.get("passed"), int):
             bucket["passed"] += item["passed"]
-    return {"recorded": bool(items), "items": items, "by_kind": kinds}
+    ordered = dict(sorted(kinds.items(), key=lambda kv: -kv[1]["files"]))
+    return {"recorded": bool(items), "items": items, "by_kind": ordered}
 
 
 def system_doctor() -> dict[str, Any]:
