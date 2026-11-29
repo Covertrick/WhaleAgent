@@ -50,14 +50,19 @@
 | `e2e/control-center.spec.ts` | 7 条：加载无 pageerror、状态/证据/账本渲染、指标、策略、记忆版本、概览无 5xx |
 | `e2e/screenshots.mjs` | 真浏览器截图到 `docs/assets/control-center/`（7 张） |
 
-**为什么没跑**：
+**为什么没跑（两次实测）**：
 
-1. 本环境没有 Playwright 浏览器；`npx playwright install` 需要从 CDN 下载，当前网络对
-   `files.pythonhosted.org` 已不可达，Playwright CDN 同样不可假设可达。
-2. 系统自带 Edge 可用，但 headless 渲染被沙箱拦截：连
-   `msedge --headless --dump-dom "data:text/html,<h1>hi</h1>"` 都返回空。
+1. **Playwright 直接启动浏览器**：`npm install @playwright/test` 成功（registry PONG，58s 装完），
+   但 `chromium.launch({ channel: "msedge" })` 报 `browserType.launch: spawn EPERM`——
+   沙箱禁止 Node 以管道 stdio 派生 Edge 进程。
+2. **改为独立启动 Edge + CDP**：`Start-Process msedge --remote-debugging-port=9222` 后，
+   `9222` 无监听、profile 下没有 `DevToolsActivePort`，`Get-CimInstance` 也被拒绝；
+   说明 Edge 实例根本没起来。
+3. 更早的对照：`msedge --headless --dump-dom "data:text/html,<h1>hi</h1>"` 返回空，
+   说明即使进程起来，渲染层也被拦截。
 
 所以：**没有执行任何浏览器端到端，也没有生成任何截图**。这两项是 S8 的未完成项。
+`e2e/probe.mjs` 保留为诊断脚本（记录 `CC_CHANNEL` 与 `spawn EPERM` 的复现路径）。
 
 ## 4. 在你自己机器上复现（三条命令）
 
