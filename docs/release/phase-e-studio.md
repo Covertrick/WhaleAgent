@@ -47,6 +47,12 @@ playground(s1,m1): react 1/2, egaa_v2 1/2, v3_no_repair 2/2, v3_full 2/2
 `tests/observability/test_studio.py` 5 条：评测索引非空且路径真实、doctor 结构与计数一致、
 playground 四策略齐全、子集筛选、未知任务返回空行。
 
+## 4.1 本轮补充
+
+- Memory Notes 支持「加载更多」：50 条/页，`?cursor=最后一条 updated_at`，切换状态自动重置；
+- Plan 节点卡展示 `value_from.facts` 与 template，配合 `depends_on` 别名可直接看到组合来源；
+- 静态检查：`v-html` 0、`node --check` 0、21 个 section 配平。
+
 ## 5. 未完成 / 下一轮
 
 1. **Playground 目前只跑离线 EGAA v3 对照**：尚未接「策略/模型/预算/Memory 开关/故障注入」的完整表单；

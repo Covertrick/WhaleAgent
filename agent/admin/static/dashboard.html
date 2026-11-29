@@ -1231,6 +1231,14 @@
                   需证据 <span class="font-mono">{{ asList(n.requires_evidence).join(', ') }}</span>
                 </span>
               </p>
+              <p v-if="n.args && n.args.value_from && asList(n.args.value_from.facts).length"
+                 class="text-[11px] text-slate-500 break-words">
+                组合
+                <span class="font-mono">{{ asList(n.args.value_from.facts).join(', ') }}</span>
+                <span v-if="n.args.value_from.template" class="ml-2">
+                  模板 <span class="font-mono">{{ n.args.value_from.template }}</span>
+                </span>
+              </p>
             </div>
           </div>
 
@@ -1509,7 +1517,7 @@
         <div class="flex flex-wrap items-center gap-2">
           <h2 class="text-sm font-medium mr-auto">记忆笔记（Notes）</h2>
           <label class="text-xs text-slate-400" for="memory-note-status">状态</label>
-          <select id="memory-note-status" v-model="memNotesStatus"
+          <select id="memory-note-status" v-model="memNotesStatus" @change="loadMemoryNotes(true)"
                   class="bg-black/30 border border-slate-600 rounded-xl px-3 py-2 text-sm">
             <option value="">全部</option>
             <option v-for="opt in MEM_NOTE_STATUS_FILTERS" :key="'mem-note-opt-'+opt" :value="opt">{{ opt }}</option>
@@ -1533,7 +1541,7 @@
           <span>没有匹配的笔记</span>
         </div>
         <div v-else>
-          <p class="text-[11px] text-slate-500 mb-1">共 {{ memNotes.length }} 条（最多 100 条）</p>
+          <p class="text-[11px] text-slate-500 mb-1">已加载 {{ memNotes.length }} 条</p>
           <div class="overflow-x-auto">
             <table class="w-full text-sm min-w-[720px]">
               <thead class="text-[11px] text-slate-500">
@@ -1580,6 +1588,12 @@
                 </tr>
               </tbody>
             </table>
+          </div>
+          <div v-if="memNotesMore" class="pt-2">
+            <button @click="loadMemoryNotes(false)" :disabled="memNotesLoading"
+                    class="tap px-3 py-1 rounded-lg bg-slate-700 text-xs disabled:opacity-60">
+              {{ memNotesLoading ? '加载中…' : '加载更多' }}
+            </button>
           </div>
         </div>
       </div>
@@ -3947,6 +3961,7 @@ createApp({
     }));
     const memNotes = ref([]), memNotesErr = ref(''), memNotesLoading = ref(false);
     const memNotesRecorded = ref(true);
+    const memNotesCursor = ref(''), memNotesMore = ref(false);
     const memNotesStatus = ref('');
     const MEM_NOTE_STATUS_FILTERS = ['VERIFIED', 'CANDIDATE', 'SUPERSEDED'];
     const memDreams = ref([]), memDreamsErr = ref(''), memDreamsLoading = ref(false);
@@ -4004,16 +4019,20 @@ createApp({
         memOverviewLoading.value = false;
       }
     }
-    async function loadMemoryNotes() {
+    async function loadMemoryNotes(reset = true) {
       memNotesLoading.value = true; memNotesErr.value = '';
       try {
-        const d = await api('/api/memory/notes?limit=100&status=' + encodeURIComponent(memNotesStatus.value || ''));
-        const items = (d && Array.isArray(d.items)) ? d.items : [];
-        memNotes.value = items.filter(n => n && typeof n === 'object');
+        const cursor = reset ? '' : (memNotesCursor.value || '');
+        const d = await api('/api/memory/notes?limit=50&status=' + encodeURIComponent(memNotesStatus.value || '')
+          + (cursor ? '&cursor=' + encodeURIComponent(cursor) : ''));
+        const items = ((d && Array.isArray(d.items)) ? d.items : []).filter(n => n && typeof n === 'object');
+        memNotes.value = reset ? items : memNotes.value.concat(items);
+        memNotesMore.value = items.length === 50;
+        memNotesCursor.value = items.length ? (items[items.length - 1].updated_at || '') : memNotesCursor.value;
         memNotesRecorded.value = !(d && d.recorded === false);
       } catch (e) {
         memNotesErr.value = String((e && e.message) || e);
-        memNotes.value = [];
+        if (reset) memNotes.value = [];
       } finally {
         memNotesLoading.value = false;
       }
@@ -4631,7 +4650,7 @@ createApp({
       toggleReplayPayload,
       // 记忆（Dreaming）：概览 / Notes / 历史 / 注入上下文
       memOverview, memOverviewErr, memOverviewLoading, memStatusSummary, memStatusCount,
-      memNotes, memNotesErr, memNotesLoading, memNotesRecorded, memNotesStatus,
+      memNotes, memNotesErr, memNotesLoading, memNotesRecorded, memNotesStatus, memNotesMore, memNotesCursor,
       MEM_NOTE_STATUS_FILTERS, memNoteStatusCls,
       memDreams, memDreamsErr, memDreamsLoading, memDreamStatusText, memDreamStatusCls,
       memDreamCount,
