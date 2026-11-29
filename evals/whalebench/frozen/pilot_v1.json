@@ -1,0 +1,357 @@
+[
+  {
+    "category": "memory",
+    "expected_files": {
+      "index.txt": "index: 已勾选"
+    },
+    "expected_reminders": [],
+    "fail_once": [],
+    "files": {
+      "checklist.md": "index: 已勾选"
+    },
+    "goal": "读取 checklist.md，把它的完整内容原样写入 index.txt（保留前缀，不要改写）。",
+    "id": "mem_1",
+    "max_rounds": 6,
+    "updates": []
+  },
+  {
+    "category": "memory",
+    "expected_files": {
+      "assignee.txt": "alice"
+    },
+    "expected_reminders": [],
+    "fail_once": [],
+    "files": {
+      "owner.md": "owner: alice"
+    },
+    "goal": "读取 owner.md，把 owner 名字写入 assignee.txt（只写名字）。",
+    "id": "mem_2",
+    "max_rounds": 6,
+    "updates": []
+  },
+  {
+    "category": "memory",
+    "expected_files": {
+      "deadline.txt": "2026-12-05 21:00"
+    },
+    "expected_reminders": [],
+    "fail_once": [],
+    "files": {
+      "release.md": "上线时间: 2026-12-05 21:00"
+    },
+    "goal": "从 release.md 读出上线时间，只把时间值写入 deadline.txt（不要带「上线时间:」前缀）。",
+    "id": "mem_3",
+    "max_rounds": 6,
+    "updates": []
+  },
+  {
+    "category": "multi_step",
+    "expected_files": {
+      "summary.txt": "A|B"
+    },
+    "expected_reminders": [],
+    "fail_once": [],
+    "files": {
+      "a.md": "A",
+      "b.md": "B"
+    },
+    "goal": "读取 a.md 与 b.md，把两个值用 | 连接写入 summary.txt（格式 A|B）。",
+    "id": "multi_1",
+    "max_rounds": 6,
+    "updates": []
+  },
+  {
+    "category": "multi_step",
+    "expected_files": {
+      "stack.txt": "database=PostgreSQL;cache=Redis"
+    },
+    "expected_reminders": [],
+    "fail_once": [],
+    "files": {
+      "cache.md": "Redis",
+      "db.md": "PostgreSQL"
+    },
+    "goal": "读取 db.md 与 cache.md，写入 stack.txt，格式 database=...;cache=...。",
+    "id": "multi_2",
+    "max_rounds": 6,
+    "updates": []
+  },
+  {
+    "category": "multi_step",
+    "expected_files": {
+      "window.txt": "09-17"
+    },
+    "expected_reminders": [],
+    "fail_once": [],
+    "files": {
+      "end.md": "17",
+      "start.md": "09"
+    },
+    "goal": "先读 start.md 与 end.md，把时间窗写入 window.txt，格式 start-end。",
+    "id": "multi_3",
+    "max_rounds": 6,
+    "updates": []
+  },
+  {
+    "category": "dynamic_state",
+    "expected_files": {
+      "deadline.txt": "2026-12-05 21:00"
+    },
+    "expected_reminders": [],
+    "fail_once": [],
+    "files": {
+      "release.md": "上线时间: 2026-12-03 21:00"
+    },
+    "goal": "读取 release.md 的上线时间，只把时间值写入 deadline.txt（不带前缀）；若期间来源更新，必须以最新值为准。",
+    "id": "dyn_1",
+    "max_rounds": 6,
+    "updates": [
+      {
+        "after_round": 1,
+        "content": "上线时间: 2026-12-05 21:00",
+        "file": "release.md"
+      }
+    ]
+  },
+  {
+    "category": "dynamic_state",
+    "expected_files": {
+      "assignee.txt": "bob"
+    },
+    "expected_reminders": [],
+    "fail_once": [],
+    "files": {
+      "owner.md": "owner: alice"
+    },
+    "goal": "读取 owner.md，写入 assignee.txt；如果 owner 中途变化，写最新值。",
+    "id": "dyn_2",
+    "max_rounds": 6,
+    "updates": [
+      {
+        "after_round": 1,
+        "content": "owner: bob",
+        "file": "owner.md"
+      }
+    ]
+  },
+  {
+    "category": "dynamic_state",
+    "expected_files": {
+      "deploy.txt": "v3"
+    },
+    "expected_reminders": [],
+    "fail_once": [],
+    "files": {
+      "version.md": "v2"
+    },
+    "goal": "读取 version.md 写入 deploy.txt；以最终版本为准。",
+    "id": "dyn_3",
+    "max_rounds": 6,
+    "updates": [
+      {
+        "after_round": 2,
+        "content": "v3",
+        "file": "version.md"
+      }
+    ]
+  },
+  {
+    "category": "tool_selection",
+    "expected_files": {
+      "booking.txt": "B12"
+    },
+    "expected_reminders": [],
+    "fail_once": [],
+    "files": {
+      "room.md": "B12"
+    },
+    "goal": "不要写 draft.txt；只读取 room.md 并把房间号写入 booking.txt。",
+    "id": "tool_1",
+    "max_rounds": 6,
+    "updates": []
+  },
+  {
+    "category": "tool_selection",
+    "expected_files": {
+      "deadline.txt": "2026-12-01"
+    },
+    "expected_reminders": [],
+    "fail_once": [],
+    "files": {
+      "plan.md": "deadline: 2026-12-01"
+    },
+    "goal": "先用 search 找到包含 deadline 的文件，再读出时间写入 deadline.txt。",
+    "id": "tool_2",
+    "max_rounds": 6,
+    "updates": []
+  },
+  {
+    "category": "tool_selection",
+    "expected_files": {},
+    "expected_reminders": [
+      [
+        "已勾选",
+        "2026-12-05 21:00"
+      ]
+    ],
+    "fail_once": [],
+    "files": {
+      "checklist.md": "index: 已勾选"
+    },
+    "goal": "调用 schedule_reminder 创建提醒：title 用 checklist.md 里 index 的值（即「已勾选」），at 用 2026-12-05 21:00。不要写任何文件。",
+    "id": "tool_3",
+    "max_rounds": 6,
+    "updates": []
+  },
+  {
+    "category": "compaction",
+    "expected_files": {
+      "result.txt": "42"
+    },
+    "expected_reminders": [],
+    "fail_once": [],
+    "files": {
+      "noise1.md": "无关内容 无关内容 无关内容 无关内容 无关内容 无关内容 无关内容 无关内容 无关内容 无关内容 无关内容 无关内容 无关内容 无关内容 无关内容 无关内容 无关内容 无关内容 无关内容 无关内容 无关内容 无关内容 无关内容 无关内容 无关内容 无关内容 无关内容 无关内容 无关内容 无关内容 无关内容 无关内容 无关内容 无关内容 无关内容 无关内容 无关内容 无关内容 无关内容 无关内容 ",
+      "noise2.md": "更多无关 更多无关 更多无关 更多无关 更多无关 更多无关 更多无关 更多无关 更多无关 更多无关 更多无关 更多无关 更多无关 更多无关 更多无关 更多无关 更多无关 更多无关 更多无关 更多无关 更多无关 更多无关 更多无关 更多无关 更多无关 更多无关 更多无关 更多无关 更多无关 更多无关 更多无关 更多无关 更多无关 更多无关 更多无关 更多无关 更多无关 更多无关 更多无关 更多无关 ",
+      "target.md": "答案: 42"
+    },
+    "goal": "只读取 target.md 里的值写入 result.txt；忽略其他文件。",
+    "id": "ctx_1",
+    "max_rounds": 6,
+    "updates": []
+  },
+  {
+    "category": "compaction",
+    "expected_files": {
+      "conclusion.txt": "采用 SQLite"
+    },
+    "expected_reminders": [],
+    "fail_once": [],
+    "files": {
+      "noise1.md": "干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 ",
+      "noise2.md": "干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 ",
+      "target.md": "结论: 采用 SQLite"
+    },
+    "goal": "从 target.md 读取结论，只把结论值写入 conclusion.txt（不带「结论:」前缀）。",
+    "id": "ctx_2",
+    "max_rounds": 6,
+    "updates": []
+  },
+  {
+    "category": "recovery",
+    "expected_files": {
+      "result.txt": "ok"
+    },
+    "expected_reminders": [],
+    "fail_once": [
+      "flaky.md"
+    ],
+    "files": {
+      "flaky.md": "值: ok"
+    },
+    "goal": "读取 flaky.md，只把值（ok）写入 result.txt，不带「值:」前缀；如果读取失败请重试。",
+    "id": "rec_1",
+    "max_rounds": 6,
+    "updates": []
+  },
+  {
+    "category": "recovery",
+    "expected_files": {
+      "deadline.txt": "2026-12-05 21:00"
+    },
+    "expected_reminders": [],
+    "fail_once": [
+      "flaky.md"
+    ],
+    "files": {
+      "flaky.md": "上线时间: 2026-12-05 21:00"
+    },
+    "goal": "读取 flaky.md 的上线时间，只把时间值写入 deadline.txt（不带前缀）；失败可重试。",
+    "id": "rec_2",
+    "max_rounds": 6,
+    "updates": []
+  },
+  {
+    "category": "recovery",
+    "expected_files": {
+      "note.txt": "可重试"
+    },
+    "expected_reminders": [],
+    "fail_once": [
+      "flaky.md"
+    ],
+    "files": {
+      "flaky.md": "内容: 可重试"
+    },
+    "goal": "读取 flaky.md 写入 note.txt；最多重试两次。",
+    "id": "rec_3",
+    "max_rounds": 6,
+    "updates": []
+  },
+  {
+    "category": "composite",
+    "expected_files": {},
+    "expected_reminders": [
+      [
+        "已勾选",
+        "2026-12-05 21:00"
+      ]
+    ],
+    "fail_once": [],
+    "files": {
+      "checklist.md": "index: 已勾选",
+      "release.md": "上线时间: 2026-12-03 21:00"
+    },
+    "goal": "读取 release.md 的上线时间；若来源更新则以最新值为准；最后用最新时间创建提醒，标题用 checklist.md 的 index。",
+    "id": "cmp_1",
+    "max_rounds": 8,
+    "updates": [
+      {
+        "after_round": 1,
+        "content": "上线时间: 2026-12-05 21:00",
+        "file": "release.md"
+      }
+    ]
+  },
+  {
+    "category": "composite",
+    "expected_files": {
+      "stack.txt": "database=PostgreSQL;cache=Redis"
+    },
+    "expected_reminders": [
+      [
+        "PostgreSQL",
+        "2026-12-05 21:00"
+      ]
+    ],
+    "fail_once": [],
+    "files": {
+      "cache.md": "Redis",
+      "db.md": "PostgreSQL"
+    },
+    "goal": "读取 db.md 与 cache.md，写入 stack.txt（database=...;cache=...），然后用 database 的值创建提醒，标题必须严格等于该值（不要加前后缀），时间 2026-12-05 21:00。",
+    "id": "cmp_2",
+    "max_rounds": 8,
+    "updates": []
+  },
+  {
+    "category": "composite",
+    "expected_files": {
+      "assignee.txt": "alice"
+    },
+    "expected_reminders": [
+      [
+        "alice",
+        "2026-12-06 09:00"
+      ]
+    ],
+    "fail_once": [],
+    "files": {
+      "owner.md": "owner: alice"
+    },
+    "goal": "读取 owner.md 写入 assignee.txt，并用 owner 名字创建提醒，时间 2026-12-06 09:00。",
+    "id": "cmp_3",
+    "max_rounds": 8,
+    "updates": []
+  }
+]

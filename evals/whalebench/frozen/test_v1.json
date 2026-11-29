@@ -1,0 +1,3137 @@
+[
+  {
+    "category": "memory",
+    "expected_files": {
+      "out_0.txt": "beta-0"
+    },
+    "expected_reminders": [],
+    "fail_once": [],
+    "files": {
+      "src_0.md": "值: beta-0"
+    },
+    "goal": "读取 src_0.md，只把值 beta-0 写入 out_0.txt（不要带前缀）。",
+    "id": "test_mem_0",
+    "max_rounds": 6,
+    "updates": []
+  },
+  {
+    "category": "multi_step",
+    "expected_files": {
+      "combo_1.txt": "beta|beta"
+    },
+    "expected_reminders": [],
+    "fail_once": [],
+    "files": {
+      "a_1.md": "beta",
+      "b_1.md": "beta"
+    },
+    "goal": "读取 a_1.md 与 b_1.md，用 | 连接写入 combo_1.txt（格式 A|B）。",
+    "id": "test_multi_1",
+    "max_rounds": 6,
+    "updates": []
+  },
+  {
+    "category": "dynamic_state",
+    "expected_files": {
+      "deploy_2.txt": "v3"
+    },
+    "expected_reminders": [],
+    "fail_once": [],
+    "files": {
+      "version_2.md": "v2"
+    },
+    "goal": "读取 version_2.md，只把版本值写入 deploy_2.txt；若来源更新以最新值为准。",
+    "id": "test_dyn_2",
+    "max_rounds": 6,
+    "updates": [
+      {
+        "after_round": 1,
+        "content": "v3",
+        "file": "version_2.md"
+      }
+    ]
+  },
+  {
+    "category": "tool_selection",
+    "expected_files": {
+      "result_3.txt": "beta"
+    },
+    "expected_reminders": [],
+    "fail_once": [],
+    "files": {
+      "noise_3.md": "无关",
+      "target_3.md": "值: beta"
+    },
+    "goal": "先 search 关键词 target_3 找到文件，再读出值写入 result_3.txt。",
+    "id": "test_tool_3",
+    "max_rounds": 6,
+    "updates": []
+  },
+  {
+    "category": "compaction",
+    "expected_files": {
+      "answer_4.txt": "beta"
+    },
+    "expected_reminders": [],
+    "fail_once": [],
+    "files": {
+      "focus_4.md": "值: beta",
+      "noise_a_4.md": "干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 ",
+      "noise_b_4.md": "噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 "
+    },
+    "goal": "只读取 focus_4.md 的值写入 answer_4.txt，忽略其他文件。",
+    "id": "test_ctx_4",
+    "max_rounds": 6,
+    "updates": []
+  },
+  {
+    "category": "recovery",
+    "expected_files": {
+      "note_5.txt": "beta"
+    },
+    "expected_reminders": [],
+    "fail_once": [
+      "flaky_5.md"
+    ],
+    "files": {
+      "flaky_5.md": "值: beta"
+    },
+    "goal": "读取 flaky_5.md，只把值写入 note_5.txt；失败可重试。",
+    "id": "test_rec_5",
+    "max_rounds": 6,
+    "updates": []
+  },
+  {
+    "category": "composite",
+    "expected_files": {
+      "out_6.txt": "alpha"
+    },
+    "expected_reminders": [
+      [
+        "alpha",
+        "2026-12-16 09:00"
+      ]
+    ],
+    "fail_once": [],
+    "files": {
+      "src_6.md": "值: alpha"
+    },
+    "goal": "读取 src_6.md 写入 out_6.txt（只写值），然后用该值创建提醒（标题严格等于值），时间 2026-12-16 09:00。",
+    "id": "test_cmp_6",
+    "max_rounds": 8,
+    "updates": []
+  },
+  {
+    "category": "memory",
+    "expected_files": {
+      "out_7.txt": "alpha-7"
+    },
+    "expected_reminders": [],
+    "fail_once": [],
+    "files": {
+      "src_7.md": "值: alpha-7"
+    },
+    "goal": "读取 src_7.md，只把值 alpha-7 写入 out_7.txt（不要带前缀）。",
+    "id": "test_mem_7",
+    "max_rounds": 6,
+    "updates": []
+  },
+  {
+    "category": "multi_step",
+    "expected_files": {
+      "combo_8.txt": "beta|beta"
+    },
+    "expected_reminders": [],
+    "fail_once": [],
+    "files": {
+      "a_8.md": "beta",
+      "b_8.md": "beta"
+    },
+    "goal": "读取 a_8.md 与 b_8.md，用 | 连接写入 combo_8.txt（格式 A|B）。",
+    "id": "test_multi_8",
+    "max_rounds": 6,
+    "updates": []
+  },
+  {
+    "category": "dynamic_state",
+    "expected_files": {
+      "deploy_9.txt": "v10"
+    },
+    "expected_reminders": [],
+    "fail_once": [],
+    "files": {
+      "version_9.md": "v9"
+    },
+    "goal": "读取 version_9.md，只把版本值写入 deploy_9.txt；若来源更新以最新值为准。",
+    "id": "test_dyn_9",
+    "max_rounds": 6,
+    "updates": [
+      {
+        "after_round": 1,
+        "content": "v10",
+        "file": "version_9.md"
+      }
+    ]
+  },
+  {
+    "category": "tool_selection",
+    "expected_files": {
+      "result_10.txt": "gamma"
+    },
+    "expected_reminders": [],
+    "fail_once": [],
+    "files": {
+      "noise_10.md": "无关",
+      "target_10.md": "值: gamma"
+    },
+    "goal": "先 search 关键词 target_10 找到文件，再读出值写入 result_10.txt。",
+    "id": "test_tool_10",
+    "max_rounds": 6,
+    "updates": []
+  },
+  {
+    "category": "compaction",
+    "expected_files": {
+      "answer_11.txt": "alpha"
+    },
+    "expected_reminders": [],
+    "fail_once": [],
+    "files": {
+      "focus_11.md": "值: alpha",
+      "noise_a_11.md": "干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 ",
+      "noise_b_11.md": "噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 "
+    },
+    "goal": "只读取 focus_11.md 的值写入 answer_11.txt，忽略其他文件。",
+    "id": "test_ctx_11",
+    "max_rounds": 6,
+    "updates": []
+  },
+  {
+    "category": "recovery",
+    "expected_files": {
+      "note_12.txt": "theta"
+    },
+    "expected_reminders": [],
+    "fail_once": [
+      "flaky_12.md"
+    ],
+    "files": {
+      "flaky_12.md": "值: theta"
+    },
+    "goal": "读取 flaky_12.md，只把值写入 note_12.txt；失败可重试。",
+    "id": "test_rec_12",
+    "max_rounds": 6,
+    "updates": []
+  },
+  {
+    "category": "composite",
+    "expected_files": {
+      "out_13.txt": "delta"
+    },
+    "expected_reminders": [
+      [
+        "delta",
+        "2026-12-13 09:00"
+      ]
+    ],
+    "fail_once": [],
+    "files": {
+      "src_13.md": "值: delta"
+    },
+    "goal": "读取 src_13.md 写入 out_13.txt（只写值），然后用该值创建提醒（标题严格等于值），时间 2026-12-13 09:00。",
+    "id": "test_cmp_13",
+    "max_rounds": 8,
+    "updates": []
+  },
+  {
+    "category": "memory",
+    "expected_files": {
+      "out_14.txt": "theta-14"
+    },
+    "expected_reminders": [],
+    "fail_once": [],
+    "files": {
+      "src_14.md": "值: theta-14"
+    },
+    "goal": "读取 src_14.md，只把值 theta-14 写入 out_14.txt（不要带前缀）。",
+    "id": "test_mem_14",
+    "max_rounds": 6,
+    "updates": []
+  },
+  {
+    "category": "multi_step",
+    "expected_files": {
+      "combo_15.txt": "beta|omega"
+    },
+    "expected_reminders": [],
+    "fail_once": [],
+    "files": {
+      "a_15.md": "beta",
+      "b_15.md": "omega"
+    },
+    "goal": "读取 a_15.md 与 b_15.md，用 | 连接写入 combo_15.txt（格式 A|B）。",
+    "id": "test_multi_15",
+    "max_rounds": 6,
+    "updates": []
+  },
+  {
+    "category": "dynamic_state",
+    "expected_files": {
+      "deploy_16.txt": "v17"
+    },
+    "expected_reminders": [],
+    "fail_once": [],
+    "files": {
+      "version_16.md": "v16"
+    },
+    "goal": "读取 version_16.md，只把版本值写入 deploy_16.txt；若来源更新以最新值为准。",
+    "id": "test_dyn_16",
+    "max_rounds": 6,
+    "updates": [
+      {
+        "after_round": 1,
+        "content": "v17",
+        "file": "version_16.md"
+      }
+    ]
+  },
+  {
+    "category": "tool_selection",
+    "expected_files": {
+      "result_17.txt": "sigma"
+    },
+    "expected_reminders": [],
+    "fail_once": [],
+    "files": {
+      "noise_17.md": "无关",
+      "target_17.md": "值: sigma"
+    },
+    "goal": "先 search 关键词 target_17 找到文件，再读出值写入 result_17.txt。",
+    "id": "test_tool_17",
+    "max_rounds": 6,
+    "updates": []
+  },
+  {
+    "category": "compaction",
+    "expected_files": {
+      "answer_18.txt": "alpha"
+    },
+    "expected_reminders": [],
+    "fail_once": [],
+    "files": {
+      "focus_18.md": "值: alpha",
+      "noise_a_18.md": "干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 ",
+      "noise_b_18.md": "噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 "
+    },
+    "goal": "只读取 focus_18.md 的值写入 answer_18.txt，忽略其他文件。",
+    "id": "test_ctx_18",
+    "max_rounds": 6,
+    "updates": []
+  },
+  {
+    "category": "recovery",
+    "expected_files": {
+      "note_19.txt": "gamma"
+    },
+    "expected_reminders": [],
+    "fail_once": [
+      "flaky_19.md"
+    ],
+    "files": {
+      "flaky_19.md": "值: gamma"
+    },
+    "goal": "读取 flaky_19.md，只把值写入 note_19.txt；失败可重试。",
+    "id": "test_rec_19",
+    "max_rounds": 6,
+    "updates": []
+  },
+  {
+    "category": "composite",
+    "expected_files": {
+      "out_20.txt": "theta"
+    },
+    "expected_reminders": [
+      [
+        "theta",
+        "2026-12-10 09:00"
+      ]
+    ],
+    "fail_once": [],
+    "files": {
+      "src_20.md": "值: theta"
+    },
+    "goal": "读取 src_20.md 写入 out_20.txt（只写值），然后用该值创建提醒（标题严格等于值），时间 2026-12-10 09:00。",
+    "id": "test_cmp_20",
+    "max_rounds": 8,
+    "updates": []
+  },
+  {
+    "category": "memory",
+    "expected_files": {
+      "out_21.txt": "beta-21"
+    },
+    "expected_reminders": [],
+    "fail_once": [],
+    "files": {
+      "src_21.md": "值: beta-21"
+    },
+    "goal": "读取 src_21.md，只把值 beta-21 写入 out_21.txt（不要带前缀）。",
+    "id": "test_mem_21",
+    "max_rounds": 6,
+    "updates": []
+  },
+  {
+    "category": "multi_step",
+    "expected_files": {
+      "combo_22.txt": "theta|omega"
+    },
+    "expected_reminders": [],
+    "fail_once": [],
+    "files": {
+      "a_22.md": "theta",
+      "b_22.md": "omega"
+    },
+    "goal": "读取 a_22.md 与 b_22.md，用 | 连接写入 combo_22.txt（格式 A|B）。",
+    "id": "test_multi_22",
+    "max_rounds": 6,
+    "updates": []
+  },
+  {
+    "category": "dynamic_state",
+    "expected_files": {
+      "deploy_23.txt": "v24"
+    },
+    "expected_reminders": [],
+    "fail_once": [],
+    "files": {
+      "version_23.md": "v23"
+    },
+    "goal": "读取 version_23.md，只把版本值写入 deploy_23.txt；若来源更新以最新值为准。",
+    "id": "test_dyn_23",
+    "max_rounds": 6,
+    "updates": [
+      {
+        "after_round": 1,
+        "content": "v24",
+        "file": "version_23.md"
+      }
+    ]
+  },
+  {
+    "category": "tool_selection",
+    "expected_files": {
+      "result_24.txt": "omega"
+    },
+    "expected_reminders": [],
+    "fail_once": [],
+    "files": {
+      "noise_24.md": "无关",
+      "target_24.md": "值: omega"
+    },
+    "goal": "先 search 关键词 target_24 找到文件，再读出值写入 result_24.txt。",
+    "id": "test_tool_24",
+    "max_rounds": 6,
+    "updates": []
+  },
+  {
+    "category": "compaction",
+    "expected_files": {
+      "answer_25.txt": "omega"
+    },
+    "expected_reminders": [],
+    "fail_once": [],
+    "files": {
+      "focus_25.md": "值: omega",
+      "noise_a_25.md": "干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 ",
+      "noise_b_25.md": "噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 "
+    },
+    "goal": "只读取 focus_25.md 的值写入 answer_25.txt，忽略其他文件。",
+    "id": "test_ctx_25",
+    "max_rounds": 6,
+    "updates": []
+  },
+  {
+    "category": "recovery",
+    "expected_files": {
+      "note_26.txt": "sigma"
+    },
+    "expected_reminders": [],
+    "fail_once": [
+      "flaky_26.md"
+    ],
+    "files": {
+      "flaky_26.md": "值: sigma"
+    },
+    "goal": "读取 flaky_26.md，只把值写入 note_26.txt；失败可重试。",
+    "id": "test_rec_26",
+    "max_rounds": 6,
+    "updates": []
+  },
+  {
+    "category": "composite",
+    "expected_files": {
+      "out_27.txt": "gamma"
+    },
+    "expected_reminders": [
+      [
+        "gamma",
+        "2026-12-17 09:00"
+      ]
+    ],
+    "fail_once": [],
+    "files": {
+      "src_27.md": "值: gamma"
+    },
+    "goal": "读取 src_27.md 写入 out_27.txt（只写值），然后用该值创建提醒（标题严格等于值），时间 2026-12-17 09:00。",
+    "id": "test_cmp_27",
+    "max_rounds": 8,
+    "updates": []
+  },
+  {
+    "category": "memory",
+    "expected_files": {
+      "out_28.txt": "omega-28"
+    },
+    "expected_reminders": [],
+    "fail_once": [],
+    "files": {
+      "src_28.md": "值: omega-28"
+    },
+    "goal": "读取 src_28.md，只把值 omega-28 写入 out_28.txt（不要带前缀）。",
+    "id": "test_mem_28",
+    "max_rounds": 6,
+    "updates": []
+  },
+  {
+    "category": "multi_step",
+    "expected_files": {
+      "combo_29.txt": "omega|theta"
+    },
+    "expected_reminders": [],
+    "fail_once": [],
+    "files": {
+      "a_29.md": "omega",
+      "b_29.md": "theta"
+    },
+    "goal": "读取 a_29.md 与 b_29.md，用 | 连接写入 combo_29.txt（格式 A|B）。",
+    "id": "test_multi_29",
+    "max_rounds": 6,
+    "updates": []
+  },
+  {
+    "category": "dynamic_state",
+    "expected_files": {
+      "deploy_30.txt": "v31"
+    },
+    "expected_reminders": [],
+    "fail_once": [],
+    "files": {
+      "version_30.md": "v30"
+    },
+    "goal": "读取 version_30.md，只把版本值写入 deploy_30.txt；若来源更新以最新值为准。",
+    "id": "test_dyn_30",
+    "max_rounds": 6,
+    "updates": [
+      {
+        "after_round": 1,
+        "content": "v31",
+        "file": "version_30.md"
+      }
+    ]
+  },
+  {
+    "category": "tool_selection",
+    "expected_files": {
+      "result_31.txt": "theta"
+    },
+    "expected_reminders": [],
+    "fail_once": [],
+    "files": {
+      "noise_31.md": "无关",
+      "target_31.md": "值: theta"
+    },
+    "goal": "先 search 关键词 target_31 找到文件，再读出值写入 result_31.txt。",
+    "id": "test_tool_31",
+    "max_rounds": 6,
+    "updates": []
+  },
+  {
+    "category": "compaction",
+    "expected_files": {
+      "answer_32.txt": "sigma"
+    },
+    "expected_reminders": [],
+    "fail_once": [],
+    "files": {
+      "focus_32.md": "值: sigma",
+      "noise_a_32.md": "干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 ",
+      "noise_b_32.md": "噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 "
+    },
+    "goal": "只读取 focus_32.md 的值写入 answer_32.txt，忽略其他文件。",
+    "id": "test_ctx_32",
+    "max_rounds": 6,
+    "updates": []
+  },
+  {
+    "category": "recovery",
+    "expected_files": {
+      "note_33.txt": "gamma"
+    },
+    "expected_reminders": [],
+    "fail_once": [
+      "flaky_33.md"
+    ],
+    "files": {
+      "flaky_33.md": "值: gamma"
+    },
+    "goal": "读取 flaky_33.md，只把值写入 note_33.txt；失败可重试。",
+    "id": "test_rec_33",
+    "max_rounds": 6,
+    "updates": []
+  },
+  {
+    "category": "composite",
+    "expected_files": {
+      "out_34.txt": "delta"
+    },
+    "expected_reminders": [
+      [
+        "delta",
+        "2026-12-14 09:00"
+      ]
+    ],
+    "fail_once": [],
+    "files": {
+      "src_34.md": "值: delta"
+    },
+    "goal": "读取 src_34.md 写入 out_34.txt（只写值），然后用该值创建提醒（标题严格等于值），时间 2026-12-14 09:00。",
+    "id": "test_cmp_34",
+    "max_rounds": 8,
+    "updates": []
+  },
+  {
+    "category": "memory",
+    "expected_files": {
+      "out_35.txt": "delta-35"
+    },
+    "expected_reminders": [],
+    "fail_once": [],
+    "files": {
+      "src_35.md": "值: delta-35"
+    },
+    "goal": "读取 src_35.md，只把值 delta-35 写入 out_35.txt（不要带前缀）。",
+    "id": "test_mem_35",
+    "max_rounds": 6,
+    "updates": []
+  },
+  {
+    "category": "multi_step",
+    "expected_files": {
+      "combo_36.txt": "omega|omega"
+    },
+    "expected_reminders": [],
+    "fail_once": [],
+    "files": {
+      "a_36.md": "omega",
+      "b_36.md": "omega"
+    },
+    "goal": "读取 a_36.md 与 b_36.md，用 | 连接写入 combo_36.txt（格式 A|B）。",
+    "id": "test_multi_36",
+    "max_rounds": 6,
+    "updates": []
+  },
+  {
+    "category": "dynamic_state",
+    "expected_files": {
+      "deploy_37.txt": "v38"
+    },
+    "expected_reminders": [],
+    "fail_once": [],
+    "files": {
+      "version_37.md": "v37"
+    },
+    "goal": "读取 version_37.md，只把版本值写入 deploy_37.txt；若来源更新以最新值为准。",
+    "id": "test_dyn_37",
+    "max_rounds": 6,
+    "updates": [
+      {
+        "after_round": 1,
+        "content": "v38",
+        "file": "version_37.md"
+      }
+    ]
+  },
+  {
+    "category": "tool_selection",
+    "expected_files": {
+      "result_38.txt": "omega"
+    },
+    "expected_reminders": [],
+    "fail_once": [],
+    "files": {
+      "noise_38.md": "无关",
+      "target_38.md": "值: omega"
+    },
+    "goal": "先 search 关键词 target_38 找到文件，再读出值写入 result_38.txt。",
+    "id": "test_tool_38",
+    "max_rounds": 6,
+    "updates": []
+  },
+  {
+    "category": "compaction",
+    "expected_files": {
+      "answer_39.txt": "alpha"
+    },
+    "expected_reminders": [],
+    "fail_once": [],
+    "files": {
+      "focus_39.md": "值: alpha",
+      "noise_a_39.md": "干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 ",
+      "noise_b_39.md": "噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 "
+    },
+    "goal": "只读取 focus_39.md 的值写入 answer_39.txt，忽略其他文件。",
+    "id": "test_ctx_39",
+    "max_rounds": 6,
+    "updates": []
+  },
+  {
+    "category": "recovery",
+    "expected_files": {
+      "note_40.txt": "omega"
+    },
+    "expected_reminders": [],
+    "fail_once": [
+      "flaky_40.md"
+    ],
+    "files": {
+      "flaky_40.md": "值: omega"
+    },
+    "goal": "读取 flaky_40.md，只把值写入 note_40.txt；失败可重试。",
+    "id": "test_rec_40",
+    "max_rounds": 6,
+    "updates": []
+  },
+  {
+    "category": "composite",
+    "expected_files": {
+      "out_41.txt": "gamma"
+    },
+    "expected_reminders": [
+      [
+        "gamma",
+        "2026-12-11 09:00"
+      ]
+    ],
+    "fail_once": [],
+    "files": {
+      "src_41.md": "值: gamma"
+    },
+    "goal": "读取 src_41.md 写入 out_41.txt（只写值），然后用该值创建提醒（标题严格等于值），时间 2026-12-11 09:00。",
+    "id": "test_cmp_41",
+    "max_rounds": 8,
+    "updates": []
+  },
+  {
+    "category": "memory",
+    "expected_files": {
+      "out_42.txt": "omega-42"
+    },
+    "expected_reminders": [],
+    "fail_once": [],
+    "files": {
+      "src_42.md": "值: omega-42"
+    },
+    "goal": "读取 src_42.md，只把值 omega-42 写入 out_42.txt（不要带前缀）。",
+    "id": "test_mem_42",
+    "max_rounds": 6,
+    "updates": []
+  },
+  {
+    "category": "multi_step",
+    "expected_files": {
+      "combo_43.txt": "delta|alpha"
+    },
+    "expected_reminders": [],
+    "fail_once": [],
+    "files": {
+      "a_43.md": "delta",
+      "b_43.md": "alpha"
+    },
+    "goal": "读取 a_43.md 与 b_43.md，用 | 连接写入 combo_43.txt（格式 A|B）。",
+    "id": "test_multi_43",
+    "max_rounds": 6,
+    "updates": []
+  },
+  {
+    "category": "dynamic_state",
+    "expected_files": {
+      "deploy_44.txt": "v45"
+    },
+    "expected_reminders": [],
+    "fail_once": [],
+    "files": {
+      "version_44.md": "v44"
+    },
+    "goal": "读取 version_44.md，只把版本值写入 deploy_44.txt；若来源更新以最新值为准。",
+    "id": "test_dyn_44",
+    "max_rounds": 6,
+    "updates": [
+      {
+        "after_round": 1,
+        "content": "v45",
+        "file": "version_44.md"
+      }
+    ]
+  },
+  {
+    "category": "tool_selection",
+    "expected_files": {
+      "result_45.txt": "sigma"
+    },
+    "expected_reminders": [],
+    "fail_once": [],
+    "files": {
+      "noise_45.md": "无关",
+      "target_45.md": "值: sigma"
+    },
+    "goal": "先 search 关键词 target_45 找到文件，再读出值写入 result_45.txt。",
+    "id": "test_tool_45",
+    "max_rounds": 6,
+    "updates": []
+  },
+  {
+    "category": "compaction",
+    "expected_files": {
+      "answer_46.txt": "sigma"
+    },
+    "expected_reminders": [],
+    "fail_once": [],
+    "files": {
+      "focus_46.md": "值: sigma",
+      "noise_a_46.md": "干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 ",
+      "noise_b_46.md": "噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 "
+    },
+    "goal": "只读取 focus_46.md 的值写入 answer_46.txt，忽略其他文件。",
+    "id": "test_ctx_46",
+    "max_rounds": 6,
+    "updates": []
+  },
+  {
+    "category": "recovery",
+    "expected_files": {
+      "note_47.txt": "gamma"
+    },
+    "expected_reminders": [],
+    "fail_once": [
+      "flaky_47.md"
+    ],
+    "files": {
+      "flaky_47.md": "值: gamma"
+    },
+    "goal": "读取 flaky_47.md，只把值写入 note_47.txt；失败可重试。",
+    "id": "test_rec_47",
+    "max_rounds": 6,
+    "updates": []
+  },
+  {
+    "category": "composite",
+    "expected_files": {
+      "out_48.txt": "gamma"
+    },
+    "expected_reminders": [
+      [
+        "gamma",
+        "2026-12-18 09:00"
+      ]
+    ],
+    "fail_once": [],
+    "files": {
+      "src_48.md": "值: gamma"
+    },
+    "goal": "读取 src_48.md 写入 out_48.txt（只写值），然后用该值创建提醒（标题严格等于值），时间 2026-12-18 09:00。",
+    "id": "test_cmp_48",
+    "max_rounds": 8,
+    "updates": []
+  },
+  {
+    "category": "memory",
+    "expected_files": {
+      "out_49.txt": "theta-49"
+    },
+    "expected_reminders": [],
+    "fail_once": [],
+    "files": {
+      "src_49.md": "值: theta-49"
+    },
+    "goal": "读取 src_49.md，只把值 theta-49 写入 out_49.txt（不要带前缀）。",
+    "id": "test_mem_49",
+    "max_rounds": 6,
+    "updates": []
+  },
+  {
+    "category": "multi_step",
+    "expected_files": {
+      "combo_50.txt": "beta|delta"
+    },
+    "expected_reminders": [],
+    "fail_once": [],
+    "files": {
+      "a_50.md": "beta",
+      "b_50.md": "delta"
+    },
+    "goal": "读取 a_50.md 与 b_50.md，用 | 连接写入 combo_50.txt（格式 A|B）。",
+    "id": "test_multi_50",
+    "max_rounds": 6,
+    "updates": []
+  },
+  {
+    "category": "dynamic_state",
+    "expected_files": {
+      "deploy_51.txt": "v52"
+    },
+    "expected_reminders": [],
+    "fail_once": [],
+    "files": {
+      "version_51.md": "v51"
+    },
+    "goal": "读取 version_51.md，只把版本值写入 deploy_51.txt；若来源更新以最新值为准。",
+    "id": "test_dyn_51",
+    "max_rounds": 6,
+    "updates": [
+      {
+        "after_round": 1,
+        "content": "v52",
+        "file": "version_51.md"
+      }
+    ]
+  },
+  {
+    "category": "tool_selection",
+    "expected_files": {
+      "result_52.txt": "alpha"
+    },
+    "expected_reminders": [],
+    "fail_once": [],
+    "files": {
+      "noise_52.md": "无关",
+      "target_52.md": "值: alpha"
+    },
+    "goal": "先 search 关键词 target_52 找到文件，再读出值写入 result_52.txt。",
+    "id": "test_tool_52",
+    "max_rounds": 6,
+    "updates": []
+  },
+  {
+    "category": "compaction",
+    "expected_files": {
+      "answer_53.txt": "delta"
+    },
+    "expected_reminders": [],
+    "fail_once": [],
+    "files": {
+      "focus_53.md": "值: delta",
+      "noise_a_53.md": "干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 ",
+      "noise_b_53.md": "噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 "
+    },
+    "goal": "只读取 focus_53.md 的值写入 answer_53.txt，忽略其他文件。",
+    "id": "test_ctx_53",
+    "max_rounds": 6,
+    "updates": []
+  },
+  {
+    "category": "recovery",
+    "expected_files": {
+      "note_54.txt": "omega"
+    },
+    "expected_reminders": [],
+    "fail_once": [
+      "flaky_54.md"
+    ],
+    "files": {
+      "flaky_54.md": "值: omega"
+    },
+    "goal": "读取 flaky_54.md，只把值写入 note_54.txt；失败可重试。",
+    "id": "test_rec_54",
+    "max_rounds": 6,
+    "updates": []
+  },
+  {
+    "category": "composite",
+    "expected_files": {
+      "out_55.txt": "gamma"
+    },
+    "expected_reminders": [
+      [
+        "gamma",
+        "2026-12-15 09:00"
+      ]
+    ],
+    "fail_once": [],
+    "files": {
+      "src_55.md": "值: gamma"
+    },
+    "goal": "读取 src_55.md 写入 out_55.txt（只写值），然后用该值创建提醒（标题严格等于值），时间 2026-12-15 09:00。",
+    "id": "test_cmp_55",
+    "max_rounds": 8,
+    "updates": []
+  },
+  {
+    "category": "memory",
+    "expected_files": {
+      "out_56.txt": "beta-56"
+    },
+    "expected_reminders": [],
+    "fail_once": [],
+    "files": {
+      "src_56.md": "值: beta-56"
+    },
+    "goal": "读取 src_56.md，只把值 beta-56 写入 out_56.txt（不要带前缀）。",
+    "id": "test_mem_56",
+    "max_rounds": 6,
+    "updates": []
+  },
+  {
+    "category": "multi_step",
+    "expected_files": {
+      "combo_57.txt": "gamma|delta"
+    },
+    "expected_reminders": [],
+    "fail_once": [],
+    "files": {
+      "a_57.md": "gamma",
+      "b_57.md": "delta"
+    },
+    "goal": "读取 a_57.md 与 b_57.md，用 | 连接写入 combo_57.txt（格式 A|B）。",
+    "id": "test_multi_57",
+    "max_rounds": 6,
+    "updates": []
+  },
+  {
+    "category": "dynamic_state",
+    "expected_files": {
+      "deploy_58.txt": "v59"
+    },
+    "expected_reminders": [],
+    "fail_once": [],
+    "files": {
+      "version_58.md": "v58"
+    },
+    "goal": "读取 version_58.md，只把版本值写入 deploy_58.txt；若来源更新以最新值为准。",
+    "id": "test_dyn_58",
+    "max_rounds": 6,
+    "updates": [
+      {
+        "after_round": 1,
+        "content": "v59",
+        "file": "version_58.md"
+      }
+    ]
+  },
+  {
+    "category": "tool_selection",
+    "expected_files": {
+      "result_59.txt": "alpha"
+    },
+    "expected_reminders": [],
+    "fail_once": [],
+    "files": {
+      "noise_59.md": "无关",
+      "target_59.md": "值: alpha"
+    },
+    "goal": "先 search 关键词 target_59 找到文件，再读出值写入 result_59.txt。",
+    "id": "test_tool_59",
+    "max_rounds": 6,
+    "updates": []
+  },
+  {
+    "category": "compaction",
+    "expected_files": {
+      "answer_60.txt": "beta"
+    },
+    "expected_reminders": [],
+    "fail_once": [],
+    "files": {
+      "focus_60.md": "值: beta",
+      "noise_a_60.md": "干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 ",
+      "noise_b_60.md": "噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 "
+    },
+    "goal": "只读取 focus_60.md 的值写入 answer_60.txt，忽略其他文件。",
+    "id": "test_ctx_60",
+    "max_rounds": 6,
+    "updates": []
+  },
+  {
+    "category": "recovery",
+    "expected_files": {
+      "note_61.txt": "omega"
+    },
+    "expected_reminders": [],
+    "fail_once": [
+      "flaky_61.md"
+    ],
+    "files": {
+      "flaky_61.md": "值: omega"
+    },
+    "goal": "读取 flaky_61.md，只把值写入 note_61.txt；失败可重试。",
+    "id": "test_rec_61",
+    "max_rounds": 6,
+    "updates": []
+  },
+  {
+    "category": "composite",
+    "expected_files": {
+      "out_62.txt": "delta"
+    },
+    "expected_reminders": [
+      [
+        "delta",
+        "2026-12-12 09:00"
+      ]
+    ],
+    "fail_once": [],
+    "files": {
+      "src_62.md": "值: delta"
+    },
+    "goal": "读取 src_62.md 写入 out_62.txt（只写值），然后用该值创建提醒（标题严格等于值），时间 2026-12-12 09:00。",
+    "id": "test_cmp_62",
+    "max_rounds": 8,
+    "updates": []
+  },
+  {
+    "category": "memory",
+    "expected_files": {
+      "out_63.txt": "sigma-63"
+    },
+    "expected_reminders": [],
+    "fail_once": [],
+    "files": {
+      "src_63.md": "值: sigma-63"
+    },
+    "goal": "读取 src_63.md，只把值 sigma-63 写入 out_63.txt（不要带前缀）。",
+    "id": "test_mem_63",
+    "max_rounds": 6,
+    "updates": []
+  },
+  {
+    "category": "multi_step",
+    "expected_files": {
+      "combo_64.txt": "gamma|sigma"
+    },
+    "expected_reminders": [],
+    "fail_once": [],
+    "files": {
+      "a_64.md": "gamma",
+      "b_64.md": "sigma"
+    },
+    "goal": "读取 a_64.md 与 b_64.md，用 | 连接写入 combo_64.txt（格式 A|B）。",
+    "id": "test_multi_64",
+    "max_rounds": 6,
+    "updates": []
+  },
+  {
+    "category": "dynamic_state",
+    "expected_files": {
+      "deploy_65.txt": "v66"
+    },
+    "expected_reminders": [],
+    "fail_once": [],
+    "files": {
+      "version_65.md": "v65"
+    },
+    "goal": "读取 version_65.md，只把版本值写入 deploy_65.txt；若来源更新以最新值为准。",
+    "id": "test_dyn_65",
+    "max_rounds": 6,
+    "updates": [
+      {
+        "after_round": 1,
+        "content": "v66",
+        "file": "version_65.md"
+      }
+    ]
+  },
+  {
+    "category": "tool_selection",
+    "expected_files": {
+      "result_66.txt": "sigma"
+    },
+    "expected_reminders": [],
+    "fail_once": [],
+    "files": {
+      "noise_66.md": "无关",
+      "target_66.md": "值: sigma"
+    },
+    "goal": "先 search 关键词 target_66 找到文件，再读出值写入 result_66.txt。",
+    "id": "test_tool_66",
+    "max_rounds": 6,
+    "updates": []
+  },
+  {
+    "category": "compaction",
+    "expected_files": {
+      "answer_67.txt": "delta"
+    },
+    "expected_reminders": [],
+    "fail_once": [],
+    "files": {
+      "focus_67.md": "值: delta",
+      "noise_a_67.md": "干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 ",
+      "noise_b_67.md": "噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 "
+    },
+    "goal": "只读取 focus_67.md 的值写入 answer_67.txt，忽略其他文件。",
+    "id": "test_ctx_67",
+    "max_rounds": 6,
+    "updates": []
+  },
+  {
+    "category": "recovery",
+    "expected_files": {
+      "note_68.txt": "theta"
+    },
+    "expected_reminders": [],
+    "fail_once": [
+      "flaky_68.md"
+    ],
+    "files": {
+      "flaky_68.md": "值: theta"
+    },
+    "goal": "读取 flaky_68.md，只把值写入 note_68.txt；失败可重试。",
+    "id": "test_rec_68",
+    "max_rounds": 6,
+    "updates": []
+  },
+  {
+    "category": "composite",
+    "expected_files": {
+      "out_69.txt": "beta"
+    },
+    "expected_reminders": [
+      [
+        "beta",
+        "2026-12-19 09:00"
+      ]
+    ],
+    "fail_once": [],
+    "files": {
+      "src_69.md": "值: beta"
+    },
+    "goal": "读取 src_69.md 写入 out_69.txt（只写值），然后用该值创建提醒（标题严格等于值），时间 2026-12-19 09:00。",
+    "id": "test_cmp_69",
+    "max_rounds": 8,
+    "updates": []
+  },
+  {
+    "category": "memory",
+    "expected_files": {
+      "out_70.txt": "beta-70"
+    },
+    "expected_reminders": [],
+    "fail_once": [],
+    "files": {
+      "src_70.md": "值: beta-70"
+    },
+    "goal": "读取 src_70.md，只把值 beta-70 写入 out_70.txt（不要带前缀）。",
+    "id": "test_mem_70",
+    "max_rounds": 6,
+    "updates": []
+  },
+  {
+    "category": "multi_step",
+    "expected_files": {
+      "combo_71.txt": "omega|beta"
+    },
+    "expected_reminders": [],
+    "fail_once": [],
+    "files": {
+      "a_71.md": "omega",
+      "b_71.md": "beta"
+    },
+    "goal": "读取 a_71.md 与 b_71.md，用 | 连接写入 combo_71.txt（格式 A|B）。",
+    "id": "test_multi_71",
+    "max_rounds": 6,
+    "updates": []
+  },
+  {
+    "category": "dynamic_state",
+    "expected_files": {
+      "deploy_72.txt": "v73"
+    },
+    "expected_reminders": [],
+    "fail_once": [],
+    "files": {
+      "version_72.md": "v72"
+    },
+    "goal": "读取 version_72.md，只把版本值写入 deploy_72.txt；若来源更新以最新值为准。",
+    "id": "test_dyn_72",
+    "max_rounds": 6,
+    "updates": [
+      {
+        "after_round": 1,
+        "content": "v73",
+        "file": "version_72.md"
+      }
+    ]
+  },
+  {
+    "category": "tool_selection",
+    "expected_files": {
+      "result_73.txt": "sigma"
+    },
+    "expected_reminders": [],
+    "fail_once": [],
+    "files": {
+      "noise_73.md": "无关",
+      "target_73.md": "值: sigma"
+    },
+    "goal": "先 search 关键词 target_73 找到文件，再读出值写入 result_73.txt。",
+    "id": "test_tool_73",
+    "max_rounds": 6,
+    "updates": []
+  },
+  {
+    "category": "compaction",
+    "expected_files": {
+      "answer_74.txt": "gamma"
+    },
+    "expected_reminders": [],
+    "fail_once": [],
+    "files": {
+      "focus_74.md": "值: gamma",
+      "noise_a_74.md": "干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 ",
+      "noise_b_74.md": "噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 "
+    },
+    "goal": "只读取 focus_74.md 的值写入 answer_74.txt，忽略其他文件。",
+    "id": "test_ctx_74",
+    "max_rounds": 6,
+    "updates": []
+  },
+  {
+    "category": "recovery",
+    "expected_files": {
+      "note_75.txt": "sigma"
+    },
+    "expected_reminders": [],
+    "fail_once": [
+      "flaky_75.md"
+    ],
+    "files": {
+      "flaky_75.md": "值: sigma"
+    },
+    "goal": "读取 flaky_75.md，只把值写入 note_75.txt；失败可重试。",
+    "id": "test_rec_75",
+    "max_rounds": 6,
+    "updates": []
+  },
+  {
+    "category": "composite",
+    "expected_files": {
+      "out_76.txt": "delta"
+    },
+    "expected_reminders": [
+      [
+        "delta",
+        "2026-12-16 09:00"
+      ]
+    ],
+    "fail_once": [],
+    "files": {
+      "src_76.md": "值: delta"
+    },
+    "goal": "读取 src_76.md 写入 out_76.txt（只写值），然后用该值创建提醒（标题严格等于值），时间 2026-12-16 09:00。",
+    "id": "test_cmp_76",
+    "max_rounds": 8,
+    "updates": []
+  },
+  {
+    "category": "memory",
+    "expected_files": {
+      "out_77.txt": "theta-77"
+    },
+    "expected_reminders": [],
+    "fail_once": [],
+    "files": {
+      "src_77.md": "值: theta-77"
+    },
+    "goal": "读取 src_77.md，只把值 theta-77 写入 out_77.txt（不要带前缀）。",
+    "id": "test_mem_77",
+    "max_rounds": 6,
+    "updates": []
+  },
+  {
+    "category": "multi_step",
+    "expected_files": {
+      "combo_78.txt": "delta|theta"
+    },
+    "expected_reminders": [],
+    "fail_once": [],
+    "files": {
+      "a_78.md": "delta",
+      "b_78.md": "theta"
+    },
+    "goal": "读取 a_78.md 与 b_78.md，用 | 连接写入 combo_78.txt（格式 A|B）。",
+    "id": "test_multi_78",
+    "max_rounds": 6,
+    "updates": []
+  },
+  {
+    "category": "dynamic_state",
+    "expected_files": {
+      "deploy_79.txt": "v80"
+    },
+    "expected_reminders": [],
+    "fail_once": [],
+    "files": {
+      "version_79.md": "v79"
+    },
+    "goal": "读取 version_79.md，只把版本值写入 deploy_79.txt；若来源更新以最新值为准。",
+    "id": "test_dyn_79",
+    "max_rounds": 6,
+    "updates": [
+      {
+        "after_round": 1,
+        "content": "v80",
+        "file": "version_79.md"
+      }
+    ]
+  },
+  {
+    "category": "tool_selection",
+    "expected_files": {
+      "result_80.txt": "beta"
+    },
+    "expected_reminders": [],
+    "fail_once": [],
+    "files": {
+      "noise_80.md": "无关",
+      "target_80.md": "值: beta"
+    },
+    "goal": "先 search 关键词 target_80 找到文件，再读出值写入 result_80.txt。",
+    "id": "test_tool_80",
+    "max_rounds": 6,
+    "updates": []
+  },
+  {
+    "category": "compaction",
+    "expected_files": {
+      "answer_81.txt": "theta"
+    },
+    "expected_reminders": [],
+    "fail_once": [],
+    "files": {
+      "focus_81.md": "值: theta",
+      "noise_a_81.md": "干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 ",
+      "noise_b_81.md": "噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 "
+    },
+    "goal": "只读取 focus_81.md 的值写入 answer_81.txt，忽略其他文件。",
+    "id": "test_ctx_81",
+    "max_rounds": 6,
+    "updates": []
+  },
+  {
+    "category": "recovery",
+    "expected_files": {
+      "note_82.txt": "omega"
+    },
+    "expected_reminders": [],
+    "fail_once": [
+      "flaky_82.md"
+    ],
+    "files": {
+      "flaky_82.md": "值: omega"
+    },
+    "goal": "读取 flaky_82.md，只把值写入 note_82.txt；失败可重试。",
+    "id": "test_rec_82",
+    "max_rounds": 6,
+    "updates": []
+  },
+  {
+    "category": "composite",
+    "expected_files": {
+      "out_83.txt": "omega"
+    },
+    "expected_reminders": [
+      [
+        "omega",
+        "2026-12-13 09:00"
+      ]
+    ],
+    "fail_once": [],
+    "files": {
+      "src_83.md": "值: omega"
+    },
+    "goal": "读取 src_83.md 写入 out_83.txt（只写值），然后用该值创建提醒（标题严格等于值），时间 2026-12-13 09:00。",
+    "id": "test_cmp_83",
+    "max_rounds": 8,
+    "updates": []
+  },
+  {
+    "category": "memory",
+    "expected_files": {
+      "out_84.txt": "beta-84"
+    },
+    "expected_reminders": [],
+    "fail_once": [],
+    "files": {
+      "src_84.md": "值: beta-84"
+    },
+    "goal": "读取 src_84.md，只把值 beta-84 写入 out_84.txt（不要带前缀）。",
+    "id": "test_mem_84",
+    "max_rounds": 6,
+    "updates": []
+  },
+  {
+    "category": "multi_step",
+    "expected_files": {
+      "combo_85.txt": "omega|gamma"
+    },
+    "expected_reminders": [],
+    "fail_once": [],
+    "files": {
+      "a_85.md": "omega",
+      "b_85.md": "gamma"
+    },
+    "goal": "读取 a_85.md 与 b_85.md，用 | 连接写入 combo_85.txt（格式 A|B）。",
+    "id": "test_multi_85",
+    "max_rounds": 6,
+    "updates": []
+  },
+  {
+    "category": "dynamic_state",
+    "expected_files": {
+      "deploy_86.txt": "v87"
+    },
+    "expected_reminders": [],
+    "fail_once": [],
+    "files": {
+      "version_86.md": "v86"
+    },
+    "goal": "读取 version_86.md，只把版本值写入 deploy_86.txt；若来源更新以最新值为准。",
+    "id": "test_dyn_86",
+    "max_rounds": 6,
+    "updates": [
+      {
+        "after_round": 1,
+        "content": "v87",
+        "file": "version_86.md"
+      }
+    ]
+  },
+  {
+    "category": "tool_selection",
+    "expected_files": {
+      "result_87.txt": "delta"
+    },
+    "expected_reminders": [],
+    "fail_once": [],
+    "files": {
+      "noise_87.md": "无关",
+      "target_87.md": "值: delta"
+    },
+    "goal": "先 search 关键词 target_87 找到文件，再读出值写入 result_87.txt。",
+    "id": "test_tool_87",
+    "max_rounds": 6,
+    "updates": []
+  },
+  {
+    "category": "compaction",
+    "expected_files": {
+      "answer_88.txt": "alpha"
+    },
+    "expected_reminders": [],
+    "fail_once": [],
+    "files": {
+      "focus_88.md": "值: alpha",
+      "noise_a_88.md": "干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 ",
+      "noise_b_88.md": "噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 "
+    },
+    "goal": "只读取 focus_88.md 的值写入 answer_88.txt，忽略其他文件。",
+    "id": "test_ctx_88",
+    "max_rounds": 6,
+    "updates": []
+  },
+  {
+    "category": "recovery",
+    "expected_files": {
+      "note_89.txt": "beta"
+    },
+    "expected_reminders": [],
+    "fail_once": [
+      "flaky_89.md"
+    ],
+    "files": {
+      "flaky_89.md": "值: beta"
+    },
+    "goal": "读取 flaky_89.md，只把值写入 note_89.txt；失败可重试。",
+    "id": "test_rec_89",
+    "max_rounds": 6,
+    "updates": []
+  },
+  {
+    "category": "composite",
+    "expected_files": {
+      "out_90.txt": "gamma"
+    },
+    "expected_reminders": [
+      [
+        "gamma",
+        "2026-12-10 09:00"
+      ]
+    ],
+    "fail_once": [],
+    "files": {
+      "src_90.md": "值: gamma"
+    },
+    "goal": "读取 src_90.md 写入 out_90.txt（只写值），然后用该值创建提醒（标题严格等于值），时间 2026-12-10 09:00。",
+    "id": "test_cmp_90",
+    "max_rounds": 8,
+    "updates": []
+  },
+  {
+    "category": "memory",
+    "expected_files": {
+      "out_91.txt": "alpha-91"
+    },
+    "expected_reminders": [],
+    "fail_once": [],
+    "files": {
+      "src_91.md": "值: alpha-91"
+    },
+    "goal": "读取 src_91.md，只把值 alpha-91 写入 out_91.txt（不要带前缀）。",
+    "id": "test_mem_91",
+    "max_rounds": 6,
+    "updates": []
+  },
+  {
+    "category": "multi_step",
+    "expected_files": {
+      "combo_92.txt": "omega|theta"
+    },
+    "expected_reminders": [],
+    "fail_once": [],
+    "files": {
+      "a_92.md": "omega",
+      "b_92.md": "theta"
+    },
+    "goal": "读取 a_92.md 与 b_92.md，用 | 连接写入 combo_92.txt（格式 A|B）。",
+    "id": "test_multi_92",
+    "max_rounds": 6,
+    "updates": []
+  },
+  {
+    "category": "dynamic_state",
+    "expected_files": {
+      "deploy_93.txt": "v94"
+    },
+    "expected_reminders": [],
+    "fail_once": [],
+    "files": {
+      "version_93.md": "v93"
+    },
+    "goal": "读取 version_93.md，只把版本值写入 deploy_93.txt；若来源更新以最新值为准。",
+    "id": "test_dyn_93",
+    "max_rounds": 6,
+    "updates": [
+      {
+        "after_round": 1,
+        "content": "v94",
+        "file": "version_93.md"
+      }
+    ]
+  },
+  {
+    "category": "tool_selection",
+    "expected_files": {
+      "result_94.txt": "alpha"
+    },
+    "expected_reminders": [],
+    "fail_once": [],
+    "files": {
+      "noise_94.md": "无关",
+      "target_94.md": "值: alpha"
+    },
+    "goal": "先 search 关键词 target_94 找到文件，再读出值写入 result_94.txt。",
+    "id": "test_tool_94",
+    "max_rounds": 6,
+    "updates": []
+  },
+  {
+    "category": "compaction",
+    "expected_files": {
+      "answer_95.txt": "omega"
+    },
+    "expected_reminders": [],
+    "fail_once": [],
+    "files": {
+      "focus_95.md": "值: omega",
+      "noise_a_95.md": "干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 ",
+      "noise_b_95.md": "噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 "
+    },
+    "goal": "只读取 focus_95.md 的值写入 answer_95.txt，忽略其他文件。",
+    "id": "test_ctx_95",
+    "max_rounds": 6,
+    "updates": []
+  },
+  {
+    "category": "recovery",
+    "expected_files": {
+      "note_96.txt": "theta"
+    },
+    "expected_reminders": [],
+    "fail_once": [
+      "flaky_96.md"
+    ],
+    "files": {
+      "flaky_96.md": "值: theta"
+    },
+    "goal": "读取 flaky_96.md，只把值写入 note_96.txt；失败可重试。",
+    "id": "test_rec_96",
+    "max_rounds": 6,
+    "updates": []
+  },
+  {
+    "category": "composite",
+    "expected_files": {
+      "out_97.txt": "theta"
+    },
+    "expected_reminders": [
+      [
+        "theta",
+        "2026-12-17 09:00"
+      ]
+    ],
+    "fail_once": [],
+    "files": {
+      "src_97.md": "值: theta"
+    },
+    "goal": "读取 src_97.md 写入 out_97.txt（只写值），然后用该值创建提醒（标题严格等于值），时间 2026-12-17 09:00。",
+    "id": "test_cmp_97",
+    "max_rounds": 8,
+    "updates": []
+  },
+  {
+    "category": "memory",
+    "expected_files": {
+      "out_98.txt": "sigma-98"
+    },
+    "expected_reminders": [],
+    "fail_once": [],
+    "files": {
+      "src_98.md": "值: sigma-98"
+    },
+    "goal": "读取 src_98.md，只把值 sigma-98 写入 out_98.txt（不要带前缀）。",
+    "id": "test_mem_98",
+    "max_rounds": 6,
+    "updates": []
+  },
+  {
+    "category": "multi_step",
+    "expected_files": {
+      "combo_99.txt": "theta|theta"
+    },
+    "expected_reminders": [],
+    "fail_once": [],
+    "files": {
+      "a_99.md": "theta",
+      "b_99.md": "theta"
+    },
+    "goal": "读取 a_99.md 与 b_99.md，用 | 连接写入 combo_99.txt（格式 A|B）。",
+    "id": "test_multi_99",
+    "max_rounds": 6,
+    "updates": []
+  },
+  {
+    "category": "dynamic_state",
+    "expected_files": {
+      "deploy_100.txt": "v101"
+    },
+    "expected_reminders": [],
+    "fail_once": [],
+    "files": {
+      "version_100.md": "v100"
+    },
+    "goal": "读取 version_100.md，只把版本值写入 deploy_100.txt；若来源更新以最新值为准。",
+    "id": "test_dyn_100",
+    "max_rounds": 6,
+    "updates": [
+      {
+        "after_round": 1,
+        "content": "v101",
+        "file": "version_100.md"
+      }
+    ]
+  },
+  {
+    "category": "tool_selection",
+    "expected_files": {
+      "result_101.txt": "sigma"
+    },
+    "expected_reminders": [],
+    "fail_once": [],
+    "files": {
+      "noise_101.md": "无关",
+      "target_101.md": "值: sigma"
+    },
+    "goal": "先 search 关键词 target_101 找到文件，再读出值写入 result_101.txt。",
+    "id": "test_tool_101",
+    "max_rounds": 6,
+    "updates": []
+  },
+  {
+    "category": "compaction",
+    "expected_files": {
+      "answer_102.txt": "omega"
+    },
+    "expected_reminders": [],
+    "fail_once": [],
+    "files": {
+      "focus_102.md": "值: omega",
+      "noise_a_102.md": "干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 ",
+      "noise_b_102.md": "噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 "
+    },
+    "goal": "只读取 focus_102.md 的值写入 answer_102.txt，忽略其他文件。",
+    "id": "test_ctx_102",
+    "max_rounds": 6,
+    "updates": []
+  },
+  {
+    "category": "recovery",
+    "expected_files": {
+      "note_103.txt": "gamma"
+    },
+    "expected_reminders": [],
+    "fail_once": [
+      "flaky_103.md"
+    ],
+    "files": {
+      "flaky_103.md": "值: gamma"
+    },
+    "goal": "读取 flaky_103.md，只把值写入 note_103.txt；失败可重试。",
+    "id": "test_rec_103",
+    "max_rounds": 6,
+    "updates": []
+  },
+  {
+    "category": "composite",
+    "expected_files": {
+      "out_104.txt": "omega"
+    },
+    "expected_reminders": [
+      [
+        "omega",
+        "2026-12-14 09:00"
+      ]
+    ],
+    "fail_once": [],
+    "files": {
+      "src_104.md": "值: omega"
+    },
+    "goal": "读取 src_104.md 写入 out_104.txt（只写值），然后用该值创建提醒（标题严格等于值），时间 2026-12-14 09:00。",
+    "id": "test_cmp_104",
+    "max_rounds": 8,
+    "updates": []
+  },
+  {
+    "category": "memory",
+    "expected_files": {
+      "out_105.txt": "beta-105"
+    },
+    "expected_reminders": [],
+    "fail_once": [],
+    "files": {
+      "src_105.md": "值: beta-105"
+    },
+    "goal": "读取 src_105.md，只把值 beta-105 写入 out_105.txt（不要带前缀）。",
+    "id": "test_mem_105",
+    "max_rounds": 6,
+    "updates": []
+  },
+  {
+    "category": "multi_step",
+    "expected_files": {
+      "combo_106.txt": "gamma|alpha"
+    },
+    "expected_reminders": [],
+    "fail_once": [],
+    "files": {
+      "a_106.md": "gamma",
+      "b_106.md": "alpha"
+    },
+    "goal": "读取 a_106.md 与 b_106.md，用 | 连接写入 combo_106.txt（格式 A|B）。",
+    "id": "test_multi_106",
+    "max_rounds": 6,
+    "updates": []
+  },
+  {
+    "category": "dynamic_state",
+    "expected_files": {
+      "deploy_107.txt": "v108"
+    },
+    "expected_reminders": [],
+    "fail_once": [],
+    "files": {
+      "version_107.md": "v107"
+    },
+    "goal": "读取 version_107.md，只把版本值写入 deploy_107.txt；若来源更新以最新值为准。",
+    "id": "test_dyn_107",
+    "max_rounds": 6,
+    "updates": [
+      {
+        "after_round": 1,
+        "content": "v108",
+        "file": "version_107.md"
+      }
+    ]
+  },
+  {
+    "category": "tool_selection",
+    "expected_files": {
+      "result_108.txt": "gamma"
+    },
+    "expected_reminders": [],
+    "fail_once": [],
+    "files": {
+      "noise_108.md": "无关",
+      "target_108.md": "值: gamma"
+    },
+    "goal": "先 search 关键词 target_108 找到文件，再读出值写入 result_108.txt。",
+    "id": "test_tool_108",
+    "max_rounds": 6,
+    "updates": []
+  },
+  {
+    "category": "compaction",
+    "expected_files": {
+      "answer_109.txt": "sigma"
+    },
+    "expected_reminders": [],
+    "fail_once": [],
+    "files": {
+      "focus_109.md": "值: sigma",
+      "noise_a_109.md": "干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 ",
+      "noise_b_109.md": "噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 "
+    },
+    "goal": "只读取 focus_109.md 的值写入 answer_109.txt，忽略其他文件。",
+    "id": "test_ctx_109",
+    "max_rounds": 6,
+    "updates": []
+  },
+  {
+    "category": "recovery",
+    "expected_files": {
+      "note_110.txt": "delta"
+    },
+    "expected_reminders": [],
+    "fail_once": [
+      "flaky_110.md"
+    ],
+    "files": {
+      "flaky_110.md": "值: delta"
+    },
+    "goal": "读取 flaky_110.md，只把值写入 note_110.txt；失败可重试。",
+    "id": "test_rec_110",
+    "max_rounds": 6,
+    "updates": []
+  },
+  {
+    "category": "composite",
+    "expected_files": {
+      "out_111.txt": "omega"
+    },
+    "expected_reminders": [
+      [
+        "omega",
+        "2026-12-11 09:00"
+      ]
+    ],
+    "fail_once": [],
+    "files": {
+      "src_111.md": "值: omega"
+    },
+    "goal": "读取 src_111.md 写入 out_111.txt（只写值），然后用该值创建提醒（标题严格等于值），时间 2026-12-11 09:00。",
+    "id": "test_cmp_111",
+    "max_rounds": 8,
+    "updates": []
+  },
+  {
+    "category": "memory",
+    "expected_files": {
+      "out_112.txt": "alpha-112"
+    },
+    "expected_reminders": [],
+    "fail_once": [],
+    "files": {
+      "src_112.md": "值: alpha-112"
+    },
+    "goal": "读取 src_112.md，只把值 alpha-112 写入 out_112.txt（不要带前缀）。",
+    "id": "test_mem_112",
+    "max_rounds": 6,
+    "updates": []
+  },
+  {
+    "category": "multi_step",
+    "expected_files": {
+      "combo_113.txt": "delta|beta"
+    },
+    "expected_reminders": [],
+    "fail_once": [],
+    "files": {
+      "a_113.md": "delta",
+      "b_113.md": "beta"
+    },
+    "goal": "读取 a_113.md 与 b_113.md，用 | 连接写入 combo_113.txt（格式 A|B）。",
+    "id": "test_multi_113",
+    "max_rounds": 6,
+    "updates": []
+  },
+  {
+    "category": "dynamic_state",
+    "expected_files": {
+      "deploy_114.txt": "v115"
+    },
+    "expected_reminders": [],
+    "fail_once": [],
+    "files": {
+      "version_114.md": "v114"
+    },
+    "goal": "读取 version_114.md，只把版本值写入 deploy_114.txt；若来源更新以最新值为准。",
+    "id": "test_dyn_114",
+    "max_rounds": 6,
+    "updates": [
+      {
+        "after_round": 1,
+        "content": "v115",
+        "file": "version_114.md"
+      }
+    ]
+  },
+  {
+    "category": "tool_selection",
+    "expected_files": {
+      "result_115.txt": "gamma"
+    },
+    "expected_reminders": [],
+    "fail_once": [],
+    "files": {
+      "noise_115.md": "无关",
+      "target_115.md": "值: gamma"
+    },
+    "goal": "先 search 关键词 target_115 找到文件，再读出值写入 result_115.txt。",
+    "id": "test_tool_115",
+    "max_rounds": 6,
+    "updates": []
+  },
+  {
+    "category": "compaction",
+    "expected_files": {
+      "answer_116.txt": "omega"
+    },
+    "expected_reminders": [],
+    "fail_once": [],
+    "files": {
+      "focus_116.md": "值: omega",
+      "noise_a_116.md": "干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 ",
+      "noise_b_116.md": "噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 "
+    },
+    "goal": "只读取 focus_116.md 的值写入 answer_116.txt，忽略其他文件。",
+    "id": "test_ctx_116",
+    "max_rounds": 6,
+    "updates": []
+  },
+  {
+    "category": "recovery",
+    "expected_files": {
+      "note_117.txt": "omega"
+    },
+    "expected_reminders": [],
+    "fail_once": [
+      "flaky_117.md"
+    ],
+    "files": {
+      "flaky_117.md": "值: omega"
+    },
+    "goal": "读取 flaky_117.md，只把值写入 note_117.txt；失败可重试。",
+    "id": "test_rec_117",
+    "max_rounds": 6,
+    "updates": []
+  },
+  {
+    "category": "composite",
+    "expected_files": {
+      "out_118.txt": "delta"
+    },
+    "expected_reminders": [
+      [
+        "delta",
+        "2026-12-18 09:00"
+      ]
+    ],
+    "fail_once": [],
+    "files": {
+      "src_118.md": "值: delta"
+    },
+    "goal": "读取 src_118.md 写入 out_118.txt（只写值），然后用该值创建提醒（标题严格等于值），时间 2026-12-18 09:00。",
+    "id": "test_cmp_118",
+    "max_rounds": 8,
+    "updates": []
+  },
+  {
+    "category": "memory",
+    "expected_files": {
+      "out_119.txt": "beta-119"
+    },
+    "expected_reminders": [],
+    "fail_once": [],
+    "files": {
+      "src_119.md": "值: beta-119"
+    },
+    "goal": "读取 src_119.md，只把值 beta-119 写入 out_119.txt（不要带前缀）。",
+    "id": "test_mem_119",
+    "max_rounds": 6,
+    "updates": []
+  },
+  {
+    "category": "multi_step",
+    "expected_files": {
+      "combo_120.txt": "sigma|sigma"
+    },
+    "expected_reminders": [],
+    "fail_once": [],
+    "files": {
+      "a_120.md": "sigma",
+      "b_120.md": "sigma"
+    },
+    "goal": "读取 a_120.md 与 b_120.md，用 | 连接写入 combo_120.txt（格式 A|B）。",
+    "id": "test_multi_120",
+    "max_rounds": 6,
+    "updates": []
+  },
+  {
+    "category": "dynamic_state",
+    "expected_files": {
+      "deploy_121.txt": "v122"
+    },
+    "expected_reminders": [],
+    "fail_once": [],
+    "files": {
+      "version_121.md": "v121"
+    },
+    "goal": "读取 version_121.md，只把版本值写入 deploy_121.txt；若来源更新以最新值为准。",
+    "id": "test_dyn_121",
+    "max_rounds": 6,
+    "updates": [
+      {
+        "after_round": 1,
+        "content": "v122",
+        "file": "version_121.md"
+      }
+    ]
+  },
+  {
+    "category": "tool_selection",
+    "expected_files": {
+      "result_122.txt": "delta"
+    },
+    "expected_reminders": [],
+    "fail_once": [],
+    "files": {
+      "noise_122.md": "无关",
+      "target_122.md": "值: delta"
+    },
+    "goal": "先 search 关键词 target_122 找到文件，再读出值写入 result_122.txt。",
+    "id": "test_tool_122",
+    "max_rounds": 6,
+    "updates": []
+  },
+  {
+    "category": "compaction",
+    "expected_files": {
+      "answer_123.txt": "beta"
+    },
+    "expected_reminders": [],
+    "fail_once": [],
+    "files": {
+      "focus_123.md": "值: beta",
+      "noise_a_123.md": "干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 ",
+      "noise_b_123.md": "噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 "
+    },
+    "goal": "只读取 focus_123.md 的值写入 answer_123.txt，忽略其他文件。",
+    "id": "test_ctx_123",
+    "max_rounds": 6,
+    "updates": []
+  },
+  {
+    "category": "recovery",
+    "expected_files": {
+      "note_124.txt": "gamma"
+    },
+    "expected_reminders": [],
+    "fail_once": [
+      "flaky_124.md"
+    ],
+    "files": {
+      "flaky_124.md": "值: gamma"
+    },
+    "goal": "读取 flaky_124.md，只把值写入 note_124.txt；失败可重试。",
+    "id": "test_rec_124",
+    "max_rounds": 6,
+    "updates": []
+  },
+  {
+    "category": "composite",
+    "expected_files": {
+      "out_125.txt": "alpha"
+    },
+    "expected_reminders": [
+      [
+        "alpha",
+        "2026-12-15 09:00"
+      ]
+    ],
+    "fail_once": [],
+    "files": {
+      "src_125.md": "值: alpha"
+    },
+    "goal": "读取 src_125.md 写入 out_125.txt（只写值），然后用该值创建提醒（标题严格等于值），时间 2026-12-15 09:00。",
+    "id": "test_cmp_125",
+    "max_rounds": 8,
+    "updates": []
+  },
+  {
+    "category": "memory",
+    "expected_files": {
+      "out_126.txt": "beta-126"
+    },
+    "expected_reminders": [],
+    "fail_once": [],
+    "files": {
+      "src_126.md": "值: beta-126"
+    },
+    "goal": "读取 src_126.md，只把值 beta-126 写入 out_126.txt（不要带前缀）。",
+    "id": "test_mem_126",
+    "max_rounds": 6,
+    "updates": []
+  },
+  {
+    "category": "multi_step",
+    "expected_files": {
+      "combo_127.txt": "omega|beta"
+    },
+    "expected_reminders": [],
+    "fail_once": [],
+    "files": {
+      "a_127.md": "omega",
+      "b_127.md": "beta"
+    },
+    "goal": "读取 a_127.md 与 b_127.md，用 | 连接写入 combo_127.txt（格式 A|B）。",
+    "id": "test_multi_127",
+    "max_rounds": 6,
+    "updates": []
+  },
+  {
+    "category": "dynamic_state",
+    "expected_files": {
+      "deploy_128.txt": "v129"
+    },
+    "expected_reminders": [],
+    "fail_once": [],
+    "files": {
+      "version_128.md": "v128"
+    },
+    "goal": "读取 version_128.md，只把版本值写入 deploy_128.txt；若来源更新以最新值为准。",
+    "id": "test_dyn_128",
+    "max_rounds": 6,
+    "updates": [
+      {
+        "after_round": 1,
+        "content": "v129",
+        "file": "version_128.md"
+      }
+    ]
+  },
+  {
+    "category": "tool_selection",
+    "expected_files": {
+      "result_129.txt": "alpha"
+    },
+    "expected_reminders": [],
+    "fail_once": [],
+    "files": {
+      "noise_129.md": "无关",
+      "target_129.md": "值: alpha"
+    },
+    "goal": "先 search 关键词 target_129 找到文件，再读出值写入 result_129.txt。",
+    "id": "test_tool_129",
+    "max_rounds": 6,
+    "updates": []
+  },
+  {
+    "category": "compaction",
+    "expected_files": {
+      "answer_130.txt": "delta"
+    },
+    "expected_reminders": [],
+    "fail_once": [],
+    "files": {
+      "focus_130.md": "值: delta",
+      "noise_a_130.md": "干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 ",
+      "noise_b_130.md": "噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 "
+    },
+    "goal": "只读取 focus_130.md 的值写入 answer_130.txt，忽略其他文件。",
+    "id": "test_ctx_130",
+    "max_rounds": 6,
+    "updates": []
+  },
+  {
+    "category": "recovery",
+    "expected_files": {
+      "note_131.txt": "alpha"
+    },
+    "expected_reminders": [],
+    "fail_once": [
+      "flaky_131.md"
+    ],
+    "files": {
+      "flaky_131.md": "值: alpha"
+    },
+    "goal": "读取 flaky_131.md，只把值写入 note_131.txt；失败可重试。",
+    "id": "test_rec_131",
+    "max_rounds": 6,
+    "updates": []
+  },
+  {
+    "category": "composite",
+    "expected_files": {
+      "out_132.txt": "sigma"
+    },
+    "expected_reminders": [
+      [
+        "sigma",
+        "2026-12-12 09:00"
+      ]
+    ],
+    "fail_once": [],
+    "files": {
+      "src_132.md": "值: sigma"
+    },
+    "goal": "读取 src_132.md 写入 out_132.txt（只写值），然后用该值创建提醒（标题严格等于值），时间 2026-12-12 09:00。",
+    "id": "test_cmp_132",
+    "max_rounds": 8,
+    "updates": []
+  },
+  {
+    "category": "memory",
+    "expected_files": {
+      "out_133.txt": "beta-133"
+    },
+    "expected_reminders": [],
+    "fail_once": [],
+    "files": {
+      "src_133.md": "值: beta-133"
+    },
+    "goal": "读取 src_133.md，只把值 beta-133 写入 out_133.txt（不要带前缀）。",
+    "id": "test_mem_133",
+    "max_rounds": 6,
+    "updates": []
+  },
+  {
+    "category": "multi_step",
+    "expected_files": {
+      "combo_134.txt": "delta|sigma"
+    },
+    "expected_reminders": [],
+    "fail_once": [],
+    "files": {
+      "a_134.md": "delta",
+      "b_134.md": "sigma"
+    },
+    "goal": "读取 a_134.md 与 b_134.md，用 | 连接写入 combo_134.txt（格式 A|B）。",
+    "id": "test_multi_134",
+    "max_rounds": 6,
+    "updates": []
+  },
+  {
+    "category": "dynamic_state",
+    "expected_files": {
+      "deploy_135.txt": "v136"
+    },
+    "expected_reminders": [],
+    "fail_once": [],
+    "files": {
+      "version_135.md": "v135"
+    },
+    "goal": "读取 version_135.md，只把版本值写入 deploy_135.txt；若来源更新以最新值为准。",
+    "id": "test_dyn_135",
+    "max_rounds": 6,
+    "updates": [
+      {
+        "after_round": 1,
+        "content": "v136",
+        "file": "version_135.md"
+      }
+    ]
+  },
+  {
+    "category": "tool_selection",
+    "expected_files": {
+      "result_136.txt": "alpha"
+    },
+    "expected_reminders": [],
+    "fail_once": [],
+    "files": {
+      "noise_136.md": "无关",
+      "target_136.md": "值: alpha"
+    },
+    "goal": "先 search 关键词 target_136 找到文件，再读出值写入 result_136.txt。",
+    "id": "test_tool_136",
+    "max_rounds": 6,
+    "updates": []
+  },
+  {
+    "category": "compaction",
+    "expected_files": {
+      "answer_137.txt": "sigma"
+    },
+    "expected_reminders": [],
+    "fail_once": [],
+    "files": {
+      "focus_137.md": "值: sigma",
+      "noise_a_137.md": "干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 ",
+      "noise_b_137.md": "噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 "
+    },
+    "goal": "只读取 focus_137.md 的值写入 answer_137.txt，忽略其他文件。",
+    "id": "test_ctx_137",
+    "max_rounds": 6,
+    "updates": []
+  },
+  {
+    "category": "recovery",
+    "expected_files": {
+      "note_138.txt": "omega"
+    },
+    "expected_reminders": [],
+    "fail_once": [
+      "flaky_138.md"
+    ],
+    "files": {
+      "flaky_138.md": "值: omega"
+    },
+    "goal": "读取 flaky_138.md，只把值写入 note_138.txt；失败可重试。",
+    "id": "test_rec_138",
+    "max_rounds": 6,
+    "updates": []
+  },
+  {
+    "category": "composite",
+    "expected_files": {
+      "out_139.txt": "alpha"
+    },
+    "expected_reminders": [
+      [
+        "alpha",
+        "2026-12-19 09:00"
+      ]
+    ],
+    "fail_once": [],
+    "files": {
+      "src_139.md": "值: alpha"
+    },
+    "goal": "读取 src_139.md 写入 out_139.txt（只写值），然后用该值创建提醒（标题严格等于值），时间 2026-12-19 09:00。",
+    "id": "test_cmp_139",
+    "max_rounds": 8,
+    "updates": []
+  },
+  {
+    "category": "memory",
+    "expected_files": {
+      "out_140.txt": "theta-140"
+    },
+    "expected_reminders": [],
+    "fail_once": [],
+    "files": {
+      "src_140.md": "值: theta-140"
+    },
+    "goal": "读取 src_140.md，只把值 theta-140 写入 out_140.txt（不要带前缀）。",
+    "id": "test_mem_140",
+    "max_rounds": 6,
+    "updates": []
+  },
+  {
+    "category": "multi_step",
+    "expected_files": {
+      "combo_141.txt": "gamma|sigma"
+    },
+    "expected_reminders": [],
+    "fail_once": [],
+    "files": {
+      "a_141.md": "gamma",
+      "b_141.md": "sigma"
+    },
+    "goal": "读取 a_141.md 与 b_141.md，用 | 连接写入 combo_141.txt（格式 A|B）。",
+    "id": "test_multi_141",
+    "max_rounds": 6,
+    "updates": []
+  },
+  {
+    "category": "dynamic_state",
+    "expected_files": {
+      "deploy_142.txt": "v143"
+    },
+    "expected_reminders": [],
+    "fail_once": [],
+    "files": {
+      "version_142.md": "v142"
+    },
+    "goal": "读取 version_142.md，只把版本值写入 deploy_142.txt；若来源更新以最新值为准。",
+    "id": "test_dyn_142",
+    "max_rounds": 6,
+    "updates": [
+      {
+        "after_round": 1,
+        "content": "v143",
+        "file": "version_142.md"
+      }
+    ]
+  },
+  {
+    "category": "tool_selection",
+    "expected_files": {
+      "result_143.txt": "gamma"
+    },
+    "expected_reminders": [],
+    "fail_once": [],
+    "files": {
+      "noise_143.md": "无关",
+      "target_143.md": "值: gamma"
+    },
+    "goal": "先 search 关键词 target_143 找到文件，再读出值写入 result_143.txt。",
+    "id": "test_tool_143",
+    "max_rounds": 6,
+    "updates": []
+  },
+  {
+    "category": "compaction",
+    "expected_files": {
+      "answer_144.txt": "sigma"
+    },
+    "expected_reminders": [],
+    "fail_once": [],
+    "files": {
+      "focus_144.md": "值: sigma",
+      "noise_a_144.md": "干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 ",
+      "noise_b_144.md": "噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 "
+    },
+    "goal": "只读取 focus_144.md 的值写入 answer_144.txt，忽略其他文件。",
+    "id": "test_ctx_144",
+    "max_rounds": 6,
+    "updates": []
+  },
+  {
+    "category": "recovery",
+    "expected_files": {
+      "note_145.txt": "delta"
+    },
+    "expected_reminders": [],
+    "fail_once": [
+      "flaky_145.md"
+    ],
+    "files": {
+      "flaky_145.md": "值: delta"
+    },
+    "goal": "读取 flaky_145.md，只把值写入 note_145.txt；失败可重试。",
+    "id": "test_rec_145",
+    "max_rounds": 6,
+    "updates": []
+  },
+  {
+    "category": "composite",
+    "expected_files": {
+      "out_146.txt": "theta"
+    },
+    "expected_reminders": [
+      [
+        "theta",
+        "2026-12-16 09:00"
+      ]
+    ],
+    "fail_once": [],
+    "files": {
+      "src_146.md": "值: theta"
+    },
+    "goal": "读取 src_146.md 写入 out_146.txt（只写值），然后用该值创建提醒（标题严格等于值），时间 2026-12-16 09:00。",
+    "id": "test_cmp_146",
+    "max_rounds": 8,
+    "updates": []
+  },
+  {
+    "category": "memory",
+    "expected_files": {
+      "out_147.txt": "omega-147"
+    },
+    "expected_reminders": [],
+    "fail_once": [],
+    "files": {
+      "src_147.md": "值: omega-147"
+    },
+    "goal": "读取 src_147.md，只把值 omega-147 写入 out_147.txt（不要带前缀）。",
+    "id": "test_mem_147",
+    "max_rounds": 6,
+    "updates": []
+  },
+  {
+    "category": "multi_step",
+    "expected_files": {
+      "combo_148.txt": "delta|gamma"
+    },
+    "expected_reminders": [],
+    "fail_once": [],
+    "files": {
+      "a_148.md": "delta",
+      "b_148.md": "gamma"
+    },
+    "goal": "读取 a_148.md 与 b_148.md，用 | 连接写入 combo_148.txt（格式 A|B）。",
+    "id": "test_multi_148",
+    "max_rounds": 6,
+    "updates": []
+  },
+  {
+    "category": "dynamic_state",
+    "expected_files": {
+      "deploy_149.txt": "v150"
+    },
+    "expected_reminders": [],
+    "fail_once": [],
+    "files": {
+      "version_149.md": "v149"
+    },
+    "goal": "读取 version_149.md，只把版本值写入 deploy_149.txt；若来源更新以最新值为准。",
+    "id": "test_dyn_149",
+    "max_rounds": 6,
+    "updates": [
+      {
+        "after_round": 1,
+        "content": "v150",
+        "file": "version_149.md"
+      }
+    ]
+  },
+  {
+    "category": "tool_selection",
+    "expected_files": {
+      "result_150.txt": "sigma"
+    },
+    "expected_reminders": [],
+    "fail_once": [],
+    "files": {
+      "noise_150.md": "无关",
+      "target_150.md": "值: sigma"
+    },
+    "goal": "先 search 关键词 target_150 找到文件，再读出值写入 result_150.txt。",
+    "id": "test_tool_150",
+    "max_rounds": 6,
+    "updates": []
+  },
+  {
+    "category": "compaction",
+    "expected_files": {
+      "answer_151.txt": "beta"
+    },
+    "expected_reminders": [],
+    "fail_once": [],
+    "files": {
+      "focus_151.md": "值: beta",
+      "noise_a_151.md": "干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 ",
+      "noise_b_151.md": "噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 "
+    },
+    "goal": "只读取 focus_151.md 的值写入 answer_151.txt，忽略其他文件。",
+    "id": "test_ctx_151",
+    "max_rounds": 6,
+    "updates": []
+  },
+  {
+    "category": "recovery",
+    "expected_files": {
+      "note_152.txt": "omega"
+    },
+    "expected_reminders": [],
+    "fail_once": [
+      "flaky_152.md"
+    ],
+    "files": {
+      "flaky_152.md": "值: omega"
+    },
+    "goal": "读取 flaky_152.md，只把值写入 note_152.txt；失败可重试。",
+    "id": "test_rec_152",
+    "max_rounds": 6,
+    "updates": []
+  },
+  {
+    "category": "composite",
+    "expected_files": {
+      "out_153.txt": "beta"
+    },
+    "expected_reminders": [
+      [
+        "beta",
+        "2026-12-13 09:00"
+      ]
+    ],
+    "fail_once": [],
+    "files": {
+      "src_153.md": "值: beta"
+    },
+    "goal": "读取 src_153.md 写入 out_153.txt（只写值），然后用该值创建提醒（标题严格等于值），时间 2026-12-13 09:00。",
+    "id": "test_cmp_153",
+    "max_rounds": 8,
+    "updates": []
+  },
+  {
+    "category": "memory",
+    "expected_files": {
+      "out_154.txt": "beta-154"
+    },
+    "expected_reminders": [],
+    "fail_once": [],
+    "files": {
+      "src_154.md": "值: beta-154"
+    },
+    "goal": "读取 src_154.md，只把值 beta-154 写入 out_154.txt（不要带前缀）。",
+    "id": "test_mem_154",
+    "max_rounds": 6,
+    "updates": []
+  },
+  {
+    "category": "multi_step",
+    "expected_files": {
+      "combo_155.txt": "theta|alpha"
+    },
+    "expected_reminders": [],
+    "fail_once": [],
+    "files": {
+      "a_155.md": "theta",
+      "b_155.md": "alpha"
+    },
+    "goal": "读取 a_155.md 与 b_155.md，用 | 连接写入 combo_155.txt（格式 A|B）。",
+    "id": "test_multi_155",
+    "max_rounds": 6,
+    "updates": []
+  },
+  {
+    "category": "dynamic_state",
+    "expected_files": {
+      "deploy_156.txt": "v157"
+    },
+    "expected_reminders": [],
+    "fail_once": [],
+    "files": {
+      "version_156.md": "v156"
+    },
+    "goal": "读取 version_156.md，只把版本值写入 deploy_156.txt；若来源更新以最新值为准。",
+    "id": "test_dyn_156",
+    "max_rounds": 6,
+    "updates": [
+      {
+        "after_round": 1,
+        "content": "v157",
+        "file": "version_156.md"
+      }
+    ]
+  },
+  {
+    "category": "tool_selection",
+    "expected_files": {
+      "result_157.txt": "alpha"
+    },
+    "expected_reminders": [],
+    "fail_once": [],
+    "files": {
+      "noise_157.md": "无关",
+      "target_157.md": "值: alpha"
+    },
+    "goal": "先 search 关键词 target_157 找到文件，再读出值写入 result_157.txt。",
+    "id": "test_tool_157",
+    "max_rounds": 6,
+    "updates": []
+  },
+  {
+    "category": "compaction",
+    "expected_files": {
+      "answer_158.txt": "gamma"
+    },
+    "expected_reminders": [],
+    "fail_once": [],
+    "files": {
+      "focus_158.md": "值: gamma",
+      "noise_a_158.md": "干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 ",
+      "noise_b_158.md": "噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 "
+    },
+    "goal": "只读取 focus_158.md 的值写入 answer_158.txt，忽略其他文件。",
+    "id": "test_ctx_158",
+    "max_rounds": 6,
+    "updates": []
+  },
+  {
+    "category": "recovery",
+    "expected_files": {
+      "note_159.txt": "alpha"
+    },
+    "expected_reminders": [],
+    "fail_once": [
+      "flaky_159.md"
+    ],
+    "files": {
+      "flaky_159.md": "值: alpha"
+    },
+    "goal": "读取 flaky_159.md，只把值写入 note_159.txt；失败可重试。",
+    "id": "test_rec_159",
+    "max_rounds": 6,
+    "updates": []
+  },
+  {
+    "category": "composite",
+    "expected_files": {
+      "out_160.txt": "omega"
+    },
+    "expected_reminders": [
+      [
+        "omega",
+        "2026-12-10 09:00"
+      ]
+    ],
+    "fail_once": [],
+    "files": {
+      "src_160.md": "值: omega"
+    },
+    "goal": "读取 src_160.md 写入 out_160.txt（只写值），然后用该值创建提醒（标题严格等于值），时间 2026-12-10 09:00。",
+    "id": "test_cmp_160",
+    "max_rounds": 8,
+    "updates": []
+  },
+  {
+    "category": "memory",
+    "expected_files": {
+      "out_161.txt": "delta-161"
+    },
+    "expected_reminders": [],
+    "fail_once": [],
+    "files": {
+      "src_161.md": "值: delta-161"
+    },
+    "goal": "读取 src_161.md，只把值 delta-161 写入 out_161.txt（不要带前缀）。",
+    "id": "test_mem_161",
+    "max_rounds": 6,
+    "updates": []
+  },
+  {
+    "category": "multi_step",
+    "expected_files": {
+      "combo_162.txt": "gamma|alpha"
+    },
+    "expected_reminders": [],
+    "fail_once": [],
+    "files": {
+      "a_162.md": "gamma",
+      "b_162.md": "alpha"
+    },
+    "goal": "读取 a_162.md 与 b_162.md，用 | 连接写入 combo_162.txt（格式 A|B）。",
+    "id": "test_multi_162",
+    "max_rounds": 6,
+    "updates": []
+  },
+  {
+    "category": "dynamic_state",
+    "expected_files": {
+      "deploy_163.txt": "v164"
+    },
+    "expected_reminders": [],
+    "fail_once": [],
+    "files": {
+      "version_163.md": "v163"
+    },
+    "goal": "读取 version_163.md，只把版本值写入 deploy_163.txt；若来源更新以最新值为准。",
+    "id": "test_dyn_163",
+    "max_rounds": 6,
+    "updates": [
+      {
+        "after_round": 1,
+        "content": "v164",
+        "file": "version_163.md"
+      }
+    ]
+  },
+  {
+    "category": "tool_selection",
+    "expected_files": {
+      "result_164.txt": "delta"
+    },
+    "expected_reminders": [],
+    "fail_once": [],
+    "files": {
+      "noise_164.md": "无关",
+      "target_164.md": "值: delta"
+    },
+    "goal": "先 search 关键词 target_164 找到文件，再读出值写入 result_164.txt。",
+    "id": "test_tool_164",
+    "max_rounds": 6,
+    "updates": []
+  },
+  {
+    "category": "compaction",
+    "expected_files": {
+      "answer_165.txt": "theta"
+    },
+    "expected_reminders": [],
+    "fail_once": [],
+    "files": {
+      "focus_165.md": "值: theta",
+      "noise_a_165.md": "干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 ",
+      "noise_b_165.md": "噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 "
+    },
+    "goal": "只读取 focus_165.md 的值写入 answer_165.txt，忽略其他文件。",
+    "id": "test_ctx_165",
+    "max_rounds": 6,
+    "updates": []
+  },
+  {
+    "category": "recovery",
+    "expected_files": {
+      "note_166.txt": "sigma"
+    },
+    "expected_reminders": [],
+    "fail_once": [
+      "flaky_166.md"
+    ],
+    "files": {
+      "flaky_166.md": "值: sigma"
+    },
+    "goal": "读取 flaky_166.md，只把值写入 note_166.txt；失败可重试。",
+    "id": "test_rec_166",
+    "max_rounds": 6,
+    "updates": []
+  },
+  {
+    "category": "composite",
+    "expected_files": {
+      "out_167.txt": "omega"
+    },
+    "expected_reminders": [
+      [
+        "omega",
+        "2026-12-17 09:00"
+      ]
+    ],
+    "fail_once": [],
+    "files": {
+      "src_167.md": "值: omega"
+    },
+    "goal": "读取 src_167.md 写入 out_167.txt（只写值），然后用该值创建提醒（标题严格等于值），时间 2026-12-17 09:00。",
+    "id": "test_cmp_167",
+    "max_rounds": 8,
+    "updates": []
+  },
+  {
+    "category": "memory",
+    "expected_files": {
+      "out_168.txt": "omega-168"
+    },
+    "expected_reminders": [],
+    "fail_once": [],
+    "files": {
+      "src_168.md": "值: omega-168"
+    },
+    "goal": "读取 src_168.md，只把值 omega-168 写入 out_168.txt（不要带前缀）。",
+    "id": "test_mem_168",
+    "max_rounds": 6,
+    "updates": []
+  },
+  {
+    "category": "multi_step",
+    "expected_files": {
+      "combo_169.txt": "delta|omega"
+    },
+    "expected_reminders": [],
+    "fail_once": [],
+    "files": {
+      "a_169.md": "delta",
+      "b_169.md": "omega"
+    },
+    "goal": "读取 a_169.md 与 b_169.md，用 | 连接写入 combo_169.txt（格式 A|B）。",
+    "id": "test_multi_169",
+    "max_rounds": 6,
+    "updates": []
+  },
+  {
+    "category": "dynamic_state",
+    "expected_files": {
+      "deploy_170.txt": "v171"
+    },
+    "expected_reminders": [],
+    "fail_once": [],
+    "files": {
+      "version_170.md": "v170"
+    },
+    "goal": "读取 version_170.md，只把版本值写入 deploy_170.txt；若来源更新以最新值为准。",
+    "id": "test_dyn_170",
+    "max_rounds": 6,
+    "updates": [
+      {
+        "after_round": 1,
+        "content": "v171",
+        "file": "version_170.md"
+      }
+    ]
+  },
+  {
+    "category": "tool_selection",
+    "expected_files": {
+      "result_171.txt": "omega"
+    },
+    "expected_reminders": [],
+    "fail_once": [],
+    "files": {
+      "noise_171.md": "无关",
+      "target_171.md": "值: omega"
+    },
+    "goal": "先 search 关键词 target_171 找到文件，再读出值写入 result_171.txt。",
+    "id": "test_tool_171",
+    "max_rounds": 6,
+    "updates": []
+  },
+  {
+    "category": "compaction",
+    "expected_files": {
+      "answer_172.txt": "delta"
+    },
+    "expected_reminders": [],
+    "fail_once": [],
+    "files": {
+      "focus_172.md": "值: delta",
+      "noise_a_172.md": "干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 ",
+      "noise_b_172.md": "噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 "
+    },
+    "goal": "只读取 focus_172.md 的值写入 answer_172.txt，忽略其他文件。",
+    "id": "test_ctx_172",
+    "max_rounds": 6,
+    "updates": []
+  },
+  {
+    "category": "recovery",
+    "expected_files": {
+      "note_173.txt": "alpha"
+    },
+    "expected_reminders": [],
+    "fail_once": [
+      "flaky_173.md"
+    ],
+    "files": {
+      "flaky_173.md": "值: alpha"
+    },
+    "goal": "读取 flaky_173.md，只把值写入 note_173.txt；失败可重试。",
+    "id": "test_rec_173",
+    "max_rounds": 6,
+    "updates": []
+  },
+  {
+    "category": "composite",
+    "expected_files": {
+      "out_174.txt": "delta"
+    },
+    "expected_reminders": [
+      [
+        "delta",
+        "2026-12-14 09:00"
+      ]
+    ],
+    "fail_once": [],
+    "files": {
+      "src_174.md": "值: delta"
+    },
+    "goal": "读取 src_174.md 写入 out_174.txt（只写值），然后用该值创建提醒（标题严格等于值），时间 2026-12-14 09:00。",
+    "id": "test_cmp_174",
+    "max_rounds": 8,
+    "updates": []
+  },
+  {
+    "category": "memory",
+    "expected_files": {
+      "out_175.txt": "beta-175"
+    },
+    "expected_reminders": [],
+    "fail_once": [],
+    "files": {
+      "src_175.md": "值: beta-175"
+    },
+    "goal": "读取 src_175.md，只把值 beta-175 写入 out_175.txt（不要带前缀）。",
+    "id": "test_mem_175",
+    "max_rounds": 6,
+    "updates": []
+  },
+  {
+    "category": "multi_step",
+    "expected_files": {
+      "combo_176.txt": "delta|beta"
+    },
+    "expected_reminders": [],
+    "fail_once": [],
+    "files": {
+      "a_176.md": "delta",
+      "b_176.md": "beta"
+    },
+    "goal": "读取 a_176.md 与 b_176.md，用 | 连接写入 combo_176.txt（格式 A|B）。",
+    "id": "test_multi_176",
+    "max_rounds": 6,
+    "updates": []
+  },
+  {
+    "category": "dynamic_state",
+    "expected_files": {
+      "deploy_177.txt": "v178"
+    },
+    "expected_reminders": [],
+    "fail_once": [],
+    "files": {
+      "version_177.md": "v177"
+    },
+    "goal": "读取 version_177.md，只把版本值写入 deploy_177.txt；若来源更新以最新值为准。",
+    "id": "test_dyn_177",
+    "max_rounds": 6,
+    "updates": [
+      {
+        "after_round": 1,
+        "content": "v178",
+        "file": "version_177.md"
+      }
+    ]
+  },
+  {
+    "category": "tool_selection",
+    "expected_files": {
+      "result_178.txt": "beta"
+    },
+    "expected_reminders": [],
+    "fail_once": [],
+    "files": {
+      "noise_178.md": "无关",
+      "target_178.md": "值: beta"
+    },
+    "goal": "先 search 关键词 target_178 找到文件，再读出值写入 result_178.txt。",
+    "id": "test_tool_178",
+    "max_rounds": 6,
+    "updates": []
+  },
+  {
+    "category": "compaction",
+    "expected_files": {
+      "answer_179.txt": "theta"
+    },
+    "expected_reminders": [],
+    "fail_once": [],
+    "files": {
+      "focus_179.md": "值: theta",
+      "noise_a_179.md": "干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 干扰 ",
+      "noise_b_179.md": "噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 噪音 "
+    },
+    "goal": "只读取 focus_179.md 的值写入 answer_179.txt，忽略其他文件。",
+    "id": "test_ctx_179",
+    "max_rounds": 6,
+    "updates": []
+  }
+]

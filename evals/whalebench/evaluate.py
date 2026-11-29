@@ -1,4 +1,4 @@
-"""WhaleBench Pilot 评测入口。
+﻿"""WhaleBench Pilot 评测入口。
 
     python -m evals.whalebench.evaluate --model deepseek-flash --limit 20
 """
@@ -17,6 +17,7 @@ from evals.whalebench.run import run_task
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--model", default="")
+    parser.add_argument("--split", default="pilot", choices=("pilot", "dev", "test"))
     parser.add_argument("--limit", type=int, default=20)
     parser.add_argument("--out", default="evals/whalebench/results")
     args = parser.parse_args()
@@ -26,7 +27,14 @@ def main() -> int:
 
         config.MODEL_NAME = args.model
 
-    selected = tasks()[: max(1, args.limit)]
+    if args.split == "pilot":
+        selected = tasks()[: max(1, args.limit)]
+    else:
+        from evals.whalebench.build_splits import load_split, verify_frozen
+
+        if verify_frozen().get(f"{args.split}_v1") != "ok":
+            raise SystemExit(f"{args.split}_v1 冻结文件校验失败，拒绝运行")
+        selected = load_split(f"{args.split}_v1")[: max(1, args.limit)]
     results = []
     for task in selected:
         result = run_task(task)
@@ -58,7 +66,7 @@ def main() -> int:
     }
     out_dir = Path(__file__).resolve().parents[2] / args.out
     out_dir.mkdir(parents=True, exist_ok=True)
-    name = f"pilot_{args.model or 'default'}_{len(results)}.json".replace("/", "_")
+    name = f"{args.split}_{args.model or 'default'}_{len(results)}.json".replace("/", "_")
     (out_dir / name).write_text(
         json.dumps(summary, ensure_ascii=False, indent=2), encoding="utf-8"
     )
