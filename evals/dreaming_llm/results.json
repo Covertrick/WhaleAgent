@@ -1,0 +1,136 @@
+{
+  "model": "deepseek-flash",
+  "cases": 12,
+  "rules_passed": 5,
+  "llm_passed": 10,
+  "llm_tokens_total": 5607,
+  "rows": [
+    {
+      "case": "correction",
+      "rules_ok": true,
+      "rules_fail": [],
+      "llm_ok": true,
+      "llm_fail": [],
+      "llm_ops": 1,
+      "llm_tokens": 417
+    },
+    {
+      "case": "scope_split",
+      "rules_ok": false,
+      "rules_fail": [
+        "missing:SQLite"
+      ],
+      "llm_ok": false,
+      "llm_fail": [
+        "missing:SQLite"
+      ],
+      "llm_ops": 1,
+      "llm_tokens": 488
+    },
+    {
+      "case": "duplicate",
+      "rules_ok": false,
+      "rules_fail": [
+        "duplicated:简短=3>1"
+      ],
+      "llm_ok": true,
+      "llm_fail": [],
+      "llm_ops": 1,
+      "llm_tokens": 570
+    },
+    {
+      "case": "unrelated",
+      "rules_ok": true,
+      "rules_fail": [],
+      "llm_ok": true,
+      "llm_fail": [],
+      "llm_ops": 1,
+      "llm_tokens": 411
+    },
+    {
+      "case": "negation",
+      "rules_ok": false,
+      "rules_fail": [
+        "missing:不要用"
+      ],
+      "llm_ok": true,
+      "llm_fail": [],
+      "llm_ops": 1,
+      "llm_tokens": 635
+    },
+    {
+      "case": "time_update",
+      "rules_ok": true,
+      "rules_fail": [],
+      "llm_ok": true,
+      "llm_fail": [],
+      "llm_ops": 1,
+      "llm_tokens": 557
+    },
+    {
+      "case": "owner_update",
+      "rules_ok": true,
+      "rules_fail": [],
+      "llm_ok": true,
+      "llm_fail": [],
+      "llm_ops": 1,
+      "llm_tokens": 428
+    },
+    {
+      "case": "room_update",
+      "rules_ok": false,
+      "rules_fail": [
+        "missing:C03",
+        "stale:B12"
+      ],
+      "llm_ok": true,
+      "llm_fail": [],
+      "llm_ops": 1,
+      "llm_tokens": 441
+    },
+    {
+      "case": "merge_dupes",
+      "rules_ok": false,
+      "rules_fail": [
+        "duplicated:PG=2>1"
+      ],
+      "llm_ok": true,
+      "llm_fail": [],
+      "llm_ops": 1,
+      "llm_tokens": 538
+    },
+    {
+      "case": "repeat_conflict",
+      "rules_ok": false,
+      "rules_fail": [
+        "stale:PostgreSQL"
+      ],
+      "llm_ok": true,
+      "llm_fail": [],
+      "llm_ops": 1,
+      "llm_tokens": 535
+    },
+    {
+      "case": "constraint_add",
+      "rules_ok": true,
+      "rules_fail": [],
+      "llm_ok": false,
+      "llm_fail": [
+        "missing:SQLite"
+      ],
+      "llm_ops": 0,
+      "llm_tokens": 0
+    },
+    {
+      "case": "multi_fact",
+      "rules_ok": false,
+      "rules_fail": [
+        "stale:MySQL"
+      ],
+      "llm_ok": true,
+      "llm_fail": [],
+      "llm_ops": 2,
+      "llm_tokens": 587
+    }
+  ]
+}

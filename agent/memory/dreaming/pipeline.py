@@ -233,10 +233,17 @@ class DreamingPipeline:
                 {"entity_id": note_id, "change": "create", "reason": event["event_type"]}
             )
             if key and value:
+                # 只淘汰「同一个 key」的旧值；不同 key 的记忆不能被误伤
+                def _same_key(text: str) -> bool:
+                    head = text.split("=", 1)[0].strip()
+                    return "=" in text and head == key
+
                 older = [
                     n
                     for n in existing
-                    if n["status"] == "VERIFIED" and n["content"] != content
+                    if n["status"] == "VERIFIED"
+                    and n["content"] != content
+                    and _same_key(n["content"])
                 ]
                 for old in older:
                     self.notes.supersede(old["note_id"], note_id)
