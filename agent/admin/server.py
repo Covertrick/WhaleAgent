@@ -407,6 +407,22 @@ def build_app(port: int = 8787):
         result = representations.delete_propagation(db, note_id)
         return {"archived": note_id, **result}
 
+    @app.get("/api/memory/conflicts")
+    def api_memory_conflicts(_: dict = Depends(require_operator)):
+        from agent.memory.dreaming import query as memory_query
+
+        return memory_query.conflicts()
+
+    @app.get("/api/memory/diff")
+    def api_memory_diff(
+        from_version: str = Query(..., alias="from"),
+        to_version: str = Query(..., alias="to"),
+        _: dict = Depends(require_operator),
+    ):
+        from agent.memory.dreaming import query as memory_query
+
+        return memory_query.diff_versions(None, from_version, to_version)
+
     @app.get("/api/memory/injected")
     def api_memory_injected(_: dict = Depends(require_operator)):
         from agent.memory.dreaming import query as memory_query

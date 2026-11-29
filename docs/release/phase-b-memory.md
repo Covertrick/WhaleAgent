@@ -15,6 +15,9 @@
 | L3 每 Run 注入记录 | `injected_runs` 表 + `record_injection()`；`open_turn` 冻结时写入 | `/api/memory/runs/{run_id}` |
 | L3 每行注入来源 | `injected_items(version_id,note_id,reason,score)`；`build_injected` 写入选入原因 | `/api/memory/injected` 返回 `items`；真实 demo 版本 3 条 / 28 token |
 | 异步 Worker | `worker.py`：后台线程 + 队列 + 单次预算 + 失败隔离 | 测试：enqueue 后状态 `published`、version `memory_v1` |
+| 调度触发 | `scheduler.py`：pending ≥ 阈值（默认 10）或 pending>0 且空闲 ≥60m；受 `QQ_MEMORY_DREAMING` 保护 | 测试：3 条不触发、12 条触发、空闲触发、开关关闭不触发 |
+| Conflict Review | `GET /api/memory/conflicts`：DISPUTED + 双方来源 | 测试：标记 DISPUTED 后能列出 sources |
+| 版本 Diff | `GET /api/memory/diff?from=&to=`：added/removed/changed | 测试：状态变化被识别；缺快照返回 `recorded=false` |
 | Prompt Injection 防护 | `sanitize.py`：中英文「忽略以上指令 / system: / 你现在是」等模式，逐行剔除 | 测试：恶意行被移除、正常行保留 |
 | 多租户 | `representations` 带 `tenant_id`，查询强制过滤 | 测试：tenant-a 建的页在 tenant-b 查不到 |
 | 删除 API | `POST /api/memory/notes/{id}/delete`：归档 + 传播 | 服务端路由已加 |

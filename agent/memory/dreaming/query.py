@@ -188,6 +188,85 @@ def run_injection(db_path: Path | None = None, run_id: str = "") -> dict[str, An
     return {"recorded": True, **dict(row)}
 
 
+def conflicts(db_path: Path | None = None, *, limit: int = 50) -> dict[str, Any]:
+    """DISPUTED 笔记：双方证据并列，供人工裁决。"""
+    path = _db(db_path)
+    if not path.is_file():
+        return {"recorded": False, "items": []}
+    with session(path) as conn:
+        rows = conn.execute(
+            "SELECT note_id, owner_id, scope, type, content, updated_at "
+            "FROM notes WHERE status='DISPUTED' ORDER BY updated_at DESC LIMIT ?",
+            (limit,),
+        ).fetchall()
+        items = []
+        for row in rows:
+            sources = conn.execute(
+                "SELECT event_id, quoted_text FROM note_sources WHERE note_id=?",
+                (row["note_id"],),
+            ).fetchall()
+            items.append(
+                {
+                    **dict(row),
+                    "sources": [dict(s) for s in sources],
+                }
+            )
+    return {"recorded": bool(items), "items": items}
+
+
+def diff_versions(
+    db_path: Path | None, from_version: str, to_version: str
+) -> dict[str, Any]:
+    """两个 memory 版本的差异：新增 / 删除 / 状态变化。"""
+    path = _db(db_path)
+    if not path.is_file():
+        return {"recorded": False, "added": [], "removed": [], "changed": []}
+    with session(path) as conn:
+        def _snap(version: str) -> dict[str, dict]:
+            rows = conn.execute(
+                "SELECT note_id, status, content FROM note_snapshots WHERE version=?",
+                (version,),
+            ).fetchall()
+            return {row["note_id"]: dict(row) for row in rows}
+
+        before = _snap(from_version)
+        after = _snap(to_version)
+    if not before or not after:
+        return {
+            "recorded": False,
+            "from": from_version,
+            "to": to_version,
+            "added": [],
+            "removed": [],
+            "changed": [],
+            "note": "版本快照缺失",
+        }
+    added = [
+        {"note_id": nid, **after[nid]} for nid in sorted(set(after) - set(before))
+    ]
+    removed = [
+        {"note_id": nid, **before[nid]} for nid in sorted(set(before) - set(after))
+    ]
+    changed = [
+        {
+            "note_id": nid,
+            "from_status": before[nid]["status"],
+            "to_status": after[nid]["status"],
+            "content": after[nid]["content"],
+        }
+        for nid in sorted(set(before) & set(after))
+        if before[nid]["status"] != after[nid]["status"]
+    ]
+    return {
+        "recorded": True,
+        "from": from_version,
+        "to": to_version,
+        "added": added,
+        "removed": removed,
+        "changed": changed,
+    }
+
+
 def injected(db_path: Path | None = None) -> dict[str, Any]:
     path = _db(db_path)
     if not path.is_file():

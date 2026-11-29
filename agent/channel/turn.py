@@ -81,6 +81,9 @@ def _freeze_memory(run) -> None:
             version_id=str(latest.get("injected_context_version") or ""),
             token_count=0,
         )
+        from agent.memory.dreaming import scheduler
+
+        scheduler.maybe_schedule(run, db_path=db)
     except Exception:
         return
 

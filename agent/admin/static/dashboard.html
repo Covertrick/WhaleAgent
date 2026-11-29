@@ -2135,6 +2135,169 @@
         </div>
       </div>
     </section>
+
+    <!-- 对照（Diff / 冲突）：versions / diff / conflicts 三路请求各自独立，失败互不连坐 -->
+    <section v-show="tab==='memconf'" class="space-y-3">
+      <!-- 1. 记忆 Diff：版本下拉 + 对比 -->
+      <div class="card p-3 space-y-3">
+        <div class="flex flex-wrap items-center gap-2">
+          <h2 class="text-sm font-medium mr-auto">记忆 Diff</h2>
+          <button @click="loadMcVersions" :disabled="mcVersionsLoading"
+                  class="tap px-3 py-1 rounded-lg bg-slate-700 text-xs disabled:opacity-60">
+            {{ mcVersionsLoading ? '加载中…' : '刷新版本' }}
+          </button>
+        </div>
+
+        <!-- 版本这一路自己的错误条与重试 -->
+        <div v-if="mcVersionsErr" class="text-xs text-rose-300 break-words flex flex-wrap items-center gap-2">
+          <span>版本列表加载失败：{{ mcVersionsErr }}</span>
+          <button @click="loadMcVersions" class="tap px-2 py-1 rounded-lg bg-slate-700 text-[11px]">重试</button>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-2 sm:items-end">
+          <label class="text-xs text-slate-400 flex-1 min-w-0" for="memconf-from">从
+            <select id="memconf-from" v-model="mcFrom"
+                    class="mt-1 w-full bg-black/30 border border-slate-600 rounded-xl px-3 py-2 text-sm">
+              <option value="">选择版本</option>
+              <option v-for="v in mcVersions" :key="'mcf-'+v" :value="v">{{ v }}</option>
+            </select>
+          </label>
+          <label class="text-xs text-slate-400 flex-1 min-w-0" for="memconf-to">到
+            <select id="memconf-to" v-model="mcTo"
+                    class="mt-1 w-full bg-black/30 border border-slate-600 rounded-xl px-3 py-2 text-sm">
+              <option value="">选择版本</option>
+              <option v-for="v in mcVersions" :key="'mct-'+v" :value="v">{{ v }}</option>
+            </select>
+          </label>
+          <button @click="loadMcDiff" :disabled="mcDiffLoading || !mcFrom || !mcTo"
+                  class="tap px-4 py-2 rounded-xl bg-teal-700/80 text-sm disabled:opacity-60">
+            {{ mcDiffLoading ? '对比中…' : '对比' }}
+          </button>
+        </div>
+
+        <div v-if="!mcVersions.length && !mcVersionsLoading && !mcVersionsErr"
+             class="text-xs text-slate-500 flex flex-wrap items-center gap-1.5">
+          <span class="nr">NOT_RECORDED</span><span>还没有记忆版本，无法对比</span>
+        </div>
+
+        <!-- Diff 这一路自己的错误条与重试 -->
+        <div v-if="mcDiffErr" class="text-xs text-rose-300 break-words flex flex-wrap items-center gap-2">
+          <span>Diff 加载失败：{{ mcDiffErr }}</span>
+          <button @click="loadMcDiff" class="tap px-3 py-1 rounded-lg bg-slate-700 text-xs">重试</button>
+        </div>
+        <p v-else-if="!mcDiff" class="text-xs text-slate-500">选择两个版本后点「对比」。</p>
+        <div v-else-if="mcDiff.recorded === false" class="text-xs text-slate-400 break-words flex flex-wrap items-center gap-1.5">
+          <span class="nr">NOT_RECORDED</span><span>{{ mcDiff.note || '后端未记录该区间的记忆差异。' }}</span>
+        </div>
+        <template v-else>
+          <p class="text-[11px] text-slate-500 break-all">
+            {{ mcDiff.from || '—' }} → {{ mcDiff.to || '—' }}
+            · 新增 {{ mcDiffAdded.length }} / 删除 {{ mcDiffRemoved.length }} / 状态变化 {{ mcDiffChanged.length }}
+          </p>
+
+          <!-- 新增：绿色 + -->
+          <div class="space-y-1.5">
+            <p class="text-xs text-teal-300/80">新增（{{ mcDiffAdded.length }}）</p>
+            <p v-if="!mcDiffAdded.length" class="text-xs text-slate-500">无新增</p>
+            <div v-for="(it, i) in mcDiffAdded" :key="'mc-add-'+i+'-'+(it.note_id||'')"
+                 class="rounded-lg bg-black/20 p-2 diff-row diff-row-add">
+              <div class="flex flex-wrap items-center gap-1.5 text-xs">
+                <span class="diff-add font-semibold">+</span>
+                <span v-if="missing(it.note_id)" class="nr">NOT_RECORDED</span>
+                <span v-else class="mono text-slate-200 break-all">{{ it.note_id }}</span>
+                <span v-if="missing(it.status)" class="nr">NOT_RECORDED</span>
+                <span v-else class="tag tag-slate">{{ it.status }}</span>
+              </div>
+              <p class="text-xs text-slate-300 mt-1 break-words">{{ mcClip(it.content, 100) }}</p>
+            </div>
+          </div>
+
+          <!-- 删除：红色 − -->
+          <div class="space-y-1.5">
+            <p class="text-xs text-teal-300/80">删除（{{ mcDiffRemoved.length }}）</p>
+            <p v-if="!mcDiffRemoved.length" class="text-xs text-slate-500">无删除</p>
+            <div v-for="(it, i) in mcDiffRemoved" :key="'mc-del-'+i+'-'+(it.note_id||'')"
+                 class="rounded-lg bg-black/20 p-2 diff-row diff-row-remove">
+              <div class="flex flex-wrap items-center gap-1.5 text-xs">
+                <span class="diff-remove font-semibold">−</span>
+                <span v-if="missing(it.note_id)" class="nr">NOT_RECORDED</span>
+                <span v-else class="mono text-slate-200 break-all">{{ it.note_id }}</span>
+                <span v-if="missing(it.status)" class="nr">NOT_RECORDED</span>
+                <span v-else class="tag tag-slate">{{ it.status }}</span>
+              </div>
+              <p class="text-xs text-slate-300 mt-1 break-words">{{ mcClip(it.content, 100) }}</p>
+            </div>
+          </div>
+
+          <!-- 状态变化：黄色 ~，from_status → to_status -->
+          <div class="space-y-1.5">
+            <p class="text-xs text-teal-300/80">状态变化（{{ mcDiffChanged.length }}）</p>
+            <p v-if="!mcDiffChanged.length" class="text-xs text-slate-500">无状态变化</p>
+            <div v-for="(it, i) in mcDiffChanged" :key="'mc-chg-'+i+'-'+(it.note_id||'')"
+                 class="rounded-lg bg-black/20 p-2 diff-row diff-row-change">
+              <div class="flex flex-wrap items-center gap-1.5 text-xs">
+                <span class="diff-change font-semibold">~</span>
+                <span v-if="missing(it.note_id)" class="nr">NOT_RECORDED</span>
+                <span v-else class="mono text-slate-200 break-all">{{ it.note_id }}</span>
+                <span v-if="missing(it.from_status)" class="nr">NOT_RECORDED</span>
+                <span v-else class="tag tag-slate">{{ it.from_status }}</span>
+                <span class="text-slate-500">→</span>
+                <span v-if="missing(it.to_status)" class="nr">NOT_RECORDED</span>
+                <span v-else class="tag tag-slate">{{ it.to_status }}</span>
+              </div>
+              <p class="text-xs text-slate-300 mt-1 break-words">{{ mcClip(it.content, 100) }}</p>
+            </div>
+          </div>
+        </template>
+      </div>
+
+      <!-- 2. Conflict Review：DISPUTED 笔记 + 双方来源 -->
+      <div class="card p-3 space-y-3">
+        <div class="flex flex-wrap items-center gap-2">
+          <h2 class="text-sm font-medium mr-auto">Conflict Review</h2>
+          <button @click="loadMcConflicts" :disabled="mcConflictLoading"
+                  class="tap px-3 py-1 rounded-lg bg-slate-700 text-xs disabled:opacity-60">
+            {{ mcConflictLoading ? '加载中…' : '刷新' }}
+          </button>
+        </div>
+
+        <div v-if="mcConflictErr" class="text-xs text-rose-300 break-words flex flex-wrap items-center gap-2">
+          <span>冲突加载失败：{{ mcConflictErr }}</span>
+          <button @click="loadMcConflicts" class="tap px-3 py-1 rounded-lg bg-slate-700 text-xs">重试</button>
+        </div>
+        <p v-else-if="mcConflictLoading && !mcConflict" class="text-xs text-slate-500">加载中…</p>
+        <div v-else-if="!mcConflict || mcConflict.recorded === false || !mcConflictItems.length"
+             class="text-xs text-slate-500 flex flex-wrap items-center gap-1.5">
+          <span class="nr">NOT_RECORDED</span><span>没有 DISPUTED 记忆</span>
+        </div>
+        <div v-else class="space-y-2">
+          <div v-for="(c, i) in mcConflictItems" :key="'mc-conf-'+i+'-'+(c.note_id||'')"
+               class="rounded-xl bg-black/20 p-3 space-y-2">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span v-if="missing(c.note_id)" class="nr">NOT_RECORDED</span>
+              <span v-else class="tag tag-slate mono break-all">{{ c.note_id }}</span>
+              <span v-if="!missing(c.scope)" class="tag tag-slate break-all">{{ c.scope }}</span>
+              <span v-if="!missing(c.type)" class="tag tag-slate break-all">{{ c.type }}</span>
+              <span v-if="!missing(c.updated_at)" class="text-[10px] text-slate-500 ml-auto">{{ fmtTime(c.updated_at) }}</span>
+            </div>
+            <p class="text-sm text-slate-100 break-words whitespace-pre-wrap">{{ c.content || '—' }}</p>
+            <div class="space-y-1">
+              <p class="text-[11px] text-slate-500">来源 sources（{{ mcSources(c).length }}）</p>
+              <div v-if="!mcSources(c).length" class="text-xs text-slate-500 flex flex-wrap items-center gap-1.5">
+                <span class="nr">NOT_RECORDED</span><span>没有来源引用</span>
+              </div>
+              <div v-else class="space-y-1">
+                <div v-for="(s, si) in mcSources(c)" :key="'mc-src-'+i+'-'+si"
+                     class="rounded-lg bg-black/20 p-2 text-[11px] space-y-0.5">
+                  <p class="mono text-slate-300 break-all">{{ s.event_id || '—' }}</p>
+                  <p class="text-slate-400 break-words">{{ mcClip(s.quoted_text, 100) }}</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
       </main>
     </div>
   </template>
@@ -2227,6 +2390,8 @@ createApp({
       { id: 'memver', label: '版本' },
       // —— Wiki：L2 页面 + L3 注入来源（只读）——
       { id: 'memwiki', label: 'Wiki' },
+      // —— 对照：记忆版本 Diff + DISPUTED 冲突复核（只读）——
+      { id: 'memconf', label: 'Diff / 冲突' },
     ];
     // 左侧导航分组：每个导航项对应一个 tab 值，未激活不高亮
     const TAB_MAP = {};
@@ -2235,7 +2400,7 @@ createApp({
       { key: 'observe', label: '观察', ids: ['overview', 'runs', 'metrics', 'state', 'evidence', 'replay'] },
       { key: 'talk', label: '对话', ids: ['chat'] },
       { key: 'exec', label: '执行', ids: ['plan', 'ledger', 'policies'] },
-      { key: 'memory', label: '记忆', ids: ['memory', 'memver', 'memwiki'] },
+      { key: 'memory', label: '记忆', ids: ['memory', 'memver', 'memwiki', 'memconf'] },
       { key: 'data', label: '数据', ids: ['sched', 'knowledge', 'mem', 'vault'] },
     ];
     const navGroups = NAV_GROUPS.map(g => ({
@@ -3807,6 +3972,105 @@ createApp({
       return s.length > len ? s.slice(0, len) + '…' : s;
     }
 
+    // ============ 对照（Diff / 冲突）：versions / diff / conflicts 三路各自独立 ============
+    // 每路一个「数据 / err / loading」三元组：失败只写自己的 err，重试也只重拉自己那一路。
+    const mcVersions = ref([]), mcVersionsErr = ref(''), mcVersionsLoading = ref(false);
+    const mcFrom = ref(''), mcTo = ref('');
+    const mcDiff = ref(null), mcDiffErr = ref(''), mcDiffLoading = ref(false);
+    const mcConflict = ref(null), mcConflictErr = ref(''), mcConflictLoading = ref(false);
+    // 只保留对象数组，防止后端给 null / 非数组时模板报错
+    const mcDiffAdded = computed(() => asList(mcDiff.value && mcDiff.value.added)
+      .filter(x => x && typeof x === 'object'));
+    const mcDiffRemoved = computed(() => asList(mcDiff.value && mcDiff.value.removed)
+      .filter(x => x && typeof x === 'object'));
+    const mcDiffChanged = computed(() => asList(mcDiff.value && mcDiff.value.changed)
+      .filter(x => x && typeof x === 'object'));
+    const mcConflictItems = computed(() => asList(mcConflict.value && mcConflict.value.items)
+      .filter(c => c && typeof c === 'object'));
+    function mcSources(c) {
+      return asList(c && c.sources).filter(s => s && typeof s === 'object');
+    }
+    // 内容截断：默认 100 字，超出加省略号
+    function mcClip(v, n) {
+      if (v === null || v === undefined) return '';
+      const s = String(v);
+      const len = (n === undefined || n === null) ? 100 : n;
+      return s.length > len ? s.slice(0, len) + '…' : s;
+    }
+    async function loadMcVersions() {
+      mcVersionsLoading.value = true; mcVersionsErr.value = '';
+      try {
+        const d = await api('/api/memory/versions');
+        const raw = asList(d && d.versions).map(v => ((v && typeof v === 'object') ? v.version : v));
+        const list = [];
+        raw.forEach(v => {
+          if (missing(v)) return;
+          const s = String(v);
+          if (list.indexOf(s) < 0) list.push(s);
+        });
+        mcVersions.value = list;
+        // 默认 from=倒数第二个、to=最后一个；用户已选的版本仍存在时保留
+        if (list.length) {
+          const defTo = list[list.length - 1];
+          const defFrom = list.length >= 2 ? list[list.length - 2] : defTo;
+          const keepFrom = list.indexOf(mcFrom.value) >= 0;
+          const keepTo = list.indexOf(mcTo.value) >= 0;
+          if (!keepFrom) mcFrom.value = defFrom;
+          if (!keepTo) mcTo.value = defTo;
+          // 选择被重置后旧的 diff 结果已不对应当前下拉，直接丢弃
+          if (!keepFrom || !keepTo) { mcDiff.value = null; mcDiffErr.value = ''; }
+        } else {
+          mcFrom.value = ''; mcTo.value = '';
+          mcDiff.value = null; mcDiffErr.value = '';
+        }
+      } catch (e) {
+        mcVersionsErr.value = String((e && e.message) || e);
+        mcVersions.value = [];
+        // 版本列表拿不到时下拉没有可选项，清空选择避免拿旧值去对比
+        mcFrom.value = ''; mcTo.value = '';
+        mcDiff.value = null; mcDiffErr.value = '';
+      } finally {
+        mcVersionsLoading.value = false;
+      }
+    }
+    let mcDiffSeq = 0;
+    async function loadMcDiff() {
+      mcDiffErr.value = ''; mcDiff.value = null;
+      const from = mcFrom.value, to = mcTo.value;
+      if (!from || !to) { mcDiffErr.value = '请选择两个版本再对比'; return; }
+      const seq = ++mcDiffSeq;
+      mcDiffLoading.value = true;
+      try {
+        const d = await api('/api/memory/diff?from=' + encodeURIComponent(from)
+          + '&to=' + encodeURIComponent(to));
+        // 下拉被改动 / 已有更新请求：丢弃这次响应，避免旧结果覆盖新结果
+        if (seq !== mcDiffSeq || from !== mcFrom.value || to !== mcTo.value) return;
+        mcDiff.value = (d && typeof d === 'object' && !Array.isArray(d)) ? d : null;
+      } catch (e) {
+        if (seq !== mcDiffSeq || from !== mcFrom.value || to !== mcTo.value) return;
+        mcDiffErr.value = String((e && e.message) || e);
+        mcDiff.value = null;
+      } finally {
+        if (seq === mcDiffSeq) mcDiffLoading.value = false;
+      }
+    }
+    async function loadMcConflicts() {
+      mcConflictLoading.value = true; mcConflictErr.value = '';
+      try {
+        const d = await api('/api/memory/conflicts');
+        mcConflict.value = (d && typeof d === 'object' && !Array.isArray(d)) ? d : null;
+      } catch (e) {
+        mcConflictErr.value = String((e && e.message) || e);
+        mcConflict.value = null;
+      } finally {
+        mcConflictLoading.value = false;
+      }
+    }
+    // 进入页签：版本 + 冲突并行拉取；diff 等用户点「对比」再发
+    function loadMcAll() {
+      return Promise.all([loadMcVersions(), loadMcConflicts()]);
+    }
+
     // 选中 Run 变化：清空四个 Inspector 的旧数据，只加载当前页签
     function loadInspectorForTab() {
       if (!selRunId.value) return Promise.resolve();
@@ -3872,6 +4136,8 @@ createApp({
       if (v === 'memver') loadMemoryVersions();
       // Wiki：进入时并行拉两个接口（各自 try/catch，互不连坐）
       if (v === 'memwiki') loadWikiAll();
+      // 对照：进入时并行拉版本列表 + 冲突列表（diff 由「对比」按钮触发）
+      if (v === 'memconf') loadMcAll();
       // Inspector 页签：选中 Run 后按当前页签拉数据（未选中时不发请求）
       if (isInspectorTabId(v)) loadInspectorForTab();
     });
@@ -3970,6 +4236,11 @@ createApp({
       wikiInjectedLoading, wikiSelPath, wikiOpen, wikiPages, wikiOwner, wikiHealth,
       wikiSel, wikiInjectedItems, wikiAnyLoading, loadWikiRepresentations,
       loadWikiInjected, loadWikiAll, pickWikiPage, toggleWikiHealth, wikiClip,
+      // 对照（记忆版本 Diff + DISPUTED 冲突）
+      mcVersions, mcVersionsErr, mcVersionsLoading, mcFrom, mcTo,
+      mcDiff, mcDiffErr, mcDiffLoading, mcDiffAdded, mcDiffRemoved, mcDiffChanged,
+      mcConflict, mcConflictErr, mcConflictLoading, mcConflictItems, mcSources, mcClip,
+      loadMcVersions, loadMcDiff, loadMcConflicts, loadMcAll,
     };
   },
 }).mount('#app');
