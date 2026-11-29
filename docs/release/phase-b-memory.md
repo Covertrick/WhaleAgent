@@ -1,4 +1,4 @@
-# Phase B：Dreaming Memory 最小闭环
+﻿# Phase B：Dreaming Memory 最小闭环
 
 > 本轮把「只有版本管理」推进到「四层各有实现 + 异步 Worker + 安全护栏」。
 > 仍不是完整 Dreaming：LLM Consolidate、动态晋升/降级、Memory Center 四层 UI 未完成。
@@ -49,6 +49,8 @@ health                      → {'pages': 1, 'broken_links': [], 'orphans': [...
 | 调度触发 | Worker 需手动 enqueue | 没有「新增 10 会话触发」「每日空闲」 |
 | 删除传播到 L0 | 只归档 note + 重建页 | 原始 transcript 不删除（合规要求需单独实现） |
 | 注入防护评估 | 仅模式匹配 + 单测 | 没有红队语料与误杀率 |
+| LLM Consolidate | **已接 hybrid**：规则创建 + LLM 合并/纠正，QQ_MEMORY_CONSOLIDATE=llm 开启 | 默认 rules，避免成本与不确定性 |
+| 动态晋升/降级 | ccess.touch 记访问、ccess.decay 降权，Injected 按 score 排序 | 参数（30 天/0.8）未经真实数据校准 |
 
 ## 5. Go / No-Go
 

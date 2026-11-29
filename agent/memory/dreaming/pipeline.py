@@ -82,7 +82,9 @@ class DreamingPipeline:
             n
             for n in self.notes.list_notes(owner_id=owner_id, status="VERIFIED", limit=200)
         ]
-        notes.sort(key=lambda n: (-float(n["importance"]), n["updated_at"]), reverse=False)
+        from agent.memory.dreaming import access
+
+        notes.sort(key=lambda n: (-access.score(n), n["updated_at"]), reverse=False)
         lines: list[str] = []
         used: list[str] = []
         chosen: list[tuple[str, str, float]] = []
@@ -97,7 +99,8 @@ class DreamingPipeline:
             chosen.append(
                 (
                     note["note_id"],
-                    f"importance={float(note['importance']):.2f} status=VERIFIED",
+                    f"importance={float(note['importance']):.2f} "
+                    f"access={int(note.get('access_count') or 0)} status=VERIFIED",
                     float(note["importance"]),
                 )
             )
@@ -116,6 +119,7 @@ class DreamingPipeline:
                     "VALUES (?,?,?,?)",
                     (version_id, note_id, reason, score),
                 )
+        access.touch(self.db_path, used)
         return {
             "version_id": version_id,
             "content": content,
@@ -139,6 +143,8 @@ class DreamingPipeline:
         budget_tokens: int = 400,
         max_events: int = 200,
         validate_hook=None,
+        consolidate: str = "rules",
+        consolidate_model=None,
     ) -> dict[str, Any]:
         from agent.memory.state_engine import extract_claims
 
@@ -272,6 +278,16 @@ class DreamingPipeline:
 
         if validate_hook is not None:
             validate_hook(manifest)
+
+        if consolidate == "llm":
+            # hybrid：规则负责「创建」，LLM 只负责在既有记忆里合并/纠正
+            from agent.memory.dreaming.consolidate_llm import consolidate as llm_consolidate
+
+            llm_result = llm_consolidate(
+                self.db_path, owner_id, model_step=consolidate_model
+            )
+            manifest["llm_status"] = llm_result.get("status")
+            manifest["llm_ops"] = int(llm_result.get("ok_ops") or 0)
 
         version = self._publish(owner_id=owner_id, dream_id=dream_id)
         injected = self.build_injected(owner_id=owner_id, budget_tokens=budget_tokens)

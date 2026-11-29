@@ -5,6 +5,7 @@
 
 from __future__ import annotations
 
+import os
 import queue
 import threading
 import time
@@ -23,6 +24,8 @@ class DreamingWorker:
         self.db_path = Path(db_path)
         self.budget_events = int(budget_events)
         self.poll_interval = float(poll_interval)
+        mode = (os.getenv("QQ_MEMORY_CONSOLIDATE") or "rules").strip().lower()
+        self.consolidate = "llm" if mode == "llm" else "rules"
         self._queue: "queue.Queue[str]" = queue.Queue()
         self._stop = threading.Event()
         self._thread: threading.Thread | None = None
@@ -59,7 +62,11 @@ class DreamingWorker:
                 continue
             started = time.time()
             try:
-                result = pipeline.run(owner_id=owner, max_events=self.budget_events)
+                result = pipeline.run(
+                    owner_id=owner,
+                    max_events=self.budget_events,
+                    consolidate=self.consolidate,
+                )
                 state = {
                     "owner_id": owner,
                     "status": result.get("status"),
