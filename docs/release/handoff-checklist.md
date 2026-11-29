@@ -11,7 +11,13 @@
 python -m unittest discover -s tests -t . -q
 ```
 
-期望：`Ran 544 tests ... OK`（数字以最新提交为准）。
+期望：`Ran 551 tests ... OK`（数字以最新提交为准）。
+
+```bash
+python -m scripts.backup_drill
+```
+
+期望：`ok: true`，`files == restored_files`。
 
 ---
 
