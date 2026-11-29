@@ -9,7 +9,8 @@ from pathlib import Path
 _STATIC = Path(__file__).resolve().parent / "static"
 
 
-def start_admin_thread(port: int) -> None:
+def build_app(port: int = 8787):
+    """构建 FastAPI app（不起线程），便于 TestClient 覆盖路由。"""
     import uvicorn
     from fastapi import Cookie, Depends, FastAPI, Header, HTTPException, Query, Response
     from fastapi.responses import (
@@ -59,13 +60,12 @@ def start_admin_thread(port: int) -> None:
         token: str | None = Query(None),
         sess: str | None = Cookie(default=None, alias=SESSION_COOKIE),
     ) -> dict:
-        raw = token or sess
-        if not raw:
-            raise HTTPException(401, "需要 Magic Link 登录")
+        from agent.admin.auth import AuthError, resolve_user
+
         try:
-            return verify_magic_token(raw)
-        except Exception as e:
-            raise HTTPException(401, f"登录失效：{e}") from e
+            return resolve_user(token or sess)
+        except AuthError as exc:
+            raise HTTPException(exc.status, str(exc)) from exc
 
     def require_operator(user: dict = Depends(require_owner)) -> dict:
         """运维面：运行轨迹、指标、插件。普通用户看不到。"""
@@ -418,11 +418,31 @@ def start_admin_thread(port: int) -> None:
     def root():
         return RedirectResponse("/dash")
 
+    SECURITY_HEADERS = {
+        "X-Content-Type-Options": "nosniff",
+        "Referrer-Policy": "no-referrer",
+        "X-Frame-Options": "DENY",
+        "Content-Security-Policy": (
+            "default-src 'self'; "
+            "script-src 'self' 'unsafe-inline' https://unpkg.com "
+            "https://cdn.tailwindcss.com https://cdn.jsdelivr.net; "
+            "style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; "
+            "img-src 'self' data:; connect-src 'self'; "
+            "font-src 'self' data:; object-src 'none'; base-uri 'none'; "
+            "frame-ancestors 'none'"
+        ),
+    }
+
+    def _secure(resp):
+        for key, value in SECURITY_HEADERS.items():
+            resp.headers[key] = value
+        return resp
+
     @app.get("/dash")
     def dash(token: str | None = Query(None)):
         html_path = _STATIC / "dashboard.html"
         if not html_path.is_file():
-            return HTMLResponse("<h1>dashboard.html missing</h1>", status_code=500)
+            return _secure(HTMLResponse("<h1>dashboard.html missing</h1>", status_code=500))
         if token:
             try:
                 data = verify_magic_token(token)
@@ -433,14 +453,17 @@ def start_admin_thread(port: int) -> None:
                     str(data.get("qq") or ""),
                     str(data.get("role") or "user"),
                 )
-                return resp
-            except Exception as e:
-                return HTMLResponse(
-                    f"<h1>Magic Link 无效或过期</h1><p>{e}</p>"
-                    f"<p>请私聊机器人重新发送「打开控制台」。</p>",
-                    status_code=401,
+                return _secure(resp)
+            except Exception:
+                # 固定文案：不把签名/过期细节回显给浏览器
+                return _secure(
+                    HTMLResponse(
+                        "<h1>Magic Link 无效或过期</h1>"
+                        "<p>请私聊机器人重新发送「打开控制台」。</p>",
+                        status_code=401,
+                    )
                 )
-        return FileResponse(html_path, media_type="text/html")
+        return _secure(FileResponse(html_path, media_type="text/html"))
 
     @app.get("/api/me")
     def me(user: dict = Depends(require_owner)):
@@ -473,12 +496,20 @@ def start_admin_thread(port: int) -> None:
         except Exception as e:
             raise HTTPException(400, str(e)) from e
 
+    return app
+
+
+def start_admin_thread(port: int) -> None:
+    """构建 app 并起 uvicorn 线程。"""
     from agent.admin.auth import public_host
     from agent.config import ADMIN_BIND, ADMIN_TUNNEL
 
+    app = build_app(port)
     bind = ADMIN_BIND or "127.0.0.1"
 
     def _run() -> None:
+        import uvicorn
+
         uvicorn.run(app, host=bind, port=port, log_level="warning")
 
     threading.Thread(target=_run, name="admin-api", daemon=True).start()

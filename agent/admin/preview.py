@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import logging
 import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -18,6 +19,23 @@ from urllib.parse import parse_qs, urlparse
 
 STATIC = Path(__file__).resolve().parent / "static" / "dashboard.html"
 API_PREFIX = "/api/"
+LOOPBACK = {"127.0.0.1", "::1", "localhost"}
+LOG = logging.getLogger("whaleagent.preview")
+
+SECURITY_HEADERS = {
+    "X-Content-Type-Options": "nosniff",
+    "Referrer-Policy": "no-referrer",
+    "X-Frame-Options": "DENY",
+    "Content-Security-Policy": (
+        "default-src 'self'; "
+        "script-src 'self' 'unsafe-inline' https://unpkg.com "
+        "https://cdn.tailwindcss.com https://cdn.jsdelivr.net; "
+        "style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; "
+        "img-src 'self' data:; connect-src 'self'; "
+        "font-src 'self' data:; object-src 'none'; base-uri 'none'; "
+        "frame-ancestors 'none'"
+    ),
+}
 
 
 def _json(handler: BaseHTTPRequestHandler, payload: dict, status: int = 200) -> None:
@@ -25,6 +43,8 @@ def _json(handler: BaseHTTPRequestHandler, payload: dict, status: int = 200) -> 
     handler.send_response(status)
     handler.send_header("Content-Type", "application/json; charset=utf-8")
     handler.send_header("Content-Length", str(len(body)))
+    for key, value in SECURITY_HEADERS.items():
+        handler.send_header(key, value)
     handler.end_headers()
     handler.wfile.write(body)
 
@@ -56,8 +76,10 @@ class Handler(BaseHTTPRequestHandler):
         if path.startswith(API_PREFIX):
             try:
                 return self._api(path, query)
-            except Exception as exc:  # 只读接口：错误也返回 JSON
-                return _fail(self, 500, f"{type(exc).__name__}: {exc}")
+            except Exception:
+                # 只读预览：错误细节只进本地日志，不回给客户端
+                LOG.exception("preview api failed: %s", path)
+                return _fail(self, 500, "internal error")
         return _fail(self, 404, "not found")
 
     def _dashboard(self) -> None:
@@ -67,6 +89,8 @@ class Handler(BaseHTTPRequestHandler):
         self.send_response(200)
         self.send_header("Content-Type", "text/html; charset=utf-8")
         self.send_header("Content-Length", str(len(body)))
+        for key, value in SECURITY_HEADERS.items():
+            self.send_header(key, value)
         self.end_headers()
         self.wfile.write(body)
 
@@ -176,6 +200,8 @@ class Handler(BaseHTTPRequestHandler):
         self.send_response(200)
         self.send_header("Content-Type", "text/event-stream; charset=utf-8")
         self.send_header("Cache-Control", "no-cache")
+        for key, value in SECURITY_HEADERS.items():
+            self.send_header(key, value)
         self.end_headers()
         try:
             for item in iter_event_stream(
@@ -213,7 +239,14 @@ class Handler(BaseHTTPRequestHandler):
 
 
 def serve(port: int = 8788, bind: str = "127.0.0.1") -> ThreadingHTTPServer:
-    server = ThreadingHTTPServer((bind, port), Handler)
+    """只允许回环绑定：预览服务没有任何鉴权，绑定到外部网卡等于公开全部数据。"""
+    host = str(bind or "").strip()
+    if host not in LOOPBACK:
+        raise ValueError(
+            f"preview 只允许绑定回环地址（{', '.join(sorted(LOOPBACK))}），收到 {host!r}。"
+            "需要对外提供服务请用 python -m agent.admin（带鉴权）。"
+        )
+    server = ThreadingHTTPServer((host, port), Handler)
     server.daemon_threads = True
     return server
 
@@ -223,8 +256,15 @@ def main() -> int:
     parser.add_argument("--port", type=int, default=8788)
     parser.add_argument("--bind", default="127.0.0.1")
     args = parser.parse_args()
-    server = serve(args.port, args.bind)
-    print(f"WhaleAgent preview: http://{args.bind}:{server.server_address[1]}/dash")
+    try:
+        server = serve(args.port, args.bind)
+    except ValueError as exc:
+        print(f"[preview] 拒绝启动：{exc}")
+        return 2
+    print(
+        f"WhaleAgent preview（只读、无鉴权、非生产）: "
+        f"http://{args.bind}:{server.server_address[1]}/dash"
+    )
     try:
         server.serve_forever()
     except KeyboardInterrupt:

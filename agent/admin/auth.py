@@ -114,6 +114,26 @@ def magic_link_url(token: str, *, port: int, host: str | None = None) -> str:
     return f"{base}/dash?token={token}"
 
 
+class AuthError(Exception):
+    """鉴权失败：只暴露稳定文案，不把底层异常（签名/过期细节）带出去。"""
+
+    def __init__(self, message: str, status: int = 401) -> None:
+        super().__init__(message)
+        self.status = status
+
+
+def resolve_user(raw: str | None) -> dict[str, Any]:
+    """把 cookie 或 query token 解析成身份；失败只给固定文案。"""
+    if not raw:
+        raise AuthError("需要 Magic Link 登录", 401)
+    try:
+        return verify_magic_token(raw)
+    except AuthError:
+        raise
+    except Exception as exc:  # 签名错误 / 过期 / 格式错误
+        raise AuthError("登录失效，请重新打开控制台", 401) from exc
+
+
 def build_magic_link(*, user_qq: str, port: int, role: str = "user") -> str:
     token = issue_magic_token(user_qq=user_qq, role=role)
     return magic_link_url(token, port=port)
