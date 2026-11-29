@@ -445,6 +445,20 @@ def build_app(port: int = 8787):
 
         return memory_query.diff_versions(None, from_version, to_version)
 
+    @app.post("/api/memory/transcripts/{event_id}/delete")
+    def api_memory_transcript_delete(event_id: str, _: dict = Depends(require_operator)):
+        """删除一条原始事件：打墓碑、清内容，并传播到 note 与 Wiki。"""
+        from agent.config import MEMORY_DIR
+        from agent.memory.dreaming.deletion import delete_event
+
+        db = MEMORY_DIR / "dreaming.db"
+        if not db.is_file():
+            raise HTTPException(404, "dreaming.db 不存在")
+        try:
+            return delete_event(db, event_id)
+        except KeyError as exc:
+            raise HTTPException(404, "event 不存在") from exc
+
     @app.get("/api/memory/injected")
     def api_memory_injected(_: dict = Depends(require_operator)):
         from agent.memory.dreaming import query as memory_query
