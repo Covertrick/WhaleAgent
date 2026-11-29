@@ -1,0 +1,14 @@
+{
+  "name": "whaleagent-e2e",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Control Center 浏览器端到端测试（Playwright）",
+  "scripts": {
+    "test": "playwright test",
+    "test:headed": "playwright test --headed",
+    "shots": "node screenshots.mjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.47.0"
+  }
+}

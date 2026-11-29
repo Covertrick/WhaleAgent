@@ -78,6 +78,15 @@ class VersionTests(unittest.TestCase):
         versions.rollback(self.db, "u1", self.v1)
         self.assertEqual(store.load("t1").version, before)
 
+    def test_versions_view_defaults_to_latest_owner(self) -> None:
+        from agent.memory.dreaming import query as memory_query
+
+        view = memory_query.versions_view(self.db)
+        self.assertTrue(view["recorded"])
+        self.assertEqual(view["owner_id"], "u1")
+        self.assertEqual(view["current"], self.v1)
+        self.assertEqual(view["freeze"]["memory_version"], self.v1)
+
 
 class RunRecordTests(unittest.TestCase):
     def test_memory_snapshot_roundtrip(self) -> None:

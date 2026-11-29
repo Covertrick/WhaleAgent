@@ -131,16 +131,23 @@ def dreams(db_path: Path | None = None, *, limit: int = 30) -> dict[str, Any]:
     return {"recorded": bool(items), "items": items}
 
 
-def versions_view(db_path: Path | None = None, *, owner_id: str = "global") -> dict[str, Any]:
+def versions_view(db_path: Path | None = None, *, owner_id: str = "") -> dict[str, Any]:
     path = _db(db_path)
     if not path.is_file():
         return {"recorded": False, "owner_id": owner_id}
     from agent.memory.dreaming import versions
 
-    data = versions.describe(path, owner_id)
+    owner = str(owner_id or "").strip()
+    if not owner:
+        with session(path) as conn:
+            row = conn.execute(
+                "SELECT owner_id FROM memory_versions ORDER BY created_at DESC LIMIT 1"
+            ).fetchone()
+        owner = str(row[0]) if row else "global"
+    data = versions.describe(path, owner)
     data["recorded"] = True
-    data["owner_id"] = owner_id
-    data["freeze"] = versions.freeze(path, owner_id)
+    data["owner_id"] = owner
+    data["freeze"] = versions.freeze(path, owner)
     return data
 
 

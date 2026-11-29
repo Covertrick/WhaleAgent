@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8" />
@@ -1656,6 +1656,292 @@
         </div>
       </div>
     </section>
+
+    <!-- 指标（Runtime Metrics）：只读；未埋点项一律 NOT_RECORDED，绝不用 0 冒充 -->
+    <section v-show="tab==='metrics'" class="space-y-3">
+      <div class="flex flex-wrap items-center gap-2">
+        <h2 class="text-sm font-medium mr-auto">运行时指标</h2>
+        <span v-if="rtGeneratedAt" class="text-[10px] text-slate-500 break-all">生成于 {{ fmtTime(rtGeneratedAt) }}</span>
+        <button @click="loadRuntimeMetrics" :disabled="rtLoading"
+                class="tap px-3 py-1 rounded-lg bg-slate-700 text-xs disabled:opacity-60">
+          {{ rtLoading ? '加载中…' : '刷新' }}
+        </button>
+      </div>
+
+      <!-- 错误条：只属于指标这一路，重试也只重拉这一路 -->
+      <div v-if="rtErr" class="card p-3 text-xs text-rose-300 break-words flex flex-wrap items-center gap-2">
+        <span>指标加载失败：{{ rtErr }}</span>
+        <button @click="loadRuntimeMetrics" class="tap px-3 py-1 rounded-lg bg-slate-700 text-xs">重试</button>
+      </div>
+
+      <p v-else-if="rtLoading && !rtData" class="card p-6 text-center text-sm text-slate-500">加载中…</p>
+
+      <div v-else-if="!rtData" class="card p-6 text-sm text-slate-500 flex flex-wrap items-center justify-center gap-1.5">
+        <span class="nr">NOT_RECORDED</span><span>还没有运行时指标</span>
+      </div>
+
+      <template v-else>
+        <!-- 5 个统计块：成功率 / 工具成功率 / UNKNOWN 率 / 恢复覆盖 / stale plan 率 -->
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2">
+          <div v-for="blk in rtRatioBlocks" :key="'rt-ratio-'+blk.key" class="card p-3 min-w-0">
+            <p class="text-[11px] text-slate-500">{{ blk.label }}</p>
+            <p class="mt-0.5">
+              <span v-if="!rtRecorded(blk.m)" class="nr">NOT_RECORDED</span>
+              <span v-else class="text-xl font-semibold" :class="blk.cls">{{ rtPct(blk.m) }}</span>
+            </p>
+            <p v-if="rtRecorded(blk.m)" class="text-[10px] text-slate-500 mt-0.5 break-all">
+              {{ fmtNum(blk.m.numerator) }} / {{ fmtNum(blk.m.denominator) }}
+            </p>
+            <p v-else class="text-[10px] text-slate-500 mt-0.5">无有效分母</p>
+          </div>
+        </div>
+
+        <!-- 延迟分位表：model / tool / stage_state / stage_plan -->
+        <div class="card p-3 space-y-2">
+          <p class="text-xs text-teal-300/80">延迟分位（nearest-rank，单位 ms）</p>
+          <div class="overflow-x-auto">
+            <table class="w-full text-sm min-w-[560px]">
+              <thead class="text-[11px] text-slate-500">
+                <tr class="text-left">
+                  <th class="px-3 py-2 font-normal">指标</th>
+                  <th class="px-3 py-2 font-normal">p50</th>
+                  <th class="px-3 py-2 font-normal">p95</th>
+                  <th class="px-3 py-2 font-normal">p99</th>
+                  <th class="px-3 py-2 font-normal">samples</th>
+                </tr>
+              </thead>
+              <tbody>
+                <template v-for="row in rtLatencyRows" :key="'rtl-'+row.key">
+                  <tr v-if="rtRecorded(row.m)" class="border-t border-[#2a3542]">
+                    <td class="px-3 py-2 text-xs">
+                      <span class="mono text-slate-200 break-all">{{ row.key }}</span>
+                      <span class="block text-[10px] text-slate-500">{{ row.label }}</span>
+                    </td>
+                    <td class="px-3 py-2 text-xs text-slate-200">{{ fmtDur(row.m.p50) }}</td>
+                    <td class="px-3 py-2 text-xs text-slate-200">{{ fmtDur(row.m.p95) }}</td>
+                    <td class="px-3 py-2 text-xs text-slate-200">{{ fmtDur(row.m.p99) }}</td>
+                    <td class="px-3 py-2 text-xs text-slate-400">{{ fmtNum(row.m.samples) }}</td>
+                  </tr>
+                  <tr v-else class="border-t border-[#2a3542]">
+                    <td class="px-3 py-2 text-xs">
+                      <span class="mono text-slate-200 break-all">{{ row.key }}</span>
+                      <span class="block text-[10px] text-slate-500">{{ row.label }}</span>
+                    </td>
+                    <td colspan="4" class="px-3 py-2 text-xs">
+                      <span class="nr">NOT_RECORDED</span>
+                      <span class="text-slate-500 ml-1">无样本</span>
+                    </td>
+                  </tr>
+                </template>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 未采集项：保留 key 与后端给的 reason -->
+        <div class="card p-3 space-y-2">
+          <p class="text-xs text-teal-300/80">未采集项（不作 0 展示）</p>
+          <div v-for="item in rtGapRows" :key="'rt-gap-'+item.key" class="rounded-xl bg-black/20 p-2 space-y-1">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span class="mono text-xs text-slate-200 break-all">{{ item.key }}</span>
+              <span class="nr">NOT_RECORDED</span>
+            </div>
+            <p class="text-[11px] text-slate-500 break-words">原因：{{ item.reason || '未记录原因' }}</p>
+          </div>
+        </div>
+
+        <!-- 窗口与口径提示：90/90 脚本化步时模型延迟不代表真实 LLM -->
+        <div class="space-y-1">
+          <p class="text-[11px] text-slate-500 break-words">
+            窗口 {{ fmtNum(rtWindow.runs) }} 个 Run / {{ fmtNum(rtWindow.intents) }} 个 intent
+          </p>
+          <p v-if="rtScriptedHint" class="text-[11px] text-amber-200/80 break-words">
+            <span class="tag tag-amber mr-1">脚本化</span>{{ rtScriptedHint }}
+          </p>
+        </div>
+      </template>
+    </section>
+
+    <!-- 策略（Policy Registry）：只读白名单，name@version 冻结用 -->
+    <section v-show="tab==='policies'" class="space-y-3">
+      <div class="flex flex-wrap items-center gap-2">
+        <h2 class="text-sm font-medium mr-auto">已注册策略</h2>
+        <span v-if="policyRows.length" class="chip">共 {{ policyRows.length }} 条</span>
+        <button @click="loadPolicies" :disabled="policiesLoading"
+                class="tap px-3 py-1 rounded-lg bg-slate-700 text-xs disabled:opacity-60">
+          {{ policiesLoading ? '加载中…' : '刷新' }}
+        </button>
+      </div>
+
+      <div v-if="policiesErr" class="card p-3 text-xs text-rose-300 break-words flex flex-wrap items-center gap-2">
+        <span>策略加载失败：{{ policiesErr }}</span>
+        <button @click="loadPolicies" class="tap px-3 py-1 rounded-lg bg-slate-700 text-xs">重试</button>
+      </div>
+
+      <p v-else-if="policiesLoading && !policiesData" class="card p-6 text-center text-sm text-slate-500">加载中…</p>
+
+      <div v-else-if="!policiesData" class="card p-6 text-sm text-slate-500 flex flex-wrap items-center justify-center gap-1.5">
+        <span class="nr">NOT_RECORDED</span><span>还没有策略数据</span>
+      </div>
+
+      <div v-else-if="!policyRows.length" class="card p-6 text-sm text-slate-500 flex flex-wrap items-center justify-center gap-1.5">
+        <span class="nr">NOT_RECORDED</span><span>策略列表为空</span>
+      </div>
+
+      <div v-else class="card overflow-x-auto">
+        <table class="w-full text-sm min-w-[760px]">
+          <thead class="text-[11px] text-slate-500">
+            <tr class="text-left">
+              <th class="px-3 py-2 font-normal">name</th>
+              <th class="px-3 py-2 font-normal">version</th>
+              <th class="px-3 py-2 font-normal">factory</th>
+              <th class="px-3 py-2 font-normal">description</th>
+              <th class="px-3 py-2 font-normal">config</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr v-for="(p, pi) in policyRows" :key="'policy-' + pi + '-' + (p.name || '')" class="border-t border-[#2a3542] align-top">
+              <td class="px-3 py-2 text-xs">
+                <span v-if="missing(p.name)" class="nr">NOT_RECORDED</span>
+                <span v-else class="mono text-slate-200 break-all">{{ p.name }}</span>
+              </td>
+              <td class="px-3 py-2 text-xs">
+                <span v-if="missing(p.version)" class="nr">NOT_RECORDED</span>
+                <span v-else class="tag tag-slate mono">v{{ p.version }}</span>
+              </td>
+              <td class="px-3 py-2 text-[11px]">
+                <span v-if="missing(p.factory)" class="nr">NOT_RECORDED</span>
+                <span v-else class="block mono text-slate-400 max-w-[260px] truncate" :title="p.factory">{{ p.factory }}</span>
+              </td>
+              <td class="px-3 py-2 text-xs text-slate-300 break-words max-w-[280px]">{{ p.description || '—' }}</td>
+              <td class="px-3 py-2 text-[11px]">
+                <span class="block mono text-slate-300 whitespace-pre-wrap break-all max-w-[260px]">{{ policyConfigText(p.config) }}</span>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 记忆版本（Memory Versions）：当前版本 + freeze + 版本表，只读 -->
+    <section v-show="tab==='memver'" class="space-y-3">
+      <div class="flex flex-wrap items-center gap-2">
+        <h2 class="text-sm font-medium mr-auto">记忆版本</h2>
+        <span class="text-[10px] text-slate-500 mono break-all">owner {{ (memVerData && memVerData.owner_id) || '—' }}</span>
+        <button @click="loadMemoryVersions" :disabled="memVerLoading"
+                class="tap px-3 py-1 rounded-lg bg-slate-700 text-xs disabled:opacity-60">
+          {{ memVerLoading ? '加载中…' : '刷新' }}
+        </button>
+      </div>
+
+      <div v-if="memVerErr" class="card p-3 text-xs text-rose-300 break-words flex flex-wrap items-center gap-2">
+        <span>记忆版本加载失败：{{ memVerErr }}</span>
+        <button @click="loadMemoryVersions" class="tap px-3 py-1 rounded-lg bg-slate-700 text-xs">重试</button>
+      </div>
+
+      <p v-else-if="memVerLoading && !memVerData" class="card p-6 text-center text-sm text-slate-500">加载中…</p>
+
+      <div v-else-if="!memVerData" class="card p-6 text-sm text-slate-500 flex flex-wrap items-center justify-center gap-1.5">
+        <span class="nr">NOT_RECORDED</span><span>还没有记忆版本数据</span>
+      </div>
+
+      <div v-else-if="memVerData.recorded === false" class="card p-4 space-y-2">
+        <div class="flex flex-wrap items-center gap-1.5 text-amber-200/90">
+          <span class="nr">NOT_RECORDED</span><span>后端尚未记录记忆版本</span>
+        </div>
+        <p class="text-xs text-slate-400 break-words">
+          {{ memVerData.note || '记忆库未初始化：接口只返回 recorded=false，current / versions / freeze 均无数据，因此不展示任何版本号。' }}
+        </p>
+      </div>
+
+      <template v-else>
+        <!-- 当前版本 -->
+        <div class="card p-3 space-y-1">
+          <p class="text-[11px] text-slate-500">当前版本（current）</p>
+          <p class="mt-0.5">
+            <span v-if="missing(memVerData.current)" class="nr">NOT_RECORDED</span>
+            <span v-else class="text-lg sm:text-xl font-semibold mono break-all">{{ memVerData.current }}</span>
+          </p>
+        </div>
+
+        <!-- freeze：Run 启动时冻结的四个字段 -->
+        <div class="card p-3 space-y-2">
+          <p class="text-xs text-teal-300/80">Run 启动冻结（freeze）</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <div class="rounded-xl bg-black/20 p-2 min-w-0">
+              <p class="text-[11px] text-slate-500">transcript_cursor</p>
+              <p class="mt-0.5 text-xs">
+                <span v-if="missing(memVerFreeze.transcript_cursor)" class="nr">NOT_RECORDED</span>
+                <span v-else class="mono break-all">{{ memVerFreeze.transcript_cursor }}</span>
+              </p>
+            </div>
+            <div class="rounded-xl bg-black/20 p-2 min-w-0">
+              <p class="text-[11px] text-slate-500">memory_version</p>
+              <p class="mt-0.5 text-xs">
+                <span v-if="missing(memVerFreeze.memory_version)" class="nr">NOT_RECORDED</span>
+                <span v-else class="mono break-all">{{ memVerFreeze.memory_version }}</span>
+              </p>
+            </div>
+            <div class="rounded-xl bg-black/20 p-2 min-w-0">
+              <p class="text-[11px] text-slate-500">injected_context_version</p>
+              <p class="mt-0.5 text-xs">
+                <span v-if="missing(memVerFreeze.injected_context_version)" class="nr">NOT_RECORDED</span>
+                <span v-else class="mono break-all">{{ memVerFreeze.injected_context_version }}</span>
+              </p>
+            </div>
+            <div class="rounded-xl bg-black/20 p-2 min-w-0">
+              <p class="text-[11px] text-slate-500">notes</p>
+              <p class="mt-0.5">
+                <span v-if="missing(memVerFreeze.notes)" class="nr">NOT_RECORDED</span>
+                <span v-else class="text-sm">{{ fmtNum(memVerFreeze.notes) }}</span>
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 版本表 -->
+        <div class="card p-3 space-y-2">
+          <div class="flex flex-wrap items-center gap-1.5">
+            <p class="text-xs text-teal-300/80">版本列表（{{ memVerVersions.length }}）</p>
+            <span class="text-[10px] text-slate-500">最多 20 条</span>
+          </div>
+          <div v-if="!memVerVersions.length" class="text-xs text-slate-500 flex flex-wrap items-center gap-1.5">
+            <span class="nr">NOT_RECORDED</span><span>没有版本记录</span>
+          </div>
+          <div v-else class="overflow-x-auto">
+            <table class="w-full text-sm min-w-[680px]">
+              <thead class="text-[11px] text-slate-500">
+                <tr class="text-left">
+                  <th class="px-3 py-2 font-normal">version</th>
+                  <th class="px-3 py-2 font-normal">status</th>
+                  <th class="px-3 py-2 font-normal">note_count</th>
+                  <th class="px-3 py-2 font-normal">created_at</th>
+                  <th class="px-3 py-2 font-normal">dream_id</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr v-for="(v, vi) in memVerVersions" :key="'memver-' + vi + '-' + (v.version || '')" class="border-t border-[#2a3542] align-top">
+                  <td class="px-3 py-2 text-xs">
+                    <span v-if="missing(v.version)" class="nr">NOT_RECORDED</span>
+                    <span v-else class="mono text-slate-200 break-all">{{ v.version }}</span>
+                  </td>
+                  <td class="px-3 py-2">
+                    <span v-if="missing(v.status)" class="nr">NOT_RECORDED</span>
+                    <span v-else class="tag" :class="memVerStatusCls(v.status)">{{ v.status }}</span>
+                  </td>
+                  <td class="px-3 py-2 text-xs text-slate-300">{{ fmtNum(v.note_count) }}</td>
+                  <td class="px-3 py-2 text-xs text-slate-300 whitespace-nowrap">{{ fmtTime(v.created_at) }}</td>
+                  <td class="px-3 py-2 text-xs">
+                    <span v-if="missing(v.dream_id)" class="text-slate-500">—</span>
+                    <span v-else class="mono text-slate-400 break-all">{{ v.dream_id }}</span>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </template>
+    </section>
       </main>
     </div>
   </template>
@@ -1742,15 +2028,19 @@ createApp({
       { id: 'ledger', label: '账本' },
       { id: 'knowledge', label: '知识' },
       { id: 'memory', label: 'Dreaming' },
+      // —— S8：指标 / 策略 / 记忆版本（全部只读）——
+      { id: 'metrics', label: '指标' },
+      { id: 'policies', label: '策略' },
+      { id: 'memver', label: '版本' },
     ];
     // 左侧导航分组：每个导航项对应一个 tab 值，未激活不高亮
     const TAB_MAP = {};
     tabs.forEach(t => { TAB_MAP[t.id] = t; });
     const NAV_GROUPS = [
-      { key: 'observe', label: '观察', ids: ['overview', 'runs', 'state', 'evidence', 'replay'] },
+      { key: 'observe', label: '观察', ids: ['overview', 'runs', 'metrics', 'state', 'evidence', 'replay'] },
       { key: 'talk', label: '对话', ids: ['chat'] },
-      { key: 'exec', label: '执行', ids: ['plan', 'ledger'] },
-      { key: 'memory', label: '记忆', ids: ['memory'] },
+      { key: 'exec', label: '执行', ids: ['plan', 'ledger', 'policies'] },
+      { key: 'memory', label: '记忆', ids: ['memory', 'memver'] },
       { key: 'data', label: '数据', ids: ['sched', 'knowledge', 'mem', 'vault'] },
     ];
     const navGroups = NAV_GROUPS.map(g => ({
@@ -3123,6 +3413,123 @@ createApp({
       if (tab.value === 'memory') loadMemoryNotes();
     });
 
+    // ============ S8：指标 / 策略 / 记忆版本（三个只读面板）============
+    // 每个面板各自一个请求、自己的 err / loading / 重试；任一块失败不影响另外两块。
+    const rtData = ref(null), rtErr = ref(''), rtLoading = ref(false);
+    const rtMetrics = computed(() => (rtData.value && rtData.value.metrics) || {});
+    const rtWindow = computed(() => (rtData.value && rtData.value.window) || {});
+    const rtGeneratedAt = computed(() => (rtData.value && rtData.value.generated_at) || '');
+    // 只有后端显式 recorded===true 才展示数值；false / 缺字段一律 NOT_RECORDED
+    function rtRecorded(m) { return !!m && typeof m === 'object' && m.recorded === true; }
+    function rtPct(m) {
+      if (!m) return '';
+      const raw = m.value;
+      // Number(null) === 0：分母为 0 时后端给 value=null，绝不能显示成 0%
+      if (raw === null || raw === undefined || raw === '') return '';
+      const v = Number(raw);
+      if (!isFinite(v)) return '';
+      const pct = (v * 100).toFixed(1);
+      return (pct.slice(-2) === '.0' ? pct.slice(0, -2) : pct) + '%';
+    }
+    const RT_RATIO_BLOCKS = [
+      { key: 'run_success_rate', label: '成功率', cls: 'text-teal-300' },
+      { key: 'tool_success_rate', label: '工具成功率', cls: 'text-teal-300' },
+      { key: 'unknown_intent_rate', label: 'UNKNOWN 率', cls: 'text-rose-200' },
+      { key: 'recovery_coverage', label: '恢复覆盖', cls: 'text-sky-300' },
+      { key: 'stale_plan_rate', label: 'stale plan 率', cls: 'text-amber-300' },
+    ];
+    const rtRatioBlocks = computed(() => RT_RATIO_BLOCKS.map(b => ({
+      key: b.key, label: b.label, cls: b.cls, m: rtMetrics.value[b.key] || null,
+    })));
+    const RT_LATENCY_ROWS = [
+      { key: 'model_latency_ms', label: '模型步' },
+      { key: 'tool_latency_ms', label: '工具调用' },
+      { key: 'stage_state_ms', label: 'stage: state' },
+      { key: 'stage_plan_ms', label: 'stage: plan' },
+    ];
+    const rtLatencyRows = computed(() => RT_LATENCY_ROWS.map(r => ({
+      key: r.key, label: r.label, m: rtMetrics.value[r.key] || null,
+    })));
+    const rtGapRows = computed(() => ['sqlite_lock_waits', 'sse_disconnects'].map(k => {
+      const m = rtMetrics.value[k] || {};
+      return { key: k, reason: m.reason || '' };
+    }));
+    // 90/90 这类口径提示：数字全部来自 scripted_model_steps，不写死
+    const rtScriptedHint = computed(() => {
+      const m = rtMetrics.value.scripted_model_steps;
+      if (!rtRecorded(m)) return '';
+      const samples = Number(m.samples);
+      const steps = Number(m.value);
+      if (!isFinite(samples) || samples <= 0 || !isFinite(steps)) return '';
+      return steps + '/' + samples + ' 为脚本化步（llm_calls=0），模型延迟不代表真实 LLM';
+    });
+    async function loadRuntimeMetrics() {
+      rtLoading.value = true; rtErr.value = '';
+      try {
+        const d = await api('/api/metrics/runtime?limit=50');
+        rtData.value = (d && typeof d === 'object' && !Array.isArray(d)) ? d : null;
+      } catch (e) {
+        rtErr.value = String((e && e.message) || e);
+        rtData.value = null;
+      } finally {
+        rtLoading.value = false;
+      }
+    }
+
+    // —— 策略（Policy Registry）——
+    const policiesData = ref(null), policiesErr = ref(''), policiesLoading = ref(false);
+    const policyRows = computed(() => {
+      const d = policiesData.value;
+      return (d && Array.isArray(d.policies)) ? d.policies.filter(p => p && typeof p === 'object') : [];
+    });
+    // 空 config 也要显示 {}，不能让单元格空着
+    function policyConfigText(cfg) {
+      if (cfg === null || cfg === undefined) return '{}';
+      try { return JSON.stringify(cfg) || '{}'; } catch (_) { return '{}'; }
+    }
+    async function loadPolicies() {
+      policiesLoading.value = true; policiesErr.value = '';
+      try {
+        const d = await api('/api/policies');
+        policiesData.value = (d && typeof d === 'object' && !Array.isArray(d)) ? d : null;
+      } catch (e) {
+        policiesErr.value = String((e && e.message) || e);
+        policiesData.value = null;
+      } finally {
+        policiesLoading.value = false;
+      }
+    }
+
+    // —— 记忆版本（Memory Versions）——
+        const memVerData = ref(null), memVerErr = ref(''), memVerLoading = ref(false);
+    const memVerVersions = computed(() => {
+      const d = memVerData.value;
+      return (d && Array.isArray(d.versions)) ? d.versions.filter(v => v && typeof v === 'object') : [];
+    });
+    const memVerFreeze = computed(() => {
+      const d = memVerData.value;
+      return (d && d.freeze && typeof d.freeze === 'object') ? d.freeze : {};
+    });
+    // published 绿 / candidate 黄，其余灰
+    function memVerStatusCls(status) {
+      const v = String(status || '').toLowerCase();
+      if (v === 'published') return 'tag-teal';
+      if (v === 'candidate') return 'tag-yellow';
+      return 'tag-slate';
+    }
+    async function loadMemoryVersions() {
+      memVerLoading.value = true; memVerErr.value = '';
+      try {
+        const d = await api('/api/memory/versions');
+        memVerData.value = (d && typeof d === 'object' && !Array.isArray(d)) ? d : null;
+      } catch (e) {
+        memVerErr.value = String((e && e.message) || e);
+        memVerData.value = null;
+      } finally {
+        memVerLoading.value = false;
+      }
+    }
+
     // 选中 Run 变化：清空四个 Inspector 的旧数据，只加载当前页签
     function loadInspectorForTab() {
       if (!selRunId.value) return Promise.resolve();
@@ -3182,6 +3589,10 @@ createApp({
       if (v === 'vault') nextTick(() => resizeGraph());
       // 记忆页签：进入时四块并行拉取（各自失败只影响自己）
       if (v === 'memory') loadMemoryAll();
+      // S8 只读面板：进入各自页签时只拉自己那一路，互不连坐
+      if (v === 'metrics') loadRuntimeMetrics();
+      if (v === 'policies') loadPolicies();
+      if (v === 'memver') loadMemoryVersions();
       // Inspector 页签：选中 Run 后按当前页签拉数据（未选中时不发请求）
       if (isInspectorTabId(v)) loadInspectorForTab();
     });
@@ -3267,6 +3678,14 @@ createApp({
       memDreamCount,
       memInjected, memInjectedErr, memInjectedLoading, memAnyLoading,
       loadMemoryOverview, loadMemoryNotes, loadMemoryDreams, loadMemoryInjected, loadMemoryAll,
+      // 指标（Runtime Metrics）
+      rtData, rtErr, rtLoading, rtMetrics, rtWindow, rtGeneratedAt, rtScriptedHint,
+      rtRatioBlocks, rtLatencyRows, rtGapRows, rtRecorded, rtPct, loadRuntimeMetrics,
+      // 策略（Policy Registry）
+      policiesData, policiesErr, policiesLoading, policyRows, policyConfigText, loadPolicies,
+      // 记忆版本（Memory Versions）
+      memVerData, memVerErr, memVerLoading, memVerVersions, memVerFreeze,
+      memVerStatusCls, loadMemoryVersions,
     };
   },
 }).mount('#app');

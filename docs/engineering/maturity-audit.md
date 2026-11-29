@@ -14,6 +14,7 @@
 > S5 已完成（见 [s5-policy.md](s5-policy.md)）——策略注册表 + Runtime Contract +
 > S6 已完成（见 [s6-memory.md](s6-memory.md)）——冻结/候选/原子发布/回滚；只加一列 status，TaskState 隔离有断言。
 > S7 已完成（见 [s7-release.md](s7-release.md)）——doctor 12 项、备份/恢复含哈希校验与安全备份；镜像与 CI 文件就位但未在本环境执行。
+> S8 代码完成（见 [s8-control-center.md](s8-control-center.md)）——Metrics/Policy/Memory 版本面板 + Playwright 套件 + 截图脚本；**Playwright 未执行、截图未产出**（无浏览器）。
 > `policy.frozen`；拆掉 egaa 对 harness 的两处直接依赖，改为引擎注入回调。
 
 ---

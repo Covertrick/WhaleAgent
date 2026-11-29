@@ -129,7 +129,7 @@ class Handler(BaseHTTPRequestHandler):
             if parts[1] == "injected":
                 return _json(self, mq.injected())
             if parts[1] == "versions":
-                owner = (query.get("owner") or ["global"])[0]
+                owner = (query.get("owner") or [""])[0]
                 return _json(self, mq.versions_view(owner_id=owner))
             return _fail(self, 404, "unknown memory endpoint")
 

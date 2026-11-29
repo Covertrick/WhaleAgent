@@ -59,6 +59,20 @@ class ReleaseFilesTests(unittest.TestCase):
         self.assertTrue(service["volumes"])
         self.assertIn("8787:8787", service["ports"])
 
+    def test_playwright_suite_present(self) -> None:
+        for name in (
+            "e2e/package.json",
+            "e2e/playwright.config.ts",
+            "e2e/control-center.spec.ts",
+            "e2e/screenshots.mjs",
+        ):
+            self.assertTrue((ROOT / name).is_file(), name)
+        spec = (ROOT / "e2e/control-center.spec.ts").read_text(encoding="utf-8")
+        self.assertIn("/dash?tab=metrics", spec)
+        self.assertIn("NOT_RECORDED", spec)
+        config = (ROOT / "e2e/playwright.config.ts").read_text(encoding="utf-8")
+        self.assertIn("agent.admin.preview", config)
+
 
 if __name__ == "__main__":
     unittest.main()

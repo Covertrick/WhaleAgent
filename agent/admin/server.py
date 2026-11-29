@@ -367,7 +367,7 @@ def build_app(port: int = 8787):
 
     @app.get("/api/memory/versions")
     def api_memory_versions(
-        owner: str = Query("global"),
+        owner: str = Query(""),
         _: dict = Depends(require_operator),
     ):
         from agent.memory.dreaming import query as memory_query
