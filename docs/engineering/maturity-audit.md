@@ -9,6 +9,8 @@
 > 故障注入 9 条用例通过；SSE 断连与网络超时留 S3。
 > S3 已完成（见 [s3-events.md](s3-events.md)）——统一只读视图 + 完整性审计 +
 > SSE 断连断言；40 条历史 Run 审计 0 error。
+> S4 已完成（见 [s4-metrics.md](s4-metrics.md)）——运行时指标全部标注来源，
+> 未埋点项如实标 `recorded=false`；窗口内 90/90 为脚本化步，模型延迟不代表真实 LLM。
 
 ---
 

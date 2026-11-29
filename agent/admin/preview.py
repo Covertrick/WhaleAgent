@@ -104,6 +104,11 @@ class Handler(BaseHTTPRequestHandler):
         if parts == ["runs"]:
             limit = int((query.get("limit") or ["50"])[0])
             return _json(self, {"runs": q.list_runs(limit=limit)})
+        if parts == ["metrics", "runtime"]:
+            from agent.observability.runtime_metrics import collect
+
+            limit = int((query.get("limit") or ["50"])[0])
+            return _json(self, collect(limit=limit))
         if parts == ["memory", "overview"]:
             from agent.memory.dreaming import query as mq
 

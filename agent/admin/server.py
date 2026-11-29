@@ -371,6 +371,16 @@ def build_app(port: int = 8787):
 
         return memory_query.injected()
 
+    @app.get("/api/metrics/runtime")
+    def api_runtime_metrics(
+        limit: int = Query(50, ge=1, le=500),
+        _: dict = Depends(require_operator),
+    ):
+        """运行时指标：只来自真实事件，未埋点项返回 recorded=False。"""
+        from agent.observability.runtime_metrics import collect
+
+        return collect(limit=limit)
+
     # —— 运行轨迹（Run Inspector）——
     @app.get("/api/traces")
     def trace_list(
