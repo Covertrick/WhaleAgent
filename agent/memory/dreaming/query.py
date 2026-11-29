@@ -204,4 +204,12 @@ def injected(db_path: Path | None = None) -> dict[str, Any]:
         item["note_ids"] = json.loads(item["note_ids"] or "[]")
     except json.JSONDecodeError:
         item["note_ids"] = []
+    with session(path) as conn:
+        rows = conn.execute(
+            "SELECT i.note_id, i.reason, i.score, n.content "
+            "FROM injected_items i LEFT JOIN notes n ON n.note_id=i.note_id "
+            "WHERE i.version_id=? ORDER BY i.score DESC",
+            (item["version_id"],),
+        ).fetchall()
+    item["items"] = [dict(entry) for entry in rows]
     return {"recorded": True, **item}

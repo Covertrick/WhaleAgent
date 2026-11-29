@@ -142,6 +142,14 @@ CREATE TABLE IF NOT EXISTS injected_runs (
   created_at TEXT NOT NULL DEFAULT ''
 );
 
+CREATE TABLE IF NOT EXISTS injected_items (
+  version_id TEXT NOT NULL,
+  note_id TEXT NOT NULL,
+  reason TEXT NOT NULL DEFAULT '',
+  score REAL NOT NULL DEFAULT 0,
+  PRIMARY KEY(version_id, note_id)
+);
+
 CREATE TABLE IF NOT EXISTS dream_changes (
   dream_id TEXT NOT NULL,
   entity_kind TEXT NOT NULL DEFAULT 'note',

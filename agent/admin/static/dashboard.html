@@ -78,6 +78,14 @@
       background: #0c1016; border-radius: 10px; padding: 10px;
       font-size: 12px; line-height: 1.45;
     }
+    /* Wiki 页签：L2 页面正文（高度上限 320px，超出滚动，等宽小字） */
+    .wiki-pre {
+      white-space: pre-wrap; word-break: break-word;
+      max-height: 320px; overflow: auto;
+      background: #0c1016; border-radius: 10px; padding: 10px;
+      font-size: 12px; line-height: 1.45;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
     /* 对话页签：右侧轨迹里的工具参数 / 结果预览（紧凑） */
     .chat-pre {
       white-space: pre-wrap; word-break: break-word;
@@ -1942,6 +1950,191 @@
         </div>
       </template>
     </section>
+
+    <!-- Wiki（L2 页面 + L3 注入来源）：两栏；两个请求各自独立，失败互不连坐 -->
+    <section v-show="tab==='memwiki'" class="space-y-3">
+      <div class="flex flex-wrap items-center gap-2">
+        <h2 class="text-sm font-medium mr-auto">Wiki</h2>
+        <button @click="loadWikiAll" :disabled="wikiAnyLoading"
+                class="tap px-3 py-1 rounded-lg bg-slate-700 text-xs disabled:opacity-60">
+          {{ wikiAnyLoading ? '加载中…' : '刷新' }}
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-[260px_minmax(0,1fr)] gap-3 items-start">
+        <!-- 左栏：owner / health 三个计数 + 页面列表 -->
+        <div class="card p-3 space-y-2 min-w-0">
+          <div class="flex flex-wrap items-center gap-1.5">
+            <h3 class="text-xs text-teal-300/80 mr-auto">页面列表</h3>
+            <button @click="loadWikiRepresentations" :disabled="wikiRepsLoading"
+                    class="tap px-2 py-1 rounded-lg bg-slate-700 text-[11px] disabled:opacity-60">
+              {{ wikiRepsLoading ? '加载中…' : '刷新' }}
+            </button>
+          </div>
+
+          <div v-if="wikiRepsErr" class="text-xs text-rose-300 break-words flex flex-wrap items-center gap-2">
+            <span>页面加载失败：{{ wikiRepsErr }}</span>
+            <button @click="loadWikiRepresentations" class="tap px-2 py-1 rounded-lg bg-slate-700 text-[11px]">重试</button>
+          </div>
+          <p v-else-if="wikiRepsLoading && !wikiRepsData" class="text-xs text-slate-500">加载中…</p>
+          <div v-else-if="!wikiRepsData" class="text-xs text-slate-500 flex flex-wrap items-center gap-1.5">
+            <span class="nr">NOT_RECORDED</span><span>还没有 Wiki 数据</span>
+          </div>
+          <div v-else-if="wikiRepsData.recorded === false" class="text-xs text-slate-500 flex flex-wrap items-center gap-1.5">
+            <span class="nr">NOT_RECORDED</span><span>后端尚未记录 Wiki 页面</span>
+          </div>
+          <template v-else>
+            <p class="text-[10px] text-slate-500 mono break-all">owner {{ wikiOwner || '—' }}</p>
+
+            <div class="grid grid-cols-3 gap-1.5">
+              <button type="button" @click="toggleWikiHealth('broken')"
+                      class="tap rounded-xl bg-black/20 px-1 py-1.5 border text-center"
+                      :class="wikiOpen.broken ? 'border-teal-500' : 'border-transparent'">
+                <span class="block text-[10px] text-slate-500">失效链接</span>
+                <span class="block text-sm" :class="wikiHealth.broken_links.length ? 'text-rose-300' : 'text-slate-300'">{{ wikiHealth.broken_links.length }}</span>
+              </button>
+              <button type="button" @click="toggleWikiHealth('orphans')"
+                      class="tap rounded-xl bg-black/20 px-1 py-1.5 border text-center"
+                      :class="wikiOpen.orphans ? 'border-teal-500' : 'border-transparent'">
+                <span class="block text-[10px] text-slate-500">孤儿页</span>
+                <span class="block text-sm" :class="wikiHealth.orphans.length ? 'text-amber-300' : 'text-slate-300'">{{ wikiHealth.orphans.length }}</span>
+              </button>
+              <button type="button" @click="toggleWikiHealth('unsourced')"
+                      class="tap rounded-xl bg-black/20 px-1 py-1.5 border text-center"
+                      :class="wikiOpen.unsourced ? 'border-teal-500' : 'border-transparent'">
+                <span class="block text-[10px] text-slate-500">无来源页</span>
+                <span class="block text-sm" :class="wikiHealth.unsourced.length ? 'text-amber-300' : 'text-slate-300'">{{ wikiHealth.unsourced.length }}</span>
+              </button>
+            </div>
+
+            <!-- 计数点开后各自展开对应列表：broken 显示 from→to，其余显示 path -->
+            <div v-if="wikiOpen.broken" class="rounded-xl bg-black/20 p-2 space-y-1">
+              <p class="text-[10px] text-slate-500">失效链接 from → to（{{ wikiHealth.broken_links.length }}）</p>
+              <p v-if="!wikiHealth.broken_links.length" class="text-[11px] text-slate-500">无</p>
+              <p v-for="(b, bi) in wikiHealth.broken_links" :key="'wk-broken-' + bi"
+                 class="text-[11px] mono text-slate-300 break-all">{{ b.from }} → {{ b.to }}</p>
+            </div>
+            <div v-if="wikiOpen.orphans" class="rounded-xl bg-black/20 p-2 space-y-1">
+              <p class="text-[10px] text-slate-500">孤儿页（{{ wikiHealth.orphans.length }}）</p>
+              <p v-if="!wikiHealth.orphans.length" class="text-[11px] text-slate-500">无</p>
+              <p v-for="(op, oi) in wikiHealth.orphans" :key="'wk-orphan-' + oi"
+                 class="text-[11px] mono text-slate-300 break-all">{{ op }}</p>
+            </div>
+            <div v-if="wikiOpen.unsourced" class="rounded-xl bg-black/20 p-2 space-y-1">
+              <p class="text-[10px] text-slate-500">无来源页（{{ wikiHealth.unsourced.length }}）</p>
+              <p v-if="!wikiHealth.unsourced.length" class="text-[11px] text-slate-500">无</p>
+              <p v-for="(up, ui) in wikiHealth.unsourced" :key="'wk-unsourced-' + ui"
+                 class="text-[11px] mono text-slate-300 break-all">{{ up }}</p>
+            </div>
+
+            <div class="space-y-1 max-h-[46vh] overflow-y-auto pr-1">
+              <button v-for="pg in wikiPages" :key="pg.rep_id || ('wk-page-' + pg.path)" type="button"
+                      @click="pickWikiPage(pg)"
+                      class="tap w-full text-left px-2 py-1.5 rounded-lg border text-xs"
+                      :class="wikiSelPath === pg.path ? 'bg-teal-700/70 border-teal-500' : 'bg-black/20 border-slate-700'">
+                <span class="block mono break-all">{{ pg.path }}</span>
+                <span class="flex flex-wrap items-center gap-1 mt-0.5">
+                  <span class="tag tag-slate">notes {{ pg.notes ?? 0 }}</span>
+                  <span v-if="pg.stale" class="tag tag-yellow">STALE</span>
+                  <span v-if="!missing(pg.kind)" class="text-[10px] text-slate-500">{{ pg.kind }}</span>
+                </span>
+              </button>
+              <p v-if="!wikiPages.length" class="text-[11px] text-slate-500">没有页面</p>
+            </div>
+          </template>
+        </div>
+
+        <!-- 右栏：选中页正文 + 注入来源 -->
+        <div class="space-y-3 min-w-0">
+          <div class="card p-3 space-y-2">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <h3 class="text-sm font-medium mr-auto">页面内容</h3>
+              <span v-if="wikiSel" class="text-[10px] text-slate-500 mono break-all">{{ wikiSel.path }}</span>
+            </div>
+            <template v-if="wikiSel">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span v-if="missing(wikiSel.title)" class="nr">NOT_RECORDED</span>
+                <span v-else class="text-xs text-slate-200 break-words">{{ wikiSel.title }}</span>
+                <span v-if="!missing(wikiSel.kind)" class="tag tag-slate">{{ wikiSel.kind }}</span>
+                <span class="tag tag-slate">notes {{ wikiSel.notes ?? 0 }}</span>
+                <span v-if="wikiSel.stale" class="tag tag-yellow">STALE</span>
+                <span v-if="missing(wikiSel.version)" class="nr">NOT_RECORDED</span>
+                <span v-else class="tag tag-slate mono">v{{ wikiSel.version }}</span>
+              </div>
+              <pre class="wiki-pre">{{ wikiSel.content || '（空内容）' }}</pre>
+            </template>
+            <p v-else class="text-xs text-slate-500 text-center py-6">选择左侧页面</p>
+          </div>
+
+          <!-- 注入来源：L3 注入版本 + 条目来源 -->
+          <div class="card p-3 space-y-2">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <h3 class="text-sm font-medium mr-auto">注入来源</h3>
+              <button @click="loadWikiInjected" :disabled="wikiInjectedLoading"
+                      class="tap px-2 py-1 rounded-lg bg-slate-700 text-[11px] disabled:opacity-60">
+                {{ wikiInjectedLoading ? '加载中…' : '刷新' }}
+              </button>
+            </div>
+
+            <div v-if="wikiInjectedErr" class="text-xs text-rose-300 break-words flex flex-wrap items-center gap-2">
+              <span>注入来源加载失败：{{ wikiInjectedErr }}</span>
+              <button @click="loadWikiInjected" class="tap px-2 py-1 rounded-lg bg-slate-700 text-[11px]">重试</button>
+            </div>
+            <p v-else-if="wikiInjectedLoading && !wikiInjected" class="text-xs text-slate-500">加载中…</p>
+            <div v-else-if="!wikiInjected" class="text-xs text-slate-500 flex flex-wrap items-center gap-1.5">
+              <span class="nr">NOT_RECORDED</span><span>还没有注入记录</span>
+            </div>
+            <div v-else-if="wikiInjected.recorded === false" class="text-xs text-slate-500 flex flex-wrap items-center gap-1.5">
+              <span class="nr">NOT_RECORDED</span><span>后端尚未记录注入来源</span>
+            </div>
+            <template v-else>
+              <div class="flex flex-wrap items-center gap-1.5 text-xs">
+                <span class="tag tag-teal">token {{ fmtNum(wikiInjected.token_count) }}</span>
+                <span v-if="missing(wikiInjected.version_id)" class="nr">NOT_RECORDED</span>
+                <span v-else class="tag tag-slate mono break-all">version {{ wikiInjected.version_id }}</span>
+                <span v-if="missing(wikiInjected.owner_id)" class="nr">NOT_RECORDED</span>
+                <span v-else class="tag tag-violet break-all">owner {{ wikiInjected.owner_id }}</span>
+                <span class="text-slate-500">笔记 {{ (wikiInjected.note_ids || []).length }} 条</span>
+              </div>
+
+              <div v-if="!wikiInjectedItems.length" class="text-xs text-slate-500 flex flex-wrap items-center gap-1.5">
+                <span class="nr">NOT_RECORDED</span><span>没有注入条目</span>
+              </div>
+              <div v-else class="overflow-x-auto">
+                <table class="w-full text-sm min-w-[520px]">
+                  <thead class="text-[11px] text-slate-500">
+                    <tr class="text-left">
+                      <th class="px-3 py-2 font-normal">note_id</th>
+                      <th class="px-3 py-2 font-normal">reason</th>
+                      <th class="px-3 py-2 font-normal">score</th>
+                      <th class="px-3 py-2 font-normal">content</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr v-for="(it, ii) in wikiInjectedItems" :key="'wk-inj-' + ii + '-' + (it.note_id || '')"
+                        class="border-t border-[#2a3542] align-top">
+                      <td class="px-3 py-2 text-xs">
+                        <span v-if="missing(it.note_id)" class="nr">NOT_RECORDED</span>
+                        <span v-else class="mono text-slate-200 break-all">{{ it.note_id }}</span>
+                      </td>
+                      <td class="px-3 py-2 text-xs">
+                        <span v-if="missing(it.reason)" class="nr">NOT_RECORDED</span>
+                        <span v-else class="tag tag-slate">{{ it.reason }}</span>
+                      </td>
+                      <td class="px-3 py-2 text-xs text-slate-300 whitespace-nowrap">{{ fmtNum(it.score) }}</td>
+                      <td class="px-3 py-2 text-xs text-slate-300 break-words max-w-[320px]">
+                        <span v-if="missing(it.content)" class="nr">NOT_RECORDED</span>
+                        <span v-else>{{ wikiClip(it.content, 120) }}</span>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </template>
+          </div>
+        </div>
+      </div>
+    </section>
       </main>
     </div>
   </template>
@@ -2032,6 +2225,8 @@ createApp({
       { id: 'metrics', label: '指标' },
       { id: 'policies', label: '策略' },
       { id: 'memver', label: '版本' },
+      // —— Wiki：L2 页面 + L3 注入来源（只读）——
+      { id: 'memwiki', label: 'Wiki' },
     ];
     // 左侧导航分组：每个导航项对应一个 tab 值，未激活不高亮
     const TAB_MAP = {};
@@ -2040,7 +2235,7 @@ createApp({
       { key: 'observe', label: '观察', ids: ['overview', 'runs', 'metrics', 'state', 'evidence', 'replay'] },
       { key: 'talk', label: '对话', ids: ['chat'] },
       { key: 'exec', label: '执行', ids: ['plan', 'ledger', 'policies'] },
-      { key: 'memory', label: '记忆', ids: ['memory', 'memver'] },
+      { key: 'memory', label: '记忆', ids: ['memory', 'memver', 'memwiki'] },
       { key: 'data', label: '数据', ids: ['sched', 'knowledge', 'mem', 'vault'] },
     ];
     const navGroups = NAV_GROUPS.map(g => ({
@@ -3531,6 +3726,87 @@ createApp({
       }
     }
 
+    // ============ Wiki：L2 页面 + L3 注入来源（两个请求各自独立）============
+    // 两个接口各自 loading / err / 重试；任一失败只影响自己那半边，且绝不互相清空对方数据。
+    const wikiRepsData = ref(null), wikiRepsErr = ref(''), wikiRepsLoading = ref(false);
+    const wikiInjected = ref(null), wikiInjectedErr = ref(''), wikiInjectedLoading = ref(false);
+    const wikiSelPath = ref('');
+    // health 三个计数各自的展开状态（点计数才展开对应列表）
+    const wikiOpen = reactive({ broken: false, orphans: false, unsourced: false });
+
+    const wikiPages = computed(() => {
+      const d = wikiRepsData.value;
+      return (d && Array.isArray(d.pages)) ? d.pages.filter(p => p && typeof p === 'object') : [];
+    });
+    const wikiOwner = computed(() => (wikiRepsData.value && wikiRepsData.value.owner_id) || '');
+    // health 可能整个缺失（recorded=false 时后端只给 {}）：缺字段一律降级为空列表，绝不臆造计数
+    const wikiHealth = computed(() => {
+      const d = wikiRepsData.value;
+      const h = (d && d.health && typeof d.health === 'object') ? d.health : {};
+      return {
+        broken_links: Array.isArray(h.broken_links) ? h.broken_links.filter(x => x && typeof x === 'object') : [],
+        orphans: Array.isArray(h.orphans) ? h.orphans : [],
+        unsourced: Array.isArray(h.unsourced) ? h.unsourced : [],
+      };
+    });
+    // 选中页从当前列表里按 path 实时查：刷新后内容跟着更新，不存副本
+    const wikiSel = computed(() => {
+      const path = wikiSelPath.value;
+      if (!path) return null;
+      return wikiPages.value.find(p => p && p.path === path) || null;
+    });
+    const wikiInjectedItems = computed(() => {
+      const d = wikiInjected.value;
+      return (d && Array.isArray(d.items)) ? d.items.filter(x => x && typeof x === 'object') : [];
+    });
+    const wikiAnyLoading = computed(() => wikiRepsLoading.value || wikiInjectedLoading.value);
+
+    async function loadWikiRepresentations() {
+      wikiRepsLoading.value = true; wikiRepsErr.value = '';
+      try {
+        const d = await api('/api/memory/representations');
+        wikiRepsData.value = (d && typeof d === 'object' && !Array.isArray(d)) ? d : null;
+        // 页面重建 / 删除后选中项可能已不存在：清掉，避免右栏展示过期正文
+        if (wikiSelPath.value && !wikiPages.value.some(p => p && p.path === wikiSelPath.value)) {
+          wikiSelPath.value = '';
+        }
+      } catch (e) {
+        wikiRepsErr.value = String((e && e.message) || e);
+        wikiRepsData.value = null;
+      } finally {
+        wikiRepsLoading.value = false;
+      }
+    }
+    async function loadWikiInjected() {
+      wikiInjectedLoading.value = true; wikiInjectedErr.value = '';
+      try {
+        const d = await api('/api/memory/injected');
+        wikiInjected.value = (d && typeof d === 'object' && !Array.isArray(d)) ? d : null;
+      } catch (e) {
+        wikiInjectedErr.value = String((e && e.message) || e);
+        wikiInjected.value = null;
+      } finally {
+        wikiInjectedLoading.value = false;
+      }
+    }
+    function loadWikiAll() {
+      return Promise.all([loadWikiRepresentations(), loadWikiInjected()]);
+    }
+    function pickWikiPage(pg) {
+      wikiSelPath.value = (pg && pg.path) ? String(pg.path) : '';
+    }
+    function toggleWikiHealth(key) {
+      if (!Object.prototype.hasOwnProperty.call(wikiOpen, key)) return;
+      wikiOpen[key] = !wikiOpen[key];
+    }
+    // 注入条目的 content 截断（超长时加省略号），避免整段挤爆表格
+    function wikiClip(v, n) {
+      if (v === null || v === undefined) return '';
+      const s = String(v);
+      const len = (n === undefined || n === null) ? 120 : n;
+      return s.length > len ? s.slice(0, len) + '…' : s;
+    }
+
     // 选中 Run 变化：清空四个 Inspector 的旧数据，只加载当前页签
     function loadInspectorForTab() {
       if (!selRunId.value) return Promise.resolve();
@@ -3594,6 +3870,8 @@ createApp({
       if (v === 'metrics') loadRuntimeMetrics();
       if (v === 'policies') loadPolicies();
       if (v === 'memver') loadMemoryVersions();
+      // Wiki：进入时并行拉两个接口（各自 try/catch，互不连坐）
+      if (v === 'memwiki') loadWikiAll();
       // Inspector 页签：选中 Run 后按当前页签拉数据（未选中时不发请求）
       if (isInspectorTabId(v)) loadInspectorForTab();
     });
@@ -3687,6 +3965,11 @@ createApp({
       // 记忆版本（Memory Versions）
       memVerData, memVerErr, memVerLoading, memVerVersions, memVerFreeze,
       memVerStatusCls, loadMemoryVersions,
+      // Wiki（L2 页面 + L3 注入来源）
+      wikiRepsData, wikiRepsErr, wikiRepsLoading, wikiInjected, wikiInjectedErr,
+      wikiInjectedLoading, wikiSelPath, wikiOpen, wikiPages, wikiOwner, wikiHealth,
+      wikiSel, wikiInjectedItems, wikiAnyLoading, loadWikiRepresentations,
+      loadWikiInjected, loadWikiAll, pickWikiPage, toggleWikiHealth, wikiClip,
     };
   },
 }).mount('#app');

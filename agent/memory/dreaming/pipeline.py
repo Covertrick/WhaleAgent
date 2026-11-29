@@ -85,6 +85,7 @@ class DreamingPipeline:
         notes.sort(key=lambda n: (-float(n["importance"]), n["updated_at"]), reverse=False)
         lines: list[str] = []
         used: list[str] = []
+        chosen: list[tuple[str, str, float]] = []
         tokens = 0
         for note in notes:
             line = f"- {note['content']} [{note['note_id']}]"
@@ -93,6 +94,13 @@ class DreamingPipeline:
                 continue
             lines.append(line)
             used.append(note["note_id"])
+            chosen.append(
+                (
+                    note["note_id"],
+                    f"importance={float(note['importance']):.2f} status=VERIFIED",
+                    float(note["importance"]),
+                )
+            )
             tokens += cost
         content = "# Injected Memory\n\n" + "\n".join(lines) if lines else ""
         version_id = f"inj_{uuid.uuid4().hex[:10]}"
@@ -102,6 +110,12 @@ class DreamingPipeline:
                 "VALUES (?,?,?,?,?,?)",
                 (version_id, owner_id, content, tokens, json.dumps(used), _now()),
             )
+            for note_id, reason, score in chosen:
+                conn.execute(
+                    "INSERT OR REPLACE INTO injected_items(version_id,note_id,reason,score) "
+                    "VALUES (?,?,?,?)",
+                    (version_id, note_id, reason, score),
+                )
         return {
             "version_id": version_id,
             "content": content,

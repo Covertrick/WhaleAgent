@@ -137,6 +137,21 @@ class InjectionRecordTests(unittest.TestCase):
             self.assertTrue(row["recorded"])
             self.assertEqual(row["token_count"], 42)
 
+    def test_injected_items_have_reason_and_content(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            db = Path(tmp) / "dreaming.db"
+            _seed_note(db, "u1", "database=PostgreSQL")
+            from agent.memory.dreaming.pipeline import DreamingPipeline
+            from agent.memory.dreaming import query as memory_query
+
+            pipe = DreamingPipeline(db)
+            pipe.build_injected(owner_id="u1", budget_tokens=100)
+            data = memory_query.injected(db)
+            self.assertTrue(data["items"])
+            first = data["items"][0]
+            self.assertIn("database=PostgreSQL", first["content"])
+            self.assertIn("importance=", first["reason"])
+
 
 if __name__ == "__main__":
     unittest.main()

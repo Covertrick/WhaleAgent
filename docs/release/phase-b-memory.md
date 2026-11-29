@@ -13,6 +13,7 @@
 | 页面健康检查 | `health()`：失效 `[[link]]`、孤儿页（无链接）、无来源页 | 真实结果：1 页，0 broken，1 orphan，0 unsourced |
 | 删除传播 | `delete_propagation()`：受影响页置 `stale=1`，清来源后重建 | 10 条测试含删除后页面不再包含该 note |
 | L3 每 Run 注入记录 | `injected_runs` 表 + `record_injection()`；`open_turn` 冻结时写入 | `/api/memory/runs/{run_id}` |
+| L3 每行注入来源 | `injected_items(version_id,note_id,reason,score)`；`build_injected` 写入选入原因 | `/api/memory/injected` 返回 `items`；真实 demo 版本 3 条 / 28 token |
 | 异步 Worker | `worker.py`：后台线程 + 队列 + 单次预算 + 失败隔离 | 测试：enqueue 后状态 `published`、version `memory_v1` |
 | Prompt Injection 防护 | `sanitize.py`：中英文「忽略以上指令 / system: / 你现在是」等模式，逐行剔除 | 测试：恶意行被移除、正常行保留 |
 | 多租户 | `representations` 带 `tenant_id`，查询强制过滤 | 测试：tenant-a 建的页在 tenant-b 查不到 |
@@ -40,7 +41,7 @@ health                      → {'pages': 1, 'broken_links': [], 'orphans': [...
 | --- | --- | --- |
 | LLM Consolidate | 规则版（`extract_claims` + 偏好行） | 真实对话里的改写/合并/纠错覆盖不足 |
 | L3 动态晋升/降级 | 只有固定预算裁剪 | 长期不用记忆不会自动降级，重要记忆不会自动晋升 |
-| 每行注入来源 | 只记录版本与 token 总数 | 无法回答「这条注入来自哪条 note」 |
+| 每行注入来源 | ~~只记录版本与 token 总数~~ 已补 `injected_items`；UI 显示 reason/score/content | — |
 | Memory Center 四层 UI | 只有 Notes/Dreams/Injected/Versions | 看不到 Wiki 页、Diff、Conflict |
 | 调度触发 | Worker 需手动 enqueue | 没有「新增 10 会话触发」「每日空闲」 |
 | 删除传播到 L0 | 只归档 note + 重建页 | 原始 transcript 不删除（合规要求需单独实现） |
