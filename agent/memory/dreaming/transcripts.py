@@ -1,4 +1,4 @@
-﻿"""L0 Transcripts：append-only 原始事件，可回填、可按来源去重。"""
+"""L0 Transcripts：append-only 原始事件，可回填、可按来源去重。"""
 
 from __future__ import annotations
 

@@ -168,8 +168,29 @@ class Orchestrator:
     def __init__(self, *, store: TaskStateStore | None = None) -> None:
         self.store = store or TaskStateStore()
         self._plans: dict[str, ExecutionPlan] = {}
-        # 每个任务一份：不可逆结果未知后的工具封禁要跨轮存活
+        # 每个任务一份：不可逆结果未知后的工具封禁要跨轮、跨重启存活
         self._blocked: dict[str, set[str]] = {}
+        self._blocked_path: str = ""
+
+    def _blocked_for(self, task_id: str) -> set[str]:
+        cached = self._blocked.get(task_id)
+        if cached is not None:
+            return cached
+        path = ""
+        try:
+            from agent.harness.store import harness_root
+
+            path = str(harness_root() / "obs" / "blocked.json")
+        except Exception:
+            path = ""
+        if path:
+            from agent.tools.blocked import PersistentBlockedSet
+
+            blocked: set[str] = PersistentBlockedSet(path, task_id)
+        else:
+            blocked = set()
+        self._blocked[task_id] = blocked
+        return blocked
 
     # —— 阶段 ——
     @contextmanager
@@ -381,7 +402,7 @@ class Orchestrator:
                         world_provider=lambda: self._world(task_id),
                         on_success=lambda tool: self._note_action(task_id, tool),
                         emit=trace_store.emit,
-                        blocked=self._blocked.setdefault(task_id, set()),
+                        blocked=self._blocked_for(task_id),
                     )
                 else:
                     routing = base_executor

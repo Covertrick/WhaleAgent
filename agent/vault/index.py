@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from agent.db import connect as db_connect
+
 import hashlib
 import json
 import sqlite3
@@ -51,7 +53,7 @@ class VaultIndex:
         self._init_db()
 
     def _conn(self) -> sqlite3.Connection:
-        conn = sqlite3.connect(str(self.db_path), check_same_thread=False)
+        conn = db_connect(str(self.db_path), check_same_thread=False)
         conn.row_factory = sqlite3.Row
         return conn
 

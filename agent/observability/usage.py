@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from agent.db import connect as db_connect
+
 import sqlite3
 import threading
 from datetime import datetime, timezone
@@ -23,7 +25,7 @@ class UsageStore:
         self._init()
 
     def _conn(self) -> sqlite3.Connection:
-        c = sqlite3.connect(str(self.db_path), check_same_thread=False)
+        c = db_connect(str(self.db_path), check_same_thread=False)
         c.row_factory = sqlite3.Row
         return c
 

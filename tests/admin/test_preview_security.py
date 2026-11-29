@@ -65,9 +65,16 @@ class PreviewSecurityTests(unittest.TestCase):
         request = urllib.request.Request(
             f"http://127.0.0.1:{self.port}/api/runs", data=b"{}", method="POST"
         )
-        with self.assertRaises(urllib.error.HTTPError) as ctx:
-            urllib.request.urlopen(request, timeout=10)
-        self.assertEqual(ctx.exception.code, 501)
+        last: Exception | None = None
+        for _ in range(2):  # Windows 上偶发连接中止，重试一次
+            try:
+                urllib.request.urlopen(request, timeout=10)
+            except urllib.error.HTTPError as exc:
+                self.assertEqual(exc.code, 501)
+                return
+            except urllib.error.URLError as exc:
+                last = exc
+        self.fail(f"POST 未被拒绝: {last}")
 
     def test_unknown_path_json_404(self) -> None:
         with self.assertRaises(urllib.error.HTTPError) as ctx:

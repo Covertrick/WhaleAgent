@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from agent.db import connect as db_connect
+
 import json
 import sqlite3
 import struct
@@ -65,7 +67,7 @@ class VectorIndex:
         self.path = vdir / f"{namespace}.vec.db"
         self._lock = threading.RLock()
         self._dim = dim
-        self._conn = sqlite3.connect(str(self.path), check_same_thread=False)
+        self._conn = db_connect(str(self.path), check_same_thread=False)
         self._conn.execute("PRAGMA journal_mode=WAL")
         self._vec = _try_load_sqlite_vec(self._conn)
         self._ensure_schema()

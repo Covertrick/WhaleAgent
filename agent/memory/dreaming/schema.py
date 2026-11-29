@@ -5,6 +5,8 @@
 
 from __future__ import annotations
 
+from agent.db import connect as db_connect
+
 import sqlite3
 from contextlib import contextmanager
 from pathlib import Path
@@ -127,7 +129,7 @@ NOTE_STATUS = ("CANDIDATE", "VERIFIED", "STALE", "SUPERSEDED", "DISPUTED", "ARCH
 def connect(db_path: Path | str) -> sqlite3.Connection:
     path = Path(db_path)
     path.parent.mkdir(parents=True, exist_ok=True)
-    conn = sqlite3.connect(str(path), check_same_thread=False)
+    conn = db_connect(str(path), check_same_thread=False)
     conn.row_factory = sqlite3.Row
     conn.executescript(SCHEMA)
     return conn

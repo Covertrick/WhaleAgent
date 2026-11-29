@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from agent.db import connect as db_connect
+
 import sqlite3
 import threading
 import uuid
@@ -39,7 +41,7 @@ class ScheduleStore:
         self._init_db()
 
     def _connect(self) -> sqlite3.Connection:
-        conn = sqlite3.connect(str(self.db_path), check_same_thread=False)
+        conn = db_connect(str(self.db_path), check_same_thread=False)
         conn.row_factory = sqlite3.Row
         return conn
 

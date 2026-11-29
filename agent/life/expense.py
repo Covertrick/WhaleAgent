@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from agent.db import connect as db_connect
+
 import re
 import sqlite3
 import threading
@@ -38,7 +40,7 @@ class Expense:
 
 def _conn() -> sqlite3.Connection:
     ensure_runtime_dirs()
-    conn = sqlite3.connect(str(_DB))
+    conn = db_connect(str(_DB))
     conn.row_factory = sqlite3.Row
     conn.execute(
         """

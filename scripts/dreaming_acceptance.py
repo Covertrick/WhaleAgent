@@ -1,4 +1,4 @@
-﻿"""Dreaming 五个验收实验：纠错、合并、隔离、注入降级、发布失败不损坏旧版本。
+"""Dreaming 五个验收实验：纠错、合并、隔离、注入降级、发布失败不损坏旧版本。
 
     python scripts/dreaming_acceptance.py
 """

@@ -12,7 +12,10 @@
 from __future__ import annotations
 
 import json
+import logging
+import os
 import threading
+from contextlib import contextmanager
 from dataclasses import asdict, replace
 from pathlib import Path
 
@@ -27,6 +30,8 @@ from agent.state.protocol import (
     now_iso,
 )
 
+LOG = logging.getLogger("whaleagent.state")
+
 MAX_HISTORY = 50
 MAX_MEMORY_EVENTS = 2000
 
@@ -34,6 +39,42 @@ MAX_MEMORY_EVENTS = 2000
 def _safe(key: str) -> str:
     cleaned = "".join(c if c.isalnum() or c in "-_." else "_" for c in str(key))
     return cleaned[:160] or "unknown"
+
+
+@contextmanager
+def _file_lock(path: Path):
+    """跨进程互斥：Windows 用 msvcrt，POSIX 用 flock。同进程内可重入由外层 RLock 保证。"""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    handle = open(path, "a+b")
+    try:
+        if os.name == "nt":
+            import msvcrt
+
+            handle.seek(0)
+            if handle.read(1) == b"":
+                handle.write(b"\0")
+                handle.flush()
+            handle.seek(0)
+            msvcrt.locking(handle.fileno(), msvcrt.LK_LOCK, 1)
+        else:
+            import fcntl
+
+            fcntl.flock(handle.fileno(), fcntl.LOCK_EX)
+        yield
+    finally:
+        try:
+            if os.name == "nt":
+                import msvcrt
+
+                handle.seek(0)
+                msvcrt.locking(handle.fileno(), msvcrt.LK_UNLCK, 1)
+            else:
+                import fcntl
+
+                fcntl.flock(handle.fileno(), fcntl.LOCK_UN)
+        except OSError:
+            pass
+        handle.close()
 
 
 def _state_to_dict(state: TaskState) -> dict:
@@ -99,17 +140,19 @@ class TaskStateStore:
         return self.persist_dir / "events" / f"{_safe(run_id)}.jsonl"
 
     # —— 磁盘 ——
+    def _lock_path(self, task_id: str) -> Path:
+        assert self.persist_dir is not None
+        return self.persist_dir / "state" / f".{_safe(task_id)}.lock"
+
     def _append_snapshot(self, state: TaskState) -> None:
+        """提交点：写不进去就抛错，调用方不得认为已提交。"""
         if self.persist_dir is None:
             return
-        try:
-            with self._state_path(state.task_id).open("a", encoding="utf-8") as handle:
-                handle.write(
-                    json.dumps(_state_to_dict(state), ensure_ascii=False) + "\n"
-                )
-                handle.flush()
-        except OSError:
-            pass
+        path = self._state_path(state.task_id)
+        with path.open("a", encoding="utf-8") as handle:
+            handle.write(json.dumps(_state_to_dict(state), ensure_ascii=False) + "\n")
+            handle.flush()
+            os.fsync(handle.fileno())
 
     def _append_event(self, event: AgentEvent) -> None:
         if self.persist_dir is None:
@@ -118,8 +161,30 @@ class TaskStateStore:
             with self._event_path(event.run_id).open("a", encoding="utf-8") as handle:
                 handle.write(json.dumps(asdict(event), ensure_ascii=False) + "\n")
                 handle.flush()
+        except OSError as exc:
+            # 快照已落盘；事件是观测数据，失败要吵但不必让调用方重试提交
+            LOG.error("事件写入失败 run=%s seq=%s: %s", event.run_id, event.seq, exc)
+
+    def _read_max_seq(self, task_id: str) -> int:
+        if self.persist_dir is None:
+            return 0
+        path = self._event_path(task_id)
+        if not path.is_file():
+            return 0
+        highest = 0
+        try:
+            with path.open("r", encoding="utf-8") as handle:
+                for line in handle:
+                    line = line.strip()
+                    if not line:
+                        continue
+                    try:
+                        highest = max(highest, int(json.loads(line).get("seq") or 0))
+                    except (json.JSONDecodeError, TypeError, ValueError):
+                        continue
         except OSError:
-            pass
+            return 0
+        return highest
 
     def _read_snapshots(self, task_id: str) -> list[TaskState]:
         if self.persist_dir is None:
@@ -151,7 +216,8 @@ class TaskStateStore:
             return
         self._history[task_id] = states[-MAX_HISTORY:]
         self._states[task_id] = states[-1]
-        self._seq = max(self._seq, 0)
+        # 重启后序号必须从磁盘最大值继续，否则 SSE 续传会跳过/重复
+        self._seq = max(self._seq, self._read_max_seq(task_id))
 
     # —— 读 ——
     def load(self, task_id: str) -> TaskState:
@@ -243,57 +309,89 @@ class TaskStateStore:
         reason: str = "created",
     ) -> TaskState:
         with self._lock:
-            if self.exists(task_id):
-                raise ValueError(f"task 已存在: {task_id}")
-            state = TaskState(
-                task_id=task_id,
-                version=1,
-                parent_version=0,
-                goal=goal,
-                facts=facts,
-                constraints=constraints,
-                updated_by=updated_by,
-                reason=reason,
-                updated_at=now_iso(),
-            )
-            self._states[task_id] = state
-            self._history[task_id] = [state]
-            self._append_snapshot(state)
-            self._emit("state.updated", state, {"reason": reason, "initial": True})
-            return state
+            if self.persist_dir is None:
+                return self._create_locked(
+                    task_id, goal, facts, constraints, updated_by, reason
+                )
+            with _file_lock(self._lock_path(task_id)):
+                return self._create_locked(
+                    task_id, goal, facts, constraints, updated_by, reason
+                )
+
+    def _create_locked(
+        self,
+        task_id: str,
+        goal: str,
+        facts: tuple[FactSlot, ...],
+        constraints: tuple[ConstraintSlot, ...],
+        updated_by: str,
+        reason: str,
+    ) -> TaskState:
+        self._ensure_loaded(task_id)
+        if self.persist_dir is not None and self._read_snapshots(task_id):
+            raise ValueError(f"task 已存在: {task_id}")
+        if task_id in self._states:
+            raise ValueError(f"task 已存在: {task_id}")
+        state = TaskState(
+            task_id=task_id,
+            version=1,
+            parent_version=0,
+            goal=goal,
+            facts=facts,
+            constraints=constraints,
+            updated_by=updated_by,
+            reason=reason,
+            updated_at=now_iso(),
+        )
+        self._append_snapshot(state)
+        self._states[task_id] = state
+        self._history[task_id] = [state]
+        self._emit("state.updated", state, {"reason": reason, "initial": True})
+        return state
 
     def commit(self, state: TaskState, *, expected_version: int) -> TaskState:
-        """CAS 提交：版本不匹配就拒绝，且不写入任何部分状态。"""
+        """CAS 提交：跨进程文件锁 + 磁盘最新版本比较。失败不写任何痕迹。"""
         with self._lock:
-            self._ensure_loaded(state.task_id)
-            current = self._states.get(state.task_id)
-            if current is None:
-                raise KeyError(f"未知 task_id: {state.task_id}")
-            if current.version != expected_version:
-                self._emit(
-                    "state.conflict",
-                    current,
-                    {"expected": expected_version, "actual": current.version},
-                )
-                raise StateConflict(state.task_id, expected_version, current.version)
-            if state.version != expected_version + 1:
-                raise ValueError(
-                    f"提交版本必须为 v{expected_version + 1}，实际 v{state.version}"
-                )
-            if state.parent_version != expected_version:
-                raise ValueError("parent_version 与 expected_version 不一致")
-            self._states[state.task_id] = state
-            history = self._history.setdefault(state.task_id, [])
-            history.append(state)
-            if len(history) > MAX_HISTORY:
-                del history[: len(history) - MAX_HISTORY]
-            self._append_snapshot(state)
+            if self.persist_dir is None:
+                return self._commit_locked(state, expected_version)
+            with _file_lock(self._lock_path(state.task_id)):
+                return self._commit_locked(state, expected_version)
+
+    def _commit_locked(self, state: TaskState, expected_version: int) -> TaskState:
+        self._ensure_loaded(state.task_id)
+        if self.persist_dir is not None:
+            snapshots = self._read_snapshots(state.task_id)
+            latest = snapshots[-1] if snapshots else None
+        else:
+            latest = self._states.get(state.task_id)
+        if latest is None:
+            raise KeyError(f"未知 task_id: {state.task_id}")
+        if latest.version != expected_version:
             self._emit(
-                "state.updated",
-                state,
-                {"reason": state.reason, "updated_by": state.updated_by},
+                "state.conflict",
+                latest,
+                {"expected": expected_version, "actual": latest.version},
             )
-            return state
+            raise StateConflict(state.task_id, expected_version, latest.version)
+        if state.version != expected_version + 1:
+            raise ValueError(
+                f"提交版本必须为 v{expected_version + 1}，实际 v{state.version}"
+            )
+        if state.parent_version != expected_version:
+            raise ValueError("parent_version 与 expected_version 不一致")
+        # 先落盘（提交点），成功后才更新内存视图
+        self._append_snapshot(state)
+        self._states[state.task_id] = state
+        history = self._history.setdefault(state.task_id, [])
+        history.append(state)
+        if len(history) > MAX_HISTORY:
+            del history[: len(history) - MAX_HISTORY]
+        self._emit(
+            "state.updated",
+            state,
+            {"reason": state.reason, "updated_by": state.updated_by},
+        )
+        return state
 
     # —— 计划失效 ——
     def validate_plan(self, plan: ExecutionPlan, task_id: str) -> ExecutionPlan:
