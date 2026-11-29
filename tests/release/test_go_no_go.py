@@ -31,6 +31,11 @@ class GoNoGoTests(unittest.TestCase):
         self.assertNotIn("7 项 PASS", self.text)
         self.assertNotIn("全部 PASS", self.text)
 
+    def test_paired_numbers_current(self) -> None:
+        self.assertIn("174/180", self.text)
+        self.assertIn("0.031", self.text)
+        self.assertNotIn("p=0.5", self.text)
+
     def test_blocked_count_matches_status(self) -> None:
         status = (ROOT / "docs" / "release" / "v1.0-status.md").read_text(encoding="utf-8")
         self.assertIn("7 BLOCKED", status)
